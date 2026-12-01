@@ -382,7 +382,7 @@ loadCatalog().then(function (c) {
   var counts = {}, brands = {};
   c.forEach(function (p) { counts[p.public] = (counts[p.public] || 0) + 1; brands[p.brand_slug] = 1; });
   document.querySelectorAll('[data-public-count]').forEach(function (el) {
-    var n = counts[el.dataset.publicCount] || 0;
+    var k = el.dataset.publicCount, n = (counts[k] || 0) + (k === 'homme' || k === 'femme' ? counts.mixte || 0 : 0);
     el.textContent = n + ' modèles';
     if (!n) el.closest('.cat-card').style.display = 'none';
   });

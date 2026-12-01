@@ -92,9 +92,9 @@ function updateCartUI() {
     div.className = 'cart-item';
     const imgSrc = item.img ? `${SITE_ROOT}images/products/${encodeURIComponent(item.img)}` : PLACEHOLDER_IMAGES.montres[0];
     div.innerHTML = `
-      <img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" />
+      <a href="product.html?ref=${encodeURIComponent(item.ref)}" class="cart-item-link"><img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" /></a>
       <div class="cart-item-info">
-        <div class="cart-item-name">${escapeHtml(item.name)}</div>
+        <a href="product.html?ref=${encodeURIComponent(item.ref)}" class="cart-item-name">${escapeHtml(item.name)}</a>
         ${item.size ? `<div class="cart-item-size">${STR.size} ${escapeHtml(item.size)}</div>` : ''}
         <div class="cart-item-price">${formatPriceEUR(item.price)}</div>
         <div class="cart-item-qty">
@@ -353,6 +353,7 @@ function rolfFillHomeSelection() {
   }
   grid.insertAdjacentHTML('beforeend', pick.map(renderProductCard).join(''));
   renderIcons(grid);
+  rolfObserveTracks(grid);
 }
 
 function loadCatalog() {
@@ -570,16 +571,19 @@ function localizedDesc(p) {
   return LANG === 'en' && p.desc_en ? p.desc_en : (p.desc || '');
 }
 
-// Lifestyle photos first, the plain packshot last; products without lifestyle keep the packshot.
 function rolfIsPackshot(src) {
   return /(^|\/)images\/products\//.test(src) && !/_[1-9]\.jpg$/i.test(decodeURIComponent(src));
 }
 
-function productImages(p) {
-  if (Array.isArray(p.images) && p.images.length) return p.images.map(f => PRODUCT_IMG_BASE + encodeURIComponent(f));
-  const lifestyle = (p.extra_images || []).map(f => PRODUCT_IMG_BASE + encodeURIComponent(f));
-  if (!lifestyle.length) return [productImageSrc(p)];
-  return p.img ? lifestyle.concat(PRODUCT_IMG_BASE + encodeURIComponent(p.img)) : lifestyle;
+// Photo order: in lists (mode 'card') the plain packshot comes first so every product
+// is shown whole; on the product page (mode 'page') the lifestyle photos come first.
+// p.images, when set, only fixes the order of the lifestyle photos.
+function productImages(p, mode) {
+  const files = Array.isArray(p.images) && p.images.length ? p.images : [...(p.extra_images || []), ...(p.img ? [p.img] : [])];
+  const lifestyle = files.filter(f => f !== p.img).map(f => PRODUCT_IMG_BASE + encodeURIComponent(f));
+  if (!p.img) return lifestyle.length ? lifestyle : [productImage(p)];
+  const pack = PRODUCT_IMG_BASE + encodeURIComponent(p.img);
+  return mode === 'page' ? [...lifestyle, pack] : [pack, ...lifestyle];
 }
 
 function productImageFallback(p) {
@@ -597,7 +601,7 @@ function renderProductCard(p) {
     : '';
   const href = `product.html?ref=${encodeURIComponent(p.ref)}`;
   const wished = rolfIsWished(p.ref);
-  const imgs = productImages(p);
+  const imgs = productImages(p, 'card');
   const slides = imgs.map((src, i) => {
     const cls = rolfIsPackshot(src) ? ' class="is-pack"' : '';
     return i === 0
@@ -649,6 +653,11 @@ document.addEventListener('scroll', e => {
   dots.forEach((d, i) => d.classList.toggle('on', i === idx));
 }, true);
 
+// A unisex (« mixte ») product also belongs to the Homme and Femme lists
+function rolfPublicMatches(pub, wanted) {
+  return pub === wanted || (pub === 'mixte' && (wanted === 'homme' || wanted === 'femme'));
+}
+
 function buildFilterGroup(containerId, dataGroup, valueField, labelFn) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -657,6 +666,7 @@ function buildFilterGroup(containerId, dataGroup, valueField, labelFn) {
     const key = p[valueField];
     counts.set(key, (counts.get(key) || 0) + 1);
   });
+  if (valueField === 'public' && counts.has('mixte')) ['homme', 'femme'].forEach(k => counts.has(k) && counts.set(k, counts.get(k) + counts.get('mixte')));
   const keys = Array.from(counts.keys()).sort((a, b) => labelFn(a).localeCompare(labelFn(b), 'fr'));
   container.innerHTML = keys.map(key => (
     `<label class="filter-option"><input type="checkbox" data-group="${dataGroup}" value="${escapeHtml(key)}" /> ${escapeHtml(labelFn(key))} <span class="filter-count">${counts.get(key)}</span></label>`
@@ -690,6 +700,25 @@ function buildFilterOptions() {
   buildFilterGroup('filterStyle', 'style', 'style', k => STYLE_LABELS[k] || k);
 }
 
+// Active filters shown as removable chips above the products (e.g. « Mixte ✕ »)
+function rolfRenderActiveChips() {
+  const box = document.getElementById('activeFilters');
+  if (!box) return;
+  const boxes = [...document.querySelectorAll('.filters-sidebar input[type=checkbox][data-group]:checked')];
+  if (!boxes.length) { box.innerHTML = ''; return; }
+  box.innerHTML = boxes.map((cb, i) => {
+    const label = cb.closest('label')?.childNodes;
+    const text = label ? [...label].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() : cb.value;
+    return `<button type="button" class="filter-chip" data-i="${i}">${escapeHtml(text)} <span aria-hidden="true">✕</span></button>`;
+  }).join('') + (boxes.length > 1 ? `<button type="button" class="filter-chip clear">${LANG === 'en' ? 'Clear all' : 'Tout effacer'}</button>` : '');
+  box.querySelectorAll('.filter-chip').forEach(btn => btn.onclick = () => {
+    if (btn.classList.contains('clear')) boxes.forEach(cb => { cb.checked = false; });
+    else boxes[+btn.dataset.i].checked = false;
+    catalogPage = 1;
+    applyCatalogFilters();
+  });
+}
+
 function getActiveFilters() {
   const checked = {};
   document.querySelectorAll('.filters-sidebar input[type=checkbox][data-group]:checked').forEach(cb => {
@@ -704,6 +733,7 @@ function matchesFilters(p, checked) {
     const values = checked[group];
     if (!values.length) continue;
     const field = group === 'brand' ? 'brand_slug' : group;
+    if (group === 'public') { if (!values.some(v => rolfPublicMatches(p.public, v))) return false; continue; }
     if (!values.includes(String(p[field]))) return false;
   }
   return true;
@@ -748,6 +778,7 @@ function applyCatalogFilters(opts) {
   if (!keepPage) catalogPage = 1;
   renderCatalogPage();
   renderBrandStory(checked.brand);
+  rolfRenderActiveChips();
   syncCatalogURL(checked);
 }
 
@@ -837,7 +868,7 @@ function renderCatalogPage() {
   const startIdx = (catalogPage - 1) * CATALOG_PAGE_SIZE;
   const pageItems = catalogFiltered.slice(startIdx, startIdx + CATALOG_PAGE_SIZE);
 
-  if (grid) { grid.innerHTML = pageItems.map(renderProductCard).join(''); renderIcons(grid); }
+  if (grid) { grid.innerHTML = pageItems.map(renderProductCard).join(''); renderIcons(grid); rolfObserveTracks(grid); }
   renderPagination(totalPages);
 }
 
@@ -922,21 +953,51 @@ function initCollectionCatalog() {
   });
 }
 
-function rolfCatalogScrollKey() { return 'rolf_scroll:' + location.pathname + location.search; }
-
+/* Back from a product page: put the visitor back where they were in the list.
+   The position is saved when a product is opened, and restored when the same list
+   (same URL) is shown again within 30 minutes. */
 function rolfRestoreCatalogScroll() {
-  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  if (!nav || nav.type !== 'back_forward') return;
-  let y = null;
-  try { y = sessionStorage.getItem(rolfCatalogScrollKey()); } catch (e) {}
-  if (y !== null) requestAnimationFrame(() => window.scrollTo({ top: parseInt(y, 10) || 0, behavior: 'instant' }));
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('rolf_return') || 'null'); } catch (e) {}
+  if (!saved || saved.url !== location.pathname + location.search || Date.now() - saved.t > 30 * 60 * 1000) return;
+  try { sessionStorage.removeItem('rolf_return'); } catch (e) {}
+  const go = () => window.scrollTo(0, saved.y);
+  go(); requestAnimationFrame(go); setTimeout(go, 150); setTimeout(go, 500);
 }
 
 if (document.getElementById('productsGrid')) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('pagehide', () => {
-    try { sessionStorage.setItem(rolfCatalogScrollKey(), String(window.scrollY)); } catch (e) {}
+  document.getElementById('productsGrid').addEventListener('click', e => {
+    if (!e.target.closest('a[href*="product.html"]')) return;
+    try { sessionStorage.setItem('rolf_return', JSON.stringify({ url: location.pathname + location.search, y: window.scrollY, t: Date.now() })); } catch (err) {}
   });
+}
+
+/* Products per row on phones: 1, 2 or 3, remembered per visitor */
+function rolfSetCols(n) {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+  grid.classList.remove('cols-1', 'cols-2', 'cols-3');
+  grid.classList.add('cols-' + n);
+  document.querySelectorAll('#gridView button').forEach(b => b.classList.toggle('on', b.dataset.cols === String(n)));
+  try { localStorage.setItem('rolf_cols', String(n)); } catch (e) {}
+}
+if (document.getElementById('gridView')) {
+  let n = 2;
+  try { n = parseInt(localStorage.getItem('rolf_cols'), 10) || 2; } catch (e) {}
+  rolfSetCols(n);
+}
+
+/* A card's photo carousel goes back to the first photo once the card leaves the screen */
+var rolfTrackObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting || en.target.scrollLeft === 0) return;
+    en.target.scrollTo({ left: 0, behavior: 'instant' });
+    en.target.parentElement.querySelectorAll('.card-dots span').forEach((d, i) => d.classList.toggle('on', i === 0));
+  });
+}) : null;
+function rolfObserveTracks(root) {
+  if (rolfTrackObserver) (root || document).querySelectorAll('.card-track').forEach(tr => rolfTrackObserver.observe(tr));
 }
 
 /* ========== HEADER SEARCH (live suggestions, exact-ref and full-text) ========== */
@@ -1187,7 +1248,7 @@ function rolfInitProductGallery(p) {
   const box = document.querySelector('.product-gallery-main');
   if (!main || !thumbsEl) return;
   const name = escapeHtml(localizedName(p));
-  const imgs = productImages(p);
+  const imgs = productImages(p, 'page');
   _rolfGalleryFallback = productImageFallback(p);
   main.src = imgs[0]; main.alt = localizedName(p);
   main.classList.toggle('is-pack', rolfIsPackshot(imgs[0]));
