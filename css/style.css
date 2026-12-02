@@ -987,5 +987,5 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 
 /* Product page: keep "Ajouter au panier — 59,90 €" on one line on phones */
 @media (max-width: 480px) {
-  .atc-row .btn { white-space: nowrap; letter-spacing: 0.04em; font-size: 0.78rem; padding-left: 14px; padding-right: 14px; }
+  .atc-row #addToCartBtn { white-space: nowrap; letter-spacing: 0.04em; font-size: 0.78rem; padding-left: 14px; padding-right: 14px; }
 }
