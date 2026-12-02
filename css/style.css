@@ -984,3 +984,8 @@ img.is-pack, .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .
 .cart-item-link { flex-shrink: 0; display: block; }
 a.cart-item-name { display: block; color: var(--text-dark); }
 .cart-vat { font-size: 0.72rem; color: var(--text-muted); text-align: right; margin: -10px 0 14px; }
+
+/* Product page: keep "Ajouter au panier — 59,90 €" on one line on phones */
+@media (max-width: 480px) {
+  .atc-row .btn { white-space: nowrap; letter-spacing: 0.04em; font-size: 0.78rem; padding-left: 14px; padding-right: 14px; }
+}
