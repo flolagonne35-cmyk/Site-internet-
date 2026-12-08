@@ -1092,3 +1092,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .product-gallery-main, .product-thumb { background: var(--photo-bg); }
 .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .product-thumb img.is-pack { background: transparent; mix-blend-mode: multiply; }
 .certificate-block, .r-badge, .referral-box, .cart-msg { background: var(--photo-bg); }
+
+/* The ROLF logo keeps its gold (tagline under the wordmark) */
+.logo-tag { color: #c9a177; }
