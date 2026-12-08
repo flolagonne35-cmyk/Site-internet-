@@ -1,0 +1,124 @@
+"""Make ROLF follow the Google Sheet « pricelist trendy » (the single product base).
+
+Usage:  python3 scripts/sync_sheet.py path/to/pricelist.xlsx
+
+The workbook has one tab per brand. Each tab has a header row containing a
+REFERENCE / RÉFÉRENCE column and a PP (€) column (public price). Rows are
+sometimes shifted by one column, so the reference is also looked for in the
+neighbouring cells.
+
+What it does to data/products.json:
+  * a product whose ref is no longer in the Sheet gets "retired": true
+    (hidden everywhere on the site, kept in the file so it can come back);
+  * a retired product that reappears in the Sheet is un-retired;
+  * the public price follows the Sheet's PP column;
+  * refs present in the Sheet but not yet on ROLF are listed in
+    data/sheet_report.json ("nouveautes") — they need a name, a category
+    and photos before going online.
+Nothing is ever deleted.
+"""
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parent.parent
+PRODUCTS = ROOT / 'data' / 'products.json'
+REPORT = ROOT / 'data' / 'sheet_report.json'
+
+REF_RE = re.compile(r'^[A-Z0-9][A-Z0-9.\-]{3,24}$')
+# Safety net: if the Sheet suddenly looks almost empty (bad export, renamed tab…),
+# do not retire half the catalogue.
+MIN_REFS = 800
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^A-Z]', '', s.upper())
+
+
+def to_price(v):
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        n = float(str(v).replace('€', '').replace(',', '.').replace(' ', ''))
+    except ValueError:
+        return None
+    return round(n, 2) if n > 0 else None
+
+
+def clean_ref(v):
+    if v is None:
+        return None
+    r = str(v).strip().upper()
+    return r if REF_RE.match(r) and re.search(r'\d', r) else None
+
+
+def read_sheet(path):
+    wb = load_workbook(path, read_only=True, data_only=True)
+    refs = {}
+    for ws in wb.worksheets:
+        ref_col = pp_col = None
+        for row in ws.iter_rows(values_only=True):
+            if ref_col is None:
+                heads = [norm(v) for v in row]
+                if 'REFERENCE' in heads:
+                    ref_col = heads.index('REFERENCE')
+                    pp_col = next((i for i, h in enumerate(heads) if h == 'PP'), None)
+                continue
+            # the reference, or the same row shifted by one column
+            for shift in (0, 1, -1):
+                i = ref_col + shift
+                ref = clean_ref(row[i]) if 0 <= i < len(row) else None
+                if ref:
+                    break
+            if not ref:
+                continue
+            pp = None
+            if pp_col is not None:
+                j = pp_col + shift
+                pp = to_price(row[j]) if 0 <= j < len(row) else None
+            refs.setdefault(ref, {'tab': ws.title, 'pp': pp})
+    return refs
+
+
+def main(xlsx):
+    sheet = read_sheet(xlsx)
+    if len(sheet) < MIN_REFS:
+        sys.exit(f'Only {len(sheet)} refs read from the Sheet — refusing to update (expected > {MIN_REFS}).')
+
+    products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
+    on_site = set()
+    retired = revived = repriced = 0
+    for p in products:
+        ref = p['ref'].strip().upper()
+        on_site.add(ref)
+        row = sheet.get(ref)
+        if row is None:
+            if not p.get('retired'):
+                p['retired'] = True
+                retired += 1
+            continue
+        if p.pop('retired', None):
+            revived += 1
+        if row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
+            p['price'] = row['pp']
+            repriced += 1
+
+    PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    report = {
+        'sheet_refs': len(sheet),
+        'retired_total': sum(1 for p in products if p.get('retired')),
+        'nouveautes': sorted(({'ref': r, 'onglet': v['tab'], 'pp': v['pp']} for r, v in sheet.items() if r not in on_site),
+                             key=lambda x: (x['onglet'], x['ref'])),
+    }
+    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f"Sheet: {len(sheet)} refs | retired now: {retired} | back: {revived} | price changes: {repriced} | "
+          f"new refs to integrate: {len(report['nouveautes'])}")
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

@@ -1,0 +1,226 @@
+{
+ "sheet_refs": 1317,
+ "retired_total": 71,
+ "nouveautes": [
+  {
+   "ref": "AV-4011-0Q",
+   "onglet": "AVI-8",
+   "pp": 235.0
+  },
+  {
+   "ref": "JWG02802",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWG03501",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWG03503",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL01201",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL01206",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL01803",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL02501",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL02504",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWL02508",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWN01701",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JWN01702",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "NRO.02",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": 229.0
+  },
+  {
+   "ref": "NRO.06",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": 229.0
+  },
+  {
+   "ref": "NRO.19",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": 259.0
+  },
+  {
+   "ref": "NROP.12",
+   "onglet": "JACQUES DU MANOIR",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG001-02",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG001-04",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG001-05",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG001-08",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG001-09",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG004-05",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG005-01",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG014-06",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG014-07",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG014-08",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG018-01",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG020-03",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG020-04",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG023-01",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG026-03",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WG033-02",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "JDM-WL030-02",
+   "onglet": "JDM MILITARY",
+   "pp": null
+  },
+  {
+   "ref": "NB-6137-03",
+   "onglet": "NUBEO",
+   "pp": 1050.0
+  },
+  {
+   "ref": "NB-6137-11",
+   "onglet": "NUBEO",
+   "pp": 1050.0
+  },
+  {
+   "ref": "NB-6137-22",
+   "onglet": "NUBEO",
+   "pp": 1050.0
+  },
+  {
+   "ref": "SW093A",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093B",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093C",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093D",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093E",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093F",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW093G",
+   "onglet": "SMARTY 2.0",
+   "pp": 59.9
+  },
+  {
+   "ref": "SW094A",
+   "onglet": "SMARTY 2.0",
+   "pp": 179.0
+  }
+ ]
+}

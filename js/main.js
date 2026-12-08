@@ -323,7 +323,8 @@ let catalogLoadPromise = null;
 
 // "out" products stay reachable by direct link (product page) but are hidden everywhere else.
 function rolfIsListed(p) {
-  return (p.availability || 'in') !== 'out';
+  // retired = no longer in the « pricelist trendy » Sheet (scripts/sync_sheet.py)
+  return !p.retired && (p.availability || 'in') !== 'out';
 }
 
 function rolfFillHomeSelection() {

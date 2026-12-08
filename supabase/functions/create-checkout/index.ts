@@ -26,7 +26,7 @@ const SHIPPING = {
 
 type Product = {
   ref: string; name: string; name_en?: string; brand: string; brand_slug: string; type: string; price: number;
-  img?: string; availability?: string; sizes_in_stock?: string[]; specs?: Record<string, string>;
+  img?: string; availability?: string; retired?: boolean; sizes_in_stock?: string[]; specs?: Record<string, string>;
 };
 
 let catalog: Map<string, Product> | null = null;
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
     if (!p) return json({ error: t("Un article du panier n'existe plus. Retirez-le puis réessayez.", "An item in your cart no longer exists. Remove it and try again.") }, 400, origin);
     if (!(qty >= 1 && qty <= 10)) return json({ error: t("Maximum 10 exemplaires par article.", "Maximum 10 of each item.") }, 400, origin);
     const name = lang === "en" && p.name_en ? p.name_en : p.name;
-    if ((p.availability ?? "in") === "out") {
+    if ((p.availability ?? "in") === "out" || p.retired) {
       return json({ error: t(`« ${name} » n'est plus disponible. Retirez-le du panier.`, `“${name}” is no longer available. Please remove it from your cart.`) }, 409, origin);
     }
     let size = String(it.size ?? "").trim();
