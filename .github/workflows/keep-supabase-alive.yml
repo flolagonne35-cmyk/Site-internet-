@@ -5,6 +5,9 @@ on:
     # Twice a week, well under Supabase's 7-day free-tier inactivity pause window.
     - cron: '0 9 * * 1,4'
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['.github/workflows/keep-supabase-alive.yml']
 
 jobs:
   ping:
@@ -12,6 +15,6 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
+          curl -sS -f -o /dev/null -w "HTTP %{http_code}\n" \
             "https://yuyfurkzeomniwynfjyj.supabase.co/rest/v1/reviews?select=id&limit=1" \
             -H "apikey: sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN"
