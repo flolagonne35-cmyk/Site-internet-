@@ -12,6 +12,8 @@ What it does to data/products.json:
     (hidden everywhere on the site, kept in the file so it can come back);
   * a retired product that reappears in the Sheet is un-retired;
   * the public price follows the Sheet's PP column;
+  * a row without a valid EAN does not count: that product stays off ROLF
+    (Trendy catalogue can list it, the public shop cannot);
   * refs present in the Sheet but not yet on ROLF are listed in
     data/sheet_report.json ("nouveautes") — they need a name, a category
     and photos before going online.
@@ -50,6 +52,16 @@ def to_price(v):
     return round(n, 2) if n > 0 else None
 
 
+def clean_ean(v):
+    if v is None or isinstance(v, bool):
+        return None
+    s = str(v).strip()
+    if re.fullmatch(r'\d+\.0', s):
+        s = s[:-2]
+    s = s.replace(' ', '')
+    return s if re.fullmatch(r'\d{8,14}', s) else None
+
+
 def clean_ref(v):
     if v is None:
         return None
@@ -61,13 +73,14 @@ def read_sheet(path):
     wb = load_workbook(path, read_only=True, data_only=True)
     refs = {}
     for ws in wb.worksheets:
-        ref_col = pp_col = None
+        ref_col = pp_col = ean_col = None
         for row in ws.iter_rows(values_only=True):
             if ref_col is None:
                 heads = [norm(v) for v in row]
                 if 'REFERENCE' in heads:
                     ref_col = heads.index('REFERENCE')
                     pp_col = next((i for i, h in enumerate(heads) if h == 'PP'), None)
+                    ean_col = next((i for i, h in enumerate(heads) if h == 'EAN'), None)
                 continue
             # the reference, or the same row shifted by one column
             for shift in (0, 1, -1):
@@ -77,11 +90,16 @@ def read_sheet(path):
                     break
             if not ref:
                 continue
+            # No EAN → not sold on ROLF
+            j = (ean_col + shift) if ean_col is not None else None
+            ean = clean_ean(row[j]) if j is not None and 0 <= j < len(row) else None
+            if not ean:
+                continue
             pp = None
             if pp_col is not None:
                 j = pp_col + shift
                 pp = to_price(row[j]) if 0 <= j < len(row) else None
-            refs.setdefault(ref, {'tab': ws.title, 'pp': pp})
+            refs.setdefault(ref, {'tab': ws.title, 'pp': pp, 'ean': ean})
     return refs
 
 
