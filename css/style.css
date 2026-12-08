@@ -887,7 +887,8 @@ img.is-pack, .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .
   .features-grid.type-icons-grid { grid-template-columns: repeat(3, 1fr); }
   .testimonials-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1024px) {
+/* Below 1180px the full menu no longer fits next to the logo and icons: switch to the menu button */
+@media (max-width: 1180px) {
   .nav { display: none; }
   .hamburger { display: flex; }
 }
