@@ -1287,10 +1287,20 @@ function rolfInitProductGallery(p) {
       if (box.classList.contains('zoomed')) return;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) rolfGalleryStep(dx < 0 ? 1 : -1);
     });
-    box.addEventListener('touchmove', e => {
+    // Zoomed on a phone: drag the photo, it follows the finger (like the Photos app)
+    let drag = null;
+    box.addEventListener('touchstart', e => {
       if (!box.classList.contains('zoomed')) return;
+      const o = (box.querySelector('img').style.transformOrigin || '50% 50%').split(' ').map(parseFloat);
+      drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, ox: o[0], oy: o[1] };
+    }, { passive: true });
+    box.addEventListener('touchmove', e => {
+      if (!box.classList.contains('zoomed') || !drag) return;
       e.preventDefault();
-      rolfZoomAt(box, e.touches[0].clientX, e.touches[0].clientY);
+      const r = box.getBoundingClientRect(), k = 100 / 1.6; // scale 2.6 → content moves 1:1 with the finger
+      const ox = Math.min(100, Math.max(0, drag.ox - (e.touches[0].clientX - drag.x) / r.width * k));
+      const oy = Math.min(100, Math.max(0, drag.oy - (e.touches[0].clientY - drag.y) / r.height * k));
+      box.querySelector('img').style.transformOrigin = `${ox}% ${oy}%`;
     }, { passive: false });
     box.addEventListener('dblclick', e => rolfToggleZoom(box, e.clientX, e.clientY));
     box.addEventListener('mousemove', e => { if (box.classList.contains('zoomed')) rolfZoomAt(box, e.clientX, e.clientY); });
