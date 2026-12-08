@@ -5,6 +5,7 @@ name: Jackie stock (Dropbox)
 # The usual « Stock sync » (every 2 hours) then applies it to the catalogue.
 # Needs the repository secret DROPBOX_JACKIE_URL (the folder's shared link — never in
 # the code: it gives write access). Without it, or if anything goes wrong, nothing changes.
+# Set up on 08/12/2026.
 
 on:
   schedule:
