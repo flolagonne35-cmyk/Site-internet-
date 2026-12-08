@@ -15,7 +15,8 @@ Sets on each product:
   last_one      true when a single piece is left in stock (else absent)
   size_stock    Jackie rings only: {size: pieces left}, shown in the size picker
 
-Jackie Gold comes from data/stock/jackie.json (see jackie_stock.py); every
+Jackie Gold comes from data/stock/jackie.json (see jackie_stock.py / jackie_dropbox.py);
+a Jackie ref missing from that file falls back to the FTP like every other brand. Every
 other brand from the supplier FTP CSV (latin-1, ';', no header):
 ref;size;qty;incoming_qty;incoming_date. Quantities are never written out.
 """
@@ -112,7 +113,9 @@ def main(csv_path):
         elif p.get('brand_slug') == ORDER_SLUG and orus is not None:
             in_stock, restock = bool(orus.get(ref)), None
             last = orus.get(ref) == 1
-        elif p.get('brand_slug') == JACKIE_SLUG:
+        elif p.get('brand_slug') == JACKIE_SLUG and ref in jackie:
+            # the Jackie file wins over the FTP (which has a few wrong JK lines at 1-2 pieces);
+            # a JK ref absent from the Jackie file keeps the FTP stock (else branch)
             j = jackie.get(ref)
             in_stock = bool(j and j['a'] == 'in')
             restock = j.get('restock') if j else None

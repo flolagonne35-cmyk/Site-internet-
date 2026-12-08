@@ -325,7 +325,7 @@
       sizeSel.onchange = () => sizeSel.setCustomValidity('');
       if (availability === 'preorder') {
         stockNote.textContent = p.restock
-          ? 'Précommande — disponible le ' + new Date(p.restock + 'T00:00:00').toLocaleDateString('fr-FR')
+          ? 'Précommande — disponible le ' + new Date(p.restock + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
           : 'Précommande — date de disponibilité bientôt communiquée';
       } else if (availability === 'order') {
         stockNote.textContent = 'Expédié sous 10 à 15 jours';

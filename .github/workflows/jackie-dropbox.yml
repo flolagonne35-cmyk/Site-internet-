@@ -1,0 +1,51 @@
+name: Jackie stock (Dropbox)
+
+# Every morning: reads the newest stock Excel that Chloé drops in the shared Dropbox
+# folder « STOCKS_JACKIE » and updates data/stock/jackie.json (scripts/jackie_dropbox.py).
+# The usual « Stock sync » (every 2 hours) then applies it to the catalogue.
+# Needs the repository secret DROPBOX_JACKIE_URL (the folder's shared link — never in
+# the code: it gives write access). Without it, or if anything goes wrong, nothing changes.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'   # ~6h-7h in France
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/jackie_dropbox.py'
+      - 'scripts/jackie_stock.py'
+      - '.github/workflows/jackie-dropbox.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue-write
+  cancel-in-progress: false
+
+jobs:
+  jackie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the newest Jackie stock file
+        env:
+          DROPBOX_JACKIE_URL: ${{ secrets.DROPBOX_JACKIE_URL }}
+        run: |
+          pip install -q xlrd openpyxl
+          python3 scripts/jackie_dropbox.py
+
+      - name: Commit and push if the Jackie stock changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/stock/jackie.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stock/jackie.json
+          git commit -q -m "Jackie stock (Dropbox)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((i * 5))
+          done

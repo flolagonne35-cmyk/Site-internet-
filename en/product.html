@@ -325,7 +325,7 @@
       sizeSel.onchange = () => sizeSel.setCustomValidity('');
       if (availability === 'preorder') {
         stockNote.textContent = p.restock
-          ? 'Pre-order — available on ' + new Date(p.restock + 'T00:00:00').toLocaleDateString('en-GB')
+          ? 'Pre-order — available on ' + new Date(p.restock + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
           : 'Pre-order — availability date coming soon';
       } else if (availability === 'order') {
         stockNote.textContent = 'Ships within 10–15 days';
