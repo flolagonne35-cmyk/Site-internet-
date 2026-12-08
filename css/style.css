@@ -1043,8 +1043,13 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,20,17,.45) 0%, rgba(8,20,17,0) 35%); }
 .hero-stats { z-index: 3; }
 @media (max-width: 768px) {
-  .hero-photo { width: 100%; aspect-ratio: auto; right: 0; background-position: center 25%; -webkit-mask-image: none; mask-image: none; }
-  .hero-photo::after { background: linear-gradient(180deg, rgba(8,20,17,.35) 0%, rgba(8,20,17,.72) 50%, rgba(8,20,17,.92) 100%); }
+  /* Phone: the face stays visible at the top, the title and buttons sit on the darker bottom */
+  .hero { align-items: flex-end; min-height: 78vh; min-height: 78svh; padding-bottom: 36px; }
+  .hero-photo { width: 100%; aspect-ratio: auto; right: 0; background-position: center 18%; -webkit-mask-image: none; mask-image: none; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(8,20,17,0) 0%, rgba(8,20,17,.1) 30%, rgba(8,20,17,.78) 58%, rgba(8,20,17,.95) 100%); }
+  .hero-overlay { background: none; }
+  .hero-title { font-size: clamp(1.9rem, 9vw, 2.4rem); margin-bottom: 18px; }
+  .hero-btns { gap: 10px; }
 }
 
 /* No iOS link preview / image menu on a long press over a product card (the hold shows the lifestyle photo) */
