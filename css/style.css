@@ -1070,15 +1070,15 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .header .logo-word { height: 24px; }
 .logo-tag { font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-muted); white-space: nowrap; }
 
-/* Gold gradient instead of black: page headers ("Notre collection"...) and the newsletter / exclusive offer block */
-.page-hero, .newsletter-section { background: linear-gradient(135deg, #a97c4f 0%, #c9a177 48%, #e8d3b1 100%); color: #12352f; }
+/* Champagne gradient instead of black: page headers ("Notre collection"...) and the newsletter / exclusive offer block */
+.page-hero, .newsletter-section { background: linear-gradient(135deg, #f4ece2 0%, #eadbc8 100%); color: #12352f; }
 .page-hero h1, .newsletter-section .section-title { color: #12352f; }
 .page-hero p, .newsletter-section .section-subtitle { color: rgba(18,53,47,0.78); }
 .breadcrumb { color: rgba(18,53,47,0.6); }
 .breadcrumb a { color: #12352f; font-weight: 600; }
 .newsletter-section .section-tag { color: #12352f; }
 .newsletter-section .section-subtitle strong { color: #12352f !important; }
-.newsletter-section .nl-input { background: rgba(255,255,255,0.75); border-color: rgba(18,53,47,0.25); color: #12352f; }
+.newsletter-section .nl-input { background: rgba(255,255,255,0.85); border-color: rgba(18,53,47,0.25); color: #12352f; }
 .newsletter-section .nl-input::placeholder { color: rgba(18,53,47,0.55); }
 .newsletter-section .btn-gold { background: #12352f; border-color: #12352f; color: #fff; }
 @media (min-width: 769px) { .header .logo-word { height: 28px; } .logo-tag { font-size: 0.6rem; } }
