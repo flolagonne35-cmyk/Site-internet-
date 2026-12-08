@@ -16,7 +16,7 @@ function rolfAuthError(message) {
     'User already registered': 'Un compte existe déjà avec cet email.',
     'Invalid login credentials': 'Email ou mot de passe incorrect.',
     'Password should be at least 6 characters': 'Le mot de passe doit faire au moins 6 caractères.',
-    'Email not confirmed': 'Confirme ton email avant de te connecter (vérifie ta boîte de réception).',
+    'Email not confirmed': 'Confirmez votre email avant de vous connecter (vérifiez votre boîte de réception).',
   };
   return known[message] || message;
 }
@@ -69,7 +69,7 @@ async function rolfFetchReviews(productRef) {
 
 async function rolfSubmitReview(productRef, rating, body) {
   const session = await rolfGetSession();
-  if (!session) throw new Error(ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connecte-toi pour laisser un avis.');
+  if (!session) throw new Error(ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
   const { error } = await sbClient.from('reviews').insert({
     product_ref: productRef, rating, body, user_id: session.user.id,
   });

@@ -49,7 +49,7 @@
     <div class="product-layout">
 
       <!-- GALERIE -->
-      <div>
+      <div class="product-gallery-col">
         <div class="product-gallery-main">
           <img id="productMainImg" src="" alt="" />
         </div>
@@ -57,10 +57,10 @@
       </div>
 
       <!-- INFOS -->
-      <div>
+      <div class="product-info-col">
         <div class="product-detail-cat" id="productCat"></div>
         <h1 class="product-detail-name" id="productName"></h1>
-        <div class="product-stars" style="font-size:0.95rem;color:var(--text-muted)">New to ROLF — be the first to leave a review</div>
+        <button type="button" class="product-stars review-link" id="reviewLink" onclick="rolfShowReviews()">New to ROLF — be the first to leave a review</button>
 
         <div class="product-detail-price" id="productPrice"></div>
         <p class="product-stock-note" id="productStockNote"></p>
@@ -90,6 +90,10 @@
           <button class="btn btn-outline-dark" id="wishBtn" title="Add to wishlist"><span data-icon="heart"></span></button>
         </div>
 
+      </div>
+
+      <!-- GARANTIE + CARACTÉRISTIQUES : sous la galerie sur ordinateur -->
+      <div class="product-extra-col">
         <div class="certificate-block">
           <h4><span data-icon="gem"></span> Manufacturer's warranty</h4>
           <p id="productWarranty"></p>
@@ -130,7 +134,8 @@
 </section>
 
 <!-- AVIS -->
-<section class="testimonials-section">
+<!-- Shown once the product has a review, or when the visitor asks to write one -->
+<section class="testimonials-section" id="reviewsSection" style="display:none">
   <div class="container">
     <p class="section-tag" style="text-align:center">Customer reviews</p>
     <h2 class="section-title reveal">What our customers say</h2>
@@ -359,6 +364,12 @@
     </div>`;
   }
 
+  function rolfShowReviews() {
+    const s = document.getElementById('reviewsSection');
+    s.style.display = '';
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   async function rolfLoadReviews() {
     const reviews = await rolfFetchReviews(PRODUCT_REF);
     const grid = document.getElementById('reviewsGrid');
@@ -370,10 +381,12 @@
     } else {
       empty.style.display = 'none';
       grid.innerHTML = reviews.map(renderReviewCard).join('');
+      document.getElementById('reviewsSection').style.display = '';
       _rolfReviewSummary = {
         count: reviews.length,
         average: reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length,
       };
+      document.getElementById('reviewLink').textContent = '★ ' + _rolfReviewSummary.average.toFixed(1).replace('.', '.') + ' · ' + reviews.length + ' reviews';
     }
     renderProductLd();
   }

@@ -273,6 +273,7 @@ input, textarea { font-family: inherit; }
   animation: fadeUp 0.9s ease 0.2s both;
 }
 .hero-title em { color: var(--gold-muted); font-style: normal; }
+.hero-title .hero-gold { color: var(--gold-muted); }
 .hero-desc {
   font-size: 1.05rem; color: rgba(255,255,255,0.75);
   line-height: 1.8; max-width: 480px; margin-bottom: 40px;
@@ -379,7 +380,6 @@ input, textarea { font-family: inherit; }
   .product-card:hover .product-img-wrap img { transform: scale(1.06); }
   .product-card:hover .product-quick-actions { opacity: 1; transform: translateX(0); }
   .atc-btn:hover { background: var(--accent); color: var(--white); transform: scale(1.1); }
-  .product-gallery-main:hover img { transform: scale(1.15); }
 }
 .product-card[data-cat] { transition: opacity 0.4s ease, transform 0.4s ease, var(--transition); }
 .product-card.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; height: 0; overflow: hidden; margin: 0; padding: 0; }
@@ -818,7 +818,11 @@ input, textarea { font-family: inherit; }
 
 /* ==================== PRODUCT PAGE ==================== */
 .product-page { padding: 48px 0 96px; }
-.product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.product-layout { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "gallery info" "extra info"; grid-template-rows: auto 1fr; column-gap: 56px; }
+.product-gallery-col { grid-area: gallery; }
+.product-info-col { grid-area: info; }
+.product-extra-col { grid-area: extra; }
+.product-extra-col .certificate-block:first-child { margin-top: 28px; }
 .back-row { padding-top: 18px; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 100px; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); transition: var(--transition); }
 .back-link:hover { border-color: var(--accent); color: var(--accent); }
@@ -858,7 +862,8 @@ img.is-pack, .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .
   .ugc-grid { grid-template-columns: repeat(3,1fr); }
   .loyalty-tiers { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr 1fr; }
-  .product-layout { grid-template-columns: 1fr; gap: 32px; }
+  .product-layout { grid-template-columns: 1fr; grid-template-areas: "gallery" "info" "extra"; grid-template-rows: auto; gap: 32px; }
+  .product-extra-col .certificate-block:first-child { margin-top: 0; }
   .cross-sell-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) {
@@ -989,3 +994,31 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 @media (max-width: 480px) {
   .atc-row #addToCartBtn { white-space: nowrap; letter-spacing: 0.04em; font-size: 0.78rem; padding-left: 14px; padding-right: 14px; }
 }
+
+/* Product photo zoom: double tap / double click, then move the finger or the mouse to look around */
+.product-gallery-main.zoomed { cursor: zoom-out; touch-action: none; }
+.product-gallery-main.zoomed img { transform: scale(2.6); transition: transform 0.25s ease; }
+.zoom-hint { position: absolute; left: 12px; bottom: 12px; padding: 3px 10px; border-radius: 100px; background: rgba(10,10,10,0.6); color: #fff; font-size: 0.72rem; pointer-events: none; }
+.product-gallery-main.zoomed .zoom-hint { display: none; }
+
+/* Product page suggestions ("Vous aimerez aussi", "Vus récemment"): catalogue cards */
+.cross-sell-grid.suggest-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 900px) {
+  .cross-sell-grid.suggest-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .suggest-grid .product-info { padding: 10px 10px 12px; }
+  .suggest-grid .product-cat { font-size: 0.6rem; min-height: 0; -webkit-line-clamp: 1; }
+  .suggest-grid .product-name { font-size: 0.85rem; }
+  .suggest-grid .product-stars { display: none; }
+  .suggest-grid .price-now { font-size: 1rem; }
+  .suggest-grid .atc-btn { width: 30px; height: 30px; font-size: 0.9rem; }
+}
+
+.review-link { display: block; text-align: left; font-size: 0.9rem !important; color: var(--text-muted) !important; text-decoration: underline; text-underline-offset: 3px; padding: 0; margin-bottom: 12px; }
+
+/* Product page on desktop: the info column follows the scroll next to the gallery and specs */
+@media (min-width: 901px) {
+  .product-info-col { position: sticky; top: 96px; align-self: start; }
+}
+/* Hero: room for "pensés pour durer" on one line; no scroll hint on phones (it overlapped the buttons) */
+.hero-content { max-width: 860px; }
+@media (max-width: 768px) { .hero-scroll { display: none; } }

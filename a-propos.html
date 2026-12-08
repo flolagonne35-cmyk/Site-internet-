@@ -46,7 +46,9 @@
     .value-card:hover { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
     .value-icon { font-size: 2.4rem; margin-bottom: 16px; }
     .value-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
-    .value-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+    .value-desc { font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+    /* gold instead of green on the black block: green was hard to read */
+    .values-section .section-tag, .values-section .value-icon { color: var(--gold-muted); }
 
     @media (max-width: 768px) {
       .about-intro-grid { grid-template-columns: 1fr; }

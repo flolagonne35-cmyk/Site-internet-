@@ -307,6 +307,7 @@ function switchProductImg(src, thumb, fallback) {
   if (main) {
     main.src = src;
     main.classList.toggle('is-pack', rolfIsPackshot(src));
+    main.closest('.product-gallery-main')?.classList.remove('zoomed');
     main.onerror = fallback ? () => { main.onerror = null; main.src = fallback; } : null;
   }
   document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
@@ -997,7 +998,18 @@ var rolfTrackObserver = 'IntersectionObserver' in window ? new IntersectionObser
   });
 }) : null;
 function rolfObserveTracks(root) {
-  if (rolfTrackObserver) (root || document).querySelectorAll('.card-track').forEach(tr => rolfTrackObserver.observe(tr));
+  const tracks = (root || document).querySelectorAll('.card-track');
+  if (rolfTrackObserver) tracks.forEach(tr => rolfTrackObserver.observe(tr));
+  // With a mouse: hovering a card shows its second photo (lifestyle), leaving brings the packshot back
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tracks.forEach(tr => {
+      const wrap = tr.parentElement;
+      if (wrap.dataset.hoverSwap || tr.querySelectorAll('img').length < 2) return;
+      wrap.dataset.hoverSwap = '1';
+      wrap.addEventListener('mouseenter', () => { if (tr.scrollLeft === 0) tr.scrollTo({ left: tr.clientWidth, behavior: 'instant' }); });
+      wrap.addEventListener('mouseleave', () => tr.scrollTo({ left: 0, behavior: 'instant' }));
+    });
+  }
 }
 
 /* ========== HEADER SEARCH (live suggestions, exact-ref and full-text) ========== */
@@ -1260,14 +1272,45 @@ function rolfInitProductGallery(p) {
     box.insertAdjacentHTML('beforeend', '<span class="gallery-counter"></span>');
     let x0 = null, y0 = null;
     box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    let lastTap = 0;
     box.addEventListener('touchend', e => {
       if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      const t0 = e.changedTouches[0];
+      const dx = t0.clientX - x0, dy = t0.clientY - y0;
       x0 = null;
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+        const now = Date.now();
+        if (now - lastTap < 320) { e.preventDefault(); rolfToggleZoom(box, t0.clientX, t0.clientY); lastTap = 0; }
+        else lastTap = now;
+        return;
+      }
+      if (box.classList.contains('zoomed')) return;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) rolfGalleryStep(dx < 0 ? 1 : -1);
     });
+    box.addEventListener('touchmove', e => {
+      if (!box.classList.contains('zoomed')) return;
+      e.preventDefault();
+      rolfZoomAt(box, e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    box.addEventListener('dblclick', e => rolfToggleZoom(box, e.clientX, e.clientY));
+    box.addEventListener('mousemove', e => { if (box.classList.contains('zoomed')) rolfZoomAt(box, e.clientX, e.clientY); });
+    box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${LANG === 'en' ? 'Double tap to zoom' : 'Double-tap pour zoomer'}</span>`);
   }
+  box && box.classList.remove('zoomed');
   rolfGalleryCounter();
+}
+
+function rolfZoomAt(box, x, y) {
+  const r = box.getBoundingClientRect();
+  const px = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+  const py = Math.min(100, Math.max(0, (y - r.top) / r.height * 100));
+  box.querySelector('img').style.transformOrigin = `${px}% ${py}%`;
+}
+
+function rolfToggleZoom(box, x, y) {
+  const on = !box.classList.contains('zoomed');
+  if (on) rolfZoomAt(box, x, y);
+  box.classList.toggle('zoomed', on);
 }
 
 function rolfGalleryThumbs() { return Array.from(document.querySelectorAll('#productThumbs .product-thumb')); }
@@ -1366,33 +1409,28 @@ function rolfRecommend(p, all, n) {
   return picked;
 }
 
-function rolfMiniCards(list) {
-  return list.map(c => {
-    const cImg = productImageSrc(c), cFallback = productImage(c);
-    return `<a href="product.html?ref=${encodeURIComponent(c.ref)}" class="bundle-card reveal visible" style="text-decoration:none;color:inherit">
-      <div class="bundle-imgs"><img${rolfIsPackshot(cImg) ? ' class="is-pack"' : ''} src="${cImg}" alt="${escapeHtml(localizedName(c))}" loading="lazy" onerror="this.onerror=null;this.src='${cFallback}'" /></div>
-      <div>
-        <div style="font-weight:600;font-size:0.9rem">${escapeHtml(localizedName(c))}</div>
-        <div style="font-size:0.8rem;color:var(--text-muted)">${escapeHtml(c.brand)} — ${formatPriceEUR(c.price)}</div>
-      </div>
-    </a>`;
-  }).join('');
+// Suggestions use the same large cards as the catalogue
+function rolfFillSuggestGrid(grid, list) {
+  grid.classList.add('suggest-grid');
+  grid.innerHTML = list.map(renderProductCard).join('');
+  renderIcons(grid);
+  rolfObserveTracks(grid);
 }
 
 function rolfRenderProductSuggestions(p, all) {
   all = all.filter(rolfIsListed);
   const recSection = document.getElementById('crossSellSection');
-  const recs = rolfRecommend(p, all, 3);
+  const recs = rolfRecommend(p, all, 4);
   if (recSection) {
-    if (recs.length) document.getElementById('crossSellGrid').innerHTML = rolfMiniCards(recs);
+    if (recs.length) rolfFillSuggestGrid(document.getElementById('crossSellGrid'), recs);
     else recSection.style.display = 'none';
   }
   const recentSection = document.getElementById('recentSection');
   if (recentSection) {
     const byRef = new Map(all.map(x => [x.ref, x]));
-    const recent = rolfGetViewed().filter(r => r !== p.ref).map(r => byRef.get(r)).filter(Boolean).slice(0, 6);
+    const recent = rolfGetViewed().filter(r => r !== p.ref).map(r => byRef.get(r)).filter(Boolean).slice(0, 4);
     if (recent.length >= 2) {
-      document.getElementById('recentGrid').innerHTML = rolfMiniCards(recent);
+      rolfFillSuggestGrid(document.getElementById('recentGrid'), recent);
       recentSection.style.display = '';
     } else {
       recentSection.style.display = 'none';
@@ -1410,3 +1448,12 @@ initCollectionCatalog();
 initHeaderSearch();
 rolfInitBackLink();
 renderIcons();
+
+/* FAQ (contact page): tap a question to open or close its answer */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.setAttribute('role', 'button');
+  item.setAttribute('tabindex', '0');
+  const toggle = () => item.classList.toggle('open');
+  item.addEventListener('click', toggle);
+  item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+});
