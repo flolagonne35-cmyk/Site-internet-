@@ -1,7 +1,10 @@
-# Deploys the Stripe checkout function to Supabase.
-# Needs three repository secrets (Settings → Secrets and variables → Actions):
-#   SUPABASE_ACCESS_TOKEN  — supabase.com → Account → Access Tokens
-#   STRIPE_SECRET_KEY      — Stripe dashboard → Developers → API keys (sk_test_… or sk_live_…)
+# Deploys the Supabase functions (paiement Stripe + livre de police).
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  — supabase.com → Account → Access Tokens          (toujours)
+#   STRIPE_SECRET_KEY      — Stripe → Developers → API keys (sk_test_/sk_live_) → create-checkout
+#   STRIPE_WEBHOOK_SECRET  — Stripe → Developers → Webhooks → whsec_…           → stripe-webhook
+#   REGISTRE_PASSWORD      — mot de passe de la page privée registre.html       → registre
+# Each function is deployed only once its secrets exist; nothing happens before.
 # Runs on every change to the function, or by hand from the Actions tab ("Run workflow").
 name: Deploy checkout
 
@@ -21,6 +24,8 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+      REGISTRE_PASSWORD: ${{ secrets.REGISTRE_PASSWORD }}
       PROJECT_REF: yuyfurkzeomniwynfjyj
     steps:
       - name: Check secrets
@@ -44,3 +49,13 @@ jobs:
       - name: Deploy function
         if: steps.check.outputs.ready == 'true'
         run: supabase functions deploy create-checkout --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy Stripe webhook (livre de police)
+        if: steps.check.outputs.ready == 'true' && env.STRIPE_WEBHOOK_SECRET != ''
+        run: |
+          supabase secrets set --project-ref "$PROJECT_REF" STRIPE_WEBHOOK_SECRET="$STRIPE_WEBHOOK_SECRET"
+          supabase functions deploy stripe-webhook --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy private register API
+        if: steps.check.outputs.ready == 'true' && env.REGISTRE_PASSWORD != ''
+        run: |
+          supabase secrets set --project-ref "$PROJECT_REF" REGISTRE_PASSWORD="$REGISTRE_PASSWORD"
+          supabase functions deploy registre --project-ref "$PROJECT_REF" --no-verify-jwt

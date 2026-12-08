@@ -74,3 +74,36 @@ par la clé `sk_live_…` et relance « Run workflow ».
 ## Frais Stripe
 
 Environ 1,5 % + 0,25 € par carte européenne, rien d'autre (pas d'abonnement).
+
+---
+
+## 5. Livre de police automatique (bijoux or / argent)
+
+Une fois Stripe actif, chaque bijou **Jackie (or 585)** ou **Orus (argent 925)** vendu s'inscrit
+tout seul dans le registre : date, client, adresse, n° de commande, prix, métal, titre, poids.
+Les montres ne sont pas concernées. Le registre se consulte sur une page privée :
+**…/Site-internet-/registre.html** (non liée au site, non indexée, protégée par mot de passe).
+
+À faire une seule fois (≈ 10 min), en même temps que l'activation de Stripe :
+
+1. **Créer la table** : Supabase → SQL Editor → New query → coller le contenu de
+   `supabase/registre.sql` → Run.
+2. **Webhook Stripe** : Stripe → Développeurs → Webhooks → « Ajouter un point de terminaison »
+   - URL : `https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/stripe-webhook`
+   - Événements : `checkout.session.completed` et `checkout.session.async_payment_succeeded`
+   - Copier la « Clé secrète de signature » (`whsec_…`).
+3. **Deux secrets GitHub** (Settings → Secrets and variables → Actions) :
+   - `STRIPE_WEBHOOK_SECRET` = le `whsec_…`
+   - `REGISTRE_PASSWORD` = un mot de passe long, choisi par toi (c'est celui de la page registre)
+4. Actions → **Deploy checkout** → Run workflow (vert = c'est en place).
+
+Sur la page registre :
+- la partie **Sortie** se remplit seule ; complète la partie **Entrée** (date de réception,
+  n° de facture fournisseur, poinçon) — les cases orange sont celles qui manquent ;
+- « Fournisseurs par défaut » remplit le fournisseur Jackie / Orus sur toutes les lignes en un clic ;
+- « Ajouter une ligne à la main » pour un achat ou une vente hors site (la référence suffit,
+  le reste est pris dans le catalogue) ;
+- « Télécharger pour Excel » donne le registre complet à présenter aux douanes.
+
+Aucune ligne ne peut être supprimée (obligation légale) : un retour ou une annulation
+s'écrit dans « Remarques ».

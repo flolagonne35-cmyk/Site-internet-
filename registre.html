@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Livre de police – ROLF (privé)</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --green:#12352f; --gold:#c9a177; --in:#dde8e4; --out:#f3e6d6; --line:#d9d9d9; --bg:#f6f6f4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, Arial, sans-serif; background: var(--bg); color:#1a1a1a; font-size:14px; }
+    header { background: var(--green); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    header h1 { font-size:18px; margin:0; font-weight:600; }
+    header small { color: var(--gold); letter-spacing:.12em; text-transform:uppercase; font-size:11px; }
+    header .sp { flex:1; }
+    button, .btn { font: inherit; border:1px solid var(--green); background:#fff; color:var(--green); padding:8px 14px; border-radius:6px; cursor:pointer; }
+    button.primary { background: var(--green); color:#fff; }
+    header button { border-color:#fff; }
+    main { padding:18px 20px 60px; }
+    #login { max-width:360px; margin:12vh auto; background:#fff; padding:28px; border-radius:10px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+    #login h2 { margin:0 0 6px; color:var(--green); }
+    #login p { color:#666; margin:0 0 18px; font-size:13px; }
+    input, select { font: inherit; font-size:16px; }
+    #login input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:6px; margin-bottom:12px; }
+    .err { color:#b42318; font-size:13px; min-height:18px; }
+    .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .stat { background:#fff; border-radius:8px; padding:10px 14px; min-width:140px; }
+    .stat b { display:block; font-size:20px; color:var(--green); }
+    .stat span { font-size:12px; color:#666; }
+    .stat.warn b { color:#b54708; }
+    .tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    .tools label { font-size:13px; display:flex; gap:6px; align-items:center; }
+    details.defaults { background:#fff; border-radius:8px; padding:10px 14px; margin-bottom:14px; }
+    details.defaults summary { cursor:pointer; font-weight:600; color:var(--green); }
+    .defgrid { display:grid; grid-template-columns: 90px 1fr 1.4fr; gap:8px; margin:12px 0; align-items:center; }
+    .defgrid input { padding:7px 9px; border:1px solid var(--line); border-radius:5px; font-size:14px; }
+    .wrap { overflow:auto; background:#fff; border-radius:8px; max-height:70vh; }
+    table { border-collapse:collapse; font-size:13px; min-width:2200px; }
+    th, td { border:1px solid var(--line); padding:0; vertical-align:top; }
+    thead th { position:sticky; top:0; background:var(--green); color:#fff; padding:8px 6px; font-weight:600; font-size:12px; z-index:1; }
+    thead tr.grp th { top:0; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+    thead tr.grp th.in { background:#2c5a51; } thead tr.grp th.out { background:#8a6a46; }
+    thead tr.cols th { top:29px; }
+    td input[data-k="fournisseur"], td input[data-k="designation"], td input[data-k="client_nom"] { min-width:170px; }
+    td input[data-k="adresse_fournisseur"], td input[data-k="client_adresse"], td input[data-k="remarques"] { min-width:230px; }
+    td input[data-k="commande"] { min-width:150px; } td input[type="date"] { min-width:130px; }
+    td input { width:100%; border:0; padding:7px 6px; background:transparent; font-size:13px; min-width:70px; }
+    td input:focus { outline:2px solid var(--gold); background:#fffdf5; }
+    td.ro { padding:7px 6px; color:#555; background:#fafafa; white-space:nowrap; }
+    td.in { background: #f5f9f7; } td.out { background:#fcf8f2; }
+    td.missing input { background:#fff4e5; }
+    td.saved input { background:#e7f6ec; transition: background .6s; }
+    .muted { color:#777; font-size:12px; }
+    #toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#1a1a1a; color:#fff; padding:9px 16px; border-radius:6px; font-size:13px; opacity:0; transition:opacity .3s; pointer-events:none; }
+    #toast.show { opacity:1; }
+    @media (max-width:600px) { main { padding:12px; } .stat { min-width:46%; } .defgrid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <div><small>ROLF · privé</small><h1>Livre de police — or &amp; argent</h1></div>
+  <div class="sp"></div>
+  <button id="logoutBtn" hidden>Se déconnecter</button>
+</header>
+
+<main>
+  <form id="login">
+    <h2>Accès privé</h2>
+    <p>Registre des bijoux en or et en argent (art. 537 du CGI). Les ventes Jackie et Orus s'y ajoutent automatiquement après chaque paiement.</p>
+    <input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" required />
+    <button class="primary" type="submit" style="width:100%">Ouvrir le registre</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+
+  <section id="app" hidden>
+    <div class="stats" id="stats"></div>
+
+    <details class="defaults">
+      <summary>Fournisseurs par défaut (pour remplir la partie « entrée » en un clic)</summary>
+      <div class="defgrid">
+        <b>Jackie</b><input id="defJackieName" placeholder="Nom du fournisseur Jackie" /><input id="defJackieAddr" placeholder="Adresse du fournisseur" />
+        <b>Orus</b><input id="defOrusName" placeholder="Nom du fournisseur Orus" /><input id="defOrusAddr" placeholder="Adresse du fournisseur" />
+      </div>
+      <button id="applyDefaults">Remplir le fournisseur sur toutes les lignes où il manque</button>
+      <span class="muted">&nbsp;Mémorisé sur cet appareil.</span>
+    </details>
+
+    <div class="tools">
+      <button class="primary" id="exportBtn">⬇ Télécharger pour Excel</button>
+      <button id="addBtn">+ Ajouter une ligne à la main</button>
+      <button id="reloadBtn">↻ Actualiser</button>
+      <label><input type="checkbox" id="onlyMissing" /> Seulement les lignes à compléter</label>
+    </div>
+
+    <div class="wrap"><table id="tbl"></table></div>
+    <p class="muted">Cases orange = à compléter (facture d'achat, date de réception…). Chaque case s'enregistre dès que vous la quittez. Une ligne ne peut pas être supprimée : en cas de retour ou d'annulation, écrivez-le dans « Remarques ».</p>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const API = 'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/registre';
+const COLS = [
+  // [clé, libellé, groupe, type, largeur]
+  ['id', 'N°', 'ro'],
+  ['date_reception', 'Date de réception', 'in', 'date'],
+  ['fournisseur', 'Fournisseur', 'in'],
+  ['adresse_fournisseur', 'Adresse fournisseur', 'in'],
+  ['facture_achat', 'N° facture d\'achat', 'in'],
+  ['ref', 'Référence', 'in'],
+  ['marque', 'Marque', 'in'],
+  ['designation', 'Désignation', 'in'],
+  ['taille', 'Taille', 'in'],
+  ['metal', 'Métal', 'in'],
+  ['titre', 'Titre (‰)', 'in', 'number'],
+  ['poids_g', 'Poids (g)', 'in', 'number'],
+  ['poincon', 'Poinçon', 'in'],
+  ['date_vente', 'Date de vente', 'out', 'date'],
+  ['client_nom', 'Client', 'out'],
+  ['client_adresse', 'Adresse de livraison', 'out'],
+  ['commande', 'N° commande', 'out'],
+  ['prix_vente', 'Prix TTC (€)', 'out', 'number'],
+  ['mode_sortie', 'Mode de sortie', 'out'],
+  ['remarques', 'Remarques', 'out'],
+];
+// Champs dont l'absence rend une ligne « à compléter »
+const REQUIRED = ['date_reception', 'fournisseur', 'facture_achat', 'poids_g'];
+
+let pw = '';
+try { pw = sessionStorage.getItem('rolf_registre_pw') || ''; } catch (e) {}
+let rows = [];
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+async function api(method, body) {
+  const res = await fetch(API, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'x-registre-password': pw },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { logout(); throw new Error('Mot de passe incorrect.'); }
+  if (!res.ok) throw new Error(data.error || data.message || ('Erreur ' + res.status));
+  return data;
+}
+
+function isMissing(r) { return REQUIRED.some((k) => r[k] == null || r[k] === ''); }
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function render() {
+  const only = $('onlyMissing').checked;
+  const list = only ? rows.filter(isMissing) : rows;
+  let h = '<thead><tr class="grp"><th></th><th class="in" colspan="12">Entrée (achat / réception)</th><th class="out" colspan="7">Sortie (vente / livraison)</th></tr><tr class="cols">';
+  h += COLS.map((c) => `<th>${c[1]}</th>`).join('') + '</tr></thead><tbody>';
+  if (!list.length) h += `<tr><td class="ro" colspan="${COLS.length}">${only ? 'Tout est complet 👍' : 'Aucune ligne pour le moment. Les ventes Jackie / Orus apparaîtront ici automatiquement.'}</td></tr>`;
+  for (const r of list) {
+    h += `<tr data-id="${r.id}">`;
+    for (const [k, , g, type] of COLS) {
+      if (g === 'ro') { h += `<td class="ro">${r.id}${r.source === 'manuel' ? ' ✎' : ''}</td>`; continue; }
+      const miss = REQUIRED.includes(k) && (r[k] == null || r[k] === '') ? ' missing' : '';
+      h += `<td class="${g}${miss}"><input data-k="${k}" type="${type || 'text'}" ${type === 'number' ? 'step="any"' : ''} value="${esc(r[k])}" /></td>`;
+    }
+    h += '</tr>';
+  }
+  $('tbl').innerHTML = h + '</tbody>';
+  renderStats();
+}
+
+function renderStats() {
+  const sum = (m) => rows.filter((r) => r.metal === m).reduce((a, r) => a + (Number(r.poids_g) || 0), 0);
+  const cnt = (m) => rows.filter((r) => r.metal === m).length;
+  const ca = rows.reduce((a, r) => a + (Number(r.prix_vente) || 0), 0);
+  const miss = rows.filter(isMissing).length;
+  $('stats').innerHTML = `
+    <div class="stat"><b>${rows.length}</b><span>lignes au registre</span></div>
+    <div class="stat ${miss ? 'warn' : ''}"><b>${miss}</b><span>à compléter</span></div>
+    <div class="stat"><b>${cnt('Or')} · ${sum('Or').toFixed(2)} g</b><span>pièces en or</span></div>
+    <div class="stat"><b>${cnt('Argent')} · ${sum('Argent').toFixed(2)} g</b><span>pièces en argent</span></div>
+    <div class="stat"><b>${ca.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</b><span>ventes enregistrées</span></div>`;
+}
+
+async function load() {
+  rows = await api('GET');
+  render();
+}
+
+$('tbl').addEventListener('change', async (e) => {
+  const inp = e.target.closest('input[data-k]'); if (!inp) return;
+  const id = Number(inp.closest('tr').dataset.id), k = inp.dataset.k;
+  let v = inp.value.trim();
+  if (inp.type === 'number') v = v === '' ? null : Number(v.replace(',', '.'));
+  try {
+    const [saved] = await api('PATCH', { id, [k]: v });
+    const i = rows.findIndex((r) => r.id === id); if (i >= 0 && saved) rows[i] = saved;
+    const td = inp.parentElement; td.classList.remove('missing'); td.classList.add('saved'); setTimeout(() => td.classList.remove('saved'), 900);
+    renderStats();
+  } catch (err) { toast(err.message); }
+});
+
+$('addBtn').onclick = async () => {
+  const ref = prompt('Référence du bijou (ex. JKR26.681) :'); if (!ref) return;
+  // Pré-remplit marque, désignation, métal, titre et poids depuis le catalogue du site
+  let p = null;
+  try { const cat = await (await fetch('data/products.json', { cache: 'no-cache' })).json(); p = cat.find((x) => x.ref.toLowerCase() === ref.trim().toLowerCase()); } catch (e) {}
+  const metal = p ? (p.brand_slug === 'jackie-gold' ? 'Or' : p.material === 'argent' ? 'Argent' : '') : (/^JK/i.test(ref) ? 'Or' : 'Argent');
+  const w = p && parseFloat(String(p.specs?.weight || '').replace(',', '.'));
+  try {
+    const [row] = await api('POST', {
+      ref: p ? p.ref : ref, metal, titre: metal === 'Or' ? 585 : metal === 'Argent' ? 925 : null,
+      ...(p ? { marque: p.brand, designation: p.name, poids_g: Number.isFinite(w) ? w : null } : {}),
+    });
+    rows.push(row); render(); toast('Ligne ajoutée');
+  } catch (err) { toast(err.message); }
+};
+
+// Fournisseurs par défaut — mémorisés sur l'appareil
+const DEF = ['defJackieName', 'defJackieAddr', 'defOrusName', 'defOrusAddr'];
+DEF.forEach((id) => {
+  try { $(id).value = localStorage.getItem('rolf_' + id) || ''; } catch (e) {}
+  $(id).addEventListener('change', () => { try { localStorage.setItem('rolf_' + id, $(id).value.trim()); } catch (e) {} });
+});
+$('applyDefaults').onclick = async () => {
+  let n = 0;
+  for (const r of rows) {
+    if (r.fournisseur) continue;
+    const jk = /jackie/i.test(r.marque || '') || r.metal === 'Or';
+    const name = $(jk ? 'defJackieName' : 'defOrusName').value.trim();
+    const addr = $(jk ? 'defJackieAddr' : 'defOrusAddr').value.trim();
+    if (!name) continue;
+    try {
+      const [saved] = await api('PATCH', { id: r.id, fournisseur: name, ...(addr && !r.adresse_fournisseur ? { adresse_fournisseur: addr } : {}) });
+      Object.assign(r, saved); n++;
+    } catch (err) { toast(err.message); break; }
+  }
+  render(); toast(n ? `${n} ligne(s) complétée(s)` : 'Rien à remplir (renseignez d\'abord un nom de fournisseur)');
+};
+
+// Export : CSV au format Excel français (point-virgule, UTF-8 avec BOM)
+$('exportBtn').onclick = () => {
+  const cell = (v) => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const fmt = (k, v) => {
+    if (v === null || v === undefined) return '';
+    if (/^date_/.test(k) && /^\d{4}-\d{2}-\d{2}/.test(v)) { const [y, m, d] = String(v).slice(0, 10).split('-'); return `${d}/${m}/${y}`; }
+    if (k === 'poids_g' || k === 'prix_vente') return String(v).replace('.', ',');
+    return v;
+  };
+  const lines = [COLS.map((c) => c[1]).join(';')];
+  for (const r of rows) lines.push(COLS.map(([k]) => cell(fmt(k, r[k]))).join(';'));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `livre-de-police-ROLF-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+$('reloadBtn').onclick = () => load().then(() => toast('Registre à jour')).catch((e) => toast(e.message));
+$('onlyMissing').onchange = render;
+
+function showApp() { $('login').hidden = true; $('app').hidden = false; $('logoutBtn').hidden = false; }
+function logout() {
+  pw = ''; try { sessionStorage.removeItem('rolf_registre_pw'); } catch (e) {}
+  $('app').hidden = true; $('login').hidden = false; $('logoutBtn').hidden = true;
+}
+$('logoutBtn').onclick = logout;
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('loginErr').textContent = '';
+  pw = $('pw').value;
+  try {
+    await load(); showApp();
+    try { sessionStorage.setItem('rolf_registre_pw', pw); } catch (e) {}
+  } catch (err) {
+    $('loginErr').textContent = /fetch|network/i.test(err.message) ? 'Le registre n\'est pas encore activé (voir docs/STRIPE.md).' : err.message;
+    pw = '';
+  }
+});
+
+if (pw) load().then(showApp).catch(() => logout());
+</script>
+</body>
+</html>
