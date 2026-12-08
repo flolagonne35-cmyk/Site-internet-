@@ -1070,8 +1070,8 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .header .logo-word { height: 24px; }
 .logo-tag { font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-muted); white-space: nowrap; }
 
-/* Champagne gradient instead of black: page headers ("Notre collection"...) and the newsletter / exclusive offer block */
-.page-hero, .newsletter-section { background: linear-gradient(135deg, #f4ece2 0%, #eadbc8 100%); color: #12352f; }
+/* Light grey (like "Nos collections") instead of black: page headers ("Notre collection"...) and the newsletter / exclusive offer block */
+.page-hero, .newsletter-section { background: var(--bg-light); color: #12352f; }
 .page-hero h1, .newsletter-section .section-title { color: #12352f; }
 .page-hero p, .newsletter-section .section-subtitle { color: rgba(18,53,47,0.78); }
 .breadcrumb { color: rgba(18,53,47,0.6); }
