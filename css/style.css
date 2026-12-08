@@ -1022,3 +1022,30 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 /* Hero: room for "pensés pour durer" on one line; no scroll hint on phones (it overlapped the buttons) */
 .hero-content { max-width: 860px; }
 @media (max-width: 768px) { .hero-scroll { display: none; } }
+
+/* ===== Hero photo (Jackie Gold) =====
+   Desktop: the photo stands whole on the right, its left edge fading into the green;
+   phone: full-screen photo under a dark veil. */
+.hero-photo {
+  position: absolute; top: 0; bottom: 0; right: 0; z-index: 1;
+  height: 100%; aspect-ratio: 1141 / 1600; /* the whole photo, no crop */
+  right: max(0px, calc((100vw - 1280px) / 2));
+  background: url('../images/brands/jackie-gold.jpg') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
+}
+@media (min-width: 769px) {
+  .hero { padding-bottom: 130px; }
+  .hero-stats { right: auto; left: max(56px, calc((100vw - 1280px) / 2 + 56px)); bottom: 32px; }
+  .hero-scroll { display: none; }
+  .hero-stats .hero-stat-num { font-size: 1.6rem; }
+}
+.hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,20,17,.45) 0%, rgba(8,20,17,0) 35%); }
+.hero-stats { z-index: 3; }
+@media (max-width: 768px) {
+  .hero-photo { width: 100%; aspect-ratio: auto; right: 0; background-position: center 25%; -webkit-mask-image: none; mask-image: none; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(8,20,17,.35) 0%, rgba(8,20,17,.72) 50%, rgba(8,20,17,.92) 100%); }
+}
+
+/* No iOS link preview / image menu on a long press over a product card (the hold shows the lifestyle photo) */
+.card-track, .card-track img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

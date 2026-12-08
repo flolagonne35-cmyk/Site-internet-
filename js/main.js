@@ -1009,6 +1009,28 @@ function rolfObserveTracks(root) {
       wrap.addEventListener('mouseenter', () => { if (tr.scrollLeft === 0) tr.scrollTo({ left: tr.clientWidth, behavior: 'instant' }); });
       wrap.addEventListener('mouseleave', () => tr.scrollTo({ left: 0, behavior: 'instant' }));
     });
+  } else {
+    // On a phone: press and hold a card (~half a second) to see its lifestyle photo; release to go back
+    tracks.forEach(tr => {
+      if (tr.dataset.holdSwap || tr.querySelectorAll('img').length < 2) return;
+      tr.dataset.holdSwap = '1';
+      let timer = null, held = false, sx = 0, sy = 0;
+      tr.addEventListener('touchstart', e => {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; held = false;
+        timer = setTimeout(() => { held = true; tr.scrollTo({ left: tr.clientWidth, behavior: 'instant' }); }, 450);
+      }, { passive: true });
+      tr.addEventListener('touchmove', e => {
+        if (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10) clearTimeout(timer);
+      }, { passive: true });
+      tr.addEventListener('touchend', e => {
+        clearTimeout(timer);
+        if (!held) return;
+        e.preventDefault(); // a hold is not a tap: don't open the product
+        held = false;
+        tr.scrollTo({ left: 0, behavior: 'instant' });
+      });
+      tr.addEventListener('contextmenu', e => e.preventDefault());
+    });
   }
 }
 
