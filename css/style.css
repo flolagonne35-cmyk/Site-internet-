@@ -41,7 +41,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 html { overflow-x: hidden; }
-body { font-family: var(--font-sans); color: var(--text-dark); background: var(--white); line-height: 1.6; }
+body { font-family: var(--font-sans); color: var(--text-dark); background: var(--bg-light); line-height: 1.6; }
 a { text-decoration: none; color: inherit; transition: var(--transition); }
 img { max-width: 100%; height: auto; display: block; }
 ul { list-style: none; }
@@ -1082,3 +1082,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .newsletter-section .nl-input::placeholder { color: rgba(18,53,47,0.55); }
 .newsletter-section .btn-gold { background: #12352f; border-color: #12352f; color: #fff; }
 @media (min-width: 769px) { .header .logo-word { height: 28px; } .logo-tag { font-size: 0.6rem; } }
+
+/* Light grey page background (like "Nos collections"): boxes that used the same grey become white so they still stand out */
+.certificate-block, .r-badge, .referral-box, .cart-msg, .tier-card { background: var(--white); }
