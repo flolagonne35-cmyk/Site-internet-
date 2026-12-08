@@ -7,6 +7,9 @@ Sets on each product:
                 or "order" (Orus out of our stock: still sold, supplier ships in 10-15 days).
                 While data/stock/orus.json is valid, Orus ignores the FTP entirely:
                 "in" if the spreadsheet has it, else hidden.
+                Jacques du Manoir / JDM Military (data/stock/clearance.json, see
+                clearance_stock.py): "in" only if listed there with stock, until the
+                end date; from the end date on, always "out" (brands discontinued).
   restock       ISO date of the next delivery when known, else null
   sizes_in_stock  Jackie rings only: sizes currently available
   last_one      true when a single piece is left in stock (else absent)
@@ -27,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
 JACKIE = ROOT / 'data' / 'stock' / 'jackie.json'
 ORUS = ROOT / 'data' / 'stock' / 'orus.json'
+CLEARANCE = ROOT / 'data' / 'stock' / 'clearance.json'
 LAST_SYNC = ROOT / 'data' / 'stock' / 'last_sync.json'
 MIN_ROWS = 500
 JACKIE_SLUG = 'jackie-gold'
@@ -90,6 +94,10 @@ def main(csv_path):
         if datetime.now(timezone.utc).date().isoformat() < o['valid_until']:
             orus = {k.upper(): v for k, v in o['refs'].items()}
 
+    clearance = json.loads(CLEARANCE.read_text(encoding='utf-8')) if CLEARANCE.exists() else None
+    clear_open = bool(clearance) and datetime.now(timezone.utc).date().isoformat() < clearance['end_date']
+    clear_refs = {k.upper(): v for k, v in clearance['refs'].items()} if clearance else {}
+
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     before = json.dumps(products, ensure_ascii=False, separators=(',', ':'))
     summary = defaultdict(lambda: defaultdict(int))
@@ -98,7 +106,10 @@ def main(csv_path):
         sizes = None
         size_qty = None
         last = False
-        if p.get('brand_slug') == ORDER_SLUG and orus is not None:
+        if clearance and p.get('brand_slug') in clearance['brands']:
+            in_stock, restock = clear_open and bool(clear_refs.get(ref)), None
+            last = clear_refs.get(ref) == 1
+        elif p.get('brand_slug') == ORDER_SLUG and orus is not None:
             in_stock, restock = bool(orus.get(ref)), None
             last = orus.get(ref) == 1
         elif p.get('brand_slug') == JACKIE_SLUG:
@@ -116,7 +127,9 @@ def main(csv_path):
         if in_stock:
             state, restock = 'in', None
         else:
-            if is_limited(p):
+            if clearance and p.get('brand_slug') in clearance['brands']:
+                state = 'out'
+            elif is_limited(p):
                 state = 'preorder'
             elif p.get('brand_slug') == ORDER_SLUG and orus is None:
                 state, restock = 'order', None

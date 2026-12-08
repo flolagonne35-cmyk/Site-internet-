@@ -30,6 +30,9 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
 REPORT = ROOT / 'data' / 'sheet_report.json'
+CLEARANCE = ROOT / 'data' / 'stock' / 'clearance.json'
+# Sheet tabs of the end-of-series brands: no new product is added from them
+CLEARANCE_TABS = {'JACQUES DU MANOIR', 'JDM MILITARY'}
 
 REF_RE = re.compile(r'^[A-Z0-9][A-Z0-9.\-]{3,24}$')
 # Safety net: if the Sheet suddenly looks almost empty (bad export, renamed tab…),
@@ -108,6 +111,12 @@ def main(xlsx):
     if len(sheet) < MIN_REFS:
         sys.exit(f'Only {len(sheet)} refs read from the Sheet — refusing to update (expected > {MIN_REFS}).')
 
+    # Brands in end-of-series (Jacques du Manoir, JDM Military): their own stock list
+    # decides which refs exist, not the Sheet (see clearance_stock.py).
+    clearance = json.loads(CLEARANCE.read_text(encoding='utf-8')) if CLEARANCE.exists() else None
+    clear_brands = set(clearance['brands']) if clearance else set()
+    clear_refs = {k.upper() for k, v in clearance['refs'].items() if v} if clearance else set()
+
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     on_site = set()
     retired = revived = repriced = 0
@@ -115,6 +124,18 @@ def main(xlsx):
         ref = p['ref'].strip().upper()
         on_site.add(ref)
         row = sheet.get(ref)
+        if p.get('brand_slug') in clear_brands:
+            listed = ref in clear_refs and (row is not None or clean_ean(p.get('ean')))
+            if listed:
+                if p.pop('retired', None):
+                    revived += 1
+            elif not p.get('retired'):
+                p['retired'] = True
+                retired += 1
+            if listed and row and row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
+                p['price'] = row['pp']
+                repriced += 1
+            continue
         if row is None:
             if not p.get('retired'):
                 p['retired'] = True
@@ -130,7 +151,7 @@ def main(xlsx):
     report = {
         'sheet_refs': len(sheet),
         'retired_total': sum(1 for p in products if p.get('retired')),
-        'nouveautes': sorted(({'ref': r, 'onglet': v['tab'], 'pp': v['pp']} for r, v in sheet.items() if r not in on_site),
+        'nouveautes': sorted(({'ref': r, 'onglet': v['tab'], 'pp': v['pp']} for r, v in sheet.items() if r not in on_site and v['tab'] not in CLEARANCE_TABS),
                              key=lambda x: (x['onglet'], x['ref'])),
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')

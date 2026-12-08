@@ -324,7 +324,8 @@ let catalogLoadPromise = null;
 // "out" products stay reachable by direct link (product page) but are hidden everywhere else.
 function rolfIsListed(p) {
   // retired = no longer in the « pricelist trendy » Sheet (scripts/sync_sheet.py)
-  return !p.retired && (p.availability || 'in') !== 'out';
+  // no photo = not on ROLF
+  return !p.retired && !!p.img && (p.availability || 'in') !== 'out';
 }
 
 function rolfFillHomeSelection() {
