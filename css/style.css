@@ -1066,8 +1066,8 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 @media (max-width: 768px) { .hero-stats { display: none; } }
 
 /* Header bar: ROLF wordmark alone, with "Montres & Bijoux" underneath (the round badge stays in the footer, menu and tab icon) */
-.header .logo-text { flex-direction: column; align-items: center; gap: 5px; line-height: 1; }
-.header .logo-word { height: 24px; }
+.logo-text { flex-direction: column; align-items: center; gap: 5px; line-height: 1; }
+.logo-word { height: 24px; }
 .logo-tag { font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-muted); white-space: nowrap; }
 
 /* Light grey (like "Nos collections") instead of black: page headers ("Notre collection"...) and the newsletter / exclusive offer block */
@@ -1081,7 +1081,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .newsletter-section .nl-input { background: rgba(255,255,255,0.85); border-color: rgba(18,53,47,0.25); color: #12352f; }
 .newsletter-section .nl-input::placeholder { color: rgba(18,53,47,0.55); }
 .newsletter-section .btn-gold { background: #12352f; border-color: #12352f; color: #fff; }
-@media (min-width: 769px) { .header .logo-word { height: 28px; } .logo-tag { font-size: 0.6rem; } }
+@media (min-width: 769px) { .logo-word { height: 28px; } .logo-tag { font-size: 0.6rem; } }
 
 /* CLUSE-style catalogue: white page, each product photo sits in a light grey frame.
    Packshots have a white background: multiply blends that white into the grey frame. */
