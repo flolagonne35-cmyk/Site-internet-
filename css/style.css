@@ -1099,3 +1099,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
    otherwise the white packshot background shows as a white square inside the grey frame */
 .card-track { background: var(--photo-bg); isolation: isolate; }
 .card-track img { background: transparent; }
+
+/* Bloc collections fusionné : sous-titre des catégories */
+.type-sublabel { text-align:center; font-family: inherit; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-muted); font-weight: 600; margin: 52px 0 22px; }
+.type-sublabel + .type-photos-grid { margin-top: 0; }
