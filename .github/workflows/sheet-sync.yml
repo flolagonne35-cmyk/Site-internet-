@@ -7,7 +7,9 @@ name: Sheet sync
 # Needs one repository secret (Settings → Secrets and variables → Actions):
 #   GOOGLE_SERVICE_ACCOUNT_JSON — the JSON key of a Google service account to which
 #                                 the Sheet is shared as « Lecteur » (read-only).
-# Without it the job does nothing.
+#   SHEET_ID                    — the Sheet's id (kept out of this public repo: the
+#                                 Sheet holds purchase prices).
+# Without them the job does nothing.
 
 on:
   schedule:
@@ -27,9 +29,6 @@ concurrency:
   group: catalogue-write
   cancel-in-progress: false
 
-env:
-  SHEET_ID: 12UEKZrukLOfT7ibGLXvBYLMtZ5s0MisPIcfs71vP8Mg
-
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -38,8 +37,9 @@ jobs:
         id: check
         env:
           SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
-          if [ -z "$SA" ]; then echo "No Google service account yet — nothing to do."; echo "ready=false" >> "$GITHUB_OUTPUT"
+          if [ -z "$SA" ] || [ -z "$SHEET_ID" ]; then echo "No Google service account yet — nothing to do."; echo "ready=false" >> "$GITHUB_OUTPUT"
           else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
@@ -49,6 +49,7 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         env:
           SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
           set -euo pipefail
           pip install -q google-auth requests openpyxl
