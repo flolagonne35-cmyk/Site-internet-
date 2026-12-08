@@ -33,6 +33,10 @@ JACKIE_SLUG = 'jackie-gold'
 ORDER_SLUG = 'orus-bijoux'
 
 
+# Supplier refs that are misspelt in the FTP file → the clean ref used in the catalogue and the price list
+SUPPLIER_ALIASES = {'COD053LACKRH': 'COD053BLACKRH', 'COD026DONYXGREEN': 'COD026ONYXGREEN'}
+
+
 def to_int(v):
     try:
         return int(float(str(v).replace(',', '.').strip() or 0))
@@ -58,7 +62,7 @@ def read_csv(path):
             if not row or not row[0].strip():
                 continue
             rows += 1
-            ref = row[0].strip().upper()
+            ref = SUPPLIER_ALIASES.get(row[0].strip().upper(), row[0].strip().upper())
             entry = stock[ref]
             entry['qty'] += to_int(row[2] if len(row) > 2 else 0)
             incoming = to_int(row[3] if len(row) > 3 else 0)

@@ -18,7 +18,7 @@ import openpyxl
 
 OUT = Path(__file__).resolve().parent.parent / 'data' / 'stock' / 'orus.json'
 # Typos in the supplier file -> our reference
-ALIASES = {'COD053LACKRH': 'COD053BLACKRH'}
+ALIASES = {'COD053LACKRH': 'COD053BLACKRH', 'COD026DONYXGREEN': 'COD026ONYXGREEN'}
 
 
 def main(path, stock_date, valid_until=None):
