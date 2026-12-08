@@ -1061,3 +1061,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 
 /* No iOS link preview / image menu on a long press over a product card (the hold shows the lifestyle photo) */
 .card-track, .card-track img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* Phone / narrow window layout: the brand and reference counts overlapped the hero buttons */
+@media (max-width: 768px) { .hero-stats { display: none; } }
