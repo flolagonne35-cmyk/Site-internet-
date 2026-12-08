@@ -49,7 +49,8 @@ def to_price(v):
     if v is None or isinstance(v, bool):
         return None
     try:
-        n = float(str(v).replace('€', '').replace(',', '.').replace(' ', ''))
+        # also reads displayed values such as « 1 299,00 € » (thin / no-break spaces)
+        n = float(re.sub(r'[\s\u00a0\u202f€]', '', str(v)).replace(',', '.'))
     except ValueError:
         return None
     return round(n, 2) if n > 0 else None
