@@ -2,7 +2,7 @@ name: Keep Supabase alive
 
 on:
   schedule:
-    # Twice a week, well under Supabase's 7-day free-tier inactivity pause window.
+    # Twice a week, well under the 7-day free-tier inactivity pause window of Supabase.
     - cron: '0 9 * * 1,4'
   workflow_dispatch: {}
   push:
