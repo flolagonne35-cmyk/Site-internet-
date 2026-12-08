@@ -5,11 +5,10 @@ name: Sheet sync
 # data/sheet_report.json. See scripts/sync_sheet.py.
 #
 # Needs one repository secret (Settings → Secrets and variables → Actions):
-#   GOOGLE_SERVICE_ACCOUNT_JSON — the JSON key of a Google service account to which
-#                                 the Sheet is shared as « Lecteur » (read-only).
-#   SHEET_ID                    — the Sheet's id (kept out of this public repo: the
-#                                 Sheet holds purchase prices).
-# Without them the job does nothing.
+#   SHEET_EXPORT_URL — the web-app URL of the Apps Script pasted in the Sheet
+#                      (docs/apps-script-rolf.gs). It serves ref / EAN / public price
+#                      only, never purchase prices; the Sheet itself stays private.
+# Without it the job does nothing.
 
 on:
   schedule:
@@ -36,40 +35,26 @@ jobs:
       - name: Check secret
         id: check
         env:
-          SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
+          URL: ${{ secrets.SHEET_EXPORT_URL }}
         run: |
-          if [ -z "$SA" ] || [ -z "$SHEET_ID" ]; then echo "No Google service account yet — nothing to do."; echo "ready=false" >> "$GITHUB_OUTPUT"
+          if [ -z "$URL" ]; then echo "No SHEET_EXPORT_URL yet — nothing to do."; echo "ready=false" >> "$GITHUB_OUTPUT"
           else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
         if: steps.check.outputs.ready == 'true'
 
-      - name: Download the Sheet as xlsx
+      - name: Download the Sheet export
         if: steps.check.outputs.ready == 'true'
         env:
-          SA: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
+          URL: ${{ secrets.SHEET_EXPORT_URL }}
         run: |
           set -euo pipefail
-          pip install -q google-auth requests openpyxl
-          python3 - <<'PY'
-          import json, os, requests
-          from google.oauth2 import service_account
-          from google.auth.transport.requests import Request
-          creds = service_account.Credentials.from_service_account_info(
-              json.loads(os.environ['SA']), scopes=['https://www.googleapis.com/auth/drive.readonly'])
-          creds.refresh(Request())
-          url = f"https://www.googleapis.com/drive/v3/files/{os.environ['SHEET_ID']}/export"
-          r = requests.get(url, params={'mimeType': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'},
-                           headers={'Authorization': f'Bearer {creds.token}'}, timeout=60)
-          r.raise_for_status()
-          open(os.path.join(os.environ['RUNNER_TEMP'], 'pricelist.xlsx'), 'wb').write(r.content)
-          PY
+          curl -sSfL --retry 3 "$URL" -o "$RUNNER_TEMP/sheet.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(len(d['tabs']), 'tabs')" "$RUNNER_TEMP/sheet.json"
 
       - name: Apply the Sheet to the catalogue
         if: steps.check.outputs.ready == 'true'
-        run: python3 scripts/sync_sheet.py "$RUNNER_TEMP/pricelist.xlsx"
+        run: pip install -q openpyxl && python3 scripts/sync_sheet.py "$RUNNER_TEMP/sheet.json"
 
       - name: Commit and push if something changed
         if: steps.check.outputs.ready == 'true'

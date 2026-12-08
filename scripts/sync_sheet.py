@@ -1,6 +1,6 @@
 """Make ROLF follow the Google Sheet « pricelist trendy » (the single product base).
 
-Usage:  python3 scripts/sync_sheet.py path/to/pricelist.xlsx
+Usage:  python3 scripts/sync_sheet.py path/to/pricelist.xlsx   (or the Apps Script export .json)
 
 The workbook has one tab per brand. Each tab has a header row containing a
 REFERENCE / RÉFÉRENCE column and a PP (€) column (public price). Rows are
@@ -106,8 +106,22 @@ def read_sheet(path):
     return refs
 
 
-def main(xlsx):
-    sheet = read_sheet(xlsx)
+def read_export(path):
+    """JSON served by the Apps Script of the Sheet (docs/apps-script-rolf.gs):
+    {"tabs": {"TAB": [[ref, ean, pp], ...]}} — public columns only, never the PA."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    refs = {}
+    for tab, rows in data['tabs'].items():
+        for row in rows:
+            ref = clean_ref(row[0] if row else None)
+            ean = clean_ean(row[1] if len(row) > 1 else None)
+            if ref and ean:
+                refs.setdefault(ref, {'tab': tab, 'pp': to_price(row[2] if len(row) > 2 else None), 'ean': ean})
+    return refs
+
+
+def main(source):
+    sheet = read_export(source) if str(source).endswith('.json') else read_sheet(source)
     if len(sheet) < MIN_REFS:
         sys.exit(f'Only {len(sheet)} refs read from the Sheet — refusing to update (expected > {MIN_REFS}).')
 
