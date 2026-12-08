@@ -1095,3 +1095,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 
 /* The ROLF logo keeps its gold (tagline under the wordmark) */
 .logo-tag { color: #c9a177; }
+/* Safari blends each scrolling carousel on its own layer: give that layer the grey itself,
+   otherwise the white packshot background shows as a white square inside the grey frame */
+.card-track { background: var(--photo-bg); isolation: isolate; }
+.card-track img { background: transparent; }
