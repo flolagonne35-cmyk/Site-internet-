@@ -5,7 +5,7 @@
   --dark-3:     #1e1e1e;
   --accent:       #144036;  /* CLUSE deep green, verified live (header/nav/CTA/footer) */
   --accent-light: #1d5445;  /* lighter tint, button hover-lift */
-  --gold-muted: #c9a177;    /* CLUSE's own muted gold, used only for text on green/dark surfaces */
+  --gold-muted: #eadbc8;    /* champagne: every former gold accent (text on green/dark surfaces, logo ring) */
   --white:      #ffffff;
   --bg-light:   #ececea;
   --text-dark:  #1a1a1a;
@@ -242,8 +242,8 @@ input, textarea { font-family: inherit; }
 .hero-bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(201,161,119,0.38) 0%, rgba(201,161,119,0) 62%),
-    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(201,161,119,0.14) 0%, rgba(201,161,119,0) 65%),
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(234,219,200,0.38) 0%, rgba(234,219,200,0) 62%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(234,219,200,0.14) 0%, rgba(234,219,200,0) 65%),
     linear-gradient(135deg, #0a0a0a 0%, #12352f 52%, #0a0a0a 100%);
   opacity: 0.9; transform: scale(1.06);
   transition: transform 10s ease, opacity 1.2s ease;
@@ -260,7 +260,7 @@ input, textarea { font-family: inherit; }
 }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
-  background: rgba(201,161,119,0.15); border: 1px solid rgba(201,161,119,0.4);
+  background: rgba(234,219,200,0.15); border: 1px solid rgba(234,219,200,0.4);
   color: var(--gold-muted); font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.16em; text-transform: uppercase;
   padding: 7px 18px; border-radius: 100px; margin-bottom: 28px;
@@ -483,7 +483,7 @@ input, textarea { font-family: inherit; }
 .brand-val { display: flex; align-items: flex-start; gap: 14px; }
 .brand-val-icon {
   width: 46px; height: 46px; min-width: 46px;
-  background: rgba(201,161,119,0.12); border-radius: var(--radius-sm);
+  background: rgba(234,219,200,0.12); border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.25rem; color: var(--gold-muted);
 }
