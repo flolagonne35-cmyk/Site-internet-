@@ -74,7 +74,36 @@ function updateCartUI() {
   document.querySelectorAll('#cartCount').forEach(el => el.textContent = count);
   const countEl = document.getElementById('cartItemCount');
   if (countEl) countEl.textContent = count;
-  const shipping = rolfShippingCost(total, document.getElementById('cartShipZone')?.value || 'FR');
+  const zoneSel = document.getElementById('cartShipZone');
+  // Default delivery zone: France on the French site, EU elsewhere (until the visitor picks one)
+  if (zoneSel && !zoneSel.dataset.init) {
+    zoneSel.dataset.init = '1';
+    let saved = null;
+    try { saved = localStorage.getItem('rolf_ship_zone'); } catch (e) {}
+    zoneSel.value = saved || (LANG === 'fr' ? 'FR' : 'EU');
+    zoneSel.addEventListener('change', () => { try { localStorage.setItem('rolf_ship_zone', zoneSel.value); } catch (e) {} });
+  }
+  const zone = zoneSel?.value || 'FR';
+  const shipping = rolfShippingCost(total, zone);
+  // Free-delivery progress (like Amazon): how much is left to reach the threshold
+  const ftrEl = document.getElementById('cartFtr');
+  if (ftrEl) {
+    let fs = document.getElementById('cartFreeShip');
+    if (!fs) {
+      fs = document.createElement('div');
+      fs.id = 'cartFreeShip';
+      fs.className = 'cart-freeship';
+      ftrEl.insertBefore(fs, ftrEl.firstChild);
+    }
+    const from = (SHIPPING[zone] || {}).freeFrom;
+    if (from && cart.length) {
+      const left = from - total;
+      fs.innerHTML = left > 0
+        ? `${escapeHtml(tr('freeShipLeft', 'Add', 'Plus que'))} <strong>${formatPriceEUR(left)}</strong> ${escapeHtml(tr('freeShipLeft2', 'for free delivery in France', 'pour la livraison offerte'))}<span class="bar"><span style="width:${Math.min(100, Math.round(total / from * 100))}%"></span></span>`
+        : `<strong>✓ ${escapeHtml(tr('freeShipDone', 'Free delivery in France', 'Livraison offerte'))}</strong><span class="bar"><span style="width:100%"></span></span>`;
+      fs.style.display = '';
+    } else fs.style.display = 'none';
+  }
   const shipEl = document.getElementById('cartShipCost');
   if (shipEl) shipEl.textContent = shipping === 0 ? tr('free', 'Free', 'Offerte') : formatPriceEUR(shipping);
   const totalEl = document.getElementById('cartTotal');

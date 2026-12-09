@@ -87,7 +87,10 @@
   "limited": "Limitierte Auflage",
   "single": "Einzeln (ein Ohrring)",
   "zoom": "Doppeltippen zum Zoomen",
-  "deliveryEst": "Voraussichtliche Lieferung in die EU:"
+  "deliveryEst": "Voraussichtliche Lieferung in die EU:",
+  "freeShipLeft": "Noch",
+  "freeShipLeft2": "bis zur kostenlosen Lieferung in Frankreich",
+  "freeShipDone": "Kostenlose Lieferung in Frankreich"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

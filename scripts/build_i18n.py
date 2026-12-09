@@ -28,9 +28,20 @@ def build(path):
     layout = english_layout()
     pairs = sorted(data['layout'].items(), key=lambda kv: -len(kv[0]))  # longest first
     out_layout = {}
+    is_raw = lambda en: en.startswith(('href="', 'title="', '>'))      # markup pieces: replaced as they are
+    raw = [(en, tr) for en, tr in pairs if is_raw(en)]
+    text = [(en, tr) for en, tr in pairs if not is_raw(en)]  # texts: only visible text and labels,
+    # never ids or classes (« Total » must not turn id="cartTotal" into id="cartSumme")
+
+    def tr_text(segment):
+        for en, tr in text:
+            segment = segment.replace(en, tr)
+        return segment
     for part, html in layout.items():
-        for en, tr in pairs:
+        for en, tr in raw:
             html = html.replace(en, tr)
+        html = re.sub(r'>([^<>]+)<', lambda m: '>' + tr_text(m.group(1)) + '<', html)
+        html = re.sub(r'((?:title|placeholder|aria-label|alt)=")([^"]*)(")', lambda m: m.group(1) + tr_text(m.group(2)) + m.group(3), html)
         out_layout[part] = html
     i18n = {k: v for k, v in data.items() if k not in ('lang', 'name', 'layout', 'specValue')}
     js_str = []

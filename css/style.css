@@ -1137,3 +1137,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .pp-faq-item summary::after { content: '+'; color: var(--accent); font-weight: 400; font-size: 1.2rem; line-height: 1; }
 .pp-faq-item[open] summary::after { content: '−'; }
 .pp-faq-item p { margin-top: 10px; color: var(--text-muted); line-height: 1.65; font-size: 0.92rem; }
+.cart-freeship { font-size: 0.85rem; margin-bottom: 12px; color: var(--text); }
+.cart-freeship .bar { display: block; height: 6px; border-radius: 3px; background: var(--border, #e5e5e5); margin-top: 6px; overflow: hidden; }
+.cart-freeship .bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
