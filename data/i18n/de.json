@@ -90,7 +90,15 @@
   "deliveryEst": "Voraussichtliche Lieferung in die EU:",
   "freeShipLeft": "Noch",
   "freeShipLeft2": "bis zur kostenlosen Lieferung in Frankreich",
-  "freeShipDone": "Kostenlose Lieferung in Frankreich"
+  "freeShipDone": "Kostenlose Lieferung in Frankreich",
+  "stockLimit1": "Nur noch ein Stück auf Lager.",
+  "stockLimitN": "Maximale verfügbare Menge erreicht.",
+  "zoomClick": "Doppelklick zum Zoomen",
+  "nlAlready": "✓ Bereits angemeldet",
+  "nlError": "Nicht gespeichert — erneut versuchen",
+  "sending": "Wird gesendet…",
+  "contactOk": "✓ Nachricht gesendet. Wir antworten innerhalb von 24 Werktagsstunden.",
+  "contactError": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

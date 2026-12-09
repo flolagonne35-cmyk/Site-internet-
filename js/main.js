@@ -146,14 +146,20 @@ function updateCartUI() {
   });
 }
 
-function addToCart(name, price, btn, img, ref, size, qty) {
+// max: pieces known to be in stock (1 for « last one »), so the cart never holds more
+function addToCart(name, price, btn, img, ref, size, qty, max) {
   if (!ref) ref = (img || '').replace(/\.jpg$/i, '');
   size = size || '';
   qty = Math.max(1, parseInt(qty, 10) || 1);
+  max = parseInt(max, 10) || 0;
   const existing = cart.find(i => i.ref === ref && (i.size || '') === size);
-  if (existing) { existing.qty += qty; }
-  else { cart.push({ ref, size, name, price, qty, img }); }
+  const item = existing || { ref, size, name, price, qty: 0, img };
+  if (max) item.max = max;
+  const want = item.qty + qty;
+  item.qty = item.max ? Math.min(want, item.max) : want;
+  if (!existing) cart.push(item);
   saveCart(); updateCartUI();
+  if (item.max && want > item.max) rolfCartMsg(rolfStockLimitMsg(item.max), true);
 
   if (btn) {
     const label = btn.textContent;
@@ -279,7 +285,13 @@ async function rolfCheckout(btn) {
   }
 }
 
+function rolfStockLimitMsg(n) {
+  return n === 1 ? tr('stockLimit1', 'Only one piece left in stock.', "Il ne reste qu'une pièce en stock.")
+                 : tr('stockLimitN', 'Maximum quantity in stock reached.', 'Quantité maximale en stock atteinte.');
+}
+
 function changeQty(idx, delta) {
+  if (delta > 0 && cart[idx].max && cart[idx].qty >= cart[idx].max) { rolfCartMsg(rolfStockLimitMsg(cart[idx].max), true); return; }
   cart[idx].qty += delta;
   if (cart[idx].qty <= 0) cart.splice(idx, 1);
   saveCart(); updateCartUI();
@@ -383,15 +395,66 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-/* ========== NEWSLETTER ========== */
-function handleNewsletter(e) {
+/* ========== FORMS: newsletter + contact, saved in Supabase (supabase/messages.sql) ========== */
+// Visitors can only ADD a row (row level security): nothing can be read back from the site.
+const ROLF_DB = 'https://yuyfurkzeomniwynfjyj.supabase.co/rest/v1/';
+const ROLF_DB_KEY = 'sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN';   // public key, made for browsers
+async function rolfSaveRow(table, row) {
+  const res = await fetch(ROLF_DB + table, {
+    method: 'POST',
+    headers: { apikey: ROLF_DB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(row),
+  });
+  return res.status;   // 201 saved, 409 already there (newsletter), anything else: not saved
+}
+
+async function handleNewsletter(e) {
   e.preventDefault();
-  const input = e.target.querySelector('input');
-  const btn = e.target.querySelector('button');
-  btn.textContent = STR.newsletterThanks;
-  btn.style.background = '#27ae60';
-  input.value = '';
-  setTimeout(() => { btn.textContent = STR.newsletterSubscribe; btn.style.background = ''; }, 3000);
+  const form = e.target;
+  const input = form.querySelector('input');
+  const btn = form.querySelector('button');
+  const label = STR.newsletterSubscribe;
+  btn.disabled = true;
+  let status = 0;
+  try { status = await rolfSaveRow('newsletter', { email: input.value.trim().toLowerCase(), lang: LANG }); } catch (err) {}
+  const ok = status === 201 || status === 409;
+  btn.textContent = ok ? (status === 409 ? tr('nlAlready', '✓ Already subscribed', '✓ Déjà inscrit') : STR.newsletterThanks)
+                       : tr('nlError', 'Not saved — try again', 'Non enregistré — réessayez');
+  btn.style.background = ok ? '#27ae60' : '#b3261e';
+  if (ok) input.value = '';
+  setTimeout(() => { btn.textContent = label; btn.style.background = ''; btn.disabled = false; }, 3500);
+}
+
+async function handleContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.innerHTML;
+  const [first, last, email] = form.querySelectorAll('input');
+  const subject = form.querySelector('select');
+  const message = form.querySelector('textarea');
+  let note = form.querySelector('.form-result');
+  if (!note) { note = document.createElement('p'); note.className = 'form-result'; btn.insertAdjacentElement('afterend', note); }
+  btn.disabled = true;
+  btn.textContent = tr('sending', 'Sending…', 'Envoi…');
+  let status = 0;
+  try {
+    status = await rolfSaveRow('contact_messages', {
+      first_name: first.value.trim(), last_name: last.value.trim(), email: email.value.trim(),
+      subject: subject ? subject.options[subject.selectedIndex].text : '', message: message.value.trim(),
+      lang: LANG, page: location.pathname.split('/').pop(),
+    });
+  } catch (err) {}
+  btn.disabled = false;
+  btn.innerHTML = label;
+  if (status === 201) {
+    form.reset();
+    note.className = 'form-result ok';
+    note.textContent = tr('contactOk', '✓ Message sent. We reply within 24 business hours.', '✓ Message envoyé. Nous vous répondons sous 24 h ouvrées.');
+  } else {
+    note.className = 'form-result error';
+    note.textContent = tr('contactError', 'Your message could not be sent. Please try again in a moment.', "Votre message n'a pas pu être envoyé. Merci de réessayer dans un instant.");
+  }
 }
 
 /* ========== PARRAINAGE ========== */
@@ -495,20 +558,8 @@ function loadCatalog() {
 
 const PRODUCT_IMG_BASE = SITE_ROOT + 'images/products/';
 
-const PLACEHOLDER_IMAGES = {
-  montres: [
-    'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1548169874-53e85f753f1e?w=400&h=400&fit=crop&q=80',
-  ],
-  bijoux: [
-    'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=400&h=400&fit=crop&q=80',
-  ],
-};
+// Shown only when a product photo fails to load: a neutral tile, never someone else's product
+const PLACEHOLDER_IMAGES = { montres: [SITE_ROOT + 'images/placeholder.svg'], bijoux: [SITE_ROOT + 'images/placeholder.svg'] };
 
 const TYPE_LABELS_PLURAL = BASE_LANG === 'en'
   ? { montres: 'Watches', bagues: 'Rings', bracelets: 'Bracelets', colliers: 'Necklaces', boucles: 'Earrings', ecouteurs: 'Bluetooth earbuds' }
@@ -748,7 +799,7 @@ function renderProductCard(p) {
         <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">${escapeHtml(localizedDesc(p))}</div>
         <div class="product-footer">
           <div class="product-price">${priceHtml}</div>
-          <button class="atc-btn" onclick="${p.type === 'bagues' ? `location.href='${rolfProductHref(p)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}')`}">+</button>
+          <button class="atc-btn" onclick="${p.type === 'bagues' ? `location.href='${rolfProductHref(p)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}', '', 1, ${p.last_one ? 1 : 0})`}">+</button>
         </div>
       </div>
     </div>`;
@@ -1477,7 +1528,7 @@ function rolfInitProductGallery(p) {
     }, { passive: false });
     box.addEventListener('dblclick', e => rolfToggleZoom(box, e.clientX, e.clientY));
     box.addEventListener('mousemove', e => { if (box.classList.contains('zoomed')) rolfZoomAt(box, e.clientX, e.clientY); });
-    box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${tr('zoom', 'Double tap to zoom', 'Double-tap pour zoomer')}</span>`);
+    box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${matchMedia('(hover: hover)').matches ? tr('zoomClick', 'Double-click to zoom', 'Double-cliquez pour zoomer') : tr('zoom', 'Double tap to zoom', 'Double-tap pour zoomer')}</span>`);
   }
   box && box.classList.remove('zoomed');
   rolfGalleryCounter();

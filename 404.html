@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Page introuvable | ROLF</title>
+  <!-- Shown by GitHub Pages for any unknown address, at any depth (/nl/foo…): every link
+       below is resolved from the site root. -->
+  <script>
+    (function () {
+      var p = location.pathname, i = p.indexOf('/Site-internet-/');
+      document.write('<base href="' + (i === 0 ? '/Site-internet-/' : '/') + '">');
+      // written after <base> so that they load from the site root, never from the wrong folder
+      document.write('<link rel="stylesheet" href="css/style.css?v=202612090837" />');
+    })();
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="rolf-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .nf { padding: 140px 0 90px; text-align: center; }
+    .nf h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
+    .nf p { color: var(--text-muted, #666); margin-bottom: 6px; }
+    .nf form { display: flex; gap: 8px; max-width: 460px; margin: 28px auto 22px; }
+    .nf input { flex: 1; padding: 12px 14px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+    .nf .nf-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<script>document.write('<script src="js/layout.js?v=202612090837"><\/script>')</script>
+
+<section class="nf">
+  <div class="container">
+    <h1>Page introuvable</h1>
+    <p>Cette page n'existe pas ou a changé d'adresse.</p>
+    <p lang="en">This page doesn't exist or has moved.</p>
+    <form action="collection.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Rechercher une montre, un bijou… / Search" aria-label="Rechercher" />
+      <button class="btn btn-gold" type="submit">OK</button>
+    </form>
+    <div class="nf-links">
+      <a class="btn btn-dark" href="index.html">Accueil</a>
+      <a class="btn btn-outline-dark" href="montres.html">Montres</a>
+      <a class="btn btn-outline-dark" href="bijoux.html">Bijoux</a>
+      <a class="btn btn-outline-dark" href="en/index.html" lang="en">English</a>
+    </div>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>document.write('<script src="js/main.js?v=202612090837"><\/script>')</script>
+</body>
+</html>

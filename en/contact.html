@@ -13,7 +13,7 @@
   <meta name="description" content="Get in touch with the ROLF team by email or contact form. We reply within 24h. Find answers to common questions on delivery, returns and warranty." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090354" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090837" />
   <style>
 .contact-section { padding: 80px 0; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
@@ -111,7 +111,7 @@
   <span data-icon="truck"></span> Free delivery in France from €80 — <a href="collection.html">Discover the collections →</a>
 </div>
 
-<script src="../js/layout.js?v=202612090354"></script>
+<script src="../js/layout.js?v=202612090837"></script>
 
 <div class="page-hero">
   <div class="container">
@@ -154,7 +154,9 @@
           </div>
         </div>
 
-        <div class="contact-social">
+        <!-- Réseaux sociaux : à réafficher avec les vraies adresses des comptes (liens vides pour l\'instant) -->
+
+        <div class="contact-social" hidden>
           <h4>Follow us</h4>
           <div class="contact-social-links">
             <a href="#" class="cs-btn" title="Instagram"><span data-icon="instagram"></span></a>
@@ -247,21 +249,6 @@
 
 <script>rolfFooter()</script>
 
-<script src="../js/main.js?v=202612090354"></script>
-<script>
-function handleContact(e) {
-  e.preventDefault();
-  const btn = document.getElementById('contactSubmitBtn');
-  btn.textContent = '✓ Message sent!';
-  btn.style.background = '#27ae60';
-  btn.disabled = true;
-  setTimeout(() => {
-    btn.textContent = 'Send message →';
-    btn.style.background = '';
-    btn.disabled = false;
-    e.target.reset();
-  }, 3500);
-}
-</script>
+<script src="../js/main.js?v=202612090837"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Trendy Kiss Lou (TC10188-01) — Dameshorloge van Trendy Kiss voor € 69,90. Officiële dealer, 2 jaar garantie, verzending naar heel Europa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090354" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090837" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -49,7 +49,7 @@
 </div>
 
 <script src="../js/i18n-nl.js"></script>
-<script src="../js/layout.js?v=202612090354"></script>
+<script src="../js/layout.js?v=202612090837"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Terug</a></div>
 
@@ -181,8 +181,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090354"></script>
-<script src="../js/main.js?v=202612090354"></script>
+<script src="../js/account.js?v=202612090837"></script>
+<script src="../js/main.js?v=202612090837"></script>
 <script>
   const PRODUCT_REF = "TC10188-01";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -339,7 +339,8 @@
       atcBtn.onclick = () => {
         if (needsSize && !sizeSel.value) { sizeSel.focus(); sizeSel.setCustomValidity('Kies een maat'); sizeSel.reportValidity(); return; }
         sizeSel.setCustomValidity('');
-        addToCart(localizedName(p), p.price, atcBtn, p.img, p.ref, needsSize ? sizeSel.value : '', document.getElementById('productQty').textContent);
+        const sizeQ = needsSize ? (p.size_stock || {})[sizeSel.value] : 0;
+        addToCart(localizedName(p), p.price, atcBtn, p.img, p.ref, needsSize ? sizeSel.value : '', document.getElementById('productQty').textContent, p.last_one ? 1 : (sizeQ || 0));
       };
       sizeSel.onchange = () => sizeSel.setCustomValidity('');
       if (availability === 'preorder') {

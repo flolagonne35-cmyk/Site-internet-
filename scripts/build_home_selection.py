@@ -74,7 +74,7 @@ def card(p, lang):
             <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">{esc(short(B.pdesc(p, lang) or B.pdesc(p, 'en')))}</div>
             <div class="product-footer">
               <div class="product-price"><span class="price-now">{price(p['price'])}</span></div>
-              <button class="atc-btn" onclick="{f"location.href='{href}'" if p['type'] == 'bagues' else f"addToCart('{esc(js(name))}', {p['price']:g}, this, '{js(p['img'])}', '{js(p['ref'])}')"}">+</button>
+              <button class="atc-btn" onclick="{f"location.href='{href}'" if p['type'] == 'bagues' else f"addToCart('{esc(js(name))}', {p['price']:g}, this, '{js(p['img'])}', '{js(p['ref'])}', '', 1, {1 if p.get('last_one') else 0})"}">+</button>
             </div>
           </div>
         </div>

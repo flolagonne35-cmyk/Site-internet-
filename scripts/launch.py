@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
-PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html'}
+PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html'}
 NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex, nofollow" />')
 
 

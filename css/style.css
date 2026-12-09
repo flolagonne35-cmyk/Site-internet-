@@ -1141,3 +1141,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .cart-freeship .bar { display: block; height: 6px; border-radius: 3px; background: var(--border, #e5e5e5); margin-top: 6px; overflow: hidden; }
 .cart-freeship .bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
 .guide-links { padding-bottom: 48px; }
+.form-result { margin-top: 12px; font-size: 0.9rem; }
+.form-result.ok { color: #1e7a3c; }
+.form-result.error { color: #b3261e; }

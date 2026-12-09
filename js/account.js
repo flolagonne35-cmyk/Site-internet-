@@ -1,7 +1,15 @@
 /* ========== SUPABASE CLIENT ========== */
 const SUPABASE_URL = 'https://yuyfurkzeomniwynfjyj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN';
-const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// The account library comes from a CDN: if it is blocked (ad blocker, network), the rest of
+// the page keeps working — account functions just report that the service is unavailable.
+const sbClient = typeof supabase !== 'undefined' ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const ROLF_NO_ACCOUNT = { fr: 'Service de compte momentanément indisponible. Réessayez plus tard.', en: 'Account service temporarily unavailable. Please try again later.',
+  de: 'Kontodienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.', es: 'Servicio de cuenta no disponible por el momento. Inténtalo más tarde.',
+  it: 'Servizio account momentaneamente non disponibile. Riprova più tardi.', nl: 'Accountservice tijdelijk niet beschikbaar. Probeer het later opnieuw.' };
+function rolfNeedClient() {
+  if (!sbClient) throw new Error(ROLF_NO_ACCOUNT[document.documentElement.lang] || ROLF_NO_ACCOUNT.en);
+}
 
 /* ========== AUTH ========== */
 const ROLF_LANG = document.documentElement.lang === 'fr' || !document.documentElement.lang ? 'fr' : 'en'; // other languages: English messages
@@ -42,6 +50,7 @@ function rolfAuthError(message) {
 }
 
 async function rolfSignUp(email, password, displayName) {
+  rolfNeedClient();
   const { data, error } = await sbClient.auth.signUp({
     email, password,
     options: { data: { display_name: displayName } },
@@ -51,22 +60,26 @@ async function rolfSignUp(email, password, displayName) {
 }
 
 async function rolfSignIn(email, password) {
+  rolfNeedClient();
   const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
   if (error) throw new Error(rolfAuthError(error.message));
   return data;
 }
 
 async function rolfSignOut() {
+  if (!sbClient) return;
   await sbClient.auth.signOut();
 }
 
 async function rolfGetSession() {
+  if (!sbClient) return null;
   const { data } = await sbClient.auth.getSession();
   return data.session;
 }
 
 /* ========== LOYALTY ========== */
 async function rolfGetLoyaltyBalance(userId) {
+  if (!sbClient) return 0;
   const { data, error } = await sbClient
     .from('loyalty_balances')
     .select('balance')
@@ -78,6 +91,7 @@ async function rolfGetLoyaltyBalance(userId) {
 
 /* ========== REVIEWS ========== */
 async function rolfFetchReviews(productRef) {
+  if (!sbClient) return [];
   const { data, error } = await sbClient
     .from('reviews')
     .select('id, rating, body, created_at, profiles(display_name)')
@@ -88,6 +102,7 @@ async function rolfFetchReviews(productRef) {
 }
 
 async function rolfSubmitReview(productRef, rating, body) {
+  rolfNeedClient();
   const session = await rolfGetSession();
   if (!session) throw new Error(document.documentElement.lang === 'nl' ? 'Log in om een review te schrijven.' : document.documentElement.lang === 'it' ? 'Accedi per lasciare una recensione.' : document.documentElement.lang === 'es' ? 'Inicia sesión para dejar una opinión.' : document.documentElement.lang === 'de' ? 'Melden Sie sich an, um eine Bewertung abzugeben.' : ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
   const { error } = await sbClient.from('reviews').insert({

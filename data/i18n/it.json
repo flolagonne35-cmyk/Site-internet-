@@ -73,7 +73,15 @@
   "deliveryEst": "Consegna stimata nell'UE:",
   "freeShipLeft": "Mancano",
   "freeShipLeft2": "per la spedizione gratuita in Francia",
-  "freeShipDone": "Spedizione gratuita in Francia"
+  "freeShipDone": "Spedizione gratuita in Francia",
+  "stockLimit1": "Resta un solo pezzo disponibile.",
+  "stockLimitN": "Quantità massima disponibile raggiunta.",
+  "zoomClick": "Doppio clic per ingrandire",
+  "nlAlready": "✓ Già iscritto",
+  "nlError": "Non salvato — riprova",
+  "sending": "Invio…",
+  "contactOk": "✓ Messaggio inviato. Rispondiamo entro 24 ore lavorative.",
+  "contactError": "Non è stato possibile inviare il messaggio. Riprova tra un momento."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Orologi",

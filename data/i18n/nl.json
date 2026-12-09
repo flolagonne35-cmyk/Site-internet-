@@ -73,7 +73,15 @@
   "deliveryEst": "Verwachte levering in de EU:",
   "freeShipLeft": "Nog",
   "freeShipLeft2": "voor gratis verzending naar Frankrijk",
-  "freeShipDone": "Gratis verzending naar Frankrijk"
+  "freeShipDone": "Gratis verzending naar Frankrijk",
+  "stockLimit1": "Er is nog maar één stuk op voorraad.",
+  "stockLimitN": "Maximale voorraad bereikt.",
+  "zoomClick": "Dubbelklik om in te zoomen",
+  "nlAlready": "✓ Al ingeschreven",
+  "nlError": "Niet opgeslagen — probeer opnieuw",
+  "sending": "Verzenden…",
+  "contactOk": "✓ Bericht verzonden. We antwoorden binnen 24 werkuren.",
+  "contactError": "Je bericht kon niet worden verzonden. Probeer het zo meteen opnieuw."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",
