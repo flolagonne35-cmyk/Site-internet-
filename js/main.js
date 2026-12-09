@@ -1575,8 +1575,12 @@ function rolfRenderProductSuggestions(p, all) {
   all = all.filter(rolfIsListed);
   const recSection = document.getElementById('crossSellSection');
   const recs = rolfRecommend(p, all, 4);
-  if (recSection) {
-    if (recs.length) rolfFillSuggestGrid(document.getElementById('crossSellGrid'), recs);
+  const grid = document.getElementById('crossSellGrid');
+  // Generated product pages already list similar products in the HTML: keep them for a first visit,
+  // personalise once the visitor has a viewing history.
+  const keepStatic = grid && grid.querySelector('[data-static]') && !rolfGetViewed().some(r => r !== p.ref);
+  if (recSection && !keepStatic) {
+    if (recs.length) rolfFillSuggestGrid(grid, recs);
     else recSection.style.display = 'none';
   }
   const recentSection = document.getElementById('recentSection');

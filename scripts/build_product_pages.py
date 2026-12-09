@@ -182,7 +182,85 @@ def product_ld(p, lang, url):
     return json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
 
 
-def page(template, p, lang, langs):
+HOME_WORD = {'fr': 'Accueil', 'en': 'Home', 'de': 'Startseite', 'es': 'Inicio', 'it': 'Home', 'nl': 'Home'}
+_CAT = {}
+
+
+def category_links(p, lang):
+    """[(name, file)] of the category page then the brand page of a product, when they exist."""
+    if lang not in _CAT:
+        import build_category_pages as C
+        pages = set(json.loads((ROOT / 'data' / 'category_pages.json').read_text(encoding='utf-8'))) \
+            if (ROOT / 'data' / 'category_pages.json').exists() else set()
+        _CAT[lang] = (C, pages)
+    C, pages = _CAT[lang]
+    out = []
+    prefix = '' if lang == 'fr' else lang + '/'
+
+    def find(match):
+        for c in C.CATS:
+            if lang in c and match(c) and prefix + c[lang][0] + '.html' in pages and C.matches(p, c):
+                return (c[lang][1], c[lang][0] + '.html')
+        return None
+    if p['type'] == 'montres':
+        first = find(lambda c: c['f'] == {'type': ['montres'], 'public': [p['public']]}) or find(lambda c: c['key'] == 'montres')
+    else:
+        first = (find(lambda c: c['f'] == {'type': [p['type']], 'material': [p['material']]})
+                 or find(lambda c: c['f'] == {'type': [p['type']]}))
+    brand = find(lambda c: c['key'] == 'brand-' + p['brand_slug'])
+    for x in (first, brand):
+        if x and x not in out:
+            out.append(x)
+    return out
+
+
+def related(p, products, n=6):
+    """Similar products on sale: same type first, then same brand, audience, material, close price."""
+    def score(c):
+        return ((c['brand_slug'] == p['brand_slug']) * 3 + (c.get('public') == p.get('public')) * 2
+                + (c.get('material') == p.get('material')) - abs(c['price'] - p['price']) / max(p['price'], 1))
+    pool = [c for c in products if c['ref'] != p['ref'] and c['type'] == p['type'] and listed(c)]
+    out, names = [], {p['name']}
+    for c in sorted(pool, key=score, reverse=True):
+        if c['name'] not in names:
+            names.add(c['name'])
+            out.append(c)
+        if len(out) >= n:
+            break
+    return out
+
+
+def static_parts(s, p, lang, langs, products):
+    """Breadcrumb (category / brand pages) and similar products, written in the HTML."""
+    url = url_of(p, lang)
+    crumbs = category_links(p, lang)
+    name = pname(p, lang)
+    bc = f'<a href="index.html">{HOME_WORD[lang]}</a> / ' + ''.join(f'<a href="{esc(f)}">{esc(t)}</a> / ' for t, f in crumbs) + f'<span id="bcName">{esc(name)}</span>'
+    s = re.sub(r'<div class="container breadcrumb-row" id="breadcrumbRow">.*?</div>',
+               f'<div class="container breadcrumb-row" id="breadcrumbRow" data-static="1">\n  {bc}\n</div>', s, count=1, flags=re.S)
+    base = BASE + ('' if lang == 'fr' else lang + '/')
+    items = [{'@type': 'ListItem', 'position': 1, 'name': HOME_WORD[lang], 'item': base + 'index.html'}]
+    items += [{'@type': 'ListItem', 'position': i + 2, 'name': t, 'item': base + f} for i, (t, f) in enumerate(crumbs)]
+    items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': name, 'item': url})
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}, ensure_ascii=False)
+    s = s.replace('</head>', f'  <script type="application/ld+json" id="breadcrumbLd">{ld}</script>\n</head>', 1)
+    root = '' if lang == 'fr' else '../'
+    cards = []
+    for c in related(p, products):
+        if lang not in ('fr', 'en') and not pdesc(c, lang):
+            continue
+        href = esc(c[slug_key(lang)] + '.html')
+        cn = esc(pname(c, lang))
+        price = (f"{c['price']:.0f}" if c['price'] == int(c['price']) else f"{c['price']:.2f}".replace('.', ',')) + ' €'
+        cards.append(f'<div class="product-card" data-static="1"><div class="product-img-wrap"><a href="{href}" class="card-track">'
+                     f'<img src="{root}images/products/{esc(c["img"])}" alt="{cn}" loading="lazy" /></a></div>'
+                     f'<div class="product-info"><div class="product-cat">{esc(c["brand"])}</div><a href="{href}" class="product-name">{cn}</a>'
+                     f'<div class="product-footer"><div class="product-price"><span class="price-now">{price}</span></div></div></div></div>')
+    s = s.replace('<div id="crossSellGrid" class="cross-sell-grid"></div>', f'<div id="crossSellGrid" class="cross-sell-grid">{"".join(cards)}</div>', 1)
+    return s
+
+
+def page(template, p, lang, langs, products=()):
     url = url_of(p, lang)
     title, desc = title_desc(p, lang)
     s = template
@@ -201,6 +279,7 @@ def page(template, p, lang, langs):
         s = re.sub(rf'<meta {tag} content="[^"]*" />', f'<meta {tag} content="{esc(desc)}" />', s, count=1)
     s = s.replace('</head>', f'  <meta property="og:image" content="{BASE}images/products/{esc(p["img"])}" />\n'
                              f'  <script type="application/ld+json" id="productLd">{product_ld(p, lang, url)}</script>\n</head>', 1)
+    s = static_parts(s, p, lang, langs, products)
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
 
 
@@ -242,7 +321,7 @@ def main():
             rel = ('' if lang == 'fr' else lang + '/') + p[slug_key(lang)] + '.html'
             wanted.add(rel)
             path = ROOT / rel
-            new = page(tpl[lang], p, lang, langs)
+            new = page(tpl[lang], p, lang, langs, products)
             if not path.exists() or path.read_text(encoding='utf-8') != new:
                 path.write_text(new, encoding='utf-8')
 
