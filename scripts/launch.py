@@ -26,8 +26,10 @@ def main(domain, apply):
         sys.exit('Domain must look like https://www.rolf.fr (no trailing slash).')
     new = domain + '/'
     changed = opened = 0
-    files = list(ROOT.glob('*.html')) + list(ROOT.glob('en/*.html')) + [ROOT / 'sitemap.xml',
-            ROOT / 'scripts' / 'build_product_pages.py', ROOT / 'supabase' / 'functions' / 'create-checkout' / 'index.ts',
+    files = list(ROOT.glob('*.html')) + [f for d in ('en', 'de', 'es', 'it', 'nl') for f in ROOT.glob(d + '/*.html')] + [
+            ROOT / 'sitemap.xml', ROOT / 'robots.txt',
+            ROOT / 'scripts' / 'build_product_pages.py', ROOT / 'scripts' / 'build_category_pages.py', ROOT / 'scripts' / 'translate_pages.py',
+            ROOT / 'supabase' / 'functions' / 'registre' / 'index.ts', ROOT / 'supabase' / 'functions' / 'create-checkout' / 'index.ts',
             ROOT / 'supabase' / 'functions' / 'stripe-webhook' / 'index.ts']
     for f in files:
         if not f.exists():

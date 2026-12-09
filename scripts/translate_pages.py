@@ -47,6 +47,8 @@ def translate(lang, page, mapping):
     s = s.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     s = s.replace('content="en_GB"', f'content="{LOCALE[lang]}"').replace('"inLanguage":"en-GB"', f'"inLanguage":"{INLANG[lang]}"')
     s = s.replace(BASE + 'en/', BASE + lang + '/')
+    for en_slug, tr_slug in category_slugs(lang).items():   # links to the category pages
+        s = s.replace(f'href="{en_slug}.html"', f'href="{tr_slug}.html"')
     s = re.sub(r'(<script src="\.\./js/layout\.js[^"]*"></script>)',
                lambda m: f'<script src="../js/i18n-{lang}.js"></script>\n' + m.group(1), s, count=1)
     (ROOT / lang).mkdir(exist_ok=True)
@@ -56,11 +58,17 @@ def translate(lang, page, mapping):
     return missing
 
 
+def category_slugs(lang):
+    """English → <lang> address of every category page (scripts/build_category_pages.py)."""
+    import build_category_pages as cats
+    return {c['en'][0]: c[lang][0] for c in cats.CATS if lang in c}
+
+
 def set_alternates(path, page, langs):
     s = path.read_text(encoding='utf-8')
     lang = path.parent.name if path.parent != ROOT else 'fr'
     s = re.sub(r'\s*<link rel="alternate" hreflang="[a-z-]+" href="[^"]*" />', '', s)
-    rel = lambda l: (('' if lang == 'fr' else '../') + ('' if l == 'fr' else l + '/') + page)
+    rel = lambda l: BASE + ('' if l == 'fr' else l + '/') + page   # absolute, as Google asks
     links = ''.join(f'\n  <link rel="alternate" hreflang="{l}" href="{rel(l)}" />' for l in langs)
     links += f'\n  <link rel="alternate" hreflang="x-default" href="{rel("en")}" />'
     s = re.sub(r'(\n\s*<link rel="canonical")', links + r'\1', s, count=1)

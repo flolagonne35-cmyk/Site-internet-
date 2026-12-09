@@ -805,6 +805,7 @@ function applyCatalogFilters(opts) {
   const sortKey = document.getElementById('sortSelect')?.value;
 
   let list = CATALOG.filter(p => matchesFilters(p, checked) && p.price >= priceMin && p.price <= priceMax);
+  if (rolfPresetRefs) list = list.filter(p => rolfPresetRefs.has(p.ref));
 
   if (query) {
     list = list
@@ -836,17 +837,30 @@ function applyCatalogFilters(opts) {
 }
 
 const URL_FILTER_GROUPS = ['brand', 'public', 'type', 'material', 'color', 'style'];
+let rolfPresetState = null;   // filters of a category page, as first shown
+let rolfPresetRefs = null;    // exact products of a category page the filters cannot express (automatic watches…)
+
+function rolfCatalogState() {
+  const checked = getActiveFilters();
+  return JSON.stringify([URL_FILTER_GROUPS.map(g => (checked[g] || []).slice().sort()),
+    document.getElementById('priceMin')?.value || '', document.getElementById('priceMax')?.value || '',
+    (document.getElementById('collectionSearch')?.value || '').trim()]);
+}
 
 function syncCatalogURL(checked) {
   if (!document.getElementById('productsGrid')) return;
   checked = checked || getActiveFilters();
   const params = new URLSearchParams();
-  URL_FILTER_GROUPS.forEach(g => { if (checked[g] && checked[g].length) params.set(g, checked[g].join(',')); });
-  const min = document.getElementById('priceMin'), max = document.getElementById('priceMax');
-  if (min && min.value !== min.defaultValue) params.set('min', min.value);
-  if (max && max.value !== max.defaultValue) params.set('max', max.value);
-  const q = (document.getElementById('collectionSearch')?.value || '').trim();
-  if (q) params.set('q', q);
+  const onPreset = rolfPresetState && rolfCatalogState() === rolfPresetState;
+  if (!onPreset) {
+    URL_FILTER_GROUPS.forEach(g => { if (checked[g] && checked[g].length) params.set(g, checked[g].join(',')); });
+    const min = document.getElementById('priceMin'), max = document.getElementById('priceMax');
+    if (min && min.value !== min.defaultValue) params.set('min', min.value);
+    const top = CATALOG.length ? Math.ceil(Math.max(...CATALOG.map(p => p.price))) : Infinity;
+    if (max && max.value !== max.defaultValue && !(Number(max.value) >= top)) params.set('max', max.value);
+    const q = (document.getElementById('collectionSearch')?.value || '').trim();
+    if (q) params.set('q', q);
+  }
   const sort = document.getElementById('sortSelect')?.value;
   if (sort && sort !== 'relevance') params.set('sort', sort);
   if (catalogPage > 1) params.set('page', catalogPage);
@@ -942,6 +956,7 @@ function clearCatalogFilters() {
   if (search) search.value = '';
   const sort = document.getElementById('sortSelect');
   if (sort) sort.value = 'relevance';
+  rolfPresetRefs = null;   // category page limited to exact products (automatic watches…): whole catalogue again
   applyCatalogFilters();
 }
 
@@ -959,6 +974,16 @@ function applyURLParams() {
     const v = params.get(g);
     if (v) v.split(',').filter(Boolean).forEach(x => check(g, x));
   });
+  // Category page (montres-femme.html…): its filters, unless the address already has some
+  const preset = window.ROLF_PRESET;
+  const hasUrlFilters = URL_FILTER_GROUPS.some(g => params.get(g)) || cat || params.has('q') || params.has('min') || params.has('max');
+  if (preset && !hasUrlFilters) {
+    Object.entries(preset.filters || {}).forEach(([g, vs]) => vs.forEach(v => check(g, v)));
+    if (preset.min != null && document.getElementById('priceMin')) document.getElementById('priceMin').value = preset.min;
+    if (preset.max != null && document.getElementById('priceMax')) document.getElementById('priceMax').value = preset.max;
+    rolfPresetState = rolfCatalogState();
+    if (preset.refs) rolfPresetRefs = new Set(preset.refs);
+  }
   if (cat === 'montres') check('type', 'montres');
   if (cat === 'bijoux') bijouxTypes.forEach(t => check('type', t));
   const q = params.get('q');

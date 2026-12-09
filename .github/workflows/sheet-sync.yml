@@ -58,14 +58,14 @@ jobs:
 
       - name: Rebuild the product pages and the sitemap
         if: steps.check.outputs.ready == 'true'
-        run: python3 scripts/build_product_pages.py
+        run: python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py
 
       - name: Commit and push if something changed
         if: steps.check.outputs.ready == 'true'
         id: commit
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- data/products.json data/sheet_report.json data/product_pages.json '*.html' sitemap.xml)" ]; then
+          if [ -z "$(git status --porcelain -- data/products.json data/sheet_report.json data/product_pages.json data/category_pages.json '*.html' sitemap.xml)" ]; then
             echo "No change."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git config user.name "github-actions[bot]"

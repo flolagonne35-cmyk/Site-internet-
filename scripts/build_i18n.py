@@ -56,4 +56,5 @@ def build(path):
 
 if __name__ == '__main__':
     for p in sorted((ROOT / 'data' / 'i18n').glob('*.json')):
-        build(p)
+        if isinstance(json.loads(p.read_text(encoding='utf-8')), dict):   # skip phrases_en.json (a list)
+            build(p)

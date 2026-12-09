@@ -1114,3 +1114,14 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .lang-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 1000; background: #fff; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.15); padding: 6px; min-width: 150px; display: flex; flex-direction: column; }
 .lang-menu a { padding: 9px 12px; border-radius: 6px; color: #12352f; font-size: .9rem; }
 .lang-menu a:hover { background: #f0f0f0; }
+
+/* Category pages (scripts/build_category_pages.py): text and links under the products */
+.cat-seo { padding-top: 48px; padding-bottom: 48px; max-width: 900px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+.cat-seo h2 { font-family: var(--font-serif); color: var(--text); font-size: 1.4rem; margin-bottom: 12px; }
+.cat-seo p { margin-bottom: 12px; }
+.cat-links { margin-top: 28px; border-top: 1px solid var(--border, #e5e5e5); padding-top: 20px; }
+.cat-links h3 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 10px; }
+.cat-links-group { margin-bottom: 8px; }
+.cat-links-group strong { color: var(--text); margin-right: 6px; }
+.cat-links a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+.cat-links a:hover { color: var(--accent); }
