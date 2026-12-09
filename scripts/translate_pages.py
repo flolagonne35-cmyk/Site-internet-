@@ -49,6 +49,8 @@ def translate(lang, page, mapping):
     s = s.replace(BASE + 'en/', BASE + lang + '/')
     for en_slug, tr_slug in category_slugs(lang).items():   # links to the category pages
         s = s.replace(f'href="{en_slug}.html"', f'href="{tr_slug}.html"')
+    for en_slug, tr_slug in product_slugs(lang).items():    # links to product pages
+        s = s.replace(f'href="{en_slug}.html"', f'href="{tr_slug}.html"')
     s = re.sub(r'(<script src="\.\./js/layout\.js[^"]*"></script>)',
                lambda m: f'<script src="../js/i18n-{lang}.js"></script>\n' + m.group(1), s, count=1)
     (ROOT / lang).mkdir(exist_ok=True)
@@ -62,6 +64,12 @@ def category_slugs(lang):
     """English → <lang> address of every category page (scripts/build_category_pages.py)."""
     import build_category_pages as cats
     return {c['en'][0]: c[lang][0] for c in cats.CATS if lang in c}
+
+
+def product_slugs(lang):
+    """English → <lang> address of every product (data/products.json, scripts/build_product_pages.py)."""
+    products = json.loads((ROOT / 'data' / 'products.json').read_text(encoding='utf-8'))
+    return {p['slug_en']: p['slug_' + lang] for p in products if p.get('slug_en') and p.get('slug_' + lang)}
 
 
 def set_alternates(path, page, langs):

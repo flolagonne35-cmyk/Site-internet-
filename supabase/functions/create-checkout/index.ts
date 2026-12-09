@@ -75,8 +75,9 @@ Deno.serve(async (req) => {
   let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string };
   try { body = await req.json(); } catch { return json({ error: "Requête invalide." }, 400, origin); }
 
-  const lang = body.lang === "en" ? "en" : "fr";
-  const t = (fr: string, en: string) => (lang === "en" ? en : fr);
+  // Site language: fr, en, de (es, it, nl later). Messages: French for fr, English otherwise.
+  const lang = ["en", "de", "es", "it", "nl"].includes(String(body.lang)) ? String(body.lang) : "fr";
+  const t = (fr: string, en: string) => (lang === "fr" ? fr : en);
   const zoneKey = body.zone === "EU" ? "EU" : "FR";
   const zone = SHIPPING[zoneKey];
   const items = Array.isArray(body.items) ? body.items : [];
@@ -101,7 +102,7 @@ Deno.serve(async (req) => {
     const qty = Math.floor(Number(it.qty));
     if (!p) return json({ error: t("Un article du panier n'existe plus. Retirez-le puis réessayez.", "An item in your cart no longer exists. Remove it and try again.") }, 400, origin);
     if (!(qty >= 1 && qty <= 10)) return json({ error: t("Maximum 10 exemplaires par article.", "Maximum 10 of each item.") }, 400, origin);
-    const name = lang === "en" && p.name_en ? p.name_en : p.name;
+    const name = lang === "fr" ? p.name : (((p as Record<string, unknown>)[`name_${lang}`] as string | undefined) ?? p.name_en ?? p.name);
     if ((p.availability ?? "in") === "out" || p.retired || !p.img) {
       return json({ error: t(`« ${name} » n'est plus disponible. Retirez-le du panier.`, `“${name}” is no longer available. Please remove it from your cart.`) }, 409, origin);
     }
@@ -138,7 +139,7 @@ Deno.serve(async (req) => {
   }
 
   const shippingCents = zone.freeFromCents !== null && subtotalCents >= zone.freeFromCents ? 0 : zone.cents;
-  const base = lang === "en" ? `${SITE_URL}/en` : SITE_URL;
+  const base = lang === "fr" ? SITE_URL : `${SITE_URL}/${lang}`;
   const session = {
     mode: "payment",
     locale: lang,
@@ -149,7 +150,7 @@ Deno.serve(async (req) => {
     shipping_options: [{
       shipping_rate_data: {
         type: "fixed_amount",
-        display_name: zone.label[lang],
+        display_name: zone.label[lang === "fr" ? "fr" : "en"],
         fixed_amount: { amount: shippingCents, currency: "eur" },
         delivery_estimate: { minimum: { unit: "business_day", value: zone.days[0] + maxLead }, maximum: { unit: "business_day", value: zone.days[1] + maxLead } },
       },

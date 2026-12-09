@@ -46,5 +46,7 @@
  "Email": "E-Mail",
  "Password": "Passwort",
  "First name": "Vorname",
- "Password (6 characters min.)": "Passwort (mind. 6 Zeichen)"
+ "Password (6 characters min.)": "Passwort (mind. 6 Zeichen)",
+ "js:|| 'ROLF Customer'": "|| 'ROLF-Kunde'",
+ "js:balance + ' pt' + (balance > 1 ? 's' : '')": "balance + ' Pkt.'"
 }

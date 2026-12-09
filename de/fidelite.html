@@ -13,7 +13,7 @@
   <meta name="description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090230" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090233" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -50,7 +50,7 @@
 <div class="announcement-bar"><span data-icon="truck"></span> Versand in ganz Europa — <a href="collection.html">Kollektionen entdecken →</a></div>
 
 <script src="../js/i18n-de.js"></script>
-<script src="../js/layout.js?v=202612090230"></script>
+<script src="../js/layout.js?v=202612090233"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Startseite</a> / Mein Konto</div>
 
@@ -170,8 +170,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090230"></script>
-<script src="../js/main.js?v=202612090230"></script>
+<script src="../js/account.js?v=202612090233"></script>
+<script src="../js/main.js?v=202612090233"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');
@@ -192,12 +192,12 @@
     document.getElementById('referralLoggedOut').style.display = 'none';
     document.getElementById('referralLoggedIn').style.display = 'flex';
 
-    const displayName = session.user.user_metadata?.display_name || 'ROLF Customer';
+    const displayName = session.user.user_metadata?.display_name || 'ROLF-Kunde';
     document.getElementById('accountName').textContent = displayName;
     document.getElementById('referralCode').textContent = rolfReferralCode(displayName, session.user.id);
 
     const balance = await rolfGetLoyaltyBalance(session.user.id);
-    document.getElementById('accountBalance').textContent = balance + ' pt' + (balance > 1 ? 's' : '');
+    document.getElementById('accountBalance').textContent = balance + ' Pkt.';
   }
 
   function rolfShowLoggedOut() {
