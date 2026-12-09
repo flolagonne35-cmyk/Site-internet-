@@ -97,3 +97,8 @@ Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de G
 - Données de livraison et de retour (30 jours) dans chaque fiche produit, pour les résultats enrichis.
 - Flux Google Shopping par langue dans `feeds/` (`scripts/build_feeds.py`).
 - Suggestion de langue selon le navigateur du visiteur, sans redirection forcée.
+
+## Après le lancement : se faire citer
+
+Voir `docs/LIENS.md` : mails prêts à envoyer aux marques (« Où acheter »), annuaires gratuits,
+presse locale et blogs, plus les codes de vérification (Pinterest, Yandex…).

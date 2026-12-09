@@ -1,0 +1,9 @@
+{
+  "_aide": "Codes de vérification des moteurs et réseaux. Coller ici seulement la valeur de content=\"…\" donnée par le service, puis lancer : python3 scripts/site_verification.py. Google et Bing n'en ont pas besoin (Google : enregistrement DNS TXT ; Bing : import depuis Search Console).",
+  "google-site-verification": "",
+  "msvalidate.01": "",
+  "yandex-verification": "",
+  "p:domain_verify": "",
+  "facebook-domain-verification": "",
+  "naver-site-verification": ""
+}

@@ -50,6 +50,8 @@ def main(domain, apply):
     if apply:
         (ROOT / 'robots.txt').write_text(robots, encoding='utf-8')
         (ROOT / 'CNAME').write_text(host + '\n', encoding='utf-8')
+        import site_verification
+        site_verification.main()
     print(f"{'Applied' if apply else 'Dry run'}: {changed} files with the new address, {opened} pages opened to search engines, "
           f"robots.txt + CNAME ({host}).")
     if not apply:
