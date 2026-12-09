@@ -28,7 +28,8 @@ def main(domain, apply):
     changed = opened = 0
     files = list(ROOT.glob('*.html')) + [f for d in ('en', 'de', 'es', 'it', 'nl') for f in ROOT.glob(d + '/*.html')] + [
             ROOT / 'sitemap.xml', ROOT / 'robots.txt',
-            ROOT / 'scripts' / 'build_product_pages.py', ROOT / 'scripts' / 'build_category_pages.py', ROOT / 'scripts' / 'translate_pages.py',
+            ROOT / 'scripts' / 'build_product_pages.py', ROOT / 'scripts' / 'build_category_pages.py', ROOT / 'scripts' / 'translate_pages.py', ROOT / 'scripts' / 'build_feeds.py',
+            *ROOT.glob('feeds/*.xml'),
             ROOT / 'supabase' / 'functions' / 'registre' / 'index.ts', ROOT / 'supabase' / 'functions' / 'create-checkout' / 'index.ts',
             ROOT / 'supabase' / 'functions' / 'stripe-webhook' / 'index.ts']
     for f in files:

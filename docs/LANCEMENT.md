@@ -49,11 +49,17 @@ Bing alimente aussi **Ecosia, DuckDuckGo, Qwant et Yahoo**.
 Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de Google, gratuitement.
 1. Créer le compte avec le même compte Google → nom de la boutique **ROLF**, site `https://www.rolf.fr`.
 2. Valider le site : « Vérifier via Search Console » (déjà fait à l'étape 2).
-3. Renseigner : adresse de l'entreprise, **livraison** (tarifs par pays, délais), **retours** (14 jours),
+3. Renseigner : adresse de l'entreprise, **livraison** (tarifs par pays, délais), **retours** (30 jours, frais de retour à la charge du client),
    service client (contact@rolf.fr).
-4. Produits → **Sources de données** → « Ajouter des produits depuis votre site » : Google lit
-   automatiquement les informations produit déjà présentes dans chaque page (prix, stock, EAN, photos).
-   Alternative : Claude génère un flux produits (fichier) par pays/langue.
+4. Produits → **Sources de données** → « Ajouter une source de produits » → **Fichier** → « Récupération
+   planifiée » (tous les jours) avec l'adresse du flux de la langue :
+   - France / Belgique / Luxembourg : `https://www.rolf.fr/feeds/google-fr.xml`
+   - Allemagne / Autriche : `https://www.rolf.fr/feeds/google-de.xml`
+   - Irlande, Malte et autres pays (anglais) : `https://www.rolf.fr/feeds/google-en.xml`
+   Les flux sont régénérés automatiquement à chaque synchro du stock et du Sheet
+   (`scripts/build_feeds.py`) : prix, stock, EAN, marque, photos, catégorie Google, genre, couleur, matière.
+   Livraison : le flux donne le tarif France (4,90 €, offert dès 80 €) ; dans Merchant Center, ajouter
+   une règle « Union européenne » à **14,90 €**.
 5. Pays de vente : commencer par **France + UE**, puis élargir pays par pays.
 6. Activer les **fiches gratuites** (« Free listings »).
 
@@ -72,4 +78,8 @@ Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de G
 - Une page par produit et par langue, avec titre, description, adresse officielle, langues
   alternatives et fiche produit lisible par Google (`scripts/build_product_pages.py`).
 - Plan du site complet `sitemap.xml`, mis à jour automatiquement à chaque synchro.
+- 30 pages catégorie par langue (montres femme, montres automatiques, bagues or, Damenuhren…) avec
+  les produits écrits dans la page, un texte explicatif et des liens croisés (`scripts/build_category_pages.py`).
+- Données de livraison et de retour (30 jours) dans chaque fiche produit, pour les résultats enrichis.
+- Flux Google Shopping par langue dans `feeds/` (`scripts/build_feeds.py`).
 - Suggestion de langue selon le navigateur du visiteur, sans redirection forcée.
