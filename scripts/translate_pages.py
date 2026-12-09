@@ -69,7 +69,9 @@ def category_slugs(lang):
 def product_slugs(lang):
     """English → <lang> address of every product (data/products.json, scripts/build_product_pages.py)."""
     products = json.loads((ROOT / 'data' / 'products.json').read_text(encoding='utf-8'))
-    return {p['slug_en']: p['slug_' + lang] for p in products if p.get('slug_en') and p.get('slug_' + lang)}
+    # a product has a page in this language only with a full description there (build_product_pages.py)
+    return {p['slug_en']: (p['slug_' + lang] if p.get('desc_' + lang) else 'product.html?ref=' + p['ref'])
+            for p in products if p.get('slug_en') and p.get('slug_' + lang)}
 
 
 def set_alternates(path, page, langs):

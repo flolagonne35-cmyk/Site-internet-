@@ -29,7 +29,8 @@ BASE = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
 MARK = '<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->'
 MIN_PRODUCTS = 4
 PAGE_SIZE = 30          # = CATALOG_PAGE_SIZE in js/main.js
-LANGS = ('fr', 'en', 'de')
+ALL_LANGS = ('fr', 'en', 'de', 'es', 'it', 'nl')
+LANGS = tuple(l for l in ALL_LANGS if (ROOT / ('collection.html' if l == 'fr' else f'{l}/collection.html')).exists())
 JEWEL = ['bagues', 'boucles', 'bracelets', 'colliers']
 AUTO = re.compile(r'\bautomati(c|que|k)\b', re.I)
 
@@ -344,6 +345,38 @@ CATS += [
 ]
 
 
+# Texts of the other languages: data/i18n/categories/<lang>.json ({key: [slug, h1, lead, body]});
+# gold / silver per type and brand pages are written from patterns.
+EXTRA = {
+    'es': dict(types={'bagues': ('anillos', 'Anillos'), 'boucles': ('pendientes', 'Pendientes'), 'bracelets': ('pulseras', 'Pulseras'), 'colliers': ('collares', 'Collares')},
+               gold=('{s}-oro', '{h} de oro de 14 quilates', '{h} de oro macizo de 14 quilates (585) de Jackie Gold.',
+                     'Oro amarillo o blanco macizo, a menudo con topacios, zafiros o perlas: joyas de oro de 14 quilates hechas para llevarse a diario, más resistentes que el oro de 18 quilates.'),
+               silver=('{s}-plata', '{h} de plata 925', '{h} de plata de ley 925 de Orus Bijoux, rodiada o dorada.',
+                       'Plata de ley 925 rodiada para conservar su brillo o dorada, con piedras naturales: joyas de plata elegantes a precios suaves.'),
+               watch_brand=('relojes-{slug}', 'Relojes {name}', 'Todos los relojes {name} en ROLF, distribuidor oficial.'),
+               jewel_brand=('joyas-{bare}', 'Joyas {name}', 'Todas las joyas {name} en ROLF, distribuidor oficial.')),
+}
+for _lang in ALL_LANGS[3:]:
+    _f = ROOT / 'data' / 'i18n' / 'categories' / f'{_lang}.json'
+    if not _f.exists():
+        continue
+    _t = json.loads(_f.read_text(encoding='utf-8'))
+    _x = EXTRA.get(_lang)
+    for c in CATS:
+        if c['key'] in _t:
+            c[_lang] = tuple(_t[c['key']])
+        elif _x and c['key'].startswith('brand-'):
+            slug = c['key'][6:]
+            name, kind = BRANDS[slug]
+            pat = _x['watch_brand'] if kind == 'w' else _x['jewel_brand']
+            c[_lang] = (pat[0].format(slug=slug, bare=slug.replace('-bijoux', '')), pat[1].format(name=name).replace('Joyas Orus Bijoux', 'Joyas Orus'), pat[2].format(name=name), None)
+        elif _x and re.fullmatch(r'(bagues|boucles|bracelets|colliers)-(or|argent)', c['key']):
+            t, mat = c['key'].split('-')
+            s_, h_ = _x['types'][t]
+            pat = _x['gold'] if mat == 'or' else _x['silver']
+            c[_lang] = (pat[0].format(s=s_), pat[1].format(h=h_), pat[2].format(h=h_), pat[3])
+
+
 # ---------------------------------------------------------------- texts around the products
 UI = {
     'fr': dict(home='Accueil', coll='Collection', more='Voir aussi',
@@ -371,7 +404,15 @@ UI = {
                price=lambda v: f"{v:,.0f} €".replace(',', '.') if v == int(v) else f"{v:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.'),
                see='Ansehen', items='Artikel'),
 }
-TEMPLATE = {'fr': ROOT / 'collection.html', 'en': ROOT / 'en' / 'collection.html', 'de': ROOT / 'de' / 'collection.html'}
+UI['es'] = dict(home='Inicio', coll='Colección', more='Ver también',
+               groups={'watches': 'Relojes', 'jewellery': 'Joyas', 'brands': 'Marcas'},
+               facts="Nuestra selección cuenta con {n} modelos{brands}, de {min} a {max}. Envío a toda la UE, devoluciones en 30 días, garantía de {war}.",
+               war={'w': '2 años', 'j': '1 año', 'x': '2 años (relojes) o 1 año (joyas)'},
+               brands_prefix=' de ', title='{h1} — {n} modelos desde {min} | ROLF',
+               desc='{h1}: {n} modelos{brands} de {min} a {max}. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días.',
+               price=lambda v: f"{v:,.0f} €".replace(',', '.') if v == int(v) else f"{v:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.'),
+               see='Ver', items='artículos')
+TEMPLATE = {l: ROOT / ('collection.html' if l == 'fr' else f'{l}/collection.html') for l in ALL_LANGS}
 
 
 def prefix(lang):
@@ -446,7 +487,7 @@ def brand_list(items, lang):
             names.append(b)
     if len(names) > 4:
         return ''
-    sep = {'fr': ' et ', 'en': ' and ', 'de': ' und '}[lang]
+    sep = {'fr': ' et ', 'en': ' and ', 'de': ' und ', 'es': ' y ', 'it': ' e ', 'nl': ' en '}[lang]
     return UI[lang]['brands_prefix'] + (', '.join(names[:-1]) + sep + names[-1] if len(names) > 1 else names[0])
 
 

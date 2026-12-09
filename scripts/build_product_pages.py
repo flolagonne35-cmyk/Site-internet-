@@ -56,6 +56,13 @@ LANGS = {
         'title': '{name} — {de_label} von {brand} | ROLF',
         'desc': '{name} ({ref}) — {de_label} von {brand} für {price} €. Offizieller Händler, 2 Jahre Garantie, Versand in ganz Europa.',
     },
+    'es': {
+        'slug': {'montres': 'reloj', 'bagues': 'anillo', 'bracelets': 'pulsera', 'colliers': 'collar', 'boucles': 'pendientes', 'ecouteurs': 'auriculares'},
+        'label': {'montres': 'Reloj', 'bagues': 'Anillo', 'bracelets': 'Pulsera', 'colliers': 'Collar', 'boucles': 'Pendientes', 'ecouteurs': 'Auriculares'},
+        'watch_who': {'homme': 'Reloj de hombre', 'femme': 'Reloj de mujer', 'mixte': 'Reloj unisex', 'enfant': 'Reloj infantil'},
+        'title': '{name} — {de_label} {brand} | ROLF',
+        'desc': '{name} ({ref}) — {de_label} {brand} por {price} €. Distribuidor oficial, 2 años de garantía, envío a toda Europa.',
+    },
 }
 
 
@@ -130,7 +137,7 @@ def title_desc(p, lang):
         watch = who and p['type'] == 'montres'
         return (L['title'].format(name=name, who_before=(who + ' ') if watch else '', label_maybe_low=label.lower() if watch else label, brand=p['brand']),
                 L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price))
-    if lang == 'de':
+    if lang in ('de', 'es'):
         de_label = L['watch_who'].get(p.get('public')) if p['type'] == 'montres' else None
         de_label = de_label or label
         return (L['title'].format(name=name, de_label=de_label, brand=p['brand']),
@@ -328,9 +335,29 @@ FAQ_T = {
                years={'w': '2 Jahre', 'j': '1 Jahr'}, type={'montres': 'Diese Uhr', 'bagues': 'Dieser Ring', 'bracelets': 'Dieses Armband', 'colliers': 'Diese Halskette', 'boucles': 'Dieses Paar Ohrringe', 'ecouteurs': 'Dieses Produkt'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'}),
 }
+FAQ_T['es'] = dict(title='Preguntas frecuentes', ship_q='¿Cuándo recibiré mi pedido?',
+               ship_in='En stock: envío en {lead} días laborables. Entrega en toda la Unión Europea por 14,90 € (Francia: gratis desde 80 €). Recibirás un enlace de seguimiento en cuanto se envíe.',
+               ship_pre='Reserva: disponible a partir del {date}; después, envío en pocos días laborables.',
+               ship_pre_nodate='Reserva: la fecha de disponibilidad se anunciará pronto; te avisaremos en cuanto se envíe.',
+               ret_q='¿Puedo devolver este artículo?',
+               ret_a='Sí, tienes 30 días desde la recepción para devolverlo sin usar y en su embalaje original (plazo legal de 14 días ampliado por ROLF). Los gastos de devolución corren a tu cargo, salvo si el artículo es defectuoso.',
+               war_q='¿Qué garantía tiene?', war_a='{type} tiene una garantía de {years} contra defectos de fabricación, además de tus derechos legales.',
+               auth_q='¿Es un producto original?', auth_a='Sí. ROLF es distribuidor oficial: este producto de {brand} procede directamente de la marca o de su distribuidor oficial en Francia.',
+               wr_q='¿Es resistente al agua este reloj?',
+               wr={3: 'Resistente al agua 3 ATM ({wr}): soporta salpicaduras y lluvia, pero no la ducha ni el baño.',
+                   5: 'Resistente al agua 5 ATM ({wr}): soporta salpicaduras y alguna ducha ocasional; evita bañarte con él.',
+                   10: 'Resistente al agua {wr}: apto para nadar.', 20: 'Resistente al agua {wr}: apto para nadar y para snorkel; un reloj pensado para el agua.'},
+               wr_ip='Protección {wr}: resistente al polvo y al agua. Para bañarte, sigue las indicaciones de la marca.',
+               size_q='¿Cómo elijo mi talla?', size_a='Tallas disponibles: {sizes}. Mide el diámetro interior de un anillo que ya lleves o pide que te midan el dedo en una joyería. Puedes cambiar la talla en un plazo de 30 días.',
+               gold_q='¿Es oro macizo?', gold_a='Sí: oro de 14 quilates (585), más resistente a los arañazos que el de 18 quilates, ideal para llevar a diario.',
+               silver_q='¿De qué material es esta joya?', silver_a='Plata de ley 925 (92,5 % de plata pura){plating}.',
+               plated=', dorada', rhodium=', rodiada',
+               years={'w': '2 años', 'j': '1 año'}, type={'montres': 'Este reloj', 'bagues': 'Este anillo', 'bracelets': 'Esta pulsera', 'colliers': 'Este collar', 'boucles': 'Este par de pendientes', 'ecouteurs': 'Este producto'},
+               lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
 DATE_FMT = {'fr': lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
             'en': lambda d: f"{d.day} {['January','February','March','April','May','June','July','August','September','October','November','December'][d.month-1]} {d.year}",
-            'de': lambda d: f"{d.day}. {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.month-1]} {d.year}"}
+            'de': lambda d: f"{d.day}. {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.month-1]} {d.year}",
+            'es': lambda d: f"{d.day} de {['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.month-1]} de {d.year}"}
 
 
 def faq_html(p, lang):

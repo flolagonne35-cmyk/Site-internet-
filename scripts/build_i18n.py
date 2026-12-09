@@ -26,7 +26,17 @@ def build(path):
     data = json.loads(path.read_text(encoding='utf-8'))
     lang = data['lang']
     layout = english_layout()
-    pairs = sorted(data['layout'].items(), key=lambda kv: -len(kv[0]))  # longest first
+    layout_map = dict(data['layout'])
+    try:   # links of the menu to the category pages: English address → this language's address
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import build_category_pages as cats
+        for c in cats.CATS:
+            if lang in c:
+                layout_map.setdefault(f'href="{c["en"][0]}.html"', f'href="{c[lang][0]}.html"')
+    except Exception as e:  # noqa: BLE001
+        print('category links not mapped:', e)
+    pairs = sorted(layout_map.items(), key=lambda kv: -len(kv[0]))  # longest first
     out_layout = {}
     is_raw = lambda en: en.startswith(('href="', 'title="', '>'))      # markup pieces: replaced as they are
     raw = [(en, tr) for en, tr in pairs if is_raw(en)]

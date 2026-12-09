@@ -27,7 +27,9 @@ LABELS = {
     'de': ({'homme': 'Herren', 'femme': 'Damen', 'mixte': 'Unisex', 'enfant': 'Kinder'},
            {'montres': 'Uhr', 'bagues': 'Ring', 'bracelets': 'Armband', 'colliers': 'Halskette', 'boucles': 'Ohrringe', 'ecouteurs': 'Bluetooth-Kopfhörer'}),
 }
-FILES = {'fr': ROOT / 'index.html', 'en': ROOT / 'en' / 'index.html', 'de': ROOT / 'de' / 'index.html'}
+LABELS['es'] = ({'homme': 'Hombre', 'femme': 'Mujer', 'mixte': 'Unisex', 'enfant': 'Niños'},
+                {'montres': 'Reloj', 'bagues': 'Anillo', 'bracelets': 'Pulsera', 'colliers': 'Collar', 'boucles': 'Pendientes', 'ecouteurs': 'Auriculares Bluetooth'})
+FILES = {l: ROOT / ('index.html' if l == 'fr' else f'{l}/index.html') for l in LABELS}
 
 
 def esc(s):
@@ -52,7 +54,8 @@ def price(v):
 def card(p, lang):
     pub, typ = LABELS[lang]
     root = '' if lang == 'fr' else '../'
-    href = esc(p[B.slug_key(lang)] + '.html')
+    has_page = lang in ('fr', 'en') or bool(B.pdesc(p, lang))   # other languages: page only with a full description
+    href = esc(p[B.slug_key(lang)] + '.html' if has_page else 'product.html?ref=' + p['ref'])
     name = B.pname(p, lang)
     cat = 'bijoux' if p['type'] != 'montres' else ('femme' if p['public'] == 'femme' else 'homme')
     return f'''
@@ -64,7 +67,7 @@ def card(p, lang):
           <div class="product-info">
             <div class="product-cat">{esc(pub.get(p['public'], p['public']))} — {esc(typ.get(p['type'], p['type']))} — {esc(p['brand'])}</div>
             <a href="{href}" class="product-name" style="display:block">{esc(name)}</a>
-            <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">{esc(short(B.pdesc(p, lang)))}</div>
+            <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">{esc(short(B.pdesc(p, lang) or B.pdesc(p, 'en')))}</div>
             <div class="product-footer">
               <div class="product-price"><span class="price-now">{price(p['price'])}</span></div>
               <button class="atc-btn" onclick="{f"location.href='{href}'" if p['type'] == 'bagues' else f"addToCart('{esc(js(name))}', {p['price']:g}, this, '{js(p['img'])}', '{js(p['ref'])}')"}">+</button>
