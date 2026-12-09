@@ -1,8 +1,15 @@
 /* ========== I18N ========== */
-const LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
-const SITE_ROOT = LANG === 'en' ? '../' : '';
+// Languages: fr at the root, every other one in its own folder (en/, de/, es/, it/, nl/).
+// Texts come from the French/English dictionaries below; other languages load
+// js/i18n-<lang>.js first, which overrides them (window.ROLF_I18N) and falls back to English.
+const LANGS = ['fr', 'en', 'de', 'es', 'it', 'nl'];
+const LANG = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'fr';
+const BASE_LANG = LANG === 'fr' ? 'fr' : 'en';
+const I18N = window.ROLF_I18N || {};
+const SITE_ROOT = LANG === 'fr' ? '' : '../';
+const tr = (key, en, fr) => (I18N.misc && I18N.misc[key]) || (BASE_LANG === 'en' ? en : fr);
 
-const STR = LANG === 'en' ? {
+const STR = BASE_LANG === 'en' ? {
   remove: 'Remove',
   catalogUnavailable: 'Catalogue temporarily unavailable.',
   prev: '← Previous',
@@ -37,6 +44,7 @@ const STR = LANG === 'en' ? {
   checkoutError: "Le paiement n'a pas pu démarrer. Réessayez, ou écrivez-nous à contact@rolf.fr.",
   checkoutLoading: 'Redirection vers le paiement sécurisé…',
 };
+if (I18N.STR) Object.assign(STR, I18N.STR);
 
 /* ========== CART STATE ========== */
 // Each line is { ref, size, name, price, qty, img }. Lines saved before refs existed can't be paid for: drop them.
@@ -68,7 +76,7 @@ function updateCartUI() {
   if (countEl) countEl.textContent = count;
   const shipping = rolfShippingCost(total, document.getElementById('cartShipZone')?.value || 'FR');
   const shipEl = document.getElementById('cartShipCost');
-  if (shipEl) shipEl.textContent = shipping === 0 ? (LANG === 'en' ? 'Free' : 'Offerte') : formatPriceEUR(shipping);
+  if (shipEl) shipEl.textContent = shipping === 0 ? tr('free', 'Free', 'Offerte') : formatPriceEUR(shipping);
   const totalEl = document.getElementById('cartTotal');
   if (totalEl) totalEl.textContent = formatPriceEUR(total + (cart.length ? shipping : 0));
 
@@ -327,7 +335,7 @@ let catalogLoadPromise = null;
 function rolfProductHref(p) {
   const ref = typeof p === 'string' ? p : p.ref;
   const q = typeof p === 'string' ? CATALOG.find(x => x.ref === ref) : p;
-  const slug = q && (LANG === 'en' ? q.slug_en : q.slug);
+  const slug = q && (LANG === 'fr' ? q.slug : q['slug_' + LANG]);
   return slug && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
 }
 
@@ -405,27 +413,31 @@ const PLACEHOLDER_IMAGES = {
   ],
 };
 
-const TYPE_LABELS_PLURAL = LANG === 'en'
+const TYPE_LABELS_PLURAL = BASE_LANG === 'en'
   ? { montres: 'Watches', bagues: 'Rings', bracelets: 'Bracelets', colliers: 'Necklaces', boucles: 'Earrings', ecouteurs: 'Bluetooth earbuds' }
   : { montres: 'Montres', bagues: 'Bagues', bracelets: 'Bracelets', colliers: 'Colliers', boucles: "Boucles d'oreilles", ecouteurs: 'Oreillettes Bluetooth' };
-const TYPE_LABELS_SINGULAR = LANG === 'en'
+const TYPE_LABELS_SINGULAR = BASE_LANG === 'en'
   ? { montres: 'Watch', bagues: 'Ring', bracelets: 'Bracelet', colliers: 'Necklace', boucles: 'Earrings', ecouteurs: 'Bluetooth earbuds' }
   : { montres: 'Montre', bagues: 'Bague', bracelets: 'Bracelet', colliers: 'Collier', boucles: "Boucles d'oreilles", ecouteurs: 'Oreillettes Bluetooth' };
-const PUBLIC_LABELS = LANG === 'en'
+const PUBLIC_LABELS = BASE_LANG === 'en'
   ? { homme: 'Men', femme: 'Women', mixte: 'Unisex', enfant: 'Kids' }
   : { homme: 'Homme', femme: 'Femme', mixte: 'Mixte', enfant: 'Enfant' };
-const MATERIAL_LABELS = LANG === 'en'
+const MATERIAL_LABELS = BASE_LANG === 'en'
   ? { acier: 'Steel', or: 'Gold', argent: 'Silver', metal: 'Metal', plastique: 'Plastic', cuir: 'Leather', silicone: 'Silicone' }
   : { acier: 'Acier', or: 'Or', argent: 'Argent', metal: 'Métal', plastique: 'Plastique', cuir: 'Cuir', silicone: 'Silicone' };
-const COLOR_LABELS = LANG === 'en'
+const COLOR_LABELS = BASE_LANG === 'en'
   ? { or: 'Gold', argent: 'Silver', noir: 'Black', rose: 'Pink', blanc: 'White', bleu: 'Blue', vert: 'Green', rouge: 'Red', multicolore: 'Multicolour' }
   : { or: 'Or', argent: 'Argent', noir: 'Noir', rose: 'Rose', blanc: 'Blanc', bleu: 'Bleu', vert: 'Vert', rouge: 'Rouge', multicolore: 'Multicolore' };
-const STYLE_LABELS = LANG === 'en'
+const STYLE_LABELS = BASE_LANG === 'en'
   ? { classique: 'Classic', moderne: 'Modern', vintage: 'Vintage', sportif: 'Sporty', romantique: 'Romantic' }
   : { classique: 'Classique', moderne: 'Moderne', vintage: 'Vintage', sportif: 'Sportif', romantique: 'Romantique' };
 
+for (const [k, v] of Object.entries({ TYPE_LABELS_PLURAL, TYPE_LABELS_SINGULAR, PUBLIC_LABELS, MATERIAL_LABELS, COLOR_LABELS, STYLE_LABELS })) {
+  if (I18N[k]) Object.assign(v, I18N[k]);
+}
+
 const BRAND_STORIES = {
-  'avi-8': LANG === 'en' ? {
+  'avi-8': BASE_LANG === 'en' ? {
     title: 'The story of AVI-8',
     paragraphs: [
       "AVI-8 was born from a passion for aviation and its history. Rather than creating just another pilot's watch, the British brand sets out to tell the stories of the men and machines that shaped aviation — from iconic aircraft to the aviators who flew them.",
@@ -440,7 +452,7 @@ const BRAND_STORIES = {
       "L'Aéronautisme au service de l'Horlogerie.",
     ],
   },
-  'earnshaw': LANG === 'en' ? {
+  'earnshaw': BASE_LANG === 'en' ? {
     title: 'The story of Earnshaw',
     paragraphs: [
       'Earnshaw takes its name from Thomas Earnshaw (1749-1829), a pioneer of marine chronometry. He refined the shipboard chronometers used by the Royal Navy — including the one aboard HMS Beagle on the voyage that inspired Charles Darwin’s "On the Origin of Species".',
@@ -453,7 +465,7 @@ const BRAND_STORIES = {
       "Chaque montre Earnshaw porte cet héritage : les modèles font référence à un explorateur, un lieu ou un navire qui a marqué l'histoire de la navigation. Un esprit pionnier au service d'une horlogerie précise et élégante, pensée pour les passionnés comme pour les connaisseurs.",
     ],
   },
-  'nubeo': LANG === 'en' ? {
+  'nubeo': BASE_LANG === 'en' ? {
     title: 'The story of Nubeo',
     paragraphs: [
       'NUBEO draws its inspiration from two frontiers still largely unexplored: the ocean depths, only 5% of which have been mapped to date, and space, beyond the Kármán line.',
@@ -468,7 +480,7 @@ const BRAND_STORIES = {
       "Entre mer et espace.",
     ],
   },
-  'lee-cooper': LANG === 'en' ? {
+  'lee-cooper': BASE_LANG === 'en' ? {
     title: 'The story of Lee Cooper',
     paragraphs: [
       "Lee Cooper was born in 1908 in London's East End, where Morris Cooper founded Europe's first authentic denim brand. In the 1950s, the brand became the first to link music and fashion, dressing artists like the Rolling Stones and Serge Gainsbourg.",
@@ -481,7 +493,7 @@ const BRAND_STORIES = {
       "Plus d'un siècle plus tard, Lee Cooper reste fidèle à cet esprit — rock'n'roll, authentique, britannique — et le porte désormais jusque dans ses montres.",
     ],
   },
-  'trendy-kiss': LANG === 'en' ? {
+  'trendy-kiss': BASE_LANG === 'en' ? {
     title: 'The story of Trendy Kiss',
     paragraphs: [
       "Founded in 2006 in Besançon, France's historic watchmaking capital, TrendyKiss creates on-trend and classic watches for women looking for an accessory that feels like their own.",
@@ -494,7 +506,7 @@ const BRAND_STORIES = {
       "Deux nouvelles collections par an, plus de 150 références : une offre renouvelée en permanence, à des prix accessibles. Aujourd'hui, TrendyKiss est distribuée dans plus de 1000 points de vente en France et à l'international.",
     ],
   },
-  'jdm-military': LANG === 'en' ? {
+  'jdm-military': BASE_LANG === 'en' ? {
     title: 'The story of JDM Military',
     paragraphs: [
       'JDM Military brings Swiss precision to the outdoor spirit. Rugged cases, legible dials, water resistance up to 100m depending on the model: every watch is built to keep up, from the office to the mountains.',
@@ -507,7 +519,7 @@ const BRAND_STORIES = {
       "100% Swiss Made, garantie 5 ans — une exigence de fiabilité pensée pour durer.",
     ],
   },
-  'jacques-du-manoir': LANG === 'en' ? {
+  'jacques-du-manoir': BASE_LANG === 'en' ? {
     title: 'The story of Jacques du Manoir',
     paragraphs: [
       'Jacques du Manoir is a Swiss Made house devoted to timeless, elegant watchmaking for women, inspired by the French Riviera lifestyle — from the clean rectangular lines of the Emily to the refined, diamond-set codes of the Inspiration collection.',
@@ -520,7 +532,7 @@ const BRAND_STORIES = {
       "Basée à Wallbach, en Suisse, la maison allie design classique et matériaux nobles : boîtiers en acier inoxydable, verres saphir et cadrans nacre, pour des pièces faites pour durer et se transmettre.",
     ],
   },
-  'spinnaker': LANG === 'en' ? {
+  'spinnaker': BASE_LANG === 'en' ? {
     title: 'The story of Spinnaker',
     paragraphs: [
       "It was the moment Man first set out to cross the seas that a heritage of courage, skill and ingenuity was born. Sailing is navigation in its purest form — and it is this world of seafaring that Spinnaker watches pay tribute to, through a blend of design, craftsmanship and noble materials.",
@@ -533,7 +545,7 @@ const BRAND_STORIES = {
       "L'Homme Spinnaker est entreprenant, aventurier, audacieux et dynamique — un style qui rend chaque pièce admirable tant sur terre qu'en mer.",
     ],
   },
-  'jackie-gold': LANG === 'en' ? {
+  'jackie-gold': BASE_LANG === 'en' ? {
     title: 'The story of Jackie Gold',
     paragraphs: [
       'My jewelry is inspired by stories from all over the world. Inspiration can be found in the smallest details: a color, a line, an atmosphere — like the Savanna necklace, inspired by the colorful sunsets of South Africa, or the Canal ring, whose graceful lines echo Amsterdam’s iconic canal belt. I find inspiration everywhere.',
@@ -547,6 +559,7 @@ const BRAND_STORIES = {
     ],
   },
 };
+if (I18N.BRAND_STORIES) Object.assign(BRAND_STORIES, I18N.BRAND_STORIES);
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -576,11 +589,11 @@ function productImageSrc(p) {
 }
 
 function localizedName(p) {
-  return LANG === 'en' && p.name_en ? p.name_en : p.name;
+  return (LANG !== 'fr' && p['name_' + LANG]) || (BASE_LANG === 'en' && p.name_en) || p.name;
 }
 
 function localizedDesc(p) {
-  return LANG === 'en' && p.desc_en ? p.desc_en : (p.desc || '');
+  return (LANG !== 'fr' && p['desc_' + LANG]) || (BASE_LANG === 'en' && p.desc_en) || p.desc || '';
 }
 
 function rolfIsPackshot(src) {
@@ -722,7 +735,7 @@ function rolfRenderActiveChips() {
     const label = cb.closest('label')?.childNodes;
     const text = label ? [...label].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() : cb.value;
     return `<button type="button" class="filter-chip" data-i="${i}">${escapeHtml(text)} <span aria-hidden="true">✕</span></button>`;
-  }).join('') + (boxes.length > 1 ? `<button type="button" class="filter-chip clear">${LANG === 'en' ? 'Clear all' : 'Tout effacer'}</button>` : '');
+  }).join('') + (boxes.length > 1 ? `<button type="button" class="filter-chip clear">${tr('clearAll', 'Clear all', 'Tout effacer')}</button>` : '');
   box.querySelectorAll('.filter-chip').forEach(btn => btn.onclick = () => {
     if (btn.classList.contains('clear')) boxes.forEach(cb => { cb.checked = false; });
     else boxes[+btn.dataset.i].checked = false;
@@ -1194,7 +1207,7 @@ function renderIcons(root) {
 }
 
 /* ========== PRODUCT PAGE HELPERS ========== */
-const SPEC_LABELS = LANG === 'en' ? {
+const SPEC_LABELS = BASE_LANG === 'en' ? {
   brand: 'Brand', ref: 'Reference', ean: 'EAN', type: 'Type', public: 'For', model: 'Model', collection: 'Collection',
   display: 'Display', movement: 'Movement', case: 'Case', diameter: 'Case size', case_thickness: 'Case thickness', bezel: 'Bezel',
   dial: 'Dial', strap: 'Strap', strap_width: 'Strap width', glass: 'Glass', water: 'Water resistance', clasp: 'Clasp',
@@ -1209,6 +1222,7 @@ const SPEC_LABELS = LANG === 'en' ? {
   thickness: 'Épaisseur', height: 'Hauteur', size: 'Tailles disponibles', weight: 'Poids', sale_unit: 'Vendu', app: 'Application',
   bluetooth_name: 'Nom Bluetooth', edition: 'Édition', material: 'Matière', color: 'Couleur', style: 'Style',
 };
+if (I18N.SPEC_LABELS) Object.assign(SPEC_LABELS, I18N.SPEC_LABELS);
 
 const SPEC_VALUE_EN = {
   'Or 14 carats (585 ‰)': '14-carat gold (585‰)', 'Doré': 'Gold-plated', 'Rhodié': 'Rhodium-plated', 'Mousqueton': 'Lobster clasp', 'Crochet': 'Hook', 'Poussette': 'Push-back',
@@ -1222,10 +1236,12 @@ const SPEC_VALUE_EN = {
 };
 
 function rolfSpecValue(key, v) {
-  if (key === 'edition') return v === 'limited' ? (LANG === 'en' ? 'Limited edition' : 'Édition limitée') : v;
-  if (key === 'sale_unit') return LANG === 'en' ? 'Individually (single earring)' : "À l'unité";
-  if (LANG !== 'en') return v;
-  v = String(v).split(' + ').map(x => SPEC_VALUE_EN[x] || x).join(' + ');
+  if (key === 'edition') return v === 'limited' ? tr('limited', 'Limited edition', 'Édition limitée') : v;
+  if (key === 'sale_unit') return tr('single', 'Individually (single earring)', "À l'unité");
+  if (LANG === 'fr') return v;
+  const map = I18N.SPEC_VALUE || SPEC_VALUE_EN;
+  v = String(v).split(' + ').map(x => map[x] || SPEC_VALUE_EN[x] || x).join(' + ');
+  if (I18N.specValue) return I18N.specValue(v);
   return v.replace(/(\d),(\d)/g, '$1.$2').replace(/\(Taille (\d+)\)/g, '(size $1)').replace(/^Jusqu'à /, 'Up to ');
 }
 
@@ -1247,7 +1263,7 @@ const SPEC_RULES = [
 ];
 
 function rolfParseDescSpecs(p) {
-  const text = (LANG === 'en' && p.desc_en ? p.desc_en : p.desc || '').trim();
+  const text = localizedDesc(p).trim();
   const parts = text.split(/\s*,\s*(?!\d)/).map(x => x.trim()).filter(Boolean);
   if (text.endsWith('…')) parts.pop();
   const out = new Map();
@@ -1337,7 +1353,7 @@ function rolfInitProductGallery(p) {
     }, { passive: false });
     box.addEventListener('dblclick', e => rolfToggleZoom(box, e.clientX, e.clientY));
     box.addEventListener('mousemove', e => { if (box.classList.contains('zoomed')) rolfZoomAt(box, e.clientX, e.clientY); });
-    box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${LANG === 'en' ? 'Double tap to zoom' : 'Double-tap pour zoomer'}</span>`);
+    box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${tr('zoom', 'Double tap to zoom', 'Double-tap pour zoomer')}</span>`);
   }
   box && box.classList.remove('zoomed');
   rolfGalleryCounter();

@@ -4,7 +4,7 @@ const SUPABASE_KEY = 'sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN';
 const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* ========== AUTH ========== */
-const ROLF_LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const ROLF_LANG = document.documentElement.lang === 'fr' || !document.documentElement.lang ? 'fr' : 'en'; // other languages: English messages
 
 function rolfAuthError(message) {
   const known = ROLF_LANG === 'en' ? {
