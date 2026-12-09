@@ -260,6 +260,121 @@ def static_parts(s, p, lang, langs, products):
     return s
 
 
+def _atm(wr):
+    """Water resistance in ATM from '5 ATM', '50 m', 'IP68 (5 ATM)'; None if unknown (IP68 alone)."""
+    m = re.search(r'(\d+)\s*ATM', wr or '', re.I)
+    if m:
+        return int(m.group(1))
+    m = re.search(r'(\d+)\s*m\b', wr or '')
+    return int(m.group(1)) / 10 if m else None
+
+
+FAQ_T = {
+    'fr': dict(title='Questions fréquentes', ship_q='Quand vais-je recevoir ma commande ?',
+               ship_in='En stock : expédition sous {lead} ouvrés. Livraison offerte en France dès 80 € (4,90 € en dessous), 14,90 € vers les autres pays de l\'Union européenne. Un lien de suivi vous est envoyé dès l\'expédition.',
+               ship_pre='Précommande : disponible à partir du {date}, puis expédition sous quelques jours ouvrés.',
+               ship_pre_nodate='Précommande : la date de disponibilité sera bientôt communiquée ; nous vous prévenons dès l\'expédition.',
+               ret_q='Puis-je retourner cet article ?',
+               ret_a='Oui, vous disposez de 30 jours après réception pour le retourner, non porté et dans son emballage d\'origine (délai légal de 14 jours étendu par ROLF). Les frais de retour sont à votre charge, sauf article défectueux.',
+               war_q='Quelle est la garantie ?', war_a='{type} par une garantie de {years} contre les défauts de fabrication, en plus des garanties légales.',
+               auth_q='Est-ce un produit authentique ?', auth_a='Oui. ROLF est distributeur officiel : ce produit {brand} provient directement de la marque ou de son distributeur officiel en France.',
+               wr_q='Cette montre est-elle étanche ?',
+               wr={3: 'Étanche 3 ATM ({wr}) : résiste aux éclaboussures et à la pluie, mais pas à la douche ni à la baignade.',
+                   5: 'Étanche 5 ATM ({wr}) : résiste aux éclaboussures et à une douche occasionnelle ; évitez la baignade.',
+                   10: 'Étanche {wr} : convient à la natation.', 20: 'Étanche {wr} : convient à la natation et à la plongée avec masque et tuba ; montre pensée pour l\'eau.'},
+               wr_ip='Indice {wr} : protection contre la poussière et l\'eau. Pour la baignade, référez-vous aux indications de la marque.',
+               size_q='Comment choisir ma taille ?', size_a='Tailles disponibles : {sizes}. Mesurez le diamètre intérieur d\'une bague que vous portez déjà, ou faites mesurer votre doigt chez un bijoutier. Un échange de taille est possible sous 30 jours.',
+               gold_q='Est-ce de l\'or massif ?', gold_a='Oui : or 14 carats (585/1000), plus résistant aux rayures que l\'or 18 carats, idéal pour être porté tous les jours.',
+               silver_q='En quelle matière est ce bijou ?', silver_a='Argent 925 (argent sterling, 92,5 % d\'argent pur){plating}.',
+               plated=', doré', rhodium=', rhodié',
+               years={'w': '2 ans', 'j': '1 an'}, type={'montres': 'Cette montre est couverte', 'bagues': 'Cette bague est couverte', 'bracelets': 'Ce bracelet est couvert', 'colliers': 'Ce collier est couvert', 'boucles': 'Cette paire de boucles d\'oreilles est couverte', 'ecouteurs': 'Ce produit est couvert'},
+               lead={'w': '2 à 4 jours', 'orus': '10 jours', 'jackie': '15 jours'}),
+    'en': dict(title='Frequently asked questions', ship_q='When will I receive it?',
+               ship_in='In stock: ships within {lead} business days. Delivery across the European Union for €14.90 (France: free from €80). A tracking link is sent as soon as it ships.',
+               ship_pre='Pre-order: available from {date}, then ships within a few business days.',
+               ship_pre_nodate='Pre-order: the availability date will be announced soon; you will be notified as soon as it ships.',
+               ret_q='Can I return this item?',
+               ret_a='Yes, you have 30 days after receipt to return it, unworn and in its original packaging (the 14-day legal period, extended by ROLF). Return shipping is at your expense, unless the item is faulty.',
+               war_q='What warranty applies?', war_a='{type} is covered by a {years} warranty against manufacturing defects, on top of your statutory rights.',
+               auth_q='Is it genuine?', auth_a='Yes. ROLF is an official retailer: this {brand} product comes straight from the brand or its official distributor in France.',
+               wr_q='Is this watch water-resistant?',
+               wr={3: 'Water-resistant to 3 ATM ({wr}): withstands splashes and rain, but not showering or swimming.',
+                   5: 'Water-resistant to 5 ATM ({wr}): withstands splashes and an occasional shower; avoid swimming.',
+                   10: 'Water-resistant to {wr}: suitable for swimming.', 20: 'Water-resistant to {wr}: suitable for swimming and snorkelling; a watch made for the water.'},
+               wr_ip='{wr} rating: protected against dust and water. For swimming, follow the brand\'s guidance.',
+               size_q='How do I choose my size?', size_a='Available sizes: {sizes}. Measure the inner diameter of a ring you already wear, or have your finger measured by a jeweller. Size exchanges are possible within 30 days.',
+               gold_q='Is it solid gold?', gold_a='Yes: 14-carat gold (585), more scratch-resistant than 18k, ideal for everyday wear.',
+               silver_q='What is this piece made of?', silver_a='925 sterling silver (92.5% pure silver){plating}.',
+               plated=', gold-plated', rhodium=', rhodium-plated',
+               years={'w': '2-year', 'j': '1-year'}, type={'montres': 'This watch', 'bagues': 'This ring', 'bracelets': 'This bracelet', 'colliers': 'This necklace', 'boucles': 'This pair of earrings', 'ecouteurs': 'This product'},
+               lead={'w': '2–4', 'orus': '10', 'jackie': '15'}),
+    'de': dict(title='Häufige Fragen', ship_q='Wann kommt meine Bestellung an?',
+               ship_in='Auf Lager: Versand innerhalb von {lead} Werktagen. Lieferung in die gesamte Europäische Union für 14,90 €. Sobald das Paket unterwegs ist, erhalten Sie einen Link zur Sendungsverfolgung.',
+               ship_pre='Vorbestellung: verfügbar ab {date}, danach Versand innerhalb weniger Werktage.',
+               ship_pre_nodate='Vorbestellung: Das Verfügbarkeitsdatum wird bald bekannt gegeben; Sie werden beim Versand benachrichtigt.',
+               ret_q='Kann ich den Artikel zurückgeben?',
+               ret_a='Ja, Sie haben 30 Tage ab Erhalt Zeit, ihn ungetragen und in der Originalverpackung zurückzusenden (gesetzliche Frist von 14 Tagen, von ROLF verlängert). Die Rücksendekosten trägt der Kunde, außer bei defekten Artikeln.',
+               war_q='Welche Garantie gilt?', war_a='{type} hat {years} Garantie auf Herstellungsfehler, zusätzlich zu Ihren gesetzlichen Rechten.',
+               auth_q='Ist das Produkt echt?', auth_a='Ja. ROLF ist offizieller Händler: Dieses Produkt von {brand} stammt direkt von der Marke oder ihrem offiziellen Vertrieb in Frankreich.',
+               wr_q='Ist diese Uhr wasserdicht?',
+               wr={3: 'Wasserdicht bis 3 ATM ({wr}): spritzwassergeschützt und regenfest, aber nicht zum Duschen oder Schwimmen.',
+                   5: 'Wasserdicht bis 5 ATM ({wr}): spritzwassergeschützt und für gelegentliches Duschen geeignet; nicht zum Schwimmen.',
+                   10: 'Wasserdicht bis {wr}: zum Schwimmen geeignet.', 20: 'Wasserdicht bis {wr}: zum Schwimmen und Schnorcheln geeignet – eine Uhr fürs Wasser.'},
+               wr_ip='Schutzklasse {wr}: geschützt gegen Staub und Wasser. Zum Schwimmen beachten Sie bitte die Angaben der Marke.',
+               size_q='Wie wähle ich meine Größe?', size_a='Verfügbare Größen: {sizes}. Messen Sie den Innendurchmesser eines Rings, den Sie bereits tragen, oder lassen Sie Ihren Finger beim Juwelier messen. Ein Größenumtausch ist innerhalb von 30 Tagen möglich.',
+               gold_q='Ist das massives Gold?', gold_a='Ja: 14 Karat Gold (585), kratzfester als 18 Karat, ideal für jeden Tag.',
+               silver_q='Aus welchem Material ist das Schmuckstück?', silver_a='925er Sterlingsilber (92,5 % Feinsilber){plating}.',
+               plated=', vergoldet', rhodium=', rhodiniert',
+               years={'w': '2 Jahre', 'j': '1 Jahr'}, type={'montres': 'Diese Uhr', 'bagues': 'Dieser Ring', 'bracelets': 'Dieses Armband', 'colliers': 'Diese Halskette', 'boucles': 'Dieses Paar Ohrringe', 'ecouteurs': 'Dieses Produkt'},
+               lead={'w': '2–4', 'orus': '10', 'jackie': '15'}),
+}
+DATE_FMT = {'fr': lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
+            'en': lambda d: f"{d.day} {['January','February','March','April','May','June','July','August','September','October','November','December'][d.month-1]} {d.year}",
+            'de': lambda d: f"{d.day}. {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.month-1]} {d.year}"}
+
+
+def faq_html(p, lang):
+    T = FAQ_T.get(lang)
+    if not T:
+        return ''
+    qa = []
+    av = p.get('availability') or 'in'
+    if av == 'preorder':
+        r = str(p.get('restock') or '')
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', r):
+            qa.append((T['ship_q'], T['ship_pre'].format(date=DATE_FMT[lang](date.fromisoformat(r)))))
+        else:
+            qa.append((T['ship_q'], T['ship_pre_nodate']))
+    else:
+        lead = T['lead']['jackie' if p['brand_slug'] == 'jackie-gold' else 'orus' if p['brand_slug'] == 'orus-bijoux' else 'w']
+        qa.append((T['ship_q'], T['ship_in'].format(lead=lead)))
+    specs = p.get('specs') or {}
+    if p['type'] == 'montres' and specs.get('water_resistance'):
+        wr = str(specs['water_resistance'])
+        atm = _atm(wr)
+        if atm is None:
+            qa.append((T['wr_q'], T['wr_ip'].format(wr=wr)))
+        else:
+            level = 20 if atm >= 15 else 10 if atm >= 10 else 5 if atm >= 5 else 3
+            ans = re.sub(r'(\d+ ATM) \(\1\)', r'\1', T['wr'][level].format(wr=wr))   # « 3 ATM (3 ATM) » → « 3 ATM »
+            qa.append((T['wr_q'], ans))
+    if p['type'] == 'bagues':
+        sizes = p.get('sizes_in_stock') or [x for x in re.split(r'[,;]\s*', str(specs.get('size') or '')) if x]
+        if sizes:
+            qa.append((T['size_q'], T['size_a'].format(sizes=', '.join(sizes))))
+    if p.get('material') == 'or' and p['brand_slug'] == 'jackie-gold':
+        qa.append((T['gold_q'], T['gold_a']))
+    elif p.get('material') == 'argent':
+        plating = T['plated'] if p.get('color') == 'or' else ''
+        qa.append((T['silver_q'], T['silver_a'].format(plating=plating)))
+    qa.append((T['ret_q'], T['ret_a']))
+    kind = 'w' if p['type'] == 'montres' else 'j'
+    qa.append((T['war_q'], T['war_a'].format(type=T['type'].get(p['type'], T['type']['ecouteurs']), years=T['years'][kind])))
+    qa.append((T['auth_q'], T['auth_a'].format(brand=p['brand'].replace(' 14K', ''))))
+    items = ''.join(f'<details class="pp-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qa)
+    return f'<section class="pp-faq container"><h2>{esc(T["title"])}</h2>{items}</section>\n\n'
+
+
 def page(template, p, lang, langs, products=()):
     url = url_of(p, lang)
     title, desc = title_desc(p, lang)
@@ -280,6 +395,7 @@ def page(template, p, lang, langs, products=()):
     s = s.replace('</head>', f'  <meta property="og:image" content="{BASE}images/products/{esc(p["img"])}" />\n'
                              f'  <script type="application/ld+json" id="productLd">{product_ld(p, lang, url)}</script>\n</head>', 1)
     s = static_parts(s, p, lang, langs, products)
+    s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
 
 
