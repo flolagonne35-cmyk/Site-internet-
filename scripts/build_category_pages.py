@@ -624,8 +624,8 @@ def build_page(cat, lang, items, pages):
             groups.setdefault(c['group'], []).append(f'<a href="{esc(c[lang][0])}.html">{esc(c[lang][1])}</a>')
     links = ''.join(f'<p class="cat-links-group"><strong>{esc(L["groups"][g])}</strong> {" · ".join(v)}</p>'
                     for g, v in groups.items())
-    story = brand_story(cat['f']['brand'][0], lang) if len(cat['f'].get('brand', [])) == 1 and not body else []
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in ([body] if body else story) + [facts] if x)
+    # The brand story stays in its banner at the top of brand pages (renderBrandStory), not repeated here
+    paras = ''.join(f'<p>{esc(x)}</p>' for x in (body, facts) if x)
     seo = (f'\n<section class="cat-seo container">\n  <h2>{esc(h1)}</h2>\n  {paras}\n'
            f'  <nav class="cat-links" aria-label="{esc(L["more"])}"><h3>{esc(L["more"])}</h3>{links}</nav>\n</section>\n')
     s = s.replace('\n<section class="newsletter-section"', seo + '\n<section class="newsletter-section"', 1)

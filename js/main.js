@@ -1078,9 +1078,7 @@ function renderBrandStory(activeBrands) {
   if (!el) return;
   const brands = activeBrands || getActiveFilters().brand || [];
   const slug = brands.length === 1 ? brands[0] : null;
-  let story = slug ? BRAND_STORIES[slug] : null;
-  // Brand category page: the story is already written below the products (scripts/build_category_pages.py)
-  if (story && document.querySelector('.cat-seo p')?.textContent === story.paragraphs[0]) story = null;
+  const story = slug ? BRAND_STORIES[slug] : null;
   if (!story) { el.classList.remove('visible'); el.innerHTML = ''; el.style.backgroundImage = ''; return; }
   const image = BRAND_STORY_IMAGES[slug];
   el.style.backgroundImage = image ? `url('${SITE_ROOT}images/brands/${image}')` : '';
@@ -1254,6 +1252,7 @@ function rolfSetCols(n) {
   grid.classList.add('cols-' + n);
   document.querySelectorAll('#gridView button').forEach(b => b.classList.toggle('on', b.dataset.cols === String(n)));
   try { localStorage.setItem('rolf_cols', String(n)); } catch (e) {}
+  if (typeof rolfSharpen === 'function') rolfSharpen(grid);
 }
 if (document.getElementById('gridView')) {
   let n = 2;
@@ -1275,7 +1274,22 @@ function rolfLoadSlides(track) {
   track.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
 }
 
+// Never less sharp than the original: when a card photo is shown wider than the 520 px
+// thumbnail (1 product per row on a phone, Retina screens…), the original photo is used.
+function rolfSharpen(root) {
+  const dpr = window.devicePixelRatio || 1;
+  (root || document).querySelectorAll('.card-track img[data-full]').forEach(img => {
+    const full = img.dataset.full;
+    if (!full || img.getBoundingClientRect().width * dpr <= 520) return;
+    if (img.hasAttribute('data-src')) img.dataset.src = full; else if (img.getAttribute('src') !== full) img.src = full;
+    img.dataset.full = '';
+  });
+}
+var rolfSharpenTimer;
+window.addEventListener('resize', () => { clearTimeout(rolfSharpenTimer); rolfSharpenTimer = setTimeout(() => rolfSharpen(), 300); });
+
 function rolfObserveTracks(root) {
+  rolfSharpen(root);
   const tracks = (root || document).querySelectorAll('.card-track');
   tracks.forEach(tr => {
     if (tr.dataset.lazySlides || !tr.querySelector('img[data-src]')) return;
