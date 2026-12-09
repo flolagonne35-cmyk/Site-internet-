@@ -101,8 +101,8 @@ def main():
         if not f.exists():
             continue
         s = f.read_text(encoding='utf-8')
-        new = re.sub(r'(<div class="products-grid" id="bestsellersGrid">).*?(\n\s*</div><!-- /products-grid -->)',
-                     lambda m: m.group(1) + '\n' + ''.join(card(p, lang) for p in chosen) + m.group(2), s, count=1, flags=re.S)
+        new = re.sub(r'(<div class="products-grid" id="bestsellersGrid">).*?\n\s*(</div><!-- /products-grid -->)',
+                     lambda m: m.group(1) + '\n' + ''.join(card(p, lang) for p in chosen) + '\n    ' + m.group(2), s, count=1, flags=re.S)
         assert new.count('data-ref=') == len(chosen), f
         if new != s:
             f.write_text(new, encoding='utf-8')
