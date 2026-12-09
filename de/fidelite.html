@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Mein Konto — Treue & Empfehlung | ROLF</title>
+  <meta name="description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090230" />
+  <style>
+    .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
+    .breadcrumb-row a { color: var(--text-grey); }
+    .how-it-works { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 20px 0 64px; }
+    .hiw-card { text-align: center; padding: 24px; }
+    .hiw-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .hiw-card h4 { font-size: 0.92rem; margin-bottom: 6px; }
+    .hiw-card p { font-size: 0.82rem; color: var(--text-grey); line-height: 1.6; }
+    .orders-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .orders-table th, .orders-table td { text-align: left; padding: 12px 14px; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+    .orders-table th { color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.08em; }
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: #e8f6ee; color: #27ae60; }
+    @media (max-width: 768px) { .how-it-works { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://flolagonne35-cmyk.github.io/Site-internet-/fidelite.html" />
+  <link rel="alternate" hreflang="en" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/fidelite.html" />
+  <link rel="alternate" hreflang="de" href="https://flolagonne35-cmyk.github.io/Site-internet-/de/fidelite.html" />
+  <link rel="alternate" hreflang="x-default" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/fidelite.html" />
+  <link rel="canonical" href="https://flolagonne35-cmyk.github.io/Site-internet-/de/fidelite.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Mein Konto — Treue &amp; Empfehlung | ROLF" />
+  <meta property="og:description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <meta property="og:url" content="https://flolagonne35-cmyk.github.io/Site-internet-/de/fidelite.html" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mein Konto — Treue &amp; Empfehlung | ROLF" />
+  <meta name="twitter:description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/de/index.html"}, {"@type": "ListItem", "position": 2, "name": "My Account", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/de/fidelite.html"}]}</script>
+</head>
+<body>
+
+<div class="announcement-bar"><span data-icon="truck"></span> Versand in ganz Europa — <a href="collection.html">Kollektionen entdecken →</a></div>
+
+<script src="../js/i18n-de.js"></script>
+<script src="../js/layout.js?v=202612090230"></script>
+
+<div class="container breadcrumb-row"><a href="index.html">Startseite</a> / Mein Konto</div>
+
+<!-- ACCOUNT -->
+<section class="loyalty-hero">
+  <div class="container">
+
+    <div id="loggedOutView">
+      <p class="section-tag">Mein Konto</p>
+      <h2 class="section-title reveal visible" style="color:var(--white)">Melden Sie sich an, um Ihre Punkte zu sehen</h2>
+
+      <form class="auth-form" id="loginForm" onsubmit="return false">
+        <input type="email" class="nl-input" id="loginEmail" placeholder="E-Mail" required />
+        <input type="password" class="nl-input" id="loginPassword" placeholder="Passwort" required />
+        <div class="auth-msg error" id="loginError"></div>
+        <button class="btn btn-gold" id="loginSubmit">Anmelden</button>
+        <div class="auth-switch">Noch kein Konto? <a onclick="rolfToggleAuthForm()">Konto erstellen</a></div>
+      </form>
+
+      <form class="auth-form" id="signupForm" onsubmit="return false" style="display:none">
+        <input type="text" class="nl-input" id="signupName" placeholder="Vorname" required />
+        <input type="email" class="nl-input" id="signupEmail" placeholder="E-Mail" required />
+        <input type="password" class="nl-input" id="signupPassword" placeholder="Passwort (mind. 6 Zeichen)" required minlength="6" />
+        <div class="auth-msg error" id="signupError"></div>
+        <div class="auth-msg success" id="signupSuccess">Konto erstellt — bestätigen Sie Ihre E-Mail-Adresse über den Link in Ihrem Posteingang und melden Sie sich dann an.</div>
+        <button class="btn btn-gold" id="signupSubmit">Mein Konto erstellen</button>
+        <div class="auth-switch">Sie haben bereits ein Konto? <a onclick="rolfToggleAuthForm()">Anmelden</a></div>
+      </form>
+    </div>
+
+    <div id="loggedInView" style="display:none">
+      <p class="section-tag">Willkommen <span id="accountName"></span></p>
+      <div class="points-balance" id="accountBalance">0 pt</div>
+      <div class="points-balance-lbl">Punktestand</div>
+      <p style="margin-top:18px;color:rgba(255,255,255,0.55);font-size:0.88rem;max-width:480px;margin-left:auto;margin-right:auto">
+        1 Punkt pro ausgegebenem Euro. Punkte können ab 100 Pkt. in 100er-Schritten eingelöst werden (= 1 € Rabatt).
+      </p>
+      <div class="account-topline">
+        <button class="btn btn-outline-white" onclick="rolfHandleLogout()">Abmelden</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIERS -->
+<div class="container">
+  <p class="section-tag" style="text-align:center;margin-top:48px">Ihre Vorteile</p>
+  <h2 class="section-title reveal">Treuestufen</h2>
+  <div class="loyalty-tiers">
+    <div class="tier-card active reveal">
+      <h4 style="font-family:var(--font-serif);margin:10px 0">Bronze <span style="font-size:0.7rem;color:var(--accent)">— Ihre Stufe</span></h4>
+      <p style="font-size:0.85rem;color:var(--text-grey)">0 – 500 Pkt.<br>1 Pkt. pro ausgegebenem €</p>
+    </div>
+    <div class="tier-card reveal">
+      <h4 style="font-family:var(--font-serif);margin:10px 0">Silber</h4>
+      <p style="font-size:0.85rem;color:var(--text-grey)">500 – 1.500 Pkt.<br>1,25 Pkt. pro € + Zugang zu privaten Verkäufen 24 Std. früher</p>
+    </div>
+    <div class="tier-card reveal">
+      <h4 style="font-family:var(--font-serif);margin:10px 0">Gold</h4>
+      <p style="font-size:0.85rem;color:var(--text-grey)">ab 1.500 Pkt.<br>1,5 Pkt. pro € + Geburtstagsgeschenk</p>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="container">
+  <div class="how-it-works">
+    <div class="hiw-card reveal">
+      <div class="hiw-icon"><span data-icon="cart"></span></div>
+      <h4>1. Sie kaufen ein</h4>
+      <p>Jede abgeschlossene Bestellung schreibt Ihnen die Punkte automatisch innerhalb von 48 Std. gut.</p>
+    </div>
+    <div class="hiw-card reveal">
+      <div class="hiw-icon"><span data-icon="sparkle"></span></div>
+      <h4>2. Sie sammeln</h4>
+      <p>Bewertungen (+20 Pkt.), Geburtstage (+50 Pkt.) und Empfehlungen (+150 Pkt.) zählen ebenfalls.</p>
+    </div>
+    <div class="hiw-card reveal">
+      <div class="hiw-icon"><span data-icon="gift"></span></div>
+      <h4>3. Sie lösen ein</h4>
+      <p>Wandeln Sie Ihre Punkte ab 100 Pkt. direkt an der Kasse in einen Rabatt um.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REFERRAL -->
+<section class="cross-sell-section" id="parrainage">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">Empfehlungsprogramm</p>
+    <h2 class="section-title reveal">15 € für Sie, 15 € für Ihre Freundin oder Ihren Freund</h2>
+    <p class="section-subtitle reveal">Teilen Sie Ihren Code: Sobald die empfohlene Person ihre erste Bestellung aufgibt (ab 30 €), erhalten Sie beide 15 € Rabatt.</p>
+
+    <div id="referralLoggedOut" style="text-align:center;color:var(--text-muted);font-size:0.9rem">
+      Melden Sie sich an, um Ihren persönlichen Empfehlungscode zu erhalten.
+    </div>
+
+    <div class="referral-box reveal" id="referralLoggedIn" style="display:none">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Ihr Empfehlungscode</div>
+        <div class="referral-code" id="referralCode">—</div>
+      </div>
+      <button class="btn btn-gold" id="referralCopyBtn" onclick="copyReferralCode(document.getElementById('referralCode').textContent, this)">Code kopieren</button>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER HISTORY -->
+<div class="container" style="padding-top:64px;padding-bottom:64px" id="ordersSection">
+  <p class="section-tag" style="text-align:center">Verlauf</p>
+  <h2 class="section-title reveal">Meine Bestellungen</h2>
+  <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;max-width:460px;margin:12px auto 0">
+    Noch keine Bestellungen — die Online-Zahlung folgt in Kürze. Ihre künftigen Bestellungen erscheinen hier automatisch.
+  </p>
+</div>
+
+<script>rolfFooter()</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../js/account.js?v=202612090230"></script>
+<script src="../js/main.js?v=202612090230"></script>
+<script>
+  function rolfToggleAuthForm() {
+    const login = document.getElementById('loginForm');
+    const signup = document.getElementById('signupForm');
+    login.style.display = login.style.display === 'none' ? 'flex' : 'none';
+    signup.style.display = signup.style.display === 'none' ? 'flex' : 'none';
+  }
+
+  function rolfReferralCode(displayName, userId) {
+    const namePart = (displayName || 'ROLF').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) || 'ROLF';
+    const idPart = userId.replace(/-/g, '').slice(0, 4).toUpperCase();
+    return `${namePart}-${idPart}`;
+  }
+
+  async function rolfShowLoggedIn(session) {
+    document.getElementById('loggedOutView').style.display = 'none';
+    document.getElementById('loggedInView').style.display = 'block';
+    document.getElementById('referralLoggedOut').style.display = 'none';
+    document.getElementById('referralLoggedIn').style.display = 'flex';
+
+    const displayName = session.user.user_metadata?.display_name || 'ROLF Customer';
+    document.getElementById('accountName').textContent = displayName;
+    document.getElementById('referralCode').textContent = rolfReferralCode(displayName, session.user.id);
+
+    const balance = await rolfGetLoyaltyBalance(session.user.id);
+    document.getElementById('accountBalance').textContent = balance + ' pt' + (balance > 1 ? 's' : '');
+  }
+
+  function rolfShowLoggedOut() {
+    document.getElementById('loggedOutView').style.display = 'block';
+    document.getElementById('loggedInView').style.display = 'none';
+    document.getElementById('referralLoggedOut').style.display = 'block';
+    document.getElementById('referralLoggedIn').style.display = 'none';
+  }
+
+  async function rolfHandleLogout() {
+    await rolfSignOut();
+    rolfShowLoggedOut();
+  }
+
+  document.getElementById('loginSubmit').addEventListener('click', async () => {
+    const errEl = document.getElementById('loginError');
+    errEl.style.display = 'none';
+    try {
+      const { session } = await rolfSignIn(
+        document.getElementById('loginEmail').value.trim(),
+        document.getElementById('loginPassword').value
+      );
+      await rolfShowLoggedIn(session);
+    } catch (e) {
+      errEl.textContent = e.message;
+      errEl.style.display = 'block';
+    }
+  });
+
+  document.getElementById('signupSubmit').addEventListener('click', async () => {
+    const errEl = document.getElementById('signupError');
+    const okEl = document.getElementById('signupSuccess');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+    try {
+      await rolfSignUp(
+        document.getElementById('signupEmail').value.trim(),
+        document.getElementById('signupPassword').value,
+        document.getElementById('signupName').value.trim()
+      );
+      okEl.style.display = 'block';
+    } catch (e) {
+      errEl.textContent = e.message;
+      errEl.style.display = 'block';
+    }
+  });
+
+  (async () => {
+    const session = await rolfGetSession();
+    if (session) await rolfShowLoggedIn(session);
+  })();
+</script>
+</body>
+</html>

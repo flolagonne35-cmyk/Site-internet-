@@ -47,7 +47,7 @@ jobs:
         run: python3 scripts/sync_stock.py "$RUNNER_TEMP/stock.csv"
 
       - name: Rebuild the product pages and the sitemap
-        run: python3 scripts/phrases.py apply && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py
+        run: python3 scripts/phrases.py apply && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
 
       - name: Commit and push if availability changed
         id: commit

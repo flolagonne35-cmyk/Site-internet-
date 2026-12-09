@@ -89,6 +89,8 @@ def main():
             p = ROOT / page if l == 'fr' else ROOT / l / page
             if p.exists():
                 set_alternates(p, page, langs)
+    import build_home_selection   # the home pages' product cards (de/index.html was just rebuilt from en/)
+    build_home_selection.main()
 
 
 if __name__ == '__main__':

@@ -382,7 +382,7 @@ function rolfFillHomeSelection() {
   const shown = new Set();
   cards.forEach(card => {
     const m = (card.querySelector('a[href*="ref="]')?.getAttribute('href') || '').match(/ref=([^&"]+)/);
-    const ref = m ? decodeURIComponent(m[1]) : null;
+    const ref = card.dataset.ref || (m ? decodeURIComponent(m[1]) : null);
     if (ref && listed.has(ref)) shown.add(ref);
     else card.remove();
   });
