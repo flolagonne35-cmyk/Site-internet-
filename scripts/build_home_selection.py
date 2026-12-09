@@ -73,7 +73,7 @@ def card(p, lang):
     return f'''
         <div class="product-card reveal" data-cat="{cat}" data-type="{p['type']}" data-public="{p['public']}" data-brand="{p['brand_slug']}" data-ref="{esc(p['ref'])}">
           <a href="{href}" class="product-img-wrap">
-            <img class="is-pack" src="{root}images/products/{esc(p['img'])}" alt="{esc(name)}" loading="lazy" />
+            <img class="is-pack" src="{root}images/thumbs/{esc(re.sub(r'[.](jpe?g|png)$', '.webp', p['img'], flags=re.I))}" data-full="{root}images/products/{esc(p['img'])}" alt="{esc(name)}" loading="lazy" onerror="if(this.dataset.full){{this.src=this.dataset.full;this.dataset.full=''}}" />
           </a>
           <div class="product-quick-actions"><button class="qa-btn" onclick="rolfToggleWish('{js(p['ref'])}', this)"><span data-icon="heart"></span></button><a class="qa-btn" href="{href}"><span data-icon="eye"></span></a></div>
           <div class="product-info">

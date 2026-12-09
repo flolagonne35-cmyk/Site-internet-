@@ -21,6 +21,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/sync_photos.py'
+      - 'scripts/make_thumbs.py'
       - '.github/workflows/photo-sync.yml'
 
 permissions:
@@ -44,6 +45,7 @@ jobs:
         run: |
           pip install -q pillow
           if [ -n "${SINCE:-}" ]; then python3 scripts/sync_photos.py --since "$SINCE"; else python3 scripts/sync_photos.py; fi
+          python3 scripts/make_thumbs.py
 
       - name: Rebuild the product pages and the sitemap
         run: python3 scripts/phrases.py apply && python3 scripts/fetch_reviews.py && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
@@ -52,7 +54,7 @@ jobs:
         id: commit
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- images/products data/products.json)" ]; then
+          if [ -z "$(git status --porcelain -- images/products images/thumbs data/products.json)" ]; then
             echo "No photo change."
             if [ -n "$(git status --porcelain -- data/photo_sync.json data/photo_sync_report.json)" ]; then
               git config user.name "github-actions[bot]"
@@ -66,7 +68,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- images/products data feeds '*.html' sitemap.xml
+          git add -A -- images/products images/thumbs data feeds '*.html' sitemap.xml
           git commit -q -m "Photos (Dropbox)"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && break

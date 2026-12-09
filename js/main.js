@@ -163,7 +163,7 @@ function updateCartUI() {
     div.className = 'cart-item';
     const imgSrc = item.img ? `${SITE_ROOT}images/products/${encodeURIComponent(item.img)}` : PLACEHOLDER_IMAGES.montres[0];
     div.innerHTML = `
-      <a href="${rolfProductHref(item.ref)}" class="cart-item-link"><img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" /></a>
+      <a href="${rolfProductHref(item.ref)}" class="cart-item-link"><img class="cart-item-img" src="${rolfThumb(imgSrc)}" data-full="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="${ROLF_THUMB_ERR}this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" /></a>
       <div class="cart-item-info">
         <a href="${rolfProductHref(item.ref)}" class="cart-item-name">${escapeHtml(item.name)}</a>
         ${item.size ? `<div class="cart-item-size">${STR.size} ${escapeHtml(item.size)}</div>` : ''}
@@ -619,6 +619,14 @@ function loadCatalog() {
 }
 
 const PRODUCT_IMG_BASE = SITE_ROOT + 'images/products/';
+// Cards, search and cart use light 520 px WebP thumbnails (scripts/make_thumbs.py);
+// the original photo is kept for the product page and the zoom, and used if a thumbnail is missing.
+const PRODUCT_THUMB_BASE = SITE_ROOT + 'images/thumbs/';
+function rolfThumb(src) {
+  return src.startsWith(PRODUCT_IMG_BASE) ? PRODUCT_THUMB_BASE + src.slice(PRODUCT_IMG_BASE.length).replace(/\.(jpe?g|png)$/i, '.webp') : src;
+}
+// onerror: thumbnail missing → original photo, then the given fallback
+const ROLF_THUMB_ERR = "if(this.dataset.full){this.src=this.dataset.full;this.dataset.full='';return}";
 
 // Shown only when a product photo fails to load: a neutral tile, never someone else's product
 const PLACEHOLDER_IMAGES = { montres: [SITE_ROOT + 'images/placeholder.svg'], bijoux: [SITE_ROOT + 'images/placeholder.svg'] };
@@ -807,7 +815,7 @@ function localizedDesc(p) {
 }
 
 function rolfIsPackshot(src) {
-  return /(^|\/)images\/products\//.test(src) && !/_[1-9]\.jpg$/i.test(decodeURIComponent(src));
+  return /(^|\/)images\/(products|thumbs)\//.test(src) && !/_[1-9]\.(jpe?g|webp)$/i.test(decodeURIComponent(src));
 }
 
 // Photo order: in lists (mode 'card') the plain packshot comes first so every product
@@ -839,9 +847,11 @@ function renderProductCard(p) {
   const imgs = productImages(p, 'card');
   const slides = imgs.map((src, i) => {
     const cls = rolfIsPackshot(src) ? ' class="is-pack"' : '';
+    const th = rolfThumb(src);
+    const full = th !== src ? ` data-full="${src}"` : '';
     return i === 0
-      ? `<img${cls} src="${src}" alt="${nameSafe}" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='${productImageFallback(p)}'" />`
-      : `<img${cls} src="${src}" alt="${nameSafe}" loading="lazy" draggable="false" onerror="rolfDropSlide(this)" />`;
+      ? `<img${cls} src="${th}"${full} alt="${nameSafe}" loading="lazy" draggable="false" onerror="${ROLF_THUMB_ERR}this.onerror=null;this.src='${productImageFallback(p)}'" />`
+      : `<img${cls} data-src="${th}"${full} alt="${nameSafe}" draggable="false" onerror="${ROLF_THUMB_ERR}rolfDropSlide(this)" />`;   // loaded on hover / swipe (rolfLoadSlides)
   }).join('');
   const sliderUi = imgs.length > 1
     ? `<div class="card-dots">${imgs.map((_, i) => `<span${i === 0 ? ' class="on"' : ''}></span>`).join('')}</div>` +
@@ -1259,8 +1269,22 @@ var rolfTrackObserver = 'IntersectionObserver' in window ? new IntersectionObser
     en.target.parentElement.querySelectorAll('.card-dots span').forEach((d, i) => d.classList.toggle('on', i === 0));
   });
 }) : null;
+// Only the first photo of each card is loaded with the page; the others when the visitor
+// shows interest (mouse over the card, finger on the photos, arrow) — far fewer downloads.
+function rolfLoadSlides(track) {
+  track.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+}
+
 function rolfObserveTracks(root) {
   const tracks = (root || document).querySelectorAll('.card-track');
+  tracks.forEach(tr => {
+    if (tr.dataset.lazySlides || !tr.querySelector('img[data-src]')) return;
+    tr.dataset.lazySlides = '1';
+    const load = () => rolfLoadSlides(tr);
+    tr.parentElement.addEventListener('pointerenter', load, { once: true });
+    tr.addEventListener('touchstart', load, { once: true, passive: true });
+    tr.addEventListener('scroll', load, { once: true, passive: true });
+  });
   if (rolfTrackObserver) tracks.forEach(tr => rolfTrackObserver.observe(tr));
   // With a mouse: hovering a card shows its second photo (lifestyle), leaving brings the packshot back
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -1344,7 +1368,7 @@ function renderSearchResults(rawQuery) {
 
   const rows = matches.map(p => `
     <a class="search-result-row" href="${rolfProductHref(p)}">
-      <img class="is-pack" src="${productImageSrc(p)}" alt="${escapeHtml(localizedName(p))}" onerror="this.onerror=null;this.src='${productImage(p)}'" />
+      <img class="is-pack" src="${rolfThumb(productImageSrc(p))}" data-full="${productImageSrc(p)}" alt="${escapeHtml(localizedName(p))}" onerror="${ROLF_THUMB_ERR}this.onerror=null;this.src='${productImage(p)}'" />
       <span class="search-result-info">
         <span class="search-result-name">${escapeHtml(localizedName(p))}</span>
         <span class="search-result-meta">${escapeHtml(p.brand)} — ${formatPriceEUR(p.price)}</span>

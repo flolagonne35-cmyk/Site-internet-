@@ -290,7 +290,8 @@ def static_parts(s, p, lang, langs, products):
         cn = esc(pname(c, lang))
         price = (f"{c['price']:.0f}" if c['price'] == int(c['price']) else f"{c['price']:.2f}".replace('.', ',')) + ' €'
         cards.append(f'<div class="product-card" data-static="1"><div class="product-img-wrap"><a href="{href}" class="card-track">'
-                     f'<img src="{root}images/products/{esc(c["img"])}" alt="{cn}" loading="lazy" /></a></div>'
+                     f'<img src="{root}images/thumbs/{esc(re.sub(r"[.](jpe?g|png)$", ".webp", c["img"], flags=re.I))}" data-full="{root}images/products/{esc(c["img"])}" alt="{cn}" loading="lazy" '
+                     f'onerror="if(this.dataset.full){{this.src=this.dataset.full;this.dataset.full=\'\'}}" /></a></div>'
                      f'<div class="product-info"><div class="product-cat">{esc(c["brand"])}</div><a href="{href}" class="product-name">{cn}</a>'
                      f'<div class="product-footer"><div class="product-price"><span class="price-now">{price}</span></div></div></div></div>')
     s = s.replace('<div id="crossSellGrid" class="cross-sell-grid"></div>', f'<div id="crossSellGrid" class="cross-sell-grid">{"".join(cards)}</div>', 1)

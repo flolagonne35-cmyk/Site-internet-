@@ -497,6 +497,11 @@ def phref(p, lang):
     return 'product.html?ref=' + p['ref']
 
 
+def thumb(img):
+    """Light WebP thumbnail of a product photo (scripts/make_thumbs.py)."""
+    return re.sub(r'\.(jpe?g|png)$', '.webp', img, flags=re.I)
+
+
 def stars(p, lang):
     """« ★ 4,5 (3) » under the name, from real reviews (scripts/fetch_reviews.py)."""
     r = p.get('rating')
@@ -512,7 +517,8 @@ def card(p, lang):
     href = esc(phref(p, lang))
     name = esc(pname(p, lang))
     return (f'<div class="product-card"><div class="product-img-wrap"><a href="{href}" class="card-track">'
-            f'<img src="{root}images/products/{esc(p["img"])}" alt="{name}" loading="lazy" /></a></div>'
+            f'<img src="{root}images/thumbs/{esc(thumb(p["img"]))}" data-full="{root}images/products/{esc(p["img"])}" alt="{name}" loading="lazy" '
+            f'onerror="if(this.dataset.full){{this.src=this.dataset.full;this.dataset.full=\'\'}}" /></a></div>'
             f'<div class="product-info"><div class="product-cat">{esc(p["brand"])}</div>'
             f'<a href="{href}" class="product-name">{name}</a>'
             + stars(p, lang) +
