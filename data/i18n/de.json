@@ -98,7 +98,14 @@
   "nlError": "Nicht gespeichert — erneut versuchen",
   "sending": "Wird gesendet…",
   "contactOk": "✓ Nachricht gesendet. Wir antworten innerhalb von 24 Werktagsstunden.",
-  "contactError": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal."
+  "contactError": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.",
+  "nlCode": "Ihr -10 %-Code:",
+  "nlCodeNote": "Bereits in Ihrem Warenkorb. Einmal gültig, auf Artikel (ohne Versand).",
+  "nlCodeUsed": "Ihr Willkommenscode wurde bereits verwendet.",
+  "promoBad": "Dieser Code ist ungültig (Format ROLF10-XXXXXX).",
+  "promoApplied": "Code",
+  "promoAsk": "Haben Sie einen Rabattcode?",
+  "promoApply": "Anwenden"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

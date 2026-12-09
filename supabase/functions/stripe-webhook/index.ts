@@ -77,6 +77,17 @@ Deno.serve(async (req) => {
   const s = event.data.object;
   if (s.payment_status !== "paid") return new Response("not paid yet", { status: 200 });
 
+  // Welcome code used in this order: note it on the subscriber's line (the code is already
+  // single-use in Stripe; this keeps the newsletter table up to date).
+  const promo = String(s.metadata?.promo ?? "");
+  if (promo && DB_URL && DB_KEY) {
+    await fetch(`${DB_URL}/rest/v1/newsletter?code=eq.${encodeURIComponent(promo)}&code_used_at=is.null`, {
+      method: "PATCH",
+      headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ code_used_at: new Date().toISOString(), code_order: s.id }),
+    }).catch((e) => console.error("promo", e));
+  }
+
   const res = await fetch(`${SITE_URL}/data/products.json`, { headers: { "Cache-Control": "no-cache" } });
   const catalog = new Map<string, Product>(((await res.json()) as Product[]).map((p) => [p.ref, p]));
   const items = await stripe(`checkout/sessions/${s.id}/line_items?limit=100&expand[]=data.price.product`);

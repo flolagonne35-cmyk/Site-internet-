@@ -81,7 +81,14 @@
   "nlError": "Niet opgeslagen — probeer opnieuw",
   "sending": "Verzenden…",
   "contactOk": "✓ Bericht verzonden. We antwoorden binnen 24 werkuren.",
-  "contactError": "Je bericht kon niet worden verzonden. Probeer het zo meteen opnieuw."
+  "contactError": "Je bericht kon niet worden verzonden. Probeer het zo meteen opnieuw.",
+  "nlCode": "Je -10%-code:",
+  "nlCodeNote": "Al toegevoegd aan je winkelwagen. Eenmalig geldig, op artikelen (exclusief verzending).",
+  "nlCodeUsed": "Je welkomstcode is al gebruikt.",
+  "promoBad": "Deze code is ongeldig (formaat ROLF10-XXXXXX).",
+  "promoApplied": "Code",
+  "promoAsk": "Heb je een kortingscode?",
+  "promoApply": "Toepassen"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

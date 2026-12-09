@@ -6,12 +6,20 @@
 //
 // Secrets (set by .github/workflows/deploy-checkout.yml):
 //   STRIPE_SECRET_KEY   sk_test_... while testing, sk_live_... once the account is validated
+// Provided automatically by Supabase (welcome codes, table public.newsletter):
+//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 // Optional:
 //   SITE_URL            defaults to the GitHub Pages address
 //   ALLOWED_ORIGINS     comma-separated, defaults to the GitHub Pages origin + rolf.fr
 
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://flolagonne35-cmyk.github.io/Site-internet-").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
+const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";
+const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
+const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Newsletter welcome code: ROLF10-XXXXXX, one per subscriber, 10 % off the items, single use.
+const WELCOME_COUPON = "ROLF-BIENVENUE-10";
+const WELCOME_CODE = /^ROLF10-[A-Z0-9]{6}$/;
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://flolagonne35-cmyk.github.io,https://rolf.fr,https://www.rolf.fr").split(",").map((s) => s.trim());
 
@@ -66,13 +74,51 @@ function formEncode(obj: unknown, prefix = "", out = new URLSearchParams()): URL
   return out;
 }
 
+async function stripeCall(path: string, method = "GET", params?: unknown) {
+  const res = await fetch(`${STRIPE_API}/v1/${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: params ? formEncode(params) : undefined,
+  });
+  return { ok: res.ok, status: res.status, data: await res.json() };
+}
+
+// The welcome code must belong to a subscriber and be unused. It becomes a Stripe promotion
+// code limited to ONE redemption, so Stripe itself refuses a second use (even two open tabs).
+async function welcomeDiscount(code: string): Promise<{ id?: string; error?: "unknown" | "used" | "down" }> {
+  if (!DB_URL || !DB_KEY) return { error: "down" };
+  const q = await fetch(`${DB_URL}/rest/v1/newsletter?code=eq.${encodeURIComponent(code)}&select=code,code_used_at`, {
+    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` },
+  });
+  if (!q.ok) return { error: "down" };
+  const rows = await q.json();
+  if (!rows.length) return { error: "unknown" };
+  if (rows[0].code_used_at) return { error: "used" };
+  const coupon = await stripeCall(`coupons/${WELCOME_COUPON}`);
+  if (!coupon.ok) {
+    const made = await stripeCall("coupons", "POST", { id: WELCOME_COUPON, percent_off: 10, duration: "once", name: "Bienvenue -10 %" });
+    if (!made.ok && made.data?.error?.code !== "resource_already_exists") { console.error("coupon", JSON.stringify(made.data)); return { error: "down" }; }
+  }
+  const found = await stripeCall(`promotion_codes?code=${encodeURIComponent(code)}&limit=1`);
+  let promo = found.ok ? found.data?.data?.[0] : null;
+  if (!promo) {
+    let made = await stripeCall("promotion_codes", "POST", { promotion: { type: "coupon", coupon: WELCOME_COUPON }, code, max_redemptions: 1 });
+    // accounts on an older Stripe API version take the coupon directly
+    if (!made.ok && made.status === 400) made = await stripeCall("promotion_codes", "POST", { coupon: WELCOME_COUPON, code, max_redemptions: 1 });
+    if (!made.ok) { console.error("promotion_code", JSON.stringify(made.data)); return { error: "down" }; }
+    promo = made.data;
+  }
+  if (!promo.active || (promo.max_redemptions && promo.times_redeemed >= promo.max_redemptions)) return { error: "used" };
+  return { id: promo.id };
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin");
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
   if (!STRIPE_KEY) return json({ error: "Paiement non configuré." }, 503, origin);
 
-  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string };
+  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string };
   try { body = await req.json(); } catch { return json({ error: "Requête invalide." }, 400, origin); }
 
   // Site language: fr, en, de (es, it, nl later). Messages: French for fr, English otherwise.
@@ -138,6 +184,18 @@ Deno.serve(async (req) => {
     });
   }
 
+  // Welcome code (newsletter): checked before the payment page opens
+  const promoCode = String(body.promo ?? "").trim().toUpperCase();
+  let discounts: { promotion_code: string }[] | undefined;
+  if (promoCode) {
+    if (!WELCOME_CODE.test(promoCode)) return json({ error: t("Ce code de réduction n'existe pas.", "This discount code doesn't exist.") }, 400, origin);
+    const w = await welcomeDiscount(promoCode);
+    if (w.error === "unknown") return json({ error: t("Ce code de réduction n'existe pas.", "This discount code doesn't exist.") }, 400, origin);
+    if (w.error === "used") return json({ error: t("Ce code de réduction a déjà été utilisé.", "This discount code has already been used.") }, 409, origin);
+    if (w.error) return json({ error: t("Le code de réduction ne peut pas être vérifié pour l'instant. Réessayez dans un instant.", "The discount code can't be checked right now. Please try again shortly.") }, 502, origin);
+    discounts = [{ promotion_code: w.id! }];
+  }
+
   const shippingCents = zone.freeFromCents !== null && subtotalCents >= zone.freeFromCents ? 0 : zone.cents;
   const base = lang === "fr" ? SITE_URL : `${SITE_URL}/${lang}`;
   const session = {
@@ -157,7 +215,8 @@ Deno.serve(async (req) => {
     }],
     phone_number_collection: { enabled: true },
     billing_address_collection: "auto",
-    allow_promotion_codes: true,
+    // Stripe accepts either a code typed on its page or a discount applied here, not both
+    ...(discounts ? { discounts } : { allow_promotion_codes: true }),
     custom_text: {
       submit: {
         message: t(
@@ -166,11 +225,11 @@ Deno.serve(async (req) => {
         ),
       },
     },
-    metadata: { zone: zoneKey, items: summary.join(", ").slice(0, 500) },
+    metadata: { zone: zoneKey, items: summary.join(", ").slice(0, 500), ...(discounts ? { promo: promoCode } : {}) },
     payment_intent_data: { description: `ROLF — ${summary.join(", ")}`.slice(0, 1000) },
   };
 
-  const res = await fetch(`${Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com"}/v1/checkout/sessions`, {
+  const res = await fetch(`${STRIPE_API}/v1/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: formEncode(session),

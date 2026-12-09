@@ -67,6 +67,37 @@ function rolfToggleWish(ref, btn) {
   if (btn) btn.classList.toggle('active');
 }
 
+/* Welcome code (newsletter): ROLF10-XXXXXX, 10 % off the items, checked again at payment */
+const PROMO_RX = /^ROLF10-[A-Z0-9]{6}$/;
+const PROMO_RATE = 0.10;
+function rolfGetPromo() { try { return localStorage.getItem('rolf_promo') || ''; } catch (e) { return ''; } }
+function rolfSetPromo(code) { try { code ? localStorage.setItem('rolf_promo', code) : localStorage.removeItem('rolf_promo'); } catch (e) {} }
+function rolfApplyPromo() {
+  const input = document.getElementById('cartPromoInput');
+  const code = (input?.value || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!PROMO_RX.test(code)) { rolfCartMsg(tr('promoBad', 'This code is not valid (format ROLF10-XXXXXX).', "Ce code n'est pas valide (format ROLF10-XXXXXX)."), true); return; }
+  rolfSetPromo(code);
+  rolfCartMsg('');
+  updateCartUI();
+}
+function rolfRemovePromo() { rolfSetPromo(''); updateCartUI(); }
+function rolfRenderPromo(ftr, promo, discount) {
+  let box = document.getElementById('cartPromo');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'cartPromo';
+    box.className = 'cart-promo';
+    const fs = document.getElementById('cartFreeShip');      // above the delivery and total lines
+    ftr.insertBefore(box, fs ? fs.nextSibling : ftr.firstChild);
+  }
+  const state = promo + '|' + discount.toFixed(2);
+  if (box.dataset.state === state) return;
+  box.dataset.state = state;
+  box.innerHTML = promo
+    ? `<span>${escapeHtml(tr('promoApplied', 'Code', 'Code'))} <strong>${escapeHtml(promo)}</strong> (−10 %)</span><span class="cart-promo-amount">−${formatPriceEUR(discount)}</span><button type="button" class="cart-promo-del" onclick="rolfRemovePromo()" aria-label="✕">✕</button>`
+    : `<details><summary>${escapeHtml(tr('promoAsk', 'Have a discount code?', 'Vous avez un code de réduction ?'))}</summary><div class="cart-promo-form"><input id="cartPromoInput" placeholder="ROLF10-XXXXXX" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();rolfApplyPromo()}" /><button type="button" onclick="rolfApplyPromo()">${escapeHtml(tr('promoApply', 'Apply', 'Appliquer'))}</button></div></details>`;
+}
+
 function updateCartUI() {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const count = cart.reduce((s, i) => s + i.qty, 0);
@@ -106,8 +137,11 @@ function updateCartUI() {
   }
   const shipEl = document.getElementById('cartShipCost');
   if (shipEl) shipEl.textContent = shipping === 0 ? tr('free', 'Free', 'Offerte') : formatPriceEUR(shipping);
+  const promo = rolfGetPromo();
+  const discount = promo && cart.length ? Math.round(total * PROMO_RATE * 100) / 100 : 0;
+  if (ftrEl) rolfRenderPromo(ftrEl, promo, discount);
   const totalEl = document.getElementById('cartTotal');
-  if (totalEl) totalEl.textContent = formatPriceEUR(total + (cart.length ? shipping : 0));
+  if (totalEl) totalEl.textContent = formatPriceEUR(total - discount + (cart.length ? shipping : 0));
 
   const body = document.getElementById('cartBody');
   const empty = document.getElementById('cartEmpty');
@@ -261,6 +295,7 @@ function rolfCartMsg(text, isError) {
     ftr.insertBefore(el, ftr.querySelector('.btn'));
   }
   el.textContent = text;
+  el.hidden = !text;
   el.classList.toggle('error', !!isError);
 }
 
@@ -274,7 +309,7 @@ async function rolfCheckout(btn) {
     const res = await fetch(CHECKOUT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: cart.map(i => ({ ref: i.ref, size: i.size || '', qty: i.qty })), zone, lang: LANG }),
+      body: JSON.stringify({ items: cart.map(i => ({ ref: i.ref, size: i.size || '', qty: i.qty })), zone, lang: LANG, promo: rolfGetPromo() }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.url) throw new Error(data.error || 'checkout');
@@ -408,6 +443,8 @@ async function rolfSaveRow(table, row) {
   return res.status;   // 201 saved, 409 already there (newsletter), anything else: not saved
 }
 
+// Newsletter: the database adds the address and returns its personal welcome code
+// (supabase/messages.sql → subscribe_newsletter). The code is also kept for the cart.
 async function handleNewsletter(e) {
   e.preventDefault();
   const form = e.target;
@@ -415,14 +452,37 @@ async function handleNewsletter(e) {
   const btn = form.querySelector('button');
   const label = STR.newsletterSubscribe;
   btn.disabled = true;
-  let status = 0;
-  try { status = await rolfSaveRow('newsletter', { email: input.value.trim().toLowerCase(), lang: LANG }); } catch (err) {}
-  const ok = status === 201 || status === 409;
-  btn.textContent = ok ? (status === 409 ? tr('nlAlready', '✓ Already subscribed', '✓ Déjà inscrit') : STR.newsletterThanks)
-                       : tr('nlError', 'Not saved — try again', 'Non enregistré — réessayez');
-  btn.style.background = ok ? '#27ae60' : '#b3261e';
-  if (ok) input.value = '';
-  setTimeout(() => { btn.textContent = label; btn.style.background = ''; btn.disabled = false; }, 3500);
+  let out = null;
+  try {
+    const res = await fetch(ROLF_DB + 'rpc/subscribe_newsletter', {
+      method: 'POST',
+      headers: { apikey: ROLF_DB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_email: input.value.trim(), p_lang: LANG }),
+    });
+    if (res.ok) out = await res.json();
+  } catch (err) {}
+  let box = form.parentElement.querySelector('.nl-code');
+  if (!box) { box = document.createElement('div'); box.className = 'nl-code'; form.insertAdjacentElement('afterend', box); }
+  btn.disabled = false;
+  if (!out || !out.code) {
+    btn.textContent = tr('nlError', 'Not saved — try again', 'Non enregistré — réessayez');
+    btn.style.background = '#b3261e';
+    setTimeout(() => { btn.textContent = label; btn.style.background = ''; }, 3500);
+    box.textContent = '';
+    return;
+  }
+  input.value = '';
+  btn.textContent = out.new ? STR.newsletterThanks : tr('nlAlready', '✓ Already subscribed', '✓ Déjà inscrit');
+  btn.style.background = '#27ae60';
+  setTimeout(() => { btn.textContent = label; btn.style.background = ''; }, 3500);
+  if (out.used) {
+    box.innerHTML = `<p>${escapeHtml(tr('nlCodeUsed', 'Your welcome code has already been used.', 'Votre code de bienvenue a déjà été utilisé.'))}</p>`;
+    return;
+  }
+  rolfSetPromo(out.code);
+  updateCartUI();
+  box.innerHTML = `<p>${escapeHtml(tr('nlCode', 'Your -10% code:', 'Votre code -10 % :'))} <strong class="nl-code-value">${escapeHtml(out.code)}</strong></p>`
+    + `<p class="nl-code-note">${escapeHtml(tr('nlCodeNote', 'Already added to your cart. Valid once, on items (excluding delivery).', 'Déjà ajouté à votre panier. Valable une fois, sur les articles (hors livraison).'))}</p>`;
 }
 
 async function handleContact(e) {

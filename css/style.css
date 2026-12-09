@@ -1144,3 +1144,15 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .form-result { margin-top: 12px; font-size: 0.9rem; }
 .form-result.ok { color: #1e7a3c; }
 .form-result.error { color: #b3261e; }
+/* Welcome code: newsletter + cart */
+.nl-code { margin-top: 16px; font-size: 0.92rem; }
+.nl-code-value { font-size: 1.05rem; letter-spacing: 0.06em; padding: 2px 8px; border: 1px dashed currentColor; border-radius: 4px; user-select: all; }
+.nl-code-note { font-size: 0.8rem; opacity: 0.75; margin-top: 6px; }
+.cart-promo { font-size: 0.85rem; margin: 6px 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cart-promo details { width: 100%; }
+.cart-promo summary { cursor: pointer; color: var(--text-grey, #555); text-decoration: underline; text-underline-offset: 2px; }
+.cart-promo-form { display: flex; gap: 6px; margin-top: 8px; }
+.cart-promo-form input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font: inherit; text-transform: uppercase; }
+.cart-promo-form button { padding: 8px 12px; border: 1px solid #111; background: #111; color: #fff; border-radius: 4px; cursor: pointer; font: inherit; }
+.cart-promo-amount { margin-left: auto; font-weight: 600; color: #1e7a3c; }
+.cart-promo-del { background: none; border: none; cursor: pointer; color: #888; font-size: 0.9rem; }

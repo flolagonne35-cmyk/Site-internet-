@@ -81,7 +81,14 @@
   "nlError": "No guardado — inténtalo de nuevo",
   "sending": "Enviando…",
   "contactOk": "✓ Mensaje enviado. Respondemos en 24 h laborables.",
-  "contactError": "No se ha podido enviar tu mensaje. Inténtalo de nuevo en un momento."
+  "contactError": "No se ha podido enviar tu mensaje. Inténtalo de nuevo en un momento.",
+  "nlCode": "Tu código -10 %:",
+  "nlCodeNote": "Ya añadido a tu carrito. Válido una vez, en los artículos (sin envío).",
+  "nlCodeUsed": "Tu código de bienvenida ya se ha utilizado.",
+  "promoBad": "Este código no es válido (formato ROLF10-XXXXXX).",
+  "promoApplied": "Código",
+  "promoAsk": "¿Tienes un código de descuento?",
+  "promoApply": "Aplicar"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",
