@@ -40,7 +40,7 @@ jobs:
       - name: Read the new photos from the Dropbox
         env:
           DROPBOX_PHOTOS_URL: ${{ secrets.DROPBOX_PHOTOS_URL }}
-          SINCE: ${{ github.event.inputs.since }}
+          SINCE: ${{ github.event.inputs.since || '2026-12-08' }}   # photos already on the site date from before
         run: |
           pip install -q pillow
           if [ -n "${SINCE:-}" ]; then python3 scripts/sync_photos.py --since "$SINCE"; else python3 scripts/sync_photos.py; fi
