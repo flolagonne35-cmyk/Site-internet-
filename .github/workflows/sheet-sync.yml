@@ -83,3 +83,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages rebuild request failed."
+
+      - name: Tell Bing / Yandex / Seznam / Naver (IndexNow) about changed pages — only once the site is launched
+        if: steps.commit.outputs.changed == 'true'
+        run: python3 scripts/indexnow.py || echo "IndexNow failed (not blocking)."

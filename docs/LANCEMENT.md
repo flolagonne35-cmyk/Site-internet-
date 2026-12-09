@@ -42,7 +42,18 @@ Avant ce jour-là, le site reste **invisible** pour les moteurs de recherche (vo
 Bing alimente aussi **Ecosia, DuckDuckGo, Qwant et Yahoo**.
 1. Se connecter → « Importer depuis Google Search Console » → choisir `rolf.fr`.
    Tout (site + plan du site) est repris automatiquement.
-2. Menu **IndexNow** : activé par défaut — rien à faire.
+2. **IndexNow** (Bing, Yandex, Seznam, Naver, Yep) : déjà branché. Le jour du lancement, après
+   `scripts/launch.py`, lancer une fois `python3 scripts/indexnow.py --all` (toutes les pages) ;
+   ensuite chaque synchro du stock ou du Sheet signale automatiquement les pages modifiées.
+   La clé publique est le fichier `de3f55e44ccd684f7724c81ba47df02c.txt` à la racine du site.
+
+## 3 bis. Autres moteurs (10 min)
+
+- **Yandex Webmaster** (https://webmaster.yandex.com) : ajouter le site, valider avec une balise
+  meta (Claude l'ajoute), soumettre `sitemap.xml`. Utile pour la Russie, la Turquie, l'Asie centrale.
+- **Seznam** (République tchèque) et **Naver** (Corée) : reçoivent déjà les pages via IndexNow.
+- **Qwant, Ecosia, DuckDuckGo, Yahoo** : utilisent l'index de Bing → rien de plus à faire.
+- **Baidu** (Chine) : seulement si on vend un jour en Chine (hébergement et licence ICP nécessaires).
 
 ## 4. Google Merchant Center (30 min) — https://merchants.google.com
 

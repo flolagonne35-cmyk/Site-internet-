@@ -54,6 +54,8 @@ def main(domain, apply):
           f"robots.txt + CNAME ({host}).")
     if not apply:
         print('Nothing written. Add --apply to do it.')
+    else:
+        print('Next: commit + push, wait for the site to be online, then run: python3 scripts/indexnow.py --all')
 
 
 if __name__ == '__main__':
