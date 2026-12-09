@@ -58,7 +58,7 @@ jobs:
 
       - name: Rebuild the product pages and the sitemap
         if: steps.check.outputs.ready == 'true'
-        run: python3 scripts/phrases.py apply && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
+        run: python3 scripts/phrases.py apply && python3 scripts/fetch_reviews.py && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
 
       - name: Commit and push if something changed
         if: steps.check.outputs.ready == 'true'

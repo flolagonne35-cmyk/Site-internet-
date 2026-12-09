@@ -88,7 +88,10 @@
   "promoBad": "Este código no es válido (formato ROLF10-XXXXXX).",
   "promoApplied": "Código",
   "promoAsk": "¿Tienes un código de descuento?",
-  "promoApply": "Aplicar"
+  "promoApply": "Aplicar",
+  "reviewAskTitle": "Tu opinión ayuda a otros clientes",
+  "reviewAskText": "Cuando recibas tu pedido, cuéntanos qué te parece:",
+  "reviewAskBtn": "Opinar →"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",

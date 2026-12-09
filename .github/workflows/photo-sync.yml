@@ -46,7 +46,7 @@ jobs:
           if [ -n "${SINCE:-}" ]; then python3 scripts/sync_photos.py --since "$SINCE"; else python3 scripts/sync_photos.py; fi
 
       - name: Rebuild the product pages and the sitemap
-        run: python3 scripts/phrases.py apply && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
+        run: python3 scripts/phrases.py apply && python3 scripts/fetch_reviews.py && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
 
       - name: Commit and push if photos changed
         id: commit

@@ -56,5 +56,6 @@
  "js:' · Available sizes: '": "' · Beschikbare maten: '",
  "js:'ROLF Customer'": "'ROLF-klant'",
  "js:'Your review must be at least 10 characters long.'": "'Je review moet minstens 10 tekens bevatten.'",
- "js:p.slug_en && rolfIsListed(p)": "p.slug_nl && p.desc_nl && rolfIsListed(p)"
+ "js:p.slug_en && rolfIsListed(p)": "p.slug_nl && p.desc_nl && rolfIsListed(p)",
+ "How reviews are collected: they are posted by customers signed in to their ROLF account, with no reward, and shown as written (except abusive or off-topic content). ROLF does not yet check that the author bought the product.": "Hoe reviews worden verzameld: ze worden geplaatst door klanten die zijn ingelogd op hun ROLF-account, zonder tegenprestatie, en ongewijzigd getoond (behalve beledigende of niet-relevante inhoud). ROLF controleert nog niet of de schrijver het product heeft gekocht."
 }

@@ -36,6 +36,14 @@ LABELS['nl'] = ({'homme': 'Heren', 'femme': 'Dames', 'mixte': 'Unisex', 'enfant'
 FILES = {l: ROOT / ('index.html' if l == 'fr' else f'{l}/index.html') for l in LABELS}
 
 
+def stars(p, lang):
+    r = p.get('rating')
+    if not r:
+        return ''
+    v = f'{r[0]:.1f}' if lang == 'en' else f'{r[0]:.1f}'.replace('.', ',')
+    return f'<div class="card-stars" title="{r[0]} / 5">★ {v} <span>({r[1]})</span></div>'
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -71,6 +79,7 @@ def card(p, lang):
           <div class="product-info">
             <div class="product-cat">{esc(pub.get(p['public'], p['public']))} — {esc(typ.get(p['type'], p['type']))} — {esc(p['brand'])}</div>
             <a href="{href}" class="product-name" style="display:block">{esc(name)}</a>
+            {stars(p, lang)}
             <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">{esc(short(B.pdesc(p, lang) or B.pdesc(p, 'en')))}</div>
             <div class="product-footer">
               <div class="product-price"><span class="price-now">{price(p['price'])}</span></div>

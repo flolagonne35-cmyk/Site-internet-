@@ -313,6 +313,8 @@ async function rolfCheckout(btn) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.url) throw new Error(data.error || 'checkout');
+    // kept for the confirmation page (« review the items you bought »)
+    try { localStorage.setItem('rolf_last_order', JSON.stringify(cart.map(i => ({ ref: i.ref, name: i.name, img: i.img })))); } catch (e) {}
     window.location.href = data.url;
   } catch (e) {
     rolfCartMsg(e.message && e.message !== 'checkout' ? e.message : STR.checkoutError, true);
@@ -856,6 +858,7 @@ function renderProductCard(p) {
       <div class="product-info">
         <div class="product-cat">${catLine}</div>
         <a href="${href}" class="product-name">${nameSafe}</a>
+        ${p.rating ? `<div class="card-stars" title="${p.rating[0]} / 5">★ ${String(p.rating[0].toFixed(1)).replace('.', LANG === 'en' ? '.' : ',')} <span>(${p.rating[1]})</span></div>` : ''}
         <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">${escapeHtml(localizedDesc(p))}</div>
         <div class="product-footer">
           <div class="product-price">${priceHtml}</div>
@@ -1755,3 +1758,17 @@ document.querySelectorAll('.faq-item').forEach(item => {
   item.addEventListener('click', toggle);
   item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 });
+
+/* ========== ORDER CONFIRMATION: ask for a review of each item bought ========== */
+(function rolfReviewAsk() {
+  const box = document.getElementById('reviewAsk');
+  if (!box) return;
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem('rolf_last_order') || '[]'); } catch (e) {}
+  if (!items.length) return;
+  box.innerHTML = `<h2>${escapeHtml(tr('reviewAskTitle', 'Your opinion helps other customers', 'Votre avis aide les autres clients'))}</h2>`
+    + `<p>${escapeHtml(tr('reviewAskText', 'Once you have received your order, tell us what you think:', 'Une fois votre commande reçue, dites-nous ce que vous en pensez :'))}</p>`
+    + items.map(i => `<a class="review-ask-item" href="${SITE_ROOT}${LANG === 'fr' ? '' : LANG + '/'}product.html?ref=${encodeURIComponent(i.ref)}#avis">`
+      + `<img src="${SITE_ROOT}images/products/${encodeURIComponent(i.img || '')}" alt="" onerror="this.style.visibility='hidden'" />`
+      + `<span>${escapeHtml(i.name)}</span><strong>${escapeHtml(tr('reviewAskBtn', 'Review →', 'Donner mon avis →'))}</strong></a>`).join('');
+})();

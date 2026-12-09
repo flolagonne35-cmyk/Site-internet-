@@ -56,5 +56,6 @@
  "js:' · Available sizes: '": "' · Tallas disponibles: '",
  "js:'ROLF Customer'": "'Cliente ROLF'",
  "js:'Your review must be at least 10 characters long.'": "'Tu opinión debe tener al menos 10 caracteres.'",
- "js:p.slug_en && rolfIsListed(p)": "p.slug_es && p.desc_es && rolfIsListed(p)"
+ "js:p.slug_en && rolfIsListed(p)": "p.slug_es && p.desc_es && rolfIsListed(p)",
+ "How reviews are collected: they are posted by customers signed in to their ROLF account, with no reward, and shown as written (except abusive or off-topic content). ROLF does not yet check that the author bought the product.": "Cómo se recogen las opiniones: las publican clientes conectados a su cuenta ROLF, sin contrapartida, y se muestran tal cual (salvo contenido ofensivo o fuera de tema). ROLF aún no verifica que el autor haya comprado el producto."
 }

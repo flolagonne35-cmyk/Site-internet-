@@ -497,6 +497,15 @@ def phref(p, lang):
     return 'product.html?ref=' + p['ref']
 
 
+def stars(p, lang):
+    """« ★ 4,5 (3) » under the name, from real reviews (scripts/fetch_reviews.py)."""
+    r = p.get('rating')
+    if not r:
+        return ''
+    v = f'{r[0]:.1f}' if lang == 'en' else f'{r[0]:.1f}'.replace('.', ',')
+    return f'<div class="card-stars" title="{r[0]} / 5">★ {v} <span>({r[1]})</span></div>'
+
+
 def card(p, lang):
     L = UI[lang]
     root = '' if lang == 'fr' else '../'
@@ -506,6 +515,7 @@ def card(p, lang):
             f'<img src="{root}images/products/{esc(p["img"])}" alt="{name}" loading="lazy" /></a></div>'
             f'<div class="product-info"><div class="product-cat">{esc(p["brand"])}</div>'
             f'<a href="{href}" class="product-name">{name}</a>'
+            + stars(p, lang) +
             f'<div class="product-footer"><div class="product-price"><span class="price-now">{L["price"](p["price"])}</span></div></div></div></div>')
 
 

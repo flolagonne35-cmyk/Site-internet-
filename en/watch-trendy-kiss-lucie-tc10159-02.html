@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Trendy Kiss Lucie (TC10159-02) — Trendy Kiss watch, €59. Official retailer, 2-year warranty, delivery across Europe." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090859" />
+  <link rel="stylesheet" href="../css/style.css?v=202612091108" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -48,7 +48,7 @@
   <span data-icon="truck"></span> Free delivery in France from €80 — <a href="collection.html">Discover the collections →</a>
 </div>
 
-<script src="../js/layout.js?v=202612090859"></script>
+<script src="../js/layout.js?v=202612091108"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Back</a></div>
 
@@ -156,6 +156,7 @@
     <div class="testimonials-grid" id="reviewsGrid"></div>
     <p id="reviewsEmpty" style="display:none;text-align:center;color:var(--text-muted);margin-top:12px">No reviews yet for this product — be the first to leave one.</p>
 
+    <p class="reviews-policy">How reviews are collected: they are posted by customers signed in to their ROLF account, with no reward, and shown as written (except abusive or off-topic content). ROLF does not yet check that the author bought the product.</p>
     <div style="max-width:480px;margin:40px auto 0">
       <div id="reviewFormLoggedOut" style="text-align:center;color:var(--text-muted);font-size:0.9rem">
         <a href="fidelite.html" style="color:var(--accent)">Sign in</a> to leave a review on this product.
@@ -180,8 +181,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090859"></script>
-<script src="../js/main.js?v=202612090859"></script>
+<script src="../js/account.js?v=202612091108"></script>
+<script src="../js/main.js?v=202612091108"></script>
 <script>
   const PRODUCT_REF = "TC10159-02";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -397,6 +398,12 @@
     const reviews = await rolfFetchReviews(PRODUCT_REF);
     const grid = document.getElementById('reviewsGrid');
     const empty = document.getElementById('reviewsEmpty');
+    if (reviews === null) {
+      // review service unreachable: keep the reviews written in the page by the site build
+      if (grid.dataset.n) _rolfReviewSummary = { count: +grid.dataset.n, average: +grid.dataset.avg };
+      renderProductLd();
+      return;
+    }
     if (reviews.length === 0) {
       grid.innerHTML = '';
       empty.style.display = 'block';
@@ -436,6 +443,7 @@
     }
   });
 
+  if (location.hash === '#avis') setTimeout(rolfShowReviews, 400);
   (async () => {
     await rolfLoadReviews();
     const session = await rolfGetSession();

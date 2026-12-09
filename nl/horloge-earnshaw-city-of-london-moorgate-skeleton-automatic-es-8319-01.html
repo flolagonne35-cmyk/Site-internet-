@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Earnshaw CITY OF London Moorgate Skeleton Automatic (ES-8319-01) — Herenhorloge van Earnshaw voor € 230. Officiële dealer, 2 jaar garantie, verzending naar heel Europa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090859" />
+  <link rel="stylesheet" href="../css/style.css?v=202612091108" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -49,7 +49,7 @@
 </div>
 
 <script src="../js/i18n-nl.js"></script>
-<script src="../js/layout.js?v=202612090859"></script>
+<script src="../js/layout.js?v=202612091108"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Terug</a></div>
 
@@ -157,6 +157,7 @@
     <div class="testimonials-grid" id="reviewsGrid"></div>
     <p id="reviewsEmpty" style="display:none;text-align:center;color:var(--text-muted);margin-top:12px">Nog geen reviews voor dit product — schrijf als eerste een review.</p>
 
+    <p class="reviews-policy">Hoe reviews worden verzameld: ze worden geplaatst door klanten die zijn ingelogd op hun ROLF-account, zonder tegenprestatie, en ongewijzigd getoond (behalve beledigende of niet-relevante inhoud). ROLF controleert nog niet of de schrijver het product heeft gekocht.</p>
     <div style="max-width:480px;margin:40px auto 0">
       <div id="reviewFormLoggedOut" style="text-align:center;color:var(--text-muted);font-size:0.9rem">
         <a href="fidelite.html" style="color:var(--accent)">Log in</a> om dit product te beoordelen.
@@ -181,8 +182,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090859"></script>
-<script src="../js/main.js?v=202612090859"></script>
+<script src="../js/account.js?v=202612091108"></script>
+<script src="../js/main.js?v=202612091108"></script>
 <script>
   const PRODUCT_REF = "ES-8319-01";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -398,6 +399,12 @@
     const reviews = await rolfFetchReviews(PRODUCT_REF);
     const grid = document.getElementById('reviewsGrid');
     const empty = document.getElementById('reviewsEmpty');
+    if (reviews === null) {
+      // review service unreachable: keep the reviews written in the page by the site build
+      if (grid.dataset.n) _rolfReviewSummary = { count: +grid.dataset.n, average: +grid.dataset.avg };
+      renderProductLd();
+      return;
+    }
     if (reviews.length === 0) {
       grid.innerHTML = '';
       empty.style.display = 'block';
@@ -437,6 +444,7 @@
     }
   });
 
+  if (location.hash === '#avis') setTimeout(rolfShowReviews, 400);
   (async () => {
     await rolfLoadReviews();
     const session = await rolfGetSession();

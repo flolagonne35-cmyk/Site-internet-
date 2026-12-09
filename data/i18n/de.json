@@ -105,7 +105,10 @@
   "promoBad": "Dieser Code ist ungültig (Format ROLF10-XXXXXX).",
   "promoApplied": "Code",
   "promoAsk": "Haben Sie einen Rabattcode?",
-  "promoApply": "Anwenden"
+  "promoApply": "Anwenden",
+  "reviewAskTitle": "Ihre Meinung hilft anderen Kunden",
+  "reviewAskText": "Sobald Sie Ihre Bestellung erhalten haben, sagen Sie uns Ihre Meinung:",
+  "reviewAskBtn": "Bewerten →"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

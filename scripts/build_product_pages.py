@@ -32,6 +32,16 @@ SITEMAP = ROOT / 'sitemap.xml'
 BASE = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
 MARK = '<!-- page produit générée par scripts/build_product_pages.py — ne pas modifier à la main -->'
 AVAIL = {'out': 'OutOfStock', 'preorder': 'PreOrder', 'order': 'BackOrder'}
+REVIEWS_FILE = ROOT / 'data' / 'reviews.json'   # written by scripts/fetch_reviews.py
+REVIEWS = json.loads(REVIEWS_FILE.read_text(encoding='utf-8')) if REVIEWS_FILE.exists() else {}
+REVIEW_T = {   # « 4,5 · 3 avis » next to the price, and the month of each review
+    'fr': ('avis', 'avis', 'fr', ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']),
+    'en': ('review', 'reviews', 'en', ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']),
+    'de': ('Bewertung', 'Bewertungen', 'de', ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']),
+    'es': ('opinión', 'opiniones', 'es', ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']),
+    'it': ('recensione', 'recensioni', 'it', ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']),
+    'nl': ('review', 'reviews', 'nl', ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']),
+}
 
 # Per language: address word per type, type label, audience word (watches), title & description patterns
 LANGS = {
@@ -195,6 +205,12 @@ def product_ld(p, lang, url):
             **offer_extras(p['price']),
         },
     }
+    rv = REVIEWS.get(p['ref'])
+    if rv and rv['n']:
+        # Real customer reviews only (Supabase, posted from customer accounts): never invented
+        ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': f"{rv['avg']:.1f}", 'reviewCount': rv['n'], 'bestRating': 5, 'worstRating': 1}
+        ld['review'] = [{'@type': 'Review', 'reviewRating': {'@type': 'Rating', 'ratingValue': r['r'], 'bestRating': 5, 'worstRating': 1},
+                         'author': {'@type': 'Person', 'name': r['a']}, 'datePublished': r['d'], 'reviewBody': r['b']} for r in rv['items']]
     ean = str(p.get('ean') or '')
     if re.fullmatch(r'\d{13}', ean):
         ld['gtin13'] = ean
@@ -278,6 +294,20 @@ def static_parts(s, p, lang, langs, products):
                      f'<div class="product-info"><div class="product-cat">{esc(c["brand"])}</div><a href="{href}" class="product-name">{cn}</a>'
                      f'<div class="product-footer"><div class="product-price"><span class="price-now">{price}</span></div></div></div></div>')
     s = s.replace('<div id="crossSellGrid" class="cross-sell-grid"></div>', f'<div id="crossSellGrid" class="cross-sell-grid">{"".join(cards)}</div>', 1)
+    # Reviews written in the page (what the structured data describes must be visible)
+    rv = REVIEWS.get(p['ref'])
+    if rv and rv['n']:
+        one, many, _, months = REVIEW_T[lang]
+        avg = f"{rv['avg']:.1f}".replace('.', ',') if lang != 'en' else f"{rv['avg']:.1f}"
+        s = re.sub(r'(<button type="button" class="product-stars review-link" id="reviewLink"[^>]*>).*?(</button>)',
+                   lambda m: m.group(1) + f"★ {avg} · {rv['n']} {one if rv['n'] == 1 else many}" + m.group(2), s, count=1, flags=re.S)
+        cards = ''.join(
+            f'<div class="testi-card reveal visible"><div class="testi-stars">{"★" * r["r"]}{"☆" * (5 - r["r"])}</div>'
+            f'<p class="testi-text">« {esc(r["b"])} »</p><div class="testi-author"><div class="testi-avatar">{esc(r["a"][:1].upper())}</div>'
+            f'<div><div class="testi-name">{esc(r["a"])}</div><div class="testi-loc">{months[int(r["d"][5:7]) - 1]} {r["d"][:4]}</div></div></div></div>'
+            for r in rv['items'])
+        s = s.replace('<div class="testimonials-grid" id="reviewsGrid"></div>', f'<div class="testimonials-grid" id="reviewsGrid" data-avg="{rv["avg"]}" data-n="{rv["n"]}">{cards}</div>', 1)
+        s = s.replace('<section class="testimonials-section" id="reviewsSection" style="display:none">', '<section class="testimonials-section" id="reviewsSection">', 1)
     return s
 
 

@@ -90,14 +90,15 @@ async function rolfGetLoyaltyBalance(userId) {
 }
 
 /* ========== REVIEWS ========== */
+// null = reviews could not be read (the page then keeps the ones written in its HTML)
 async function rolfFetchReviews(productRef) {
-  if (!sbClient) return [];
+  if (!sbClient) return null;
   const { data, error } = await sbClient
     .from('reviews')
     .select('id, rating, body, created_at, profiles(display_name)')
     .eq('product_ref', productRef)
     .order('created_at', { ascending: false });
-  if (error) { console.error('fetch reviews:', error); return []; }
+  if (error) { console.error('fetch reviews:', error); return null; }
   return data || [];
 }
 

@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Jackie Gold Twisted Aros (JKE22.240) — Pendientes Jackie Gold 14K por 239 €. Distribuidor oficial, 2 años de garantía, envío a toda Europa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090859" />
+  <link rel="stylesheet" href="../css/style.css?v=202612091108" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -49,7 +49,7 @@
 </div>
 
 <script src="../js/i18n-es.js"></script>
-<script src="../js/layout.js?v=202612090859"></script>
+<script src="../js/layout.js?v=202612091108"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Volver</a></div>
 
@@ -157,6 +157,7 @@
     <div class="testimonials-grid" id="reviewsGrid"></div>
     <p id="reviewsEmpty" style="display:none;text-align:center;color:var(--text-muted);margin-top:12px">Aún no hay opiniones sobre este producto: sé el primero en dejar una.</p>
 
+    <p class="reviews-policy">Cómo se recogen las opiniones: las publican clientes conectados a su cuenta ROLF, sin contrapartida, y se muestran tal cual (salvo contenido ofensivo o fuera de tema). ROLF aún no verifica que el autor haya comprado el producto.</p>
     <div style="max-width:480px;margin:40px auto 0">
       <div id="reviewFormLoggedOut" style="text-align:center;color:var(--text-muted);font-size:0.9rem">
         <a href="fidelite.html" style="color:var(--accent)">Inicia sesión</a> para opinar sobre este producto.
@@ -181,8 +182,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090859"></script>
-<script src="../js/main.js?v=202612090859"></script>
+<script src="../js/account.js?v=202612091108"></script>
+<script src="../js/main.js?v=202612091108"></script>
 <script>
   const PRODUCT_REF = "JKE22.240";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -398,6 +399,12 @@
     const reviews = await rolfFetchReviews(PRODUCT_REF);
     const grid = document.getElementById('reviewsGrid');
     const empty = document.getElementById('reviewsEmpty');
+    if (reviews === null) {
+      // review service unreachable: keep the reviews written in the page by the site build
+      if (grid.dataset.n) _rolfReviewSummary = { count: +grid.dataset.n, average: +grid.dataset.avg };
+      renderProductLd();
+      return;
+    }
     if (reviews.length === 0) {
       grid.innerHTML = '';
       empty.style.display = 'block';
@@ -437,6 +444,7 @@
     }
   });
 
+  if (location.hash === '#avis') setTimeout(rolfShowReviews, 400);
   (async () => {
     await rolfLoadReviews();
     const session = await rolfGetSession();
