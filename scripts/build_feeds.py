@@ -29,19 +29,22 @@ AVAIL = {'in': 'in_stock', 'out': 'out_of_stock', 'preorder': 'preorder', 'order
 TYPE_PATH = {
     'fr': {'montres': 'Montres', 'bagues': 'Bijoux > Bagues', 'boucles': "Bijoux > Boucles d'oreilles", 'bracelets': 'Bijoux > Bracelets', 'colliers': 'Bijoux > Colliers', 'ecouteurs': 'Accessoires > Écouteurs'},
     'en': {'montres': 'Watches', 'bagues': 'Jewellery > Rings', 'boucles': 'Jewellery > Earrings', 'bracelets': 'Jewellery > Bracelets', 'colliers': 'Jewellery > Necklaces', 'ecouteurs': 'Accessories > Earbuds'},
+    'es': {'montres': 'Relojes', 'bagues': 'Joyas > Anillos', 'boucles': 'Joyas > Pendientes', 'bracelets': 'Joyas > Pulseras', 'colliers': 'Joyas > Collares', 'ecouteurs': 'Accesorios > Auriculares'},
     'de': {'montres': 'Uhren', 'bagues': 'Schmuck > Ringe', 'boucles': 'Schmuck > Ohrringe', 'bracelets': 'Schmuck > Armbänder', 'colliers': 'Schmuck > Halsketten', 'ecouteurs': 'Zubehör > Kopfhörer'},
 }
 MATERIAL = {
     'fr': {'or': 'Or 14 carats', 'argent': 'Argent 925', 'acier': 'Acier inoxydable', 'metal': 'Métal', 'plastique': 'Plastique', 'silicone': 'Silicone'},
     'en': {'or': '14k gold', 'argent': '925 silver', 'acier': 'Stainless steel', 'metal': 'Metal', 'plastique': 'Plastic', 'silicone': 'Silicone'},
+    'es': {'or': 'Oro de 14 quilates', 'argent': 'Plata 925', 'acier': 'Acero inoxidable', 'metal': 'Metal', 'plastique': 'Plástico', 'silicone': 'Silicona'},
     'de': {'or': '14 Karat Gold', 'argent': '925 Silber', 'acier': 'Edelstahl', 'metal': 'Metall', 'plastique': 'Kunststoff', 'silicone': 'Silikon'},
 }
 COLOR = {
     'fr': {'or': 'Doré', 'argent': 'Argenté', 'noir': 'Noir', 'rose': 'Rose', 'bleu': 'Bleu', 'multicolore': 'Multicolore', 'blanc': 'Blanc', 'rouge': 'Rouge'},
     'en': {'or': 'Gold', 'argent': 'Silver', 'noir': 'Black', 'rose': 'Pink', 'bleu': 'Blue', 'multicolore': 'Multicolour', 'blanc': 'White', 'rouge': 'Red'},
+    'es': {'or': 'Dorado', 'argent': 'Plateado', 'noir': 'Negro', 'rose': 'Rosa', 'bleu': 'Azul', 'multicolore': 'Multicolor', 'blanc': 'Blanco', 'rouge': 'Rojo'},
     'de': {'or': 'Gold', 'argent': 'Silber', 'noir': 'Schwarz', 'rose': 'Rosa', 'bleu': 'Blau', 'multicolore': 'Mehrfarbig', 'blanc': 'Weiß', 'rouge': 'Rot'},
 }
-TITLE = {'fr': '{brand} {name} — {label} ({ref})', 'en': '{brand} {name} — {label} ({ref})', 'de': '{brand} {name} — {label} ({ref})'}
+TITLE = {l: '{brand} {name} — {label} ({ref})' for l in ('fr', 'en', 'de', 'es', 'it', 'nl')}
 
 
 def esc(s):
@@ -59,7 +62,7 @@ def label(p, lang):
     if lang == 'en':
         who = L['who'].get(p.get('public'), '')
         return f'{who} watch'.strip().capitalize() if who else base
-    return L['watch_who'].get(p.get('public')) or base
+    return L.get('watch_who', {}).get(p.get('public')) or base
 
 
 def clean_name(p, lang):
@@ -114,7 +117,7 @@ def main():
     import json
     products = json.loads(B.PRODUCTS.read_text(encoding='utf-8'))
     OUT.mkdir(exist_ok=True)
-    for lang in ('fr', 'en', 'de'):
+    for lang in [l for l in B.LANGS if l in TYPE_PATH]:
         items = [p for p in products if B.listed(p) and (lang in ('fr', 'en') or B.pdesc(p, lang)) and p.get(B.slug_key(lang))]
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n'
