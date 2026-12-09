@@ -135,6 +135,25 @@ def title_desc(p, lang):
     raise ValueError(lang)
 
 
+EU_COUNTRIES = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE']
+SHIP_FR, SHIP_FR_FREE, SHIP_EU = 4.90, 80, 14.90   # keep in line with SHIPPING in js/main.js
+
+
+def offer_extras(price):
+    def rate(value, countries):
+        return {'@type': 'OfferShippingDetails',
+                'shippingRate': {'@type': 'MonetaryAmount', 'value': value, 'currency': 'EUR'},
+                'shippingDestination': [{'@type': 'DefinedRegion', 'addressCountry': c} for c in countries]}
+    return {
+        'shippingDetails': [rate(0 if price >= SHIP_FR_FREE else SHIP_FR, ['FR']), rate(SHIP_EU, EU_COUNTRIES)],
+        'hasMerchantReturnPolicy': {
+            '@type': 'MerchantReturnPolicy', 'applicableCountry': ['FR'] + EU_COUNTRIES,
+            'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            'merchantReturnDays': 30, 'returnMethod': 'https://schema.org/ReturnByMail',
+            'returnFees': 'https://schema.org/ReturnFeesCustomerResponsibility'},
+    }
+
+
 def product_ld(p, lang, url):
     name = pname(p, lang)
     desc = pdesc(p, lang) or ''
@@ -149,6 +168,7 @@ def product_ld(p, lang, url):
             '@type': 'Offer', 'url': url, 'priceCurrency': 'EUR', 'price': p['price'],
             'availability': 'https://schema.org/' + AVAIL.get(p.get('availability') or 'in', 'InStock'),
             'itemCondition': 'https://schema.org/NewCondition',
+            **offer_extras(p['price']),
         },
     }
     ean = str(p.get('ean') or '')

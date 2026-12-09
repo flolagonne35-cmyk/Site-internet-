@@ -142,6 +142,32 @@ function rolfShippingCost(subtotal, zone) {
   return s.freeFrom !== null && subtotal >= s.freeFrom ? 0 : s.cost;
 }
 
+/* Shipping and return terms for Google (Product structured data). Keep in line with
+   SHIPPING above, retours.html and scripts/build_product_pages.py (offer_extras). */
+const ROLF_EU_COUNTRIES = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
+function rolfOfferExtras(price) {
+  const rate = (value, countries) => ({
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value, currency: 'EUR' },
+    shippingDestination: countries.map(c => ({ '@type': 'DefinedRegion', addressCountry: c })),
+  });
+  const fr = SHIPPING.FR, eu = SHIPPING.EU;
+  return {
+    shippingDetails: [
+      rate(price >= fr.freeFrom ? 0 : fr.cost, ['FR']),
+      rate(eu.freeFrom !== null && price >= eu.freeFrom ? 0 : eu.cost, ROLF_EU_COUNTRIES),
+    ],
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: ['FR', ...ROLF_EU_COUNTRIES],
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 30,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+    },
+  };
+}
+
 /* ========== CHECKOUT (Stripe Checkout via a Supabase Edge Function) ==========
    The function re-reads every price from data/products.json on the live site, so the
    amounts sent from this browser are never trusted. Set CHECKOUT_ENABLED to true once
