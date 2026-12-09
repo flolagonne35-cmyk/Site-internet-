@@ -1140,3 +1140,4 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .cart-freeship { font-size: 0.85rem; margin-bottom: 12px; color: var(--text); }
 .cart-freeship .bar { display: block; height: 6px; border-radius: 3px; background: var(--border, #e5e5e5); margin-top: 6px; overflow: hidden; }
 .cart-freeship .bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.guide-links { padding-bottom: 48px; }

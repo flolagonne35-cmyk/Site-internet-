@@ -627,6 +627,42 @@ def build_page(cat, lang, items, pages):
     return s
 
 
+# Guides and gift pages → the category pages that match them (internal links in every language)
+GUIDES = {
+    'guide-choisir-montre.html': ['montres-homme', 'montres-femme', 'montres-enfant', 'montres-automatiques', 'montres-suisses',
+                                  'montres-chrono', 'montres-squelette', 'montres-cuir', 'montres-milanais', 'montres-connectees'],
+    'fiancailles.html': ['bagues', 'bagues-or', 'bagues-argent', 'topaze', 'perles', 'coeur', 'bijoux-or'],
+    'mariage.html': ['montres-homme', 'montres-homme-auto', 'montres-femme', 'colliers', 'boucles', 'perles', 'bijoux-or'],
+    'naissance.html': ['bracelets', 'colliers', 'pendentifs', 'coeur', 'bijoux-argent', 'montres-enfant'],
+    'anniversaire.html': ['cadeaux-femme-100', 'montres-femme-moins-100', 'montres-homme-moins-100', 'montres-enfant',
+                          'montres-connectees', 'bijoux', 'puces', 'creoles'],
+    'blog.html': ['montres-femme', 'montres-homme', 'montres-enfant', 'bijoux-or', 'bijoux-argent', 'bagues', 'colliers', 'cadeaux-femme-100'],
+}
+GUIDE_RX = re.compile(r'\n?<!-- guide-links -->.*?<!-- /guide-links -->', re.S)
+
+
+def guide_links(pages):
+    by_key = {c['key']: c for c, _ in pages}
+    done = 0
+    for lang in LANGS:
+        for page, keys in GUIDES.items():
+            path = ROOT / (prefix(lang) + page)
+            if not path.exists():
+                continue
+            s = GUIDE_RX.sub('', path.read_text(encoding='utf-8'))
+            links = ' · '.join(f'<a href="{esc(by_key[k][lang][0])}.html">{esc(by_key[k][lang][1])}</a>' for k in keys if k in by_key)
+            block = (f'\n<!-- guide-links --><div class="container guide-links"><nav class="cat-links" aria-label="{esc(UI[lang]["more"])}">'
+                     f'<h3>{esc(UI[lang]["more"])}</h3><p class="cat-links-group">{links}</p></nav></div><!-- /guide-links -->')
+            anchor = '\n\n<script>rolfFooter()</script>'
+            if anchor not in s:
+                raise SystemExit(f'{path}: footer anchor not found')
+            new = s.replace(anchor, block + anchor, 1)
+            if new != path.read_text(encoding='utf-8'):
+                path.write_text(new, encoding='utf-8')
+            done += 1
+    return done
+
+
 def sitemap(pages):
     today = date.today().isoformat()
     old = SITEMAP.read_text(encoding='utf-8')
@@ -672,6 +708,7 @@ def main():
             removed += 1
     MANIFEST.write_text(json.dumps(sorted(wanted), ensure_ascii=False, indent=0), encoding='utf-8')
     sitemap(pages)
+    print(f'Guide pages linked to categories: {guide_links(pages)}')
     print(f'Category pages: {len(pages)} categories → {len(wanted)} pages, {removed} removed.')
     for cat, items in pages:
         print(f'  {cat["fr"][0]:40} {len(items)}')

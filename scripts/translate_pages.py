@@ -36,6 +36,8 @@ def visible_texts(s):
 
 def translate(lang, page, mapping):
     src = (ROOT / 'en' / page).read_text(encoding='utf-8')
+    # links to category pages are added per language by build_category_pages.py
+    src = re.sub(r'\n?<!-- guide-links -->.*?<!-- /guide-links -->', '', src, flags=re.S)
     s = src
     for en, tr in sorted(mapping.items(), key=lambda kv: -len(kv[0])):
         if en.startswith('js:'):          # raw replacement (texts inside the page's scripts)
