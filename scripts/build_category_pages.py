@@ -315,6 +315,36 @@ def kind(items):
     return ks.pop() if len(ks) == 1 else 'x'
 
 
+_STORIES = {}
+
+
+def brand_story(slug, lang):
+    """The brand's story (BRAND_STORIES of js/main.js for fr/en, data/i18n/<lang>.json otherwise), as paragraphs."""
+    if lang not in _STORIES:
+        stories = {}
+        if lang in ('fr', 'en'):
+            import subprocess
+            js = (ROOT / 'js' / 'main.js').read_text(encoding='utf-8')
+            i = js.index('const BRAND_STORIES = ')
+            j = js.index('{', i)
+            depth, k = 0, j
+            for k in range(j, len(js)):
+                depth += {'{': 1, '}': -1}.get(js[k], 0)
+                if depth == 0:
+                    break
+            code = f"const BASE_LANG={json.dumps(lang)};process.stdout.write(JSON.stringify({js[j:k + 1]}))"
+            try:
+                stories = json.loads(subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout)
+            except Exception:
+                stories = {}
+        else:
+            f = ROOT / 'data' / 'i18n' / f'{lang}.json'
+            stories = json.loads(f.read_text(encoding='utf-8')).get('BRAND_STORIES', {}) if f.exists() else {}
+        _STORIES[lang] = stories
+    st = _STORIES[lang].get(slug)
+    return st['paragraphs'] if st else []
+
+
 def build_page(cat, lang, items, pages):
     L = UI[lang]
     slug, h1, lead, body = cat[lang]
@@ -367,7 +397,8 @@ def build_page(cat, lang, items, pages):
             groups.setdefault(c['group'], []).append(f'<a href="{esc(c[lang][0])}.html">{esc(c[lang][1])}</a>')
     links = ''.join(f'<p class="cat-links-group"><strong>{esc(L["groups"][g])}</strong> {" · ".join(v)}</p>'
                     for g, v in groups.items())
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in (body, facts) if x)
+    story = brand_story(cat['f']['brand'][0], lang) if len(cat['f'].get('brand', [])) == 1 and not body else []
+    paras = ''.join(f'<p>{esc(x)}</p>' for x in ([body] if body else story) + [facts] if x)
     seo = (f'\n<section class="cat-seo container">\n  <h2>{esc(h1)}</h2>\n  {paras}\n'
            f'  <nav class="cat-links" aria-label="{esc(L["more"])}"><h3>{esc(L["more"])}</h3>{links}</nav>\n</section>\n')
     s = s.replace('\n<section class="newsletter-section"', seo + '\n<section class="newsletter-section"', 1)

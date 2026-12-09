@@ -885,7 +885,9 @@ function renderBrandStory(activeBrands) {
   if (!el) return;
   const brands = activeBrands || getActiveFilters().brand || [];
   const slug = brands.length === 1 ? brands[0] : null;
-  const story = slug ? BRAND_STORIES[slug] : null;
+  let story = slug ? BRAND_STORIES[slug] : null;
+  // Brand category page: the story is already written below the products (scripts/build_category_pages.py)
+  if (story && document.querySelector('.cat-seo p')?.textContent === story.paragraphs[0]) story = null;
   if (!story) { el.classList.remove('visible'); el.innerHTML = ''; el.style.backgroundImage = ''; return; }
   const image = BRAND_STORY_IMAGES[slug];
   el.style.backgroundImage = image ? `url('${SITE_ROOT}images/brands/${image}')` : '';
