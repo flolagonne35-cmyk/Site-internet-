@@ -55,5 +55,6 @@
   "js:'10 days', 'jackie-gold': '15 days' }[p.brand_slug] || '2–4 days')": "'10 Tagen', 'jackie-gold': '15 Tagen' }[p.brand_slug] || '2–4 Tagen')",
   "js:' · Available sizes: '": "' · Verfügbare Größen: '",
   "js:'ROLF Customer'": "'ROLF-Kunde'",
-  "js:'Your review must be at least 10 characters long.'": "'Ihre Bewertung muss mindestens 10 Zeichen lang sein.'"
+  "js:'Your review must be at least 10 characters long.'": "'Ihre Bewertung muss mindestens 10 Zeichen lang sein.'",
+  "js:p.slug_en && rolfIsListed(p)": "p.slug_de && p.desc_de && rolfIsListed(p)"
 }

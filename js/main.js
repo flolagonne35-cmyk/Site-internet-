@@ -336,7 +336,9 @@ function rolfProductHref(p) {
   const ref = typeof p === 'string' ? p : p.ref;
   const q = typeof p === 'string' ? CATALOG.find(x => x.ref === ref) : p;
   const slug = q && (LANG === 'fr' ? q.slug : q['slug_' + LANG]);
-  return slug && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
+  // fr / en: a page for every product on sale; other languages only once its description is translated
+  const hasPage = q && (LANG === 'fr' || LANG === 'en' || q['desc_' + LANG]);
+  return slug && hasPage && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
 }
 
 function rolfIsListed(p) {

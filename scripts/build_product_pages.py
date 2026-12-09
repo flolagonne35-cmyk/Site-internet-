@@ -1,14 +1,18 @@
-"""Build one real page per product, for search engines (FR at the root, EN in en/).
+"""Build one real page per product and per language, for search engines.
 
 Usage: python3 scripts/build_product_pages.py
 
-  * gives every product a stable, readable address, written in data/products.json:
-      slug     montre-avi-8-hawker-hurricane-av-4011-0b      → /montre-avi-8-…-av-4011-0b.html
-      slug_en  watch-avi-8-hawker-hurricane-av-4011-0b       → /en/watch-avi-8-…-av-4011-0b.html
-  * writes the page of every product on sale from product.html / en/product.html, with the
+  * gives every product a stable, readable address per language, written in data/products.json:
+      slug     montre-avi-8-hawker-hurricane-av-4011-0b  → /montre-avi-8-…-av-4011-0b.html
+      slug_en  watch-avi-8-hawker-hurricane-av-4011-0b   → /en/watch-…html
+      slug_de  uhr-avi-8-hawker-hurricane-av-4011-0b     → /de/uhr-…html   (same for es, it, nl)
+  * writes the page of every product on sale from the language's product.html, with the
     title, description, canonical address, language alternates and Product data (price,
     stock, EAN, brand) already in the HTML — readable by every search engine, even without
     JavaScript. The page then works exactly like product.html?ref=… (same script);
+  * French and English pages exist for every product on sale; another language's page exists
+    only when that language's product.html exists AND the product has a full description in
+    that language (desc_<lang>) — never a page half in English;
   * removes the pages of products no longer on sale (they fall back to product.html?ref=…);
   * rewrites sitemap.xml: the site pages + every product page with its alternates.
 Pages keep the template's robots meta: while the site is « noindex » (before launch), so
@@ -27,23 +31,45 @@ MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
 BASE = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
 MARK = '<!-- page produit générée par scripts/build_product_pages.py — ne pas modifier à la main -->'
-
-TYPE_FR = {'montres': 'montre', 'bagues': 'bague', 'bracelets': 'bracelet', 'colliers': 'collier',
-           'boucles': 'boucles-d-oreilles', 'ecouteurs': 'ecouteurs'}
-TYPE_EN = {'montres': 'watch', 'bagues': 'ring', 'bracelets': 'bracelet', 'colliers': 'necklace',
-           'boucles': 'earrings', 'ecouteurs': 'earbuds'}
-TYPE_LABEL_FR = {'montres': 'Montre', 'bagues': 'Bague', 'bracelets': 'Bracelet', 'colliers': 'Collier',
-                 'boucles': "Boucles d'oreilles", 'ecouteurs': 'Écouteurs'}
-TYPE_LABEL_EN = {'montres': 'Watch', 'bagues': 'Ring', 'bracelets': 'Bracelet', 'colliers': 'Necklace',
-                 'boucles': 'Earrings', 'ecouteurs': 'Earbuds'}
-PUBLIC_FR = {'homme': 'homme', 'femme': 'femme', 'mixte': 'mixte', 'enfant': 'enfant'}
-PUBLIC_EN = {'homme': "men's", 'femme': "women's", 'mixte': 'unisex', 'enfant': "kids'"}
 AVAIL = {'out': 'OutOfStock', 'preorder': 'PreOrder', 'order': 'BackOrder'}
+
+# Per language: address word per type, type label, audience word (watches), title & description patterns
+LANGS = {
+    'fr': {
+        'slug': {'montres': 'montre', 'bagues': 'bague', 'bracelets': 'bracelet', 'colliers': 'collier', 'boucles': 'boucles-d-oreilles', 'ecouteurs': 'ecouteurs'},
+        'label': {'montres': 'Montre', 'bagues': 'Bague', 'bracelets': 'Bracelet', 'colliers': 'Collier', 'boucles': "Boucles d'oreilles", 'ecouteurs': 'Écouteurs'},
+        'who': {'homme': 'homme', 'femme': 'femme', 'mixte': 'mixte', 'enfant': 'enfant'},
+        'title': '{name} — {label}{who_after} {brand} | ROLF',
+        'desc': '{name} ({ref}) — {label_low} {brand} à {price} €. Distributeur officiel, garantie 2 ans, livraison offerte en France dès 80 €.',
+    },
+    'en': {
+        'slug': {'montres': 'watch', 'bagues': 'ring', 'bracelets': 'bracelet', 'colliers': 'necklace', 'boucles': 'earrings', 'ecouteurs': 'earbuds'},
+        'label': {'montres': 'Watch', 'bagues': 'Ring', 'bracelets': 'Bracelet', 'colliers': 'Necklace', 'boucles': 'Earrings', 'ecouteurs': 'Earbuds'},
+        'who': {'homme': "men's", 'femme': "women's", 'mixte': 'unisex', 'enfant': "kids'"},
+        'title': '{name} — {who_before}{label_maybe_low} by {brand} | ROLF',
+        'desc': '{name} ({ref}) — {brand} {label_low}, €{price}. Official retailer, 2-year warranty, delivery across Europe.',
+    },
+    'de': {
+        'slug': {'montres': 'uhr', 'bagues': 'ring', 'bracelets': 'armband', 'colliers': 'halskette', 'boucles': 'ohrringe', 'ecouteurs': 'kopfhoerer'},
+        'label': {'montres': 'Uhr', 'bagues': 'Ring', 'bracelets': 'Armband', 'colliers': 'Halskette', 'boucles': 'Ohrringe', 'ecouteurs': 'Kopfhörer'},
+        'watch_who': {'homme': 'Herrenuhr', 'femme': 'Damenuhr', 'mixte': 'Unisex-Uhr', 'enfant': 'Kinderuhr'},
+        'title': '{name} — {de_label} von {brand} | ROLF',
+        'desc': '{name} ({ref}) — {de_label} von {brand} für {price} €. Offizieller Händler, 2 Jahre Garantie, Versand in ganz Europa.',
+    },
+}
 
 
 def slugify(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def pname(p, lang):
+    return (p.get('name_' + lang) if lang != 'fr' else None) or (p.get('name_en') if lang != 'fr' else None) or p['name']
+
+
+def pdesc(p, lang):
+    return p.get('desc') if lang == 'fr' else p.get('desc_' + lang)
 
 
 def name_part(p, name):
@@ -59,25 +85,59 @@ def name_part(p, name):
     return s
 
 
+def slug_key(lang):
+    return 'slug' if lang == 'fr' else 'slug_' + lang
+
+
 def make_slug(p, lang):
-    kind = (TYPE_FR if lang == 'fr' else TYPE_EN).get(p['type'], slugify(p['type']))
-    name = p['name'] if lang == 'fr' else (p.get('name_en') or p['name'])
-    parts = [kind, p['brand_slug'], name_part(p, name), slugify(p['ref'])]
+    kind = LANGS[lang]['slug'].get(p['type'], slugify(p['type']))
+    parts = [kind, p['brand_slug'], name_part(p, pname(p, lang)), slugify(p['ref'])]
     return '-'.join(x for x in parts if x)[:120].strip('-')
 
 
-def listed(p, root):
+def listed(p):
     return (not p.get('retired') and p.get('img') and (p.get('availability') or 'in') != 'out'
-            and (root / 'images' / 'products' / p['img']).exists())
+            and (ROOT / 'images' / 'products' / p['img']).exists())
 
 
 def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def url_of(p, lang):
+    return BASE + ('' if lang == 'fr' else lang + '/') + p[slug_key(lang)] + '.html'
+
+
+def price_txt(price):
+    return (f'{price:.2f}'.replace('.00', ''))
+
+
+def title_desc(p, lang):
+    L = LANGS[lang]
+    name = pname(p, lang)
+    label = L['label'].get(p['type'], p['type'])
+    price = price_txt(p['price'])
+    if lang == 'fr':
+        who = L['who'].get(p.get('public'), '')
+        wa = ' ' + who if who and p['type'] == 'montres' else ''
+        return (L['title'].format(name=name, label=label, who_after=wa, brand=p['brand']),
+                L['desc'].format(name=name, ref=p['ref'], label_low=label.lower(), brand=p['brand'], price=price.replace('.', ',')))
+    if lang == 'en':
+        who = L['who'].get(p.get('public'), '')
+        watch = who and p['type'] == 'montres'
+        return (L['title'].format(name=name, who_before=(who + ' ') if watch else '', label_maybe_low=label.lower() if watch else label, brand=p['brand']),
+                L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price))
+    if lang == 'de':
+        de_label = L['watch_who'].get(p.get('public')) if p['type'] == 'montres' else None
+        de_label = de_label or label
+        return (L['title'].format(name=name, de_label=de_label, brand=p['brand']),
+                L['desc'].format(name=name, ref=p['ref'], de_label=de_label, brand=p['brand'], price=price.replace('.', ',')))
+    raise ValueError(lang)
+
+
 def product_ld(p, lang, url):
-    name = p['name'] if lang == 'fr' else (p.get('name_en') or p['name'])
-    desc = (p.get('desc') if lang == 'fr' else p.get('desc_en') or p.get('desc')) or ''
+    name = pname(p, lang)
+    desc = pdesc(p, lang) or ''
     imgs = [p['img']] + [f for f in (p.get('images') or []) if f != p['img']]
     ld = {
         '@context': 'https://schema.org', '@type': 'Product',
@@ -99,30 +159,17 @@ def product_ld(p, lang, url):
     return json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
 
 
-def page(template, p, lang):
-    fr_url = BASE + p['slug'] + '.html'
-    en_url = BASE + 'en/' + p['slug_en'] + '.html'
-    url = fr_url if lang == 'fr' else en_url
-    name = p['name'] if lang == 'fr' else (p.get('name_en') or p['name'])
-    if lang == 'fr':
-        kind = TYPE_LABEL_FR.get(p['type'], p['type'])
-        who = PUBLIC_FR.get(p.get('public'), '')
-        title = f"{name} — {kind}{' ' + who if who and p['type'] == 'montres' else ''} {p['brand']} | ROLF"
-        desc = (f"{name} ({p['ref']}) — {kind.lower()} {p['brand']} à {p['price']:.2f} €. "
-                "Distributeur officiel, garantie 2 ans, livraison offerte en France dès 80 €.").replace('.00 €', ' €')
-    else:
-        kind = TYPE_LABEL_EN.get(p['type'], p['type'])
-        who = PUBLIC_EN.get(p.get('public'), '')
-        title = f"{name} — {who + ' ' if who and p['type'] == 'montres' else ''}{kind.lower() if who and p['type'] == 'montres' else kind} by {p['brand']} | ROLF"
-        desc = (f"{name} ({p['ref']}) — {p['brand']} {kind.lower()}, €{p['price']:.2f}. "
-                "Official retailer, 2-year warranty, delivery across Europe.").replace('.00.', '.')
+def page(template, p, lang, langs):
+    url = url_of(p, lang)
+    title, desc = title_desc(p, lang)
     s = template
     s = s.replace("new URLSearchParams(location.search).get('ref') || 'ES-8326-01'", json.dumps(p['ref']))
-    s = re.sub(r'<title id="pageTitle">.*?</title>', f'<title id="pageTitle" data-static="1">{esc(title)}</title>', s, count=1)
+    s = re.sub(r'<title id="pageTitle"[^>]*>.*?</title>', f'<title id="pageTitle" data-static="1">{esc(title)}</title>', s, count=1)
     s = re.sub(r'(<meta name="description" id="pageMetaDesc" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), s, count=1)
-    s = re.sub(r'<link rel="alternate" hreflang="fr" href="[^"]*" />', f'<link rel="alternate" hreflang="fr" href="{fr_url}" />', s, count=1)
-    s = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*" />',
-               f'<link rel="alternate" hreflang="en" href="{en_url}" />\n  <link rel="alternate" hreflang="x-default" href="{en_url}" />', s, count=1)
+    s = re.sub(r'\s*<link rel="alternate" hreflang="[a-zA-Z-]+" href="[^"]*" />', '', s)
+    alts = ''.join(f'\n  <link rel="alternate" hreflang="{l}" href="{url_of(p, l)}" />' for l in langs)
+    alts += f'\n  <link rel="alternate" hreflang="x-default" href="{url_of(p, "en")}" />'
+    s = re.sub(r'(\n\s*<link rel="canonical")', alts + r'\1', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{url}" />', s, count=1)
     for tag in ('property="og:title"', 'name="twitter:title"'):
@@ -134,19 +181,16 @@ def page(template, p, lang):
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
 
 
-def sitemap(products):
+def sitemap(entries):
     today = date.today().isoformat()
     old = SITEMAP.read_text(encoding='utf-8') if SITEMAP.exists() else ''
     keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product -->' not in b]
     out = []
-    for p in products:
-        fr, en = BASE + p['slug'] + '.html', BASE + 'en/' + p['slug_en'] + '.html'
-        for loc in (fr, en):
-            out.append(f'  <url><!-- product -->\n    <loc>{loc}</loc>\n'
-                       f'    <xhtml:link rel="alternate" hreflang="fr" href="{fr}" />\n'
-                       f'    <xhtml:link rel="alternate" hreflang="en" href="{en}" />\n'
-                       f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en}" />\n'
-                       f'    <lastmod>{today}</lastmod>\n  </url>\n')
+    for p, langs in entries:
+        alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url_of(p, l)}" />\n' for l in langs)
+        alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url_of(p, "en")}" />\n'
+        for l in langs:
+            out.append(f'  <url><!-- product -->\n    <loc>{url_of(p, l)}</loc>\n{alts}    <lastmod>{today}</lastmod>\n  </url>\n')
     SITEMAP.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
                        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(keep) + ''.join(out) + '</urlset>\n',
@@ -157,23 +201,25 @@ def main():
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     seen = {}
     for p in products:
-        for key, lang in (('slug', 'fr'), ('slug_en', 'en')):
-            s = make_slug(p, lang)
+        for lang in LANGS:
+            key, s = slug_key(lang), make_slug(p, lang)
             if (key, s) in seen and seen[(key, s)] != p['ref']:
                 s = f"{s}-{slugify(p['ref'])}"
             seen[(key, s)] = p['ref']
             p[key] = s
     PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
-    tpl = {'fr': (ROOT / 'product.html').read_text(encoding='utf-8'),
-           'en': (ROOT / 'en' / 'product.html').read_text(encoding='utf-8')}
-    on_sale = [p for p in products if listed(p, ROOT)]
-    wanted = set()
-    for p in on_sale:
-        for lang, rel in (('fr', p['slug'] + '.html'), ('en', 'en/' + p['slug_en'] + '.html')):
+    tpl = {l: (ROOT / ('product.html' if l == 'fr' else f'{l}/product.html')) for l in LANGS}
+    tpl = {l: f.read_text(encoding='utf-8') for l, f in tpl.items() if f.exists()}
+    wanted, entries = set(), []
+    for p in (x for x in products if listed(x)):
+        langs = [l for l in LANGS if l in tpl and (l in ('fr', 'en') or pdesc(p, l))]
+        entries.append((p, langs))
+        for lang in langs:
+            rel = ('' if lang == 'fr' else lang + '/') + p[slug_key(lang)] + '.html'
             wanted.add(rel)
             path = ROOT / rel
-            new = page(tpl[lang], p, lang)
+            new = page(tpl[lang], p, lang, langs)
             if not path.exists() or path.read_text(encoding='utf-8') != new:
                 path.write_text(new, encoding='utf-8')
 
@@ -185,8 +231,9 @@ def main():
             path.unlink()
             removed += 1
     MANIFEST.write_text(json.dumps(sorted(wanted), ensure_ascii=False, indent=0), encoding='utf-8')
-    sitemap(on_sale)
-    print(f'Product pages: {len(on_sale)} products on sale → {len(wanted)} pages (FR + EN), {removed} removed.')
+    sitemap(entries)
+    per = {l: sum(1 for r in wanted if (r.startswith(l + '/') if l != 'fr' else '/' not in r)) for l in LANGS}
+    print(f'Product pages: {len(entries)} products on sale → {len(wanted)} pages {per}, {removed} removed.')
 
 
 if __name__ == '__main__':
