@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Leather strap watches — 150 models | ROLF</title>
+  <meta name="description" content="Leather strap watches: 150 models from €49 to €450. Official retailer, delivery across the EU, 30-day returns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090249" />
+  <style>
+.collection-intro { padding: 36px 0 0; font-size: 0.92rem; color: var(--text-grey); max-width: 760px; line-height: 1.7; }
+
+    .collection-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0 60px; }
+    .filters-sidebar { position: sticky; top: 100px; align-self: start; }
+    .filters-sidebar-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filters-sidebar-hdr button { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-group h3 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; color: var(--text-grey); transition: var(--transition); }
+    .filter-option:hover { color: var(--text-dark); }
+    .filter-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+    .collection-search-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; }
+    .collection-search-input:focus { border-color: var(--accent); }
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-input { width: 80px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; }
+    .price-input:focus { border-color: var(--accent); }
+
+    .filter-toggle-btn { display: none; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 100px; background: var(--white); font-size: 0.85rem; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+    .filter-toggle-btn.active { background: var(--dark); color: var(--gold-muted); border-color: var(--dark); }
+
+    .collection-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .collection-count { font-size: 0.88rem; color: var(--text-grey); }
+    .sort-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; cursor: pointer; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+
+    .brand-story { position: relative; display: none; background-size: cover; background-position: center; border-radius: var(--radius-sm); padding: 32px 28px; margin-bottom: 28px; overflow: hidden; isolation: isolate; }
+    .brand-story.visible { display: block; }
+    .brand-story::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(201,161,119,0.3) 0%, rgba(201,161,119,0) 60%), linear-gradient(120deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.82) 100%); z-index: 0; }
+    .brand-story h2, .brand-story p { position: relative; z-index: 1; }
+    .brand-story h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .brand-story p { font-size: 0.88rem; color: rgba(255,255,255,0.86); line-height: 1.75; max-width: 760px; }
+    .brand-story p + p { margin-top: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 48px; }
+    .page-btn {
+      min-width: 40px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 100px;
+      background: var(--white); color: var(--text-dark);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 700; }
+    .page-btn.page-nav { padding: 0 16px; }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-ellipsis { color: var(--text-muted); padding: 0 4px; }
+
+    .filters-handle, .filters-close, .filters-sheet-footer { display: none; }
+    @media (max-width: 900px) {
+      .collection-layout { grid-template-columns: 1fr; }
+      .filters-sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1100;
+        height: 60vh; height: 60dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        background: var(--white); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,0.18);
+        padding: 6px 20px 0; transform: translateY(105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters-sidebar.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      .filters-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 0; }
+      .filters-sidebar-hdr { position: sticky; top: -6px; z-index: 2; background: var(--white); padding: 12px 0; margin-bottom: 8px; gap: 12px; }
+      .filters-sidebar-hdr h2 { margin-right: auto; }
+      .filters-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-dark) !important; font-size: 0.9rem !important; }
+      .filter-group { margin-bottom: 22px; }
+      .filters-sheet-footer { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; z-index: 2; background: var(--white); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 8px; }
+      .filters-clear { font-size: 0.85rem; font-weight: 600; color: var(--text-grey); padding: 10px 4px; }
+      .filters-apply { flex: 1; justify-content: center; }
+      .filter-toggle-btn { display: flex; order: -1; width: 100%; justify-content: center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://flolagonne35-cmyk.github.io/Site-internet-/montres-bracelet-cuir.html" />
+  <link rel="alternate" hreflang="en" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html" />
+  <link rel="alternate" hreflang="de" href="https://flolagonne35-cmyk.github.io/Site-internet-/de/uhren-mit-lederarmband.html" />
+  <link rel="alternate" hreflang="x-default" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html" />
+  <link rel="canonical" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Leather strap watches — 150 models | ROLF" />
+  <meta property="og:description" content="Leather strap watches: 150 models from €49 to €450. Official retailer, delivery across the EU, 30-day returns." />
+  <meta property="og:url" content="https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Leather strap watches — 150 models | ROLF" />
+  <meta name="twitter:description" content="Leather strap watches: 150 models from €49 to €450. Official retailer, delivery across the EU, 30-day returns." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/en/index.html"}, {"@type": "ListItem", "position": 2, "name": "Leather strap watches", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Leather strap watches", "description": "Leather strap watches: 150 models from €49 to €450. Official retailer, delivery across the EU, 30-day returns.", "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/leather-strap-watches.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 150, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-spinnaker-bradner-sp-5062-05.html"}, {"@type": "ListItem", "position": 2, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-spinnaker-hull-sp-5068-01.html"}, {"@type": "ListItem", "position": 3, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-spinnaker-hull-sp-5068-03.html"}, {"@type": "ListItem", "position": 4, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-jdm-military-kilo-jdm-wg004-06.html"}, {"@type": "ListItem", "position": 5, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-jdm-military-kilo-jdm-wg004-07.html"}, {"@type": "ListItem", "position": 6, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-jdm-military-sierra-chrono-jdm-wg019-05.html"}, {"@type": "ListItem", "position": 7, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-jdm-military-sierra-chrono-jdm-wg019-06.html"}, {"@type": "ListItem", "position": 8, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-01.html"}, {"@type": "ListItem", "position": 9, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-02.html"}, {"@type": "ListItem", "position": 10, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-duke-chronograph-75th-anniversary-limited-edition-av-4080-07.html"}, {"@type": "ListItem", "position": 11, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-01.html"}, {"@type": "ListItem", "position": 12, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-02.html"}, {"@type": "ListItem", "position": 13, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-03.html"}, {"@type": "ListItem", "position": 14, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-01.html"}, {"@type": "ListItem", "position": 15, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-02.html"}, {"@type": "ListItem", "position": 16, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-03.html"}, {"@type": "ListItem", "position": 17, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-01.html"}, {"@type": "ListItem", "position": 18, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-02.html"}, {"@type": "ListItem", "position": 19, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-03.html"}, {"@type": "ListItem", "position": 20, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-04.html"}, {"@type": "ListItem", "position": 21, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-spitfire-n3200-imperial-war-museums-24-hour-automatic-limited-edition-av-4149-01.html"}, {"@type": "ListItem", "position": 22, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-spitfire-smith-automatic-st-patrick-s-day-limited-edition-av-4154-01.html"}, {"@type": "ListItem", "position": 23, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-06.html"}, {"@type": "ListItem", "position": 24, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-09.html"}, {"@type": "ListItem", "position": 25, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-01.html"}, {"@type": "ListItem", "position": 26, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-02.html"}, {"@type": "ListItem", "position": 27, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-03.html"}, {"@type": "ListItem", "position": 28, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hunter-av-4100-04.html"}, {"@type": "ListItem", "position": 29, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hurricane-av-4011-0b.html"}, {"@type": "ListItem", "position": 30, "url": "https://flolagonne35-cmyk.github.io/Site-internet-/en/watch-avi-8-hawker-hurricane-av-4011-0d.html"}]}}</script>
+  <meta property="og:image" content="https://flolagonne35-cmyk.github.io/Site-internet-/images/products/SP-5062-05.jpg" />
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Free delivery in France from €80 — <a href="collection.html">Discover the collections →</a>
+</div>
+
+<script src="../js/layout.js?v=202612090249"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collection</a> / Leather strap watches</div>
+    <h1>Leather strap watches</h1>
+    <p>Men&#x27;s and women&#x27;s watches on leather straps.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="collection-layout">
+
+    <!-- FILTRES -->
+    <aside class="filters-sidebar">
+      <div class="filters-handle"></div>
+      <div class="filters-sidebar-hdr">
+        <h2 style="font-size:1rem;font-family:var(--font-serif)">Filter</h2>
+        <button onclick="clearCatalogFilters()">Reset</button>
+        <button type="button" class="filters-close" aria-label="Close filters" onclick="rolfToggleFilters(false)">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Search</h3>
+        <input class="collection-search-input" type="text" id="collectionSearch" placeholder="Reference, name, brand…" />
+      </div>
+
+      <div class="filter-group">
+        <h3>Brand</h3>
+        <div class="filter-options" id="filterBrand"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Audience</h3>
+        <div class="filter-options" id="filterPublic"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Product type</h3>
+        <div class="filter-options" id="filterType"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Material</h3>
+        <div class="filter-options" id="filterMaterial"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Colour</h3>
+        <div class="filter-options" id="filterColor"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Style</h3>
+        <div class="filter-options" id="filterStyle"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Price</h3>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" value="0" />
+          <span>—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" value="" />
+        </div>
+      </div>
+
+      <div class="filters-sheet-footer">
+        <button type="button" class="filters-clear" onclick="clearCatalogFilters()">Clear all</button>
+        <button type="button" class="btn btn-gold filters-apply" onclick="rolfToggleFilters(false)">Show <span class="js-result-count">…</span> products</button>
+      </div>
+    </aside>
+
+    <!-- PRODUITS -->
+    <div>
+      <div class="brand-story" id="brandStory"></div>
+
+      <div class="collection-header">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="rolfToggleFilters()"><span data-icon="filter"></span> Filter</button>
+        <span class="collection-count"><span id="resultCount">150</span> items</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="relevance">Sort: Relevance</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+        <div class="grid-view" id="gridView"><button type="button" data-cols="1" aria-label="1 per row" onclick="rolfSetCols(1)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg></button><button type="button" data-cols="2" aria-label="2 per row" onclick="rolfSetCols(2)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="14" rx="1.2"/><rect x="11" y="3" width="7" height="14" rx="1.2"/></svg></button><button type="button" data-cols="3" aria-label="3 per row" onclick="rolfSetCols(3)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="3" width="4.6" height="14" rx="1"/><rect x="7.7" y="3" width="4.6" height="14" rx="1"/><rect x="13.9" y="3" width="4.6" height="14" rx="1"/></svg></button></div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="collection-grid" id="productsGrid"><div class="product-card"><div class="product-img-wrap"><a href="watch-spinnaker-bradner-sp-5062-05.html" class="card-track"><img src="../images/products/SP-5062-05.jpg" alt="Spinnaker Bradner" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="watch-spinnaker-bradner-sp-5062-05.html" class="product-name">Spinnaker Bradner</a><div class="product-footer"><div class="product-price"><span class="price-now">€285</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-spinnaker-hull-sp-5068-01.html" class="card-track"><img src="../images/products/SP-5068-01.jpg" alt="Spinnaker HULL" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="watch-spinnaker-hull-sp-5068-01.html" class="product-name">Spinnaker HULL</a><div class="product-footer"><div class="product-price"><span class="price-now">€235</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-spinnaker-hull-sp-5068-03.html" class="card-track"><img src="../images/products/SP-5068-03.jpg" alt="Spinnaker HULL" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="watch-spinnaker-hull-sp-5068-03.html" class="product-name">Spinnaker HULL</a><div class="product-footer"><div class="product-price"><span class="price-now">€235</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-jdm-military-kilo-jdm-wg004-06.html" class="card-track"><img src="../images/products/JDM-WG004-06.jpg" alt="JDM Military KILO" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="watch-jdm-military-kilo-jdm-wg004-06.html" class="product-name">JDM Military KILO</a><div class="product-footer"><div class="product-price"><span class="price-now">€129</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-jdm-military-kilo-jdm-wg004-07.html" class="card-track"><img src="../images/products/JDM-WG004-07.jpg" alt="JDM Military KILO" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="watch-jdm-military-kilo-jdm-wg004-07.html" class="product-name">JDM Military KILO</a><div class="product-footer"><div class="product-price"><span class="price-now">€129</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-jdm-military-sierra-chrono-jdm-wg019-05.html" class="card-track"><img src="../images/products/JDM-WG019-05.jpg" alt="JDM Military Sierra Chrono" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="watch-jdm-military-sierra-chrono-jdm-wg019-05.html" class="product-name">JDM Military Sierra Chrono</a><div class="product-footer"><div class="product-price"><span class="price-now">€329</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-jdm-military-sierra-chrono-jdm-wg019-06.html" class="card-track"><img src="../images/products/JDM-WG019-06.jpg" alt="JDM Military Sierra Chrono" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="watch-jdm-military-sierra-chrono-jdm-wg019-06.html" class="product-name">JDM Military Sierra Chrono</a><div class="product-footer"><div class="product-price"><span class="price-now">€329</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-01.html" class="card-track"><img src="../images/products/AV-4158-01.jpg" alt="AVI-8 Hawker Hurricane Classic Chronograph 1924US MR Skelly Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-01.html" class="product-name">AVI-8 Hawker Hurricane Classic Chronograph 1924US MR Skelly Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€295</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-02.html" class="card-track"><img src="../images/products/AV-4158-02.jpg" alt="AVI-8 Hawker Hurricane Classic Chronograph 1924US MR Skelly Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hurricane-classic-chronograph-1924us-mr-skelly-limited-edition-av-4158-02.html" class="product-name">AVI-8 Hawker Hurricane Classic Chronograph 1924US MR Skelly Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€295</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-duke-chronograph-75th-anniversary-limited-edition-av-4080-07.html" class="card-track"><img src="../images/products/AV-4080-07.jpg" alt="AVI-8 Hawker Hunter DUKE Chronograph 75TH Anniversary Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-duke-chronograph-75th-anniversary-limited-edition-av-4080-07.html" class="product-name">AVI-8 Hawker Hunter DUKE Chronograph 75TH Anniversary Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€295</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-01.html" class="card-track"><img src="../images/products/AV-4159-01.jpg" alt="AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-01.html" class="product-name">AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€300</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-02.html" class="card-track"><img src="../images/products/AV-4159-02.jpg" alt="AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-02.html" class="product-name">AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€300</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-03.html" class="card-track"><img src="../images/products/AV-4159-03.jpg" alt="AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-engineer-automatic-imperial-war-museums-skymaster-edition-av-4159-03.html" class="product-name">AVI-8 Flyboy Engineer Automatic Imperial WAR Museums Skymaster Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€300</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-01.html" class="card-track"><img src="../images/products/AV-4163-01.jpg" alt="AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-01.html" class="product-name">AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€425</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-02.html" class="card-track"><img src="../images/products/AV-4163-02.jpg" alt="AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-02.html" class="product-name">AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€425</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-03.html" class="card-track"><img src="../images/products/AV-4163-03.jpg" alt="AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-capcom-1942-automatic-power-up-limited-edition-av-4163-03.html" class="product-name">AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€425</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-01.html" class="card-track"><img src="../images/products/AV-4153-01.jpg" alt="AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-01.html" class="product-name">AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€330</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-02.html" class="card-track"><img src="../images/products/AV-4153-02.jpg" alt="AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-02.html" class="product-name">AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€330</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-03.html" class="card-track"><img src="../images/products/AV-4153-03.jpg" alt="AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-03.html" class="product-name">AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€330</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-04.html" class="card-track"><img src="../images/products/AV-4153-04.jpg" alt="AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-flyboy-lafayette-automatic-110th-anniversary-limited-edition-av-4153-04.html" class="product-name">AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€350</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-spitfire-n3200-imperial-war-museums-24-hour-automatic-limited-edition-av-4149-01.html" class="card-track"><img src="../images/products/AV-4149-01.jpg" alt="AVI-8 Spitfire N3200 Imperial WAR Museums 24 HOUR Automatic Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-spitfire-n3200-imperial-war-museums-24-hour-automatic-limited-edition-av-4149-01.html" class="product-name">AVI-8 Spitfire N3200 Imperial WAR Museums 24 HOUR Automatic Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€450</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-spitfire-smith-automatic-st-patrick-s-day-limited-edition-av-4154-01.html" class="card-track"><img src="../images/products/AV-4154-01.jpg" alt="AVI-8 Spitfire Smith Automatic St. Patrick&#x27;s DAY Limited Edition" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-spitfire-smith-automatic-st-patrick-s-day-limited-edition-av-4154-01.html" class="product-name">AVI-8 Spitfire Smith Automatic St. Patrick&#x27;s DAY Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">€425</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-06.html" class="card-track"><img src="../images/products/AV-4100-06.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-06.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€310</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-09.html" class="card-track"><img src="../images/products/AV-4100-09.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-09.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€310</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-01.html" class="card-track"><img src="../images/products/AV-4100-01.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-01.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€299</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-02.html" class="card-track"><img src="../images/products/AV-4100-02.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-02.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€299</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-03.html" class="card-track"><img src="../images/products/AV-4100-03.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-03.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€299</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hunter-av-4100-04.html" class="card-track"><img src="../images/products/AV-4100-04.jpg" alt="AVI-8 Hawker Hunter" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hunter-av-4100-04.html" class="product-name">AVI-8 Hawker Hunter</a><div class="product-footer"><div class="product-price"><span class="price-now">€329</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hurricane-av-4011-0b.html" class="card-track"><img src="../images/products/AV-4011-0B.jpg" alt="AVI-8 Hawker Hurricane" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hurricane-av-4011-0b.html" class="product-name">AVI-8 Hawker Hurricane</a><div class="product-footer"><div class="product-price"><span class="price-now">€235</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="watch-avi-8-hawker-hurricane-av-4011-0d.html" class="card-track"><img src="../images/products/AV-4011-0D.jpg" alt="AVI-8 Hawker Hurricane" loading="lazy" /></a></div><div class="product-info"><div class="product-cat">AVI-8</div><a href="watch-avi-8-hawker-hurricane-av-4011-0d.html" class="product-name">AVI-8 Hawker Hurricane</a><div class="product-footer"><div class="product-price"><span class="price-now">€235</span></div></div></div></div></div>
+      <div class="no-results" id="noResults">No items match these filters. <button onclick="clearCatalogFilters()" style="color:var(--accent);font-weight:600">Reset filters</button></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cat-seo container">
+  <h2>Leather strap watches</h2>
+  <p>A leather strap gives a watch a warm, dressy look that develops a patina over time. Keep it away from frequent water and let it breathe, and it will last for years.</p><p>Our selection features 150 pieces, priced from €49 to €450. Delivery across the EU, 30-day returns, 2-year warranty.</p>
+  <nav class="cat-links" aria-label="See also"><h3>See also</h3><p class="cat-links-group"><strong>Watches</strong> <a href="watches.html">Watches</a> · <a href="womens-watches.html">Women&#x27;s watches</a> · <a href="mens-watches.html">Men&#x27;s watches</a> · <a href="kids-watches.html">Kids&#x27; watches</a> · <a href="automatic-watches.html">Automatic watches</a> · <a href="smartwatches.html">Smartwatches</a> · <a href="gold-watches.html">Gold-tone watches</a> · <a href="womens-watches-under-100.html">Women&#x27;s watches under €100</a> · <a href="mens-watches-under-100.html">Men&#x27;s watches under €100</a> · <a href="mens-automatic-watches.html">Men&#x27;s automatic watches</a> · <a href="womens-gold-watches.html">Women&#x27;s gold-tone watches</a> · <a href="chronograph-watches.html">Chronograph watches</a> · <a href="skeleton-watches.html">Skeleton watches</a> · <a href="mesh-strap-watches.html">Mesh strap watches</a> · <a href="swiss-movement-watches.html">Swiss movement watches</a> · <a href="limited-edition-watches.html">Limited edition watches</a> · <a href="square-watches.html">Square and rectangular watches</a> · <a href="mens-black-watches.html">Men&#x27;s black watches</a> · <a href="womens-smartwatches.html">Women&#x27;s smartwatches</a></p><p class="cat-links-group"><strong>Jewellery</strong> <a href="jewellery.html">Jewellery</a> · <a href="gold-jewellery.html">14k gold jewellery</a> · <a href="silver-jewellery.html">925 silver jewellery</a> · <a href="rings.html">Rings</a> · <a href="earrings.html">Earrings</a> · <a href="bracelets.html">Bracelets</a> · <a href="necklaces.html">Necklaces</a> · <a href="gold-earrings.html">14k gold earrings</a> · <a href="silver-earrings.html">Sterling silver earrings</a> · <a href="gold-bracelets.html">14k gold bracelets</a> · <a href="silver-bracelets.html">Sterling silver bracelets</a> · <a href="gold-necklaces.html">14k gold necklaces</a> · <a href="silver-necklaces.html">Sterling silver necklaces</a> · <a href="hoop-earrings.html">Hoop earrings</a> · <a href="stud-earrings.html">Stud earrings</a> · <a href="pearl-jewellery.html">Pearl jewellery</a> · <a href="topaz-jewellery.html">Topaz jewellery</a> · <a href="heart-jewellery.html">Heart jewellery</a> · <a href="pendant-necklaces.html">Pendant necklaces</a> · <a href="gifts-for-her-under-100.html">Gifts for her under €100</a></p><p class="cat-links-group"><strong>Brands</strong> <a href="lee-cooper-watches.html">Lee Cooper watches</a> · <a href="trendy-kiss-watches.html">Trendy Kiss watches</a> · <a href="earnshaw-watches.html">Earnshaw watches</a> · <a href="avi-8-watches.html">AVI-8 watches</a> · <a href="jacques-du-manoir-watches.html">Jacques du Manoir watches</a> · <a href="spinnaker-watches.html">Spinnaker watches</a> · <a href="nubeo-watches.html">Nubeo watches</a> · <a href="jdm-military-watches.html">JDM Military watches</a></p></nav>
+</section>
+
+<section class="newsletter-section" style="margin-top:0">
+  <div class="container">
+    <p class="section-tag">Exclusive offer</p>
+    <h2 class="section-title reveal">Get our new arrivals</h2>
+    <p class="section-subtitle reveal">Sign up and get <strong style="color:var(--gold-muted)">-10%</strong> off your first order.</p>
+    <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" type="email" placeholder="Your email address" required />
+      <button class="btn btn-gold" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>window.ROLF_PRESET = {"filters": {"type": ["montres"]}, "refs": ["SP-5062-05", "SP-5068-01", "SP-5068-03", "JDM-WG004-06", "JDM-WG004-07", "JDM-WG019-05", "JDM-WG019-06", "AV-4158-01", "AV-4158-02", "AV-4080-07", "AV-4159-01", "AV-4159-02", "AV-4159-03", "AV-4163-01", "AV-4163-02", "AV-4163-03", "AV-4153-01", "AV-4153-02", "AV-4153-03", "AV-4153-04", "AV-4149-01", "AV-4154-01", "AV-4100-06", "AV-4100-09", "AV-4100-01", "AV-4100-02", "AV-4100-03", "AV-4100-04", "AV-4011-0B", "AV-4011-0D", "AV-4011-0O", "AV-4052-02", "AV-4052-05", "AV-4052-08", "TC10188-01", "TC10188-02", "TC10189-01", "TC10189-02", "TC10174-01", "TC10174-02", "TC10174-03", "TC10159-02", "TC10159-01", "TG10159-01", "TRG10151-03", "TC10151-01", "TG10151-05", "TC10143-01", "TG10143-02", "TRG10143-03", "TC10146-02", "TRG10134-02", "TRG10135-01", "TC10138-02", "TC10138-03", "TRG10122-01", "TRG10122-04", "TG10093-03", "TC10185-01", "TC10185-02", "TC10186-01", "TC10186-02", "TC10187-01", "TC10187-02", "TC10187-03", "TC10133-01", "TG10133-01", "TRG10133-01", "TC10164-02", "TC10164-03", "TC10166-01", "TC10166-02", "TC10166-03", "TC10155-01", "TG10155-01", "ES-8325-01", "ES-8325-03", "ES-8325-04", "ES-8308-01", "ES-8308-03", "ES-8319-01", "ES-8319-02", "ES-8319-03", "ES-8319-04", "ES-8319-05", "ES-8296-01", "ES-8296-02", "ES-8296-03", "ES-8296-06", "ES-8299-01", "ES-8299-02", "ES-8299-03", "ES-8310-22", "ES-8310-33", "ES-8310-44", "ES-8006-0E", "ES-8287-01", "ES-8287-02", "ES-8287-03", "ES-8179-0D", "ES-8225-02", "ES-8225-03", "ES-8225-04", "ES-8225-06", "ES-8006-01", "ES-8006-02", "ES-8006-04", "ES-8006-05", "ES-8006-06", "ES-8006-07", "ES-8006-08", "ES-8006-10", "ES-8049-02", "LC08342.331", "LC08342.371", "LC08342.301", "LC08223.351", "LC08333.351", "LC08333.331", "LC08333.309", "LC08354.342", "LC08354.351", "LC08354.372", "LC08390.331", "LC08390.332", "LC08390.399", "LC08191.331", "LC08191.431", "LC08191.231", "LC08191.539", "LC08191.215", "LC08454.121", "LC08454.331", "LC08454.432", "LC08460.122", "LC08460.312", "LC08460.321", "LC08369.301", "LC08369.351", "LC08369.397", "LC08369.454", "LC07904.399", "LC08233.651", "LC08239.301", "LC08239.331", "LC08239.351", "LC08261.301", "LC08315.175", "LC08315.331", "LC08315.462"]};</script>
+<script src="../js/main.js?v=202612090249"></script>
+</body>
+</html>
