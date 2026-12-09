@@ -195,10 +195,15 @@ def main():
             out = f'{ref}.jpg'
             (IMAGES / out).write_bytes(front_jpeg(im))
             if p.get('img') != out:
+                old = p.get('img')
                 p['img'] = out
-                imgs = p.setdefault('images', [])
-                if out not in imgs:
-                    imgs.append(out)
+                imgs = p.get('images') or []          # no « images »: the site shows worn photos + front
+                if imgs:
+                    p['images'] = [out if f == old else f for f in imgs]
+                    if out not in p['images']:
+                        p['images'].append(out)
+                if old and old != out and (IMAGES / old).exists():
+                    (IMAGES / old).unlink()           # e.g. an old small .png replaced by the .jpg
                 report['added'].append(out)
             else:
                 report['updated'].append(out)
@@ -215,12 +220,13 @@ def main():
             else:
                 extra.append(out)
                 extra.sort(key=lambda f: int(NAME.match(f).group('n') or 0))
-                imgs = p.setdefault('images', [])
-                front = p.get('img')
-                if imgs and imgs[-1] == front:
-                    imgs.insert(len(imgs) - 1, out)
-                else:
-                    imgs.append(out)
+                imgs = p.get('images') or []          # no « images »: the default order already includes it
+                if imgs:
+                    front = p.get('img')
+                    if imgs[-1] == front:
+                        imgs.insert(len(imgs) - 1, out)
+                    else:
+                        imgs.append(out)
                 report['added'].append(out)
         new_state[key] = h
     # first run: photos older than --since are already on the site → only record them.
