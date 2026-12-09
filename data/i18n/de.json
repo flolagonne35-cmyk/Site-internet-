@@ -86,7 +86,8 @@
   "clearAll": "Alle löschen",
   "limited": "Limitierte Auflage",
   "single": "Einzeln (ein Ohrring)",
-  "zoom": "Doppeltippen zum Zoomen"
+  "zoom": "Doppeltippen zum Zoomen",
+  "deliveryEst": "Voraussichtliche Lieferung in die EU:"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

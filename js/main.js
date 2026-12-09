@@ -137,6 +137,46 @@ function addToCart(name, price, btn, img, ref, size, qty) {
 
 /* Shipping rules — keep in sync with supabase/functions/create-checkout/index.ts */
 const SHIPPING = { FR: { cost: 4.90, freeFrom: 80 }, EU: { cost: 14.90, freeFrom: null } };
+/* Estimated delivery window, shown on the product page (like Amazon). Business days, from the
+   shipping times of retours.html / CGV — keep in line with leadDays and SHIPPING.days in
+   supabase/functions/create-checkout/index.ts. France for the French site, EU for the others. */
+const SHIP_DAYS = { FR: [2, 4], EU: [4, 8] };
+function rolfLeadDays(p) {
+  if (p.availability === 'order' || p.availability === 'preorder') return 15;
+  return { 'jackie-gold': 15, 'orus-bijoux': 10 }[p.brand_slug] || 0;
+}
+function rolfAddBusinessDays(date, n) {
+  const d = new Date(date);
+  while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+  return d;
+}
+function rolfShowDeliveryEstimate(p) {
+  const note = document.getElementById('productStockNote');
+  if (!note) return;
+  let el = document.getElementById('productDelivery');
+  const noDate = p.availability === 'preorder' && !/^\d{4}-\d{2}-\d{2}$/.test(p.restock || '');   // no promise without a restock date
+  if ((p.availability || 'in') === 'out' || noDate) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('p');
+    el.id = 'productDelivery';
+    el.className = 'product-delivery';
+    note.insertAdjacentElement('afterend', el);
+  }
+  const zone = LANG === 'fr' ? 'FR' : 'EU';
+  let start = new Date(); start.setHours(0, 0, 0, 0);
+  let lead = rolfLeadDays(p);
+  if (p.availability === 'preorder' && /^\d{4}-\d{2}-\d{2}$/.test(p.restock || '')) {
+    const r = new Date(p.restock + 'T00:00:00');
+    if (r > start) { start = r; lead = 0; }
+  }
+  const locale = { fr: 'fr-FR', en: 'en-GB', de: 'de-DE', es: 'es-ES', it: 'it-IT', nl: 'nl-NL' }[LANG] || 'en-GB';
+  const fmt = d => d.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' });
+  const [a, b] = SHIP_DAYS[zone];
+  const from = fmt(rolfAddBusinessDays(start, lead + a)), to = fmt(rolfAddBusinessDays(start, lead + b));
+  el.innerHTML = `<span data-icon="truck"></span> ${escapeHtml(tr('deliveryEst', 'Estimated EU delivery:', 'Livraison estimée en France :'))} <strong>${escapeHtml(from)} – ${escapeHtml(to)}</strong>`;
+  renderIcons(el);
+}
+
 function rolfShippingCost(subtotal, zone) {
   const s = SHIPPING[zone] || SHIPPING.FR;
   return s.freeFrom !== null && subtotal >= s.freeFrom ? 0 : s.cost;

@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Orus Armband Natürliche Süßwasserperle (BRD079) — Armband von Orus Bijoux für 69 €. Offizieller Händler, 2 Jahre Garantie, Versand in ganz Europa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612090236" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090239" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -45,7 +45,7 @@
 </div>
 
 <script src="../js/i18n-de.js"></script>
-<script src="../js/layout.js?v=202612090236"></script>
+<script src="../js/layout.js?v=202612090239"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Zurück</a></div>
 
@@ -175,8 +175,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612090236"></script>
-<script src="../js/main.js?v=202612090236"></script>
+<script src="../js/account.js?v=202612090239"></script>
+<script src="../js/main.js?v=202612090239"></script>
 <script>
   const PRODUCT_REF = "BRD079";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -349,6 +349,7 @@
     if (rolfIsWished(p.ref)) wishBtn.classList.add('active');
     wishBtn.onclick = () => rolfToggleWish(p.ref, wishBtn);
 
+    rolfShowDeliveryEstimate(p);
     rolfRenderProductSuggestions(p, allProducts);
   }
 
