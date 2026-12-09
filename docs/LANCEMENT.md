@@ -1,0 +1,75 @@
+# Jour J — mettre ROLF en ligne et le faire connaître de Google
+
+Ordre à suivre le jour du lancement. Compter environ 1 h 30 en tout, avec Claude.
+Avant ce jour-là, le site reste **invisible** pour les moteurs de recherche (voulu).
+
+---
+
+## 0. Avant le jour J (à préparer)
+
+- [ ] Le **nom de domaine** est acheté (ex. `rolf.fr`, environ 10 €/an chez OVH, Gandi, IONOS…).
+- [ ] Le **paiement Stripe** est validé par ton patron et activé (voir `docs/STRIPE.md`).
+- [ ] Les **frais de port** par grande région du monde sont fixés.
+- [ ] L'adresse mail **contact@rolf.fr** fonctionne.
+
+## 1. Brancher le nom de domaine (15 min)
+
+1. Chez le vendeur du domaine, dans la zone DNS, ajouter :
+   - 4 enregistrements **A** pour `rolf.fr` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - 1 enregistrement **CNAME** pour `www` → `flolagonne35-cmyk.github.io`
+2. Dire à Claude : « lance le site sur https://www.rolf.fr ». Claude exécute
+   `python3 scripts/launch.py https://www.rolf.fr --apply`, qui en une fois :
+   - remplace l'ancienne adresse par le domaine partout (2 300 pages, plan du site, paiement) ;
+   - ouvre toutes les pages publiques à Google (retire « noindex ») — les pages privées
+     (registre, confirmation de commande, compte) restent fermées ;
+   - écrit `robots.txt` (tout autorisé + adresse du plan du site) et le fichier `CNAME`.
+3. GitHub → dépôt → **Settings → Pages** : vérifier « Custom domain » = `www.rolf.fr`,
+   cocher **Enforce HTTPS** (peut demander jusqu'à 24 h la première fois).
+
+## 2. Google Search Console (15 min) — https://search.google.com/search-console
+
+1. « Ajouter une propriété » → type **Domaine** → `rolf.fr`.
+2. Google donne un enregistrement **TXT** : l'ajouter dans la zone DNS, puis « Valider ».
+3. Menu **Sitemaps** → ajouter `https://www.rolf.fr/sitemap.xml` → Envoyer.
+4. Menu **Inspection de l'URL** → coller l'adresse de l'accueil → « Demander une indexation ».
+   Faire de même pour 5 à 10 pages importantes (collections, meilleures ventes).
+5. Paramètres → **Utilisateurs** : ajouter ton patron si besoin.
+
+> Les premières pages apparaissent en général sous quelques jours ; tout le catalogue en 2 à 6 semaines.
+
+## 3. Bing Webmaster Tools (5 min) — https://www.bing.com/webmasters
+
+Bing alimente aussi **Ecosia, DuckDuckGo, Qwant et Yahoo**.
+1. Se connecter → « Importer depuis Google Search Console » → choisir `rolf.fr`.
+   Tout (site + plan du site) est repris automatiquement.
+2. Menu **IndexNow** : activé par défaut — rien à faire.
+
+## 4. Google Merchant Center (30 min) — https://merchants.google.com
+
+Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de Google, gratuitement.
+1. Créer le compte avec le même compte Google → nom de la boutique **ROLF**, site `https://www.rolf.fr`.
+2. Valider le site : « Vérifier via Search Console » (déjà fait à l'étape 2).
+3. Renseigner : adresse de l'entreprise, **livraison** (tarifs par pays, délais), **retours** (14 jours),
+   service client (contact@rolf.fr).
+4. Produits → **Sources de données** → « Ajouter des produits depuis votre site » : Google lit
+   automatiquement les informations produit déjà présentes dans chaque page (prix, stock, EAN, photos).
+   Alternative : Claude génère un flux produits (fichier) par pays/langue.
+5. Pays de vente : commencer par **France + UE**, puis élargir pays par pays.
+6. Activer les **fiches gratuites** (« Free listings »).
+
+> Points qui bloquent souvent : prix ou stock différents entre la page et le flux, photo avec texte
+> ou filigrane, CGV / retours / contact introuvables. Tout est déjà en place sur le site.
+
+## 5. Dans les jours qui suivent
+
+- [ ] Search Console → **Pages** : vérifier qu'il n'y a pas d'erreurs (Claude peut aider à les lire).
+- [ ] Créer une fiche **Google Business Profile** si un jour il y a un point de vente physique.
+- [ ] Demander aux premiers clients de laisser un **avis** (étoiles dans Google).
+- [ ] Obtenir quelques **liens** : partenaires, blogs montres/bijoux, annuaires de qualité.
+
+## Ce qui est déjà fait (rappel)
+
+- Une page par produit et par langue, avec titre, description, adresse officielle, langues
+  alternatives et fiche produit lisible par Google (`scripts/build_product_pages.py`).
+- Plan du site complet `sitemap.xml`, mis à jour automatiquement à chaque synchro.
+- Suggestion de langue selon le navigateur du visiteur, sans redirection forcée.
