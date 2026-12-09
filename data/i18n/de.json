@@ -108,7 +108,9 @@
   "promoApply": "Anwenden",
   "reviewAskTitle": "Ihre Meinung hilft anderen Kunden",
   "reviewAskText": "Sobald Sie Ihre Bestellung erhalten haben, sagen Sie uns Ihre Meinung:",
-  "reviewAskBtn": "Bewerten →"
+  "reviewAskBtn": "Bewerten →",
+  "share": "Teilen",
+  "copyLink": "Link kopieren"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

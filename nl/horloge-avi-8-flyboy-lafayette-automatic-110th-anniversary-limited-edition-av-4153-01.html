@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="AVI-8 Flyboy Lafayette Automatic 110TH Anniversary Limited Edition (AV-4153-01) — Herenhorloge van AVI-8 voor € 330. Officiële dealer, 2 jaar garantie, verzending naar heel Europa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612091108" />
+  <link rel="stylesheet" href="../css/style.css?v=202612091114" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -49,7 +49,7 @@
 </div>
 
 <script src="../js/i18n-nl.js"></script>
-<script src="../js/layout.js?v=202612091108"></script>
+<script src="../js/layout.js?v=202612091114"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Terug</a></div>
 
@@ -182,8 +182,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="../js/account.js?v=202612091108"></script>
-<script src="../js/main.js?v=202612091108"></script>
+<script src="../js/account.js?v=202612091114"></script>
+<script src="../js/main.js?v=202612091114"></script>
 <script>
   const PRODUCT_REF = "AV-4153-01";
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -310,11 +310,11 @@
       .map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(String(value))}</dd>`)
       .join('');
 
-    document.getElementById('productBrandBadge').textContent = `Official ${p.brand} retailer`;
-    const warrantyYears = p.type === 'montres' ? '2-year' : '1-year';
-    document.getElementById('productWarrantyBadge').textContent = `${warrantyYears.charAt(0).toUpperCase() + warrantyYears.slice(1)} warranty`;
+    document.getElementById('productBrandBadge').textContent = `Officiële ${p.brand}-dealer`;
+    const warrantyYears = p.type === 'montres' ? '2 jaar' : '1 jaar';
+    document.getElementById('productWarrantyBadge').textContent = `${warrantyYears} garantie`;
     document.getElementById('productWarranty').textContent =
-      `This piece is covered by ${p.brand}'s ${warrantyYears} manufacturer warranty. EAN reference ${p.ean || '—'} — full traceability available on request from our customer service.`;
+      `Dit stuk valt onder de fabrieksgarantie van ${p.brand} van ${warrantyYears}. EAN-referentie ${p.ean || '—'} — volledige traceerbaarheid op aanvraag bij onze klantenservice.`;
 
     const atcBtn = document.getElementById('addToCartBtn');
     atcBtn.textContent = '';

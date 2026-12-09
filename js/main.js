@@ -1394,6 +1394,10 @@ const ICONS = {
   eye: '<svg viewBox="0 0 20 20" fill="none"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5"/></svg>',
   instagram: '<svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="2.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.5"/><circle cx="14.2" cy="5.8" r="0.9" fill="currentColor"/></svg>',
   facebook: '<svg viewBox="0 0 20 20" fill="none"><path d="M12.5 7h-1.8c-.5 0-1 .4-1 1v1.5H12.5l-.3 2.2h-2V17h-2.4v-5.3H6v-2.2h1.8V8c0-1.8 1.1-3 3-3h1.7V7z" fill="currentColor"/></svg>',
+  pinterest: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5a7.5 7.5 0 00-2.7 14.5c-.1-.6-.1-1.6 0-2.3l.9-3.8s-.2-.5-.2-1.1c0-1 .6-1.8 1.4-1.8.6 0 1 .5 1 1.1 0 .7-.4 1.7-.7 2.6-.2.8.4 1.4 1.1 1.4 1.4 0 2.4-1.8 2.4-3.9 0-1.6-1.1-2.8-3-2.8-2.2 0-3.6 1.6-3.6 3.5 0 .6.2 1.1.5 1.4.1.1.1.2.1.4l-.2.6c0 .2-.2.3-.4.2-1-.4-1.5-1.6-1.5-2.9 0-2.2 1.8-4.8 5.5-4.8 2.9 0 4.9 2.1 4.9 4.4 0 3-1.7 5.3-4.2 5.3-.8 0-1.6-.5-1.9-1l-.5 2c-.2.7-.6 1.5-.9 2A7.5 7.5 0 1010 2.5z" fill="currentColor"/></svg>',
+  whatsapp: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5a7.4 7.4 0 00-6.4 11.2L2.5 17.5l3.9-1A7.4 7.4 0 1010 2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.4 6.6c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.2-.1.4.4.7.9 1.2 1.4 1.6.6.4 1 .6 1.2.6.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.4-.1l1.3.6c.2.1.3.2.3.3 0 .2 0 .7-.3 1-.3.4-.9.7-1.4.7-.4 0-.9 0-2-.5a8.7 8.7 0 01-3.4-3c-.5-.7-.7-1.4-.7-2 0-.6.3-1 .5-1.2z" fill="currentColor"/></svg>',
+  link: '<svg viewBox="0 0 20 20" fill="none"><path d="M8.5 11.5a3.3 3.3 0 004.7 0l2.4-2.4a3.3 3.3 0 00-4.7-4.7l-.9.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 8.5a3.3 3.3 0 00-4.7 0l-2.4 2.4a3.3 3.3 0 004.7 4.7l.9-.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  share: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 12.5V3M6.5 6.5L10 3l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5H4v7.5h12V9.5h-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   tiktok: '<svg viewBox="0 0 20 20" fill="none"><circle cx="7.5" cy="14.5" r="2.3" stroke="currentColor" stroke-width="1.5"/><path d="M9.8 14.5V3.5h1c.3 2 1.7 3.4 3.7 3.7v2c-1.4-.1-2.7-.6-3.7-1.5v6.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   ring: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="12.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M7.3 7.5L10 3l2.7 4.5-2.7 2.2-2.7-2.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   bracelet: '<svg viewBox="0 0 20 20" fill="none"><circle cx="6.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4"/><circle cx="6.5" cy="13.5" r="2.6" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="13.5" r="2.6" stroke="currentColor" stroke-width="1.4"/></svg>',
@@ -1771,4 +1775,46 @@ document.querySelectorAll('.faq-item').forEach(item => {
     + items.map(i => `<a class="review-ask-item" href="${SITE_ROOT}${LANG === 'fr' ? '' : LANG + '/'}product.html?ref=${encodeURIComponent(i.ref)}#avis">`
       + `<img src="${SITE_ROOT}images/products/${encodeURIComponent(i.img || '')}" alt="" onerror="this.style.visibility='hidden'" />`
       + `<span>${escapeHtml(i.name)}</span><strong>${escapeHtml(tr('reviewAskBtn', 'Review →', 'Donner mon avis →'))}</strong></a>`).join('');
+})();
+
+/* ========== SHARE (product pages): Pinterest, WhatsApp, Facebook, copy link ========== */
+// Jewellery and watches travel by image: every pin or message brings visitors back for years.
+(function rolfShareBar() {
+  const row = document.querySelector('.atc-row');
+  if (!row || !document.getElementById('addToCartBtn')) return;
+  const build = () => {
+    const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split('#')[0];
+    const name = (document.getElementById('productName') || document.querySelector('h1') || {}).textContent || document.title;
+    const img = document.getElementById('productMainImg');
+    const media = img && img.src ? new URL(img.getAttribute('src'), location.href).href : '';
+    const text = `${name.trim()} — ROLF`;
+    const e = encodeURIComponent;
+    const links = [
+      ['pinterest', 'Pinterest', `https://www.pinterest.com/pin/create/button/?url=${e(url)}&media=${e(media)}&description=${e(text)}`],
+      ['whatsapp', 'WhatsApp', `https://wa.me/?text=${e(text + ' ' + url)}`],
+      ['facebook', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`],
+    ];
+    const bar = document.createElement('div');
+    bar.className = 'share-bar';
+    bar.innerHTML = `<span class="share-label">${escapeHtml(tr('share', 'Share', 'Partager'))}</span>`
+      + (navigator.share ? `<button type="button" class="share-btn" data-act="native" aria-label="${escapeHtml(tr('share', 'Share', 'Partager'))}"><span data-icon="share"></span></button>` : '')
+      + links.map(([icon, label, href]) => `<a class="share-btn" href="${href}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"><span data-icon="${icon}"></span></a>`).join('')
+      + `<button type="button" class="share-btn" data-act="copy" aria-label="${escapeHtml(tr('copyLink', 'Copy link', 'Copier le lien'))}" title="${escapeHtml(tr('copyLink', 'Copy link', 'Copier le lien'))}"><span data-icon="link"></span></button>`;
+    bar.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'native') navigator.share({ title: text, url }).catch(() => {});
+      else {
+        navigator.clipboard?.writeText(url).catch(() => {});
+        const lab = bar.querySelector('.share-label');
+        lab.textContent = STR.copied;
+        setTimeout(() => { lab.textContent = tr('share', 'Share', 'Partager'); }, 2000);
+      }
+    });
+    (document.querySelector('.share-bar') || {}).remove?.();
+    row.insertAdjacentElement('afterend', bar);
+    if (typeof renderIcons === 'function') renderIcons(bar);
+  };
+  // the product name and photo are filled in by the page script: build once they are there
+  window.addEventListener('load', () => setTimeout(build, 300));
 })();

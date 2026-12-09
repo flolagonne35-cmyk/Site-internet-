@@ -1166,3 +1166,9 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .review-ask-item img { width: 52px; height: 52px; object-fit: contain; background: #f6f6f6; border-radius: 4px; }
 .review-ask-item span { flex: 1; font-size: 0.9rem; }
 .review-ask-item strong { font-size: 0.8rem; color: var(--accent, #1a3d33); white-space: nowrap; }
+/* Share bar (product pages) */
+.share-bar { display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.share-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted, #777); margin-right: 4px; }
+.share-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border, #e2e2e2); display: inline-flex; align-items: center; justify-content: center; color: var(--text-dark, #222); background: var(--white, #fff); cursor: pointer; transition: background .2s, color .2s; }
+.share-btn:hover { background: var(--accent, #1a3d33); color: #fff; border-color: transparent; }
+.share-btn svg { width: 17px; height: 17px; }

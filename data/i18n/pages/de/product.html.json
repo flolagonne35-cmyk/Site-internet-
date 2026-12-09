@@ -57,5 +57,9 @@
  "js:'ROLF Customer'": "'ROLF-Kunde'",
  "js:'Your review must be at least 10 characters long.'": "'Ihre Bewertung muss mindestens 10 Zeichen lang sein.'",
  "js:p.slug_en && rolfIsListed(p)": "p.slug_de && p.desc_de && rolfIsListed(p)",
- "How reviews are collected: they are posted by customers signed in to their ROLF account, with no reward, and shown as written (except abusive or off-topic content). ROLF does not yet check that the author bought the product.": "So werden Bewertungen gesammelt: Sie werden von Kundinnen und Kunden verfasst, die in ihrem ROLF-Konto angemeldet sind, ohne Gegenleistung, und unverändert angezeigt (außer beleidigende oder themenfremde Inhalte). ROLF prüft noch nicht, ob die verfassende Person das Produkt gekauft hat."
+ "How reviews are collected: they are posted by customers signed in to their ROLF account, with no reward, and shown as written (except abusive or off-topic content). ROLF does not yet check that the author bought the product.": "So werden Bewertungen gesammelt: Sie werden von Kundinnen und Kunden verfasst, die in ihrem ROLF-Konto angemeldet sind, ohne Gegenleistung, und unverändert angezeigt (außer beleidigende oder themenfremde Inhalte). ROLF prüft noch nicht, ob die verfassende Person das Produkt gekauft hat.",
+ "js:`Official ${p.brand} retailer`": "`Offizieller ${p.brand}-Händler`",
+ "js:p.type === 'montres' ? '2-year' : '1-year'": "p.type === 'montres' ? '2 Jahre' : '1 Jahr'",
+ "js:`${warrantyYears.charAt(0).toUpperCase() + warrantyYears.slice(1)} warranty`": "`${warrantyYears} Garantie`",
+ "js:`This piece is covered by ${p.brand}'s ${warrantyYears} manufacturer warranty. EAN reference ${p.ean || '—'} — full traceability available on request from our customer service.`": "`Dieses Stück ist durch die ${warrantyYears} Herstellergarantie von ${p.brand} abgedeckt. EAN-Referenz ${p.ean || '—'} — vollständige Rückverfolgbarkeit auf Anfrage bei unserem Kundenservice.`"
 }

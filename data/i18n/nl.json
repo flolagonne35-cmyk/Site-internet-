@@ -91,7 +91,9 @@
   "promoApply": "Toepassen",
   "reviewAskTitle": "Jouw mening helpt andere klanten",
   "reviewAskText": "Zodra je je bestelling hebt ontvangen, laat ons weten wat je ervan vindt:",
-  "reviewAskBtn": "Review schrijven →"
+  "reviewAskBtn": "Review schrijven →",
+  "share": "Delen",
+  "copyLink": "Link kopiëren"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

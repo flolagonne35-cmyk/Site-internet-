@@ -91,7 +91,9 @@
   "promoApply": "Applica",
   "reviewAskTitle": "La tua opinione aiuta gli altri clienti",
   "reviewAskText": "Quando avrai ricevuto l’ordine, dicci cosa ne pensi:",
-  "reviewAskBtn": "Recensisci →"
+  "reviewAskBtn": "Recensisci →",
+  "share": "Condividi",
+  "copyLink": "Copia link"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Orologi",
