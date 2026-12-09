@@ -46,18 +46,21 @@ jobs:
       - name: Apply stock to the catalogue
         run: python3 scripts/sync_stock.py "$RUNNER_TEMP/stock.csv"
 
+      - name: Rebuild the product pages and the sitemap
+        run: python3 scripts/build_product_pages.py
+
       - name: Commit and push if availability changed
         id: commit
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/products.json; then
+          if [ -z "$(git status --porcelain -- data/products.json data/sheet_report.json data/product_pages.json '*.html' sitemap.xml)" ]; then
             echo "No availability change."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/products.json data/stock/last_sync.json
+          git add -A -- data '*.html' sitemap.xml
           git commit -q -m "Stock sync"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && break

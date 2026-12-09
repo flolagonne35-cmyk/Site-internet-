@@ -13,7 +13,7 @@
   <meta name="description" id="pageMetaDesc" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte dès 80€." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612082226" />
+  <link rel="stylesheet" href="css/style.css?v=202612090136" />
   <link rel="alternate" hreflang="fr" href="product.html" />
   <link rel="alternate" hreflang="en" href="en/product.html" />
   <style>
@@ -39,7 +39,7 @@
   <span data-icon="truck"></span> Livraison offerte en France dès 80€ — <a href="collection.html">Découvrir les collections →</a>
 </div>
 
-<script src="js/layout.js?v=202612082226"></script>
+<script src="js/layout.js?v=202612090136"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Retour</a></div>
 
@@ -169,8 +169,8 @@
 <script>rolfFooter()</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="js/account.js?v=202612082226"></script>
-<script src="js/main.js?v=202612082226"></script>
+<script src="js/account.js?v=202612090136"></script>
+<script src="js/main.js?v=202612090136"></script>
 <script>
   const PRODUCT_REF = new URLSearchParams(location.search).get('ref') || 'ES-8326-01';
   const SITE_BASE_URL = 'https://flolagonne35-cmyk.github.io/Site-internet-/';
@@ -185,7 +185,7 @@
   function renderProductLd() {
     if (!_rolfProductData) return;
     const p = _rolfProductData;
-    const pageUrl = `${SITE_BASE_URL}product.html?ref=${encodeURIComponent(p.ref)}`;
+    const pageUrl = p.slug && rolfIsListed(p) ? `${SITE_BASE_URL}${p.slug}.html` : `${SITE_BASE_URL}product.html?ref=${encodeURIComponent(p.ref)}`;
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -229,15 +229,18 @@
     _rolfProductData = p;
     const pageTitle = `${localizedName(p)} — ${TYPE_LABELS_SINGULAR[p.type] || p.type} | ROLF`;
     const pageDesc = `${localizedName(p)} — ${p.brand}. Distributeur officiel, garantie 2 ans, livraison offerte dès 80€.`;
-    const pageUrl = `${SITE_BASE_URL}product.html?ref=${encodeURIComponent(p.ref)}`;
-    document.title = pageTitle;
-    document.getElementById('pageMetaDesc').setAttribute('content', pageDesc);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', pageUrl);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDesc);
-    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDesc);
+    const pageUrl = p.slug && rolfIsListed(p) ? `${SITE_BASE_URL}${p.slug}.html` : `${SITE_BASE_URL}product.html?ref=${encodeURIComponent(p.ref)}`;
+    // Generated product pages (scripts/build_product_pages.py) already carry their SEO head
+    if (!document.getElementById('pageTitle')?.dataset.static) {
+      document.title = pageTitle;
+      document.getElementById('pageMetaDesc').setAttribute('content', pageDesc);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', pageUrl);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDesc);
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDesc);
+    }
     document.querySelector('meta[name="twitter:card"]')?.setAttribute('content', 'summary_large_image');
     const absImg = absoluteProductImage(p);
     ['og:image'].forEach(prop => document.querySelector(`meta[property="${prop}"]`)?.remove());

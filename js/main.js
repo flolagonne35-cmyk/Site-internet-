@@ -92,9 +92,9 @@ function updateCartUI() {
     div.className = 'cart-item';
     const imgSrc = item.img ? `${SITE_ROOT}images/products/${encodeURIComponent(item.img)}` : PLACEHOLDER_IMAGES.montres[0];
     div.innerHTML = `
-      <a href="product.html?ref=${encodeURIComponent(item.ref)}" class="cart-item-link"><img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" /></a>
+      <a href="${rolfProductHref(item.ref)}" class="cart-item-link"><img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.montres[0]}'" /></a>
       <div class="cart-item-info">
-        <a href="product.html?ref=${encodeURIComponent(item.ref)}" class="cart-item-name">${escapeHtml(item.name)}</a>
+        <a href="${rolfProductHref(item.ref)}" class="cart-item-name">${escapeHtml(item.name)}</a>
         ${item.size ? `<div class="cart-item-size">${STR.size} ${escapeHtml(item.size)}</div>` : ''}
         <div class="cart-item-price">${formatPriceEUR(item.price)}</div>
         <div class="cart-item-qty">
@@ -322,6 +322,15 @@ const CATALOG_PAGE_SIZE = 30;
 let catalogLoadPromise = null;
 
 // "out" products stay reachable by direct link (product page) but are hidden everywhere else.
+// Address of a product page: its own page (built by scripts/build_product_pages.py) when it
+// is on sale, else the generic product.html?ref=… (always works).
+function rolfProductHref(p) {
+  const ref = typeof p === 'string' ? p : p.ref;
+  const q = typeof p === 'string' ? CATALOG.find(x => x.ref === ref) : p;
+  const slug = q && (LANG === 'en' ? q.slug_en : q.slug);
+  return slug && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
+}
+
 function rolfIsListed(p) {
   // retired = no longer in the « pricelist trendy » Sheet (scripts/sync_sheet.py)
   // no photo = not on ROLF
@@ -602,7 +611,7 @@ function renderProductCard(p) {
   const badgeHtml = p.was
     ? `<span class="product-badge badge-promo">-${Math.round((1 - p.price / p.was) * 100)}%</span>`
     : '';
-  const href = `product.html?ref=${encodeURIComponent(p.ref)}`;
+  const href = rolfProductHref(p);
   const wished = rolfIsWished(p.ref);
   const imgs = productImages(p, 'card');
   const slides = imgs.map((src, i) => {
@@ -629,7 +638,7 @@ function renderProductCard(p) {
         <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">${escapeHtml(localizedDesc(p))}</div>
         <div class="product-footer">
           <div class="product-price">${priceHtml}</div>
-          <button class="atc-btn" onclick="${p.type === 'bagues' ? `location.href='product.html?ref=${encodeURIComponent(p.ref)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}')`}">+</button>
+          <button class="atc-btn" onclick="${p.type === 'bagues' ? `location.href='${rolfProductHref(p)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}')`}">+</button>
         </div>
       </div>
     </div>`;
@@ -971,7 +980,7 @@ function rolfRestoreCatalogScroll() {
 if (document.getElementById('productsGrid')) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.getElementById('productsGrid').addEventListener('click', e => {
-    if (!e.target.closest('a[href*="product.html"]')) return;
+    if (!e.target.closest('a[href*="product.html"], .product-card a')) return;
     try { sessionStorage.setItem('rolf_return', JSON.stringify({ url: location.pathname + location.search, y: window.scrollY, t: Date.now() })); } catch (err) {}
   });
 }
@@ -1083,7 +1092,7 @@ function renderSearchResults(rawQuery) {
   }
 
   const rows = matches.map(p => `
-    <a class="search-result-row" href="product.html?ref=${encodeURIComponent(p.ref)}">
+    <a class="search-result-row" href="${rolfProductHref(p)}">
       <img class="is-pack" src="${productImageSrc(p)}" alt="${escapeHtml(localizedName(p))}" onerror="this.onerror=null;this.src='${productImage(p)}'" />
       <span class="search-result-info">
         <span class="search-result-name">${escapeHtml(localizedName(p))}</span>
@@ -1110,7 +1119,7 @@ function initHeaderSearch() {
     if (!q) return;
     const exact = CATALOG.find(p => p.ref.toLowerCase() === q.toLowerCase());
     location.href = exact
-      ? `product.html?ref=${encodeURIComponent(exact.ref)}`
+      ? rolfProductHref(exact)
       : `collection.html?q=${encodeURIComponent(q)}`;
   });
 }
