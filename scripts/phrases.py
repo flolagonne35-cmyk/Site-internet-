@@ -59,6 +59,9 @@ def apply():
         pat = re.compile(r'\b(' + '|'.join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r')\b')
         named = 0
         for p in d:
+            if p.get('type') == 'montres':  # watch model names (Pearl, Diamond, Triple…) stay as the brand wrote them
+                p.pop('name_' + lang, None)
+                continue
             en = p.get('name_en') or p['name']
             tr = pat.sub(lambda m: words[m.group(1)], en)
             if tr != en:

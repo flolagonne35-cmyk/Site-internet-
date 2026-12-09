@@ -68,6 +68,7 @@ Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de G
    - Allemagne / Autriche : `https://www.rolf.fr/feeds/google-de.xml`
    - Espagne : `https://www.rolf.fr/feeds/google-es.xml`
    - Italie : `https://www.rolf.fr/feeds/google-it.xml`
+   - Pays-Bas et Belgique (flamand) : `https://www.rolf.fr/feeds/google-nl.xml`
    - Irlande, Malte et autres pays (anglais) : `https://www.rolf.fr/feeds/google-en.xml`
    Les flux sont régénérés automatiquement à chaque synchro du stock et du Sheet
    (`scripts/build_feeds.py`) : prix, stock, EAN, marque, photos, catégorie Google, genre, couleur, matière.
