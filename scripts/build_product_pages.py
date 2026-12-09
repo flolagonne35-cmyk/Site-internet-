@@ -63,6 +63,13 @@ LANGS = {
         'title': '{name} — {de_label} {brand} | ROLF',
         'desc': '{name} ({ref}) — {de_label} {brand} por {price} €. Distribuidor oficial, 2 años de garantía, envío a toda Europa.',
     },
+    'it': {
+        'slug': {'montres': 'orologio', 'bagues': 'anello', 'bracelets': 'bracciale', 'colliers': 'collana', 'boucles': 'orecchini', 'ecouteurs': 'auricolari'},
+        'label': {'montres': 'Orologio', 'bagues': 'Anello', 'bracelets': 'Bracciale', 'colliers': 'Collana', 'boucles': 'Orecchini', 'ecouteurs': 'Auricolari'},
+        'watch_who': {'homme': 'Orologio da uomo', 'femme': 'Orologio da donna', 'mixte': 'Orologio unisex', 'enfant': 'Orologio per bambini'},
+        'title': '{name} — {de_label} {brand} | ROLF',
+        'desc': '{name} ({ref}) — {de_label} {brand} a {price} €. Rivenditore ufficiale, garanzia 2 anni, spedizione in tutta Europa.',
+    },
 }
 
 
@@ -137,7 +144,7 @@ def title_desc(p, lang):
         watch = who and p['type'] == 'montres'
         return (L['title'].format(name=name, who_before=(who + ' ') if watch else '', label_maybe_low=label.lower() if watch else label, brand=p['brand']),
                 L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price))
-    if lang in ('de', 'es'):
+    if lang in ('de', 'es', 'it'):
         de_label = L['watch_who'].get(p.get('public')) if p['type'] == 'montres' else None
         de_label = de_label or label
         return (L['title'].format(name=name, de_label=de_label, brand=p['brand']),
@@ -354,9 +361,29 @@ FAQ_T['es'] = dict(title='Preguntas frecuentes', ship_q='¿Cuándo recibiré mi 
                plated=', dorada', rhodium=', rodiada',
                years={'w': '2 años', 'j': '1 año'}, type={'montres': 'Este reloj', 'bagues': 'Este anillo', 'bracelets': 'Esta pulsera', 'colliers': 'Este collar', 'boucles': 'Este par de pendientes', 'ecouteurs': 'Este producto'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
+FAQ_T['it'] = dict(title='Domande frequenti', ship_q='Quando riceverò il mio ordine?',
+               ship_in='Disponibile: spedizione in {lead} giorni lavorativi. Consegna in tutta l’Unione Europea a 14,90 € (Francia: gratuita da 80 €). Riceverai un link di tracciamento appena l’ordine parte.',
+               ship_pre='Preordine: disponibile dal {date}, poi spedizione in pochi giorni lavorativi.',
+               ship_pre_nodate='Preordine: la data di disponibilità sarà comunicata a breve; ti avviseremo alla spedizione.',
+               ret_q='Posso restituire questo articolo?',
+               ret_a='Sì, hai 30 giorni dal ricevimento per restituirlo non indossato e nella confezione originale (termine legale di 14 giorni esteso da ROLF). Le spese di reso sono a tuo carico, salvo articolo difettoso.',
+               war_q='Quale garanzia è prevista?', war_a='{type} ha una garanzia di {years} contro i difetti di fabbricazione, oltre ai tuoi diritti di legge.',
+               auth_q='È un prodotto originale?', auth_a='Sì. ROLF è rivenditore ufficiale: questo prodotto {brand} arriva direttamente dal marchio o dal suo distributore ufficiale in Francia.',
+               wr_q='Questo orologio è impermeabile?',
+               wr={3: 'Impermeabile 3 ATM ({wr}): resiste a schizzi e pioggia, ma non alla doccia né al bagno.',
+                   5: 'Impermeabile 5 ATM ({wr}): resiste a schizzi e a una doccia occasionale; evita di nuotarci.',
+                   10: 'Impermeabile {wr}: adatto al nuoto.', 20: 'Impermeabile {wr}: adatto al nuoto e allo snorkeling; un orologio pensato per l’acqua.'},
+               wr_ip='Protezione {wr}: resistente a polvere e acqua. Per il bagno segui le indicazioni del marchio.',
+               size_q='Come scelgo la mia misura?', size_a='Misure disponibili: {sizes}. Misura il diametro interno di un anello che porti già o fatti misurare il dito da un gioielliere. Puoi cambiare misura entro 30 giorni.',
+               gold_q='È oro massiccio?', gold_a='Sì: oro 14 carati (585), più resistente ai graffi dell’oro 18 carati, ideale da indossare ogni giorno.',
+               silver_q='Di che materiale è questo gioiello?', silver_a='Argento sterling 925 (92,5 % di argento puro){plating}.',
+               plated=', dorato', rhodium=', rodiato',
+               years={'w': '2 anni', 'j': '1 anno'}, type={'montres': 'Questo orologio', 'bagues': 'Questo anello', 'bracelets': 'Questo bracciale', 'colliers': 'Questa collana', 'boucles': 'Questo paio di orecchini', 'ecouteurs': 'Questo prodotto'},
+               lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
 DATE_FMT = {'fr': lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
             'en': lambda d: f"{d.day} {['January','February','March','April','May','June','July','August','September','October','November','December'][d.month-1]} {d.year}",
             'de': lambda d: f"{d.day}. {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.month-1]} {d.year}",
+            'it': lambda d: f"{d.day} {['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][d.month-1]} {d.year}",
             'es': lambda d: f"{d.day} de {['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.month-1]} de {d.year}"}
 
 

@@ -1,0 +1,280 @@
+{
+ "lang": "it",
+ "name": "Italiano",
+ "layout": {
+  "About us": "Chi siamo",
+  "All jewellery →": "Tutti i gioielli →",
+  "All watches →": "Tutti gli orologi →",
+  "Cart": "Carrello",
+  "Checkout →": "Vai alla cassa →",
+  "Collections": "Collezioni",
+  "Contact": "Contatti",
+  "Delivery": "Spedizione",
+  "Earrings": "Orecchini",
+  "Europe (EU)": "Europa (UE)",
+  "France": "Francia",
+  "Français (FR)": "Lingua · Language",
+  "Gift ideas": "Idee regalo",
+  "Guides & gift ideas": "Guide e idee regalo",
+  "Home": "Home",
+  "Information": "Informazioni",
+  "Jewellery": "Gioielli",
+  "Legal Notice": "Note legali",
+  "Legal notice": "Note legali",
+  "Loyalty & referral": "Fedeltà e passaparola",
+  "Loyalty & referrals": "Fedeltà e passaparola",
+  "Multi-brand watches and jewellery for men, women and children. Every piece is selected with passion.": "Orologi e gioielli di più marchi per uomo, donna e bambino. Ogni pezzo è scelto con passione.",
+  "Multi-brand watches and jewellery for men, women and children.": "Orologi e gioielli di più marchi per uomo, donna e bambino.",
+  "My Cart (": "Il mio carrello (",
+  "My account & loyalty": "Il mio account e fedeltà",
+  "Necklaces": "Collane",
+  "Our story": "La nostra storia",
+  "Rings": "Anelli",
+  "Search": "Cerca",
+  "Search for a watch, ring, necklace…": "Cerca un orologio, un anello, una collana…",
+  "Secure payment — Free delivery from €80": "Pagamento sicuro — spedizione gratuita in Francia da 80 €",
+  "Shipping & returns": "Spedizioni e resi",
+  "Start exploring our watches and jewellery!": "Scopri i nostri orologi e gioielli!",
+  "Terms & Conditions": "Condizioni di vendita",
+  "Terms & conditions": "Condizioni di vendita",
+  "Total": "Totale",
+  "VAT not applicable, art. 293 B of the French Tax Code": "IVA non applicabile, art. 293 B del Codice generale delle imposte francese",
+  "Watches": "Orologi",
+  "Watches &amp; Jewellery": "Orologi &amp; Gioielli",
+  "Your cart is empty.": "Il tuo carrello è vuoto.",
+  "© 2026 ROLF. All rights reserved.": "© 2026 ROLF. Tutti i diritti riservati.",
+  ">FR<": ">IT<",
+  "title=\"Français\"": "title=\"Lingua · Language\""
+ },
+ "STR": {
+  "remove": "Rimuovi",
+  "catalogUnavailable": "Catalogo temporaneamente non disponibile.",
+  "prev": "← Precedente",
+  "next": "Successivo →",
+  "searchLoading": "Caricamento del catalogo…",
+  "searchNoResults": "Nessun risultato per «{q}».",
+  "searchSeeAll": "Vedi tutti i risultati per «{q}» →",
+  "newsletterThanks": "✓ Grazie!",
+  "newsletterSubscribe": "Iscriviti",
+  "copied": "✓ Copiato!",
+  "prevImg": "Foto precedente",
+  "nextImg": "Foto successiva",
+  "size": "Misura",
+  "checkoutSoon": "Il pagamento online sarà disponibile a breve. Nel frattempo scrivici a contact@rolf.fr per ordinare.",
+  "checkoutError": "Impossibile avviare il pagamento. Riprova o scrivici a contact@rolf.fr.",
+  "checkoutLoading": "Reindirizzamento al pagamento sicuro…"
+ },
+ "misc": {
+  "free": "Gratuita",
+  "clearAll": "Cancella tutto",
+  "limited": "Edizione limitata",
+  "single": "Singolo (un orecchino)",
+  "zoom": "Tocca due volte per ingrandire",
+  "deliveryEst": "Consegna stimata nell'UE:",
+  "freeShipLeft": "Mancano",
+  "freeShipLeft2": "per la spedizione gratuita in Francia",
+  "freeShipDone": "Spedizione gratuita in Francia"
+ },
+ "TYPE_LABELS_PLURAL": {
+  "montres": "Orologi",
+  "bagues": "Anelli",
+  "bracelets": "Bracciali",
+  "colliers": "Collane",
+  "boucles": "Orecchini",
+  "ecouteurs": "Auricolari Bluetooth"
+ },
+ "TYPE_LABELS_SINGULAR": {
+  "montres": "Orologio",
+  "bagues": "Anello",
+  "bracelets": "Bracciale",
+  "colliers": "Collana",
+  "boucles": "Orecchini",
+  "ecouteurs": "Auricolari Bluetooth"
+ },
+ "PUBLIC_LABELS": {
+  "homme": "Uomo",
+  "femme": "Donna",
+  "mixte": "Unisex",
+  "enfant": "Bambino"
+ },
+ "MATERIAL_LABELS": {
+  "acier": "Acciaio inossidabile",
+  "or": "Oro",
+  "argent": "Argento",
+  "metal": "Metallo",
+  "plastique": "Plastica",
+  "cuir": "Pelle",
+  "silicone": "Silicone"
+ },
+ "COLOR_LABELS": {
+  "or": "Dorato",
+  "argent": "Argentato",
+  "noir": "Nero",
+  "rose": "Rosa",
+  "blanc": "Bianco",
+  "bleu": "Blu",
+  "vert": "Verde",
+  "rouge": "Rosso",
+  "multicolore": "Multicolore"
+ },
+ "STYLE_LABELS": {
+  "classique": "Classico",
+  "moderne": "Moderno",
+  "vintage": "Vintage",
+  "sportif": "Sportivo",
+  "romantique": "Romantico"
+ },
+ "SPEC_LABELS": {
+  "brand": "Marca",
+  "ref": "Codice",
+  "ean": "EAN",
+  "type": "Tipo",
+  "public": "Per",
+  "model": "Modello",
+  "collection": "Collezione",
+  "display": "Display",
+  "movement": "Movimento",
+  "case": "Cassa",
+  "diameter": "Dimensioni cassa",
+  "case_thickness": "Spessore cassa",
+  "bezel": "Lunetta",
+  "dial": "Quadrante",
+  "strap": "Cinturino",
+  "strap_width": "Larghezza cinturino",
+  "glass": "Vetro",
+  "water": "Impermeabilità",
+  "clasp": "Chiusura",
+  "metal": "Metallo",
+  "metal_color": "Colore del metallo",
+  "stone_type": "Pietra",
+  "stone_color": "Colore della pietra",
+  "length": "Lunghezza",
+  "width": "Larghezza",
+  "thickness": "Spessore",
+  "height": "Altezza",
+  "size": "Misure disponibili",
+  "weight": "Peso",
+  "sale_unit": "Vendita",
+  "app": "App",
+  "bluetooth_name": "Nome Bluetooth",
+  "edition": "Edizione",
+  "material": "Materiale",
+  "color": "Colore",
+  "style": "Stile"
+ },
+ "SPEC_VALUE": {
+  "Or 14 carats (585 ‰)": "Oro 14 carati (585 ‰)",
+  "Doré": "Dorato",
+  "Rhodié": "Rodiato",
+  "Mousqueton": "Moschettone",
+  "Crochet": "Gancio",
+  "Poussette": "A pressione",
+  "Tourmaline": "Tormalina",
+  "Spinelle noire": "Spinello nero",
+  "Spinelle": "Spinello",
+  "Amazonite": "Amazzonite",
+  "Onyx vert": "Onice verde",
+  "Quartz fumé": "Quarzo fumé",
+  "Perles": "Perle",
+  "Emeraude": "Smeraldo",
+  "Rubis": "Rubino",
+  "Saphir": "Zaffiro",
+  "Diamant": "Diamante",
+  "Perle Naturelle d'eau douce": "Perla naturale d'acqua dolce",
+  "Topaze blanche": "Topazio bianco",
+  "Multi": "Multicolore",
+  "Noir": "Nero",
+  "Bleu clair": "Azzurro",
+  "Vert": "Verde",
+  "Taupe": "Tortora",
+  "Rouge": "Rosso",
+  "Bleu": "Blu",
+  "Jaune": "Giallo",
+  "Nacré": "Madreperla",
+  "Collection Pierres Naturelles": "Collezione Pietre Naturali",
+  "Collection Perles Naturelles": "Collezione Perle Naturali",
+  "Collection Pierres Précieuses": "Collezione Pietre Preziose",
+  "Collection Diamant Noir": "Collezione Diamante Nero"
+ },
+ "specValue": [
+  [
+   "\\(Taille (\\d+)\\)",
+   "(Misura $1)"
+  ],
+  [
+   "^Jusqu'à ",
+   "Fino a "
+  ],
+  [
+   "^Up to ",
+   "Fino a "
+  ]
+ ],
+ "BRAND_STORIES": {
+  "avi-8": {
+   "title": "La storia di AVI-8",
+   "paragraphs": [
+    "AVI-8 nasce dalla passione per l’aviazione e la sua storia. Invece di creare l’ennesimo orologio da pilota, il marchio britannico racconta le storie degli uomini e delle macchine che hanno segnato l’aviazione, dagli aerei leggendari agli aviatori che li hanno pilotati.",
+    "Ogni modello riprende codici dalla cabina di pilotaggio: quadranti ispirati agli strumenti di bordo, cinturini in pelle che ricordano le tute da pilota e dettagli curati. Orologi senza tempo, fatti per durare, in omaggio al coraggio e all’ingegno dell’aviazione.",
+    "L’eredità aeronautica al servizio dell’orologeria."
+   ]
+  },
+  "earnshaw": {
+   "title": "La storia di Earnshaw",
+   "paragraphs": [
+    "Earnshaw prende il nome da Thomas Earnshaw (1749-1829), pioniere della cronometria marina. Perfezionò i cronometri di bordo della Royal Navy, tra cui quello dell’HMS Beagle nel viaggio che ispirò «L’origine delle specie» di Charles Darwin.",
+    "Ogni orologio Earnshaw porta con sé questa eredità: ogni modello fa riferimento a un esploratore, un luogo o una nave che hanno segnato la storia della navigazione. Uno spirito pionieristico al servizio di un’orologeria precisa ed elegante, per appassionati e collezionisti."
+   ]
+  },
+  "nubeo": {
+   "title": "La storia di Nubeo",
+   "paragraphs": [
+    "NUBEO trae ispirazione da due frontiere ancora in gran parte inesplorate: gli abissi oceanici, di cui è stato mappato solo il 5 %, e lo spazio, oltre la linea di Kármán.",
+    "Ogni orologio Nubeo traduce questo fascino nel suo design: segnatempo pensati per prestazioni e funzionalità, tra linguaggio naturale e industriale.",
+    "Tra mare e spazio."
+   ]
+  },
+  "lee-cooper": {
+   "title": "La storia di Lee Cooper",
+   "paragraphs": [
+    "Lee Cooper nasce nel 1908 nell’East End di Londra, dove Morris Cooper fonda il primo vero marchio di denim d’Europa. Negli anni ’50 è il primo a unire musica e moda, vestendo artisti come i Rolling Stones e Serge Gainsbourg.",
+    "Più di un secolo dopo, Lee Cooper resta fedele a questo spirito — rock’n’roll, autentico, britannico — che oggi porta anche nei suoi orologi."
+   ]
+  },
+  "trendy-kiss": {
+   "title": "La storia di Trendy Kiss",
+   "paragraphs": [
+    "Fondata nel 2006 a Besançon, storica capitale dell’orologeria francese, TrendyKiss crea orologi di tendenza e classici per donne che cercano un accessorio che le rappresenti.",
+    "Due nuove collezioni all’anno e oltre 150 referenze: un’offerta sempre rinnovata a prezzi accessibili. Oggi TrendyKiss è presente in oltre 1.000 punti vendita in Francia e all’estero."
+   ]
+  },
+  "jdm-military": {
+   "title": "La storia di JDM Military",
+   "paragraphs": [
+    "JDM Military unisce la precisione svizzera allo spirito outdoor. Casse robuste, quadranti leggibili, impermeabilità fino a 100 m a seconda del modello: ogni orologio è fatto per seguirti dall’ufficio alla montagna.",
+    "100 % Swiss Made, 5 anni di garanzia: un’affidabilità fatta per durare."
+   ]
+  },
+  "jacques-du-manoir": {
+   "title": "La storia di Jacques du Manoir",
+   "paragraphs": [
+    "Jacques du Manoir è una maison orologiera Swiss Made dedicata all’eleganza senza tempo al femminile, ispirata allo stile di vita della Costa Azzurra: dalle linee rettangolari essenziali dell’Emily ai raffinati codici con diamanti della collezione Inspiration.",
+    "Con sede a Wallbach (Svizzera), la maison unisce design classico e materiali di qualità: casse in acciaio inossidabile, vetri di qualità e quadranti in madreperla, per pezzi fatti per essere indossati e tramandati."
+   ]
+  },
+  "spinnaker": {
+   "title": "La storia di Spinnaker",
+   "paragraphs": [
+    "Quando l’uomo volle attraversare i mari per la prima volta, nacque un’eredità di coraggio, abilità e ingegno. La vela è la forma più pura di navigazione, ed è a questo mondo che rendono omaggio gli orologi Spinnaker, tra design, artigianalità e materiali nobili.",
+    "Lo spirito Spinnaker è intraprendente, avventuroso, audace e dinamico: uno stile da ammirare sia a terra sia in mare."
+   ]
+  },
+  "jackie-gold": {
+   "title": "La storia di Jackie Gold",
+   "paragraphs": [
+    "I miei gioielli nascono da storie di tutto il mondo. L’ispirazione si nasconde nei piccoli dettagli: un colore, una linea, un’atmosfera, come la collana Savanna, ispirata ai tramonti colorati del Sudafrica, o l’anello Canal, le cui linee ricordano la celebre cintura di canali di Amsterdam. Trovo ispirazione ovunque.",
+    "Ogni pezzo è disegnato con estrema cura dei dettagli, in oro 14 carati, per essere abbinato, sovrapposto e indossato ogni giorno."
+   ]
+  }
+ }
+}

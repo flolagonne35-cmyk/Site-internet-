@@ -7,7 +7,12 @@ const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const ROLF_LANG = document.documentElement.lang === 'fr' || !document.documentElement.lang ? 'fr' : 'en'; // other languages: English messages
 
 function rolfAuthError(message) {
-  const known = document.documentElement.lang === 'es' ? {
+  const known = document.documentElement.lang === 'it' ? {
+    'User already registered': 'Esiste già un account con questa email.',
+    'Invalid login credentials': 'Email o password errate.',
+    'Password should be at least 6 characters': 'La password deve contenere almeno 6 caratteri.',
+    'Email not confirmed': 'Conferma la tua email prima di accedere (controlla la posta in arrivo).',
+  } : document.documentElement.lang === 'es' ? {
     'User already registered': 'Ya existe una cuenta con este correo.',
     'Invalid login credentials': 'Correo o contraseña incorrectos.',
     'Password should be at least 6 characters': 'La contraseña debe tener al menos 6 caracteres.',
@@ -79,7 +84,7 @@ async function rolfFetchReviews(productRef) {
 
 async function rolfSubmitReview(productRef, rating, body) {
   const session = await rolfGetSession();
-  if (!session) throw new Error(document.documentElement.lang === 'es' ? 'Inicia sesión para dejar una opinión.' : document.documentElement.lang === 'de' ? 'Melden Sie sich an, um eine Bewertung abzugeben.' : ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
+  if (!session) throw new Error(document.documentElement.lang === 'it' ? 'Accedi per lasciare una recensione.' : document.documentElement.lang === 'es' ? 'Inicia sesión para dejar una opinión.' : document.documentElement.lang === 'de' ? 'Melden Sie sich an, um eine Bewertung abzugeben.' : ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
   const { error } = await sbClient.from('reviews').insert({
     product_ref: productRef, rating, body, user_id: session.user.id,
   });

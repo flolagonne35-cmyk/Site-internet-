@@ -356,6 +356,13 @@ EXTRA = {
                watch_brand=('relojes-{slug}', 'Relojes {name}', 'Todos los relojes {name} en ROLF, distribuidor oficial.'),
                jewel_brand=('joyas-{bare}', 'Joyas {name}', 'Todas las joyas {name} en ROLF, distribuidor oficial.')),
 }
+EXTRA['it'] = dict(types={'bagues': ('anelli', 'Anelli'), 'boucles': ('orecchini', 'Orecchini'), 'bracelets': ('bracciali', 'Bracciali'), 'colliers': ('collane', 'Collane')},
+                   gold=('{s}-oro', '{h} in oro 14 carati', '{h} in oro massiccio 14 carati (585) di Jackie Gold.',
+                         'Oro giallo o bianco massiccio, spesso con topazi, zaffiri o perle: gioielli in oro 14 carati da indossare ogni giorno, più resistenti dell’oro 18 carati.'),
+                   silver=('{s}-argento', '{h} in argento 925', '{h} in argento sterling 925 di Orus Bijoux, rodiato o dorato.',
+                           'Argento sterling 925 rodiato per mantenere la lucentezza o dorato, con pietre naturali: gioielli in argento eleganti a prezzi contenuti.'),
+                   watch_brand=('orologi-{slug}', 'Orologi {name}', 'Tutti gli orologi {name} da ROLF, rivenditore ufficiale.'),
+                   jewel_brand=('gioielli-{bare}', 'Gioielli {name}', 'Tutti i gioielli {name} da ROLF, rivenditore ufficiale.'))
 for _lang in ALL_LANGS[3:]:
     _f = ROOT / 'data' / 'i18n' / 'categories' / f'{_lang}.json'
     if not _f.exists():
@@ -369,7 +376,7 @@ for _lang in ALL_LANGS[3:]:
             slug = c['key'][6:]
             name, kind = BRANDS[slug]
             pat = _x['watch_brand'] if kind == 'w' else _x['jewel_brand']
-            c[_lang] = (pat[0].format(slug=slug, bare=slug.replace('-bijoux', '')), pat[1].format(name=name).replace('Joyas Orus Bijoux', 'Joyas Orus'), pat[2].format(name=name), None)
+            c[_lang] = (pat[0].format(slug=slug, bare=slug.replace('-bijoux', '')), pat[1].format(name=name).replace('Joyas Orus Bijoux', 'Joyas Orus').replace('Gioielli Orus Bijoux', 'Gioielli Orus'), pat[2].format(name=name), None)
         elif _x and re.fullmatch(r'(bagues|boucles|bracelets|colliers)-(or|argent)', c['key']):
             t, mat = c['key'].split('-')
             s_, h_ = _x['types'][t]
@@ -412,6 +419,14 @@ UI['es'] = dict(home='Inicio', coll='Colección', more='Ver también',
                desc='{h1}: {n} modelos{brands} de {min} a {max}. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días.',
                price=lambda v: f"{v:,.0f} €".replace(',', '.') if v == int(v) else f"{v:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.'),
                see='Ver', items='artículos')
+UI['it'] = dict(home='Home', coll='Collezione', more='Vedi anche',
+               groups={'watches': 'Orologi', 'jewellery': 'Gioielli', 'brands': 'Marchi'},
+               facts="La nostra selezione conta {n} modelli{brands}, da {min} a {max}. Spedizione in tutta l'UE, resi entro 30 giorni, garanzia di {war}.",
+               war={'w': '2 anni', 'j': '1 anno', 'x': '2 anni (orologi) o 1 anno (gioielli)'},
+               brands_prefix=' di ', title='{h1} — {n} modelli da {min} | ROLF',
+               desc='{h1}: {n} modelli{brands} da {min} a {max}. Rivenditore ufficiale, spedizione in tutta l\'UE, resi entro 30 giorni.',
+               price=lambda v: f"{v:,.0f} €".replace(',', '.') if v == int(v) else f"{v:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.'),
+               see='Vedi', items='articoli')
 TEMPLATE = {l: ROOT / ('collection.html' if l == 'fr' else f'{l}/collection.html') for l in ALL_LANGS}
 
 

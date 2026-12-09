@@ -29,6 +29,8 @@ LABELS = {
 }
 LABELS['es'] = ({'homme': 'Hombre', 'femme': 'Mujer', 'mixte': 'Unisex', 'enfant': 'Niños'},
                 {'montres': 'Reloj', 'bagues': 'Anillo', 'bracelets': 'Pulsera', 'colliers': 'Collar', 'boucles': 'Pendientes', 'ecouteurs': 'Auriculares Bluetooth'})
+LABELS['it'] = ({'homme': 'Uomo', 'femme': 'Donna', 'mixte': 'Unisex', 'enfant': 'Bambino'},
+                {'montres': 'Orologio', 'bagues': 'Anello', 'bracelets': 'Bracciale', 'colliers': 'Collana', 'boucles': 'Orecchini', 'ecouteurs': 'Auricolari Bluetooth'})
 FILES = {l: ROOT / ('index.html' if l == 'fr' else f'{l}/index.html') for l in LABELS}
 
 
