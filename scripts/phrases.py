@@ -9,7 +9,8 @@ every phrase of its description is translated (never half English).
   python3 scripts/phrases.py todo de 400     → prints the next 400 untranslated phrases (JSON)
   python3 scripts/phrases.py apply           → writes desc_<lang> into data/products.json
 """
-import json, re, sys, collections
+import json
+import re, re, sys, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
@@ -52,6 +53,20 @@ def apply():
             else:
                 p.pop('desc_' + lang, None)
         print(f'{lang}: {done} products with a full description')
+    # Names: data/i18n/names/<lang>.json translates the words of name_en (type, stones…), longest first
+    for f in (ROOT / 'data' / 'i18n' / 'names').glob('*.json'):
+        lang, words = f.stem, json.loads(f.read_text(encoding='utf-8'))
+        pat = re.compile(r'\b(' + '|'.join(re.escape(w) for w in sorted(words, key=len, reverse=True)) + r')\b')
+        named = 0
+        for p in d:
+            en = p.get('name_en') or p['name']
+            tr = pat.sub(lambda m: words[m.group(1)], en)
+            if tr != en:
+                p['name_' + lang] = tr
+                named += 1
+            else:
+                p.pop('name_' + lang, None)
+        print(f'{lang}: {named} translated names')
     PRODUCTS.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 

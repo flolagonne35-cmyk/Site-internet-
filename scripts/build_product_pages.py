@@ -91,7 +91,10 @@ def slug_key(lang):
 
 def make_slug(p, lang):
     kind = LANGS[lang]['slug'].get(p['type'], slugify(p['type']))
-    parts = [kind, p['brand_slug'], name_part(p, pname(p, lang)), slugify(p['ref'])]
+    name = name_part(p, pname(p, lang))
+    if name == kind or name.startswith(kind + '-'):   # « bague-jackie-gold-bague-amalia » → « bague-jackie-gold-amalia »
+        name = name[len(kind):].strip('-')
+    parts = [kind, p['brand_slug'], name, slugify(p['ref'])]
     return '-'.join(x for x in parts if x)[:120].strip('-')
 
 
