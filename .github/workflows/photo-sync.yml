@@ -1,0 +1,81 @@
+name: Photos (Dropbox)
+
+# Every night: new or replaced product photos from the shared Dropbox folder
+# « Photos/images-trendy » (scripts/sync_photos.py), then the product and category pages
+# are rebuilt. Needs the repository secret DROPBOX_PHOTOS_URL (the folder's view-only shared
+# link — never in the code). Without it, or if anything goes wrong, nothing changes.
+# Refused photos (front photo not on white, worn photo identical to a front photo) are listed
+# in data/photo_sync_report.json and are never published.
+# Set up on 09/12/2026.
+
+on:
+  schedule:
+    - cron: '41 3 * * *'   # ~4h-5h in France, before the morning
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'First run only: photos modified in the Dropbox since this date (YYYY-MM-DD)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync_photos.py'
+      - '.github/workflows/photo-sync.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: stock-sync          # same group as the stock sync: never two writers of products.json at once
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the new photos from the Dropbox
+        env:
+          DROPBOX_PHOTOS_URL: ${{ secrets.DROPBOX_PHOTOS_URL }}
+          SINCE: ${{ github.event.inputs.since }}
+        run: |
+          pip install -q pillow
+          if [ -n "${SINCE:-}" ]; then python3 scripts/sync_photos.py --since "$SINCE"; else python3 scripts/sync_photos.py; fi
+
+      - name: Rebuild the product pages and the sitemap
+        run: python3 scripts/phrases.py apply && python3 scripts/build_product_pages.py && python3 scripts/build_category_pages.py && python3 scripts/build_feeds.py && python3 scripts/build_home_selection.py
+
+      - name: Commit and push if photos changed
+        id: commit
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- images/products data/products.json)" ]; then
+            echo "No photo change."
+            if [ -n "$(git status --porcelain -- data/photo_sync.json data/photo_sync_report.json)" ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add data/photo_sync.json data/photo_sync_report.json
+              git commit -q -m "Photos (Dropbox): report"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 5)); done
+            fi
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- images/products data feeds '*.html' sitemap.xml
+          git commit -q -m "Photos (Dropbox)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((i * 5))
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request a Pages rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages rebuild request failed (a push-triggered build may still run)."
