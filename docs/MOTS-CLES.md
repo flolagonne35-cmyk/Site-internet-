@@ -59,11 +59,31 @@ Chaque ligne = une recherche visée, sa page en français, anglais et allemand.
 | Colliers pendentif | `colliers-pendentif.html` | Pendant necklaces | `en/pendant-necklaces.html` | Ketten mit Anhänger | `de/ketten-mit-anhaenger.html` |
 | Idées cadeaux femme à moins de 100 € | `idees-cadeaux-femme-moins-de-100-euros.html` | Gifts for her under €100 | `en/gifts-for-her-under-100.html` | Geschenke für Sie unter 100 € | `de/geschenke-fuer-sie-unter-100-euro.html` |
 
+### Espagnol, italien, néerlandais
+
+| Requête FR | Page ES | Page IT | Page NL |
+|---|---|---|---|
+| Montres | `es/relojes.html` (Relojes) | `it/orologi.html` (Orologi) | `nl/horloges.html` (Horloges) |
+| Montres femme | `es/relojes-mujer.html` (Relojes de mujer) | `it/orologi-donna.html` (Orologi da donna) | `nl/dameshorloges.html` (Dameshorloges) |
+| Montres homme | `es/relojes-hombre.html` (Relojes de hombre) | `it/orologi-uomo.html` (Orologi da uomo) | `nl/herenhorloges.html` (Herenhorloges) |
+| Montres enfant | `es/relojes-ninos.html` (Relojes para niños) | `it/orologi-bambino.html` (Orologi per bambini) | `nl/kinderhorloges.html` (Kinderhorloges) |
+| Montres automatiques | `es/relojes-automaticos.html` (Relojes automáticos) | `it/orologi-automatici.html` (Orologi automatici) | `nl/automatische-horloges.html` (Automatische horloges) |
+| Montres connectées | `es/relojes-inteligentes.html` (Relojes inteligentes) | `it/smartwatch.html` (Smartwatch) | `nl/smartwatches.html` (Smartwatches) |
+| Bijoux | `es/joyas.html` (Joyas) | `it/gioielli.html` (Gioielli) | `nl/sieraden.html` (Sieraden) |
+| Bagues | `es/anillos.html` (Anillos) | `it/anelli.html` (Anelli) | `nl/ringen.html` (Ringen) |
+| Boucles d'oreilles | `es/pendientes.html` (Pendientes) | `it/orecchini.html` (Orecchini) | `nl/oorbellen.html` (Oorbellen) |
+| Bracelets | `es/pulseras.html` (Pulseras) | `it/bracciali.html` (Bracciali) | `nl/armbanden.html` (Armbanden) |
+| Colliers | `es/collares.html` (Collares) | `it/collane.html` (Collane) | `nl/kettingen.html` (Kettingen) |
+| Bijoux en or 14 carats | `es/joyas-oro.html` (Joyas de oro de 14 quilates) | `it/gioielli-oro.html` (Gioielli in oro 14 carati) | `nl/gouden-sieraden.html` (Gouden sieraden 14 karaat) |
+| Idées cadeaux femme à moins de 100 € | `es/regalos-mujer-menos-de-100-euros.html` (Regalos para mujer por menos de 100 €) | `it/regali-donna-sotto-100-euro.html` (Regali per lei sotto i 100 €) | `nl/cadeaus-voor-haar-onder-100-euro.html` (Cadeaus voor haar onder € 100) |
+
+Les 48 catégories existent dans les 6 langues (liste complète : `data/category_pages.json`).
+
 ## 2. Fiches produit (longue traîne)
 
 - Titre : `Nom du modèle — Montre femme Marque | ROLF` → capte « montre jacques du manoir emily »,
   « jdm emily ii », la référence (JWL05501) et l'EAN.
-- Adresse : `montre-marque-modele-reference.html` (FR), `watch-…` (EN), `uhr-…` (DE).
+- Adresse : `montre-marque-modele-reference.html` (FR), `watch-…` (EN), `uhr-…` (DE), `reloj-…` (ES), `orologio-…` (IT), `horloge-…` (NL).
 - Données produit (prix, stock, EAN, livraison, retours) → résultats enrichis + Google Shopping gratuit.
 - Questions fréquentes dans la page → réponses aux recherches « … est-elle étanche », « taille bague … ».
 
