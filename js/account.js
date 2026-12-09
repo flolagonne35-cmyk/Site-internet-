@@ -7,7 +7,12 @@ const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const ROLF_LANG = document.documentElement.lang === 'fr' || !document.documentElement.lang ? 'fr' : 'en'; // other languages: English messages
 
 function rolfAuthError(message) {
-  const known = document.documentElement.lang === 'it' ? {
+  const known = document.documentElement.lang === 'nl' ? {
+    'User already registered': 'Er bestaat al een account met dit e-mailadres.',
+    'Invalid login credentials': 'Onjuist e-mailadres of wachtwoord.',
+    'Password should be at least 6 characters': 'Het wachtwoord moet minstens 6 tekens hebben.',
+    'Email not confirmed': 'Bevestig eerst je e-mailadres (kijk in je inbox).',
+  } : document.documentElement.lang === 'it' ? {
     'User already registered': 'Esiste già un account con questa email.',
     'Invalid login credentials': 'Email o password errate.',
     'Password should be at least 6 characters': 'La password deve contenere almeno 6 caratteri.',
@@ -84,7 +89,7 @@ async function rolfFetchReviews(productRef) {
 
 async function rolfSubmitReview(productRef, rating, body) {
   const session = await rolfGetSession();
-  if (!session) throw new Error(document.documentElement.lang === 'it' ? 'Accedi per lasciare una recensione.' : document.documentElement.lang === 'es' ? 'Inicia sesión para dejar una opinión.' : document.documentElement.lang === 'de' ? 'Melden Sie sich an, um eine Bewertung abzugeben.' : ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
+  if (!session) throw new Error(document.documentElement.lang === 'nl' ? 'Log in om een review te schrijven.' : document.documentElement.lang === 'it' ? 'Accedi per lasciare una recensione.' : document.documentElement.lang === 'es' ? 'Inicia sesión para dejar una opinión.' : document.documentElement.lang === 'de' ? 'Melden Sie sich an, um eine Bewertung abzugeben.' : ROLF_LANG === 'en' ? 'Sign in to leave a review.' : 'Connectez-vous pour laisser un avis.');
   const { error } = await sbClient.from('reviews').insert({
     product_ref: productRef, rating, body, user_id: session.user.id,
   });

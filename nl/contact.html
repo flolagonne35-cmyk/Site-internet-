@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Contact — ROLF</title>
+  <meta name="description" content="Neem contact op met het ROLF-team via e-mail of formulier. We antwoorden binnen 24 uur. Antwoorden op veelgestelde vragen over levering, retour en garantie." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612090342" />
+  <style>
+.contact-section { padding: 80px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
+    .contact-grid > * { min-width: 0; }
+    .contact-item a, .contact-item p { overflow-wrap: anywhere; }
+
+    .contact-info h2 { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 20px; }
+    .contact-info p { color: var(--text-grey); line-height: 1.8; margin-bottom: 32px; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      background: var(--bg-light); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-item h4 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 4px; }
+    .contact-item p { font-size: 0.9rem; color: var(--text-grey); line-height: 1.6; margin: 0; }
+    .contact-item a { color: var(--accent); font-weight: 500; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .contact-social { margin-top: 36px; }
+    .contact-social h4 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; color: var(--text-dark); }
+    .contact-social-links { display: flex; gap: 10px; }
+    .cs-btn {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--bg-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: var(--transition);
+    }
+    .cs-btn:hover { background: var(--accent); color: var(--white); }
+
+    /* Form */
+    .contact-form-wrap { background: var(--bg-light); padding: 40px; border-radius: var(--radius); }
+    .contact-form-wrap h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 8px; }
+    .contact-form-wrap > p { color: var(--text-grey); font-size: 0.9rem; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 16px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 0.9rem; font-family: var(--font-sans);
+      background: var(--white); color: var(--text-dark); outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,64,54,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
+
+    .faq-section { padding: 80px 0; background: var(--bg-light); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+    .faq-item { background: var(--white); padding: 24px 26px; border-radius: var(--radius); border: 1px solid var(--border); transition: var(--transition); cursor: pointer; }
+    .faq-item:hover { box-shadow: 0 6px 24px var(--shadow); }
+    .faq-q { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .faq-q span { color: var(--accent); font-size: 1.1rem; }
+    .faq-a { font-size: 0.88rem; color: var(--text-grey); line-height: 1.7; display: none; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item .faq-q { margin-bottom: 0; }
+    .faq-item.open .faq-q { margin-bottom: 10px; }
+    .faq-q span { transition: transform 0.2s ease; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://flolagonne35-cmyk.github.io/Site-internet-/contact.html" />
+  <link rel="alternate" hreflang="en" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/contact.html" />
+  <link rel="alternate" hreflang="de" href="https://flolagonne35-cmyk.github.io/Site-internet-/de/contact.html" />
+  <link rel="alternate" hreflang="es" href="https://flolagonne35-cmyk.github.io/Site-internet-/es/contact.html" />
+  <link rel="alternate" hreflang="it" href="https://flolagonne35-cmyk.github.io/Site-internet-/it/contact.html" />
+  <link rel="alternate" hreflang="nl" href="https://flolagonne35-cmyk.github.io/Site-internet-/nl/contact.html" />
+  <link rel="alternate" hreflang="x-default" href="https://flolagonne35-cmyk.github.io/Site-internet-/en/contact.html" />
+  <link rel="canonical" href="https://flolagonne35-cmyk.github.io/Site-internet-/nl/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Contact — ROLF" />
+  <meta property="og:description" content="Neem contact op met het ROLF-team via e-mail of formulier. We antwoorden binnen 24 uur. Antwoorden op veelgestelde vragen over levering, retour en garantie." />
+  <meta property="og:url" content="https://flolagonne35-cmyk.github.io/Site-internet-/nl/contact.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact — ROLF" />
+  <meta name="twitter:description" content="Neem contact op met het ROLF-team via e-mail of formulier. We antwoorden binnen 24 uur. Antwoorden op veelgestelde vragen over levering, retour en garantie." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/nl/index.html"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://flolagonne35-cmyk.github.io/Site-internet-/nl/contact.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is your return policy?", "acceptedAnswer": {"@type": "Answer", "text": "You have 30 days after receiving your watch to return it if it doesn't suit you. The watch must be in its original condition with packaging. Return shipping is at your expense."}}, {"@type": "Question", "name": "How long does delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "Standard delivery in France takes 2 to 4 business days. Delivery is free from €80 spent (€4.90 below)."}}, {"@type": "Question", "name": "What warranty applies to watches?", "acceptedAnswer": {"@type": "Answer", "text": "All our watches come with a 2-year manufacturer warranty covering manufacturing defects."}}, {"@type": "Question", "name": "Do you ship internationally?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we ship across the European Union for €14.90, within 4 to 8 business days. For other destinations, please contact us."}}, {"@type": "Question", "name": "How can I track my order?", "acceptedAnswer": {"@type": "Answer", "text": "A confirmation email with a tracking link is sent as soon as your parcel ships. You can also contact us directly for a personal update."}}]}</script>
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Verzending naar heel Europa — <a href="collection.html">Ontdek de collecties →</a>
+</div>
+
+<script src="../js/i18n-nl.js"></script>
+<script src="../js/layout.js?v=202612090342"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+    <h1>Neem contact op</h1>
+    <p>Ons team antwoordt binnen 24 uur</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <p class="section-tag">We staan voor je klaar</p>
+        <h2>Laten we over horloges praten!</h2>
+        <p>Een vraag over een model, een probleem met je bestelling of gewoon zin om je passie voor horloges te delen? We luisteren.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><span data-icon="pin"></span></div>
+            <div>
+              <h4>Adres</h4>
+              <p>5 résidence des Iris<br>35330 Val d'Anast, Frankrijk</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><span data-icon="mail"></span></div>
+            <div>
+              <h4>E-mail</h4>
+              <p><a href="mailto:contact@rolf.fr">contact@rolf.fr</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏱️</div>
+            <div>
+              <h4>Reactietijd</h4>
+              <p>We antwoorden meestal binnen 24 werkuren.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-social">
+          <h4>Volg ons</h4>
+          <div class="contact-social-links">
+            <a href="#" class="cs-btn" title="Instagram"><span data-icon="instagram"></span></a>
+            <a href="#" class="cs-btn" title="Facebook"><span data-icon="facebook"></span></a>
+            <a href="#" class="cs-btn" title="YouTube">▶️</a>
+            <a href="#" class="cs-btn" title="TikTok"><span data-icon="tiktok"></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <h3>Stuur ons een bericht</h3>
+        <p>Vul het formulier in en we nemen snel contact met je op.</p>
+        <form onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Voornaam *</label>
+              <input type="text" placeholder="Marie" required />
+            </div>
+            <div class="form-group">
+              <label>Achternaam *</label>
+              <input type="text" placeholder="Dupont" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" placeholder="marie@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Onderwerp</label>
+            <select>
+              <option>Vraag over een product</option>
+              <option>Bestelling volgen</option>
+              <option>Retour / service</option>
+              <option>Samenwerking</option>
+              <option>Overig</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bericht *</label>
+            <textarea placeholder="Beschrijf je vraag…" required></textarea>
+          </div>
+          <button class="btn btn-dark" type="submit" style="width:100%;justify-content:center" id="contactSubmitBtn">
+            Bericht versturen →
+          </button>
+          <p class="form-note"><span data-icon="lock"></span> Je gegevens zijn beschermd en worden nooit gedeeld.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">Veelgestelde vragen</p>
+    <h2 class="section-title reveal">FAQ</h2>
+    <p class="section-subtitle reveal">Antwoorden op de vragen die onze klanten het vaakst stellen.</p>
+    <div class="faq-grid">
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Wat is jullie retourbeleid? <span>+</span></div>
+        <div class="faq-a">Je hebt <strong>30 dagen</strong> na ontvangst om je horloge terug te sturen als het niet bevalt. Het moet in originele staat en met verpakking zijn. De retourkosten zijn voor jouw rekening.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Hoe lang duurt de levering? <span>+</span></div>
+        <div class="faq-a">Standaardlevering in Frankrijk duurt <strong>2 tot 4 werkdagen</strong>. In Frankrijk is verzending gratis vanaf € 80 (anders € 4,90).</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Welke garantie geldt voor horloges? <span>+</span></div>
+        <div class="faq-a">Al onze horloges hebben <strong>2 jaar fabrieksgarantie</strong> op fabricagefouten.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Verzenden jullie naar het buitenland? <span>+</span></div>
+        <div class="faq-a">Ja, we verzenden naar de hele <strong>Europese Unie</strong> voor € 14,90, binnen 4 tot 8 werkdagen. Neem voor andere bestemmingen contact met ons op.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q">Hoe kan ik mijn bestelling volgen? <span>+</span></div>
+        <div class="faq-a">Zodra je pakket vertrekt, ontvang je een e-mail met een trackinglink. Je kunt ons ook rechtstreeks contacteren.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script src="../js/main.js?v=202612090342"></script>
+<script>
+function handleContact(e) {
+  e.preventDefault();
+  const btn = document.getElementById('contactSubmitBtn');
+  btn.textContent = '✓ Message sent!';
+  btn.style.background = '#27ae60';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send message →';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3500);
+}
+</script>
+</body>
+</html>

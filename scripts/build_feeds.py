@@ -31,6 +31,7 @@ TYPE_PATH = {
     'en': {'montres': 'Watches', 'bagues': 'Jewellery > Rings', 'boucles': 'Jewellery > Earrings', 'bracelets': 'Jewellery > Bracelets', 'colliers': 'Jewellery > Necklaces', 'ecouteurs': 'Accessories > Earbuds'},
     'it': {'montres': 'Orologi', 'bagues': 'Gioielli > Anelli', 'boucles': 'Gioielli > Orecchini', 'bracelets': 'Gioielli > Bracciali', 'colliers': 'Gioielli > Collane', 'ecouteurs': 'Accessori > Auricolari'},
     'es': {'montres': 'Relojes', 'bagues': 'Joyas > Anillos', 'boucles': 'Joyas > Pendientes', 'bracelets': 'Joyas > Pulseras', 'colliers': 'Joyas > Collares', 'ecouteurs': 'Accesorios > Auriculares'},
+    'nl': {'montres': 'Horloges', 'bagues': 'Sieraden > Ringen', 'boucles': 'Sieraden > Oorbellen', 'bracelets': 'Sieraden > Armbanden', 'colliers': 'Sieraden > Kettingen', 'ecouteurs': 'Accessoires > Oordopjes'},
     'de': {'montres': 'Uhren', 'bagues': 'Schmuck > Ringe', 'boucles': 'Schmuck > Ohrringe', 'bracelets': 'Schmuck > Armbänder', 'colliers': 'Schmuck > Halsketten', 'ecouteurs': 'Zubehör > Kopfhörer'},
 }
 MATERIAL = {
@@ -38,6 +39,7 @@ MATERIAL = {
     'en': {'or': '14k gold', 'argent': '925 silver', 'acier': 'Stainless steel', 'metal': 'Metal', 'plastique': 'Plastic', 'silicone': 'Silicone'},
     'it': {'or': 'Oro 14 carati', 'argent': 'Argento 925', 'acier': 'Acciaio inossidabile', 'metal': 'Metallo', 'plastique': 'Plastica', 'silicone': 'Silicone'},
     'es': {'or': 'Oro de 14 quilates', 'argent': 'Plata 925', 'acier': 'Acero inoxidable', 'metal': 'Metal', 'plastique': 'Plástico', 'silicone': 'Silicona'},
+    'nl': {'or': '14 karaat goud', 'argent': '925 zilver', 'acier': 'Roestvrij staal', 'metal': 'Metaal', 'plastique': 'Kunststof', 'silicone': 'Siliconen'},
     'de': {'or': '14 Karat Gold', 'argent': '925 Silber', 'acier': 'Edelstahl', 'metal': 'Metall', 'plastique': 'Kunststoff', 'silicone': 'Silikon'},
 }
 COLOR = {
@@ -45,6 +47,7 @@ COLOR = {
     'en': {'or': 'Gold', 'argent': 'Silver', 'noir': 'Black', 'rose': 'Pink', 'bleu': 'Blue', 'multicolore': 'Multicolour', 'blanc': 'White', 'rouge': 'Red'},
     'it': {'or': 'Dorato', 'argent': 'Argentato', 'noir': 'Nero', 'rose': 'Rosa', 'bleu': 'Blu', 'multicolore': 'Multicolore', 'blanc': 'Bianco', 'rouge': 'Rosso'},
     'es': {'or': 'Dorado', 'argent': 'Plateado', 'noir': 'Negro', 'rose': 'Rosa', 'bleu': 'Azul', 'multicolore': 'Multicolor', 'blanc': 'Blanco', 'rouge': 'Rojo'},
+    'nl': {'or': 'Goud', 'argent': 'Zilver', 'noir': 'Zwart', 'rose': 'Roze', 'bleu': 'Blauw', 'multicolore': 'Meerkleurig', 'blanc': 'Wit', 'rouge': 'Rood'},
     'de': {'or': 'Gold', 'argent': 'Silber', 'noir': 'Schwarz', 'rose': 'Rosa', 'bleu': 'Blau', 'multicolore': 'Mehrfarbig', 'blanc': 'Weiß', 'rouge': 'Rot'},
 }
 TITLE = {l: '{brand} {name} — {label} ({ref})' for l in ('fr', 'en', 'de', 'es', 'it', 'nl')}

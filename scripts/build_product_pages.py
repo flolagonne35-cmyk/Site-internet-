@@ -70,6 +70,13 @@ LANGS = {
         'title': '{name} — {de_label} {brand} | ROLF',
         'desc': '{name} ({ref}) — {de_label} {brand} a {price} €. Rivenditore ufficiale, garanzia 2 anni, spedizione in tutta Europa.',
     },
+    'nl': {
+        'slug': {'montres': 'horloge', 'bagues': 'ring', 'bracelets': 'armband', 'colliers': 'ketting', 'boucles': 'oorbellen', 'ecouteurs': 'oordopjes'},
+        'label': {'montres': 'Horloge', 'bagues': 'Ring', 'bracelets': 'Armband', 'colliers': 'Ketting', 'boucles': 'Oorbellen', 'ecouteurs': 'Oordopjes'},
+        'watch_who': {'homme': 'Herenhorloge', 'femme': 'Dameshorloge', 'mixte': 'Unisex horloge', 'enfant': 'Kinderhorloge'},
+        'title': '{name} — {de_label} van {brand} | ROLF',
+        'desc': '{name} ({ref}) — {de_label} van {brand} voor € {price}. Officiële dealer, 2 jaar garantie, verzending naar heel Europa.',
+    },
 }
 
 
@@ -144,7 +151,7 @@ def title_desc(p, lang):
         watch = who and p['type'] == 'montres'
         return (L['title'].format(name=name, who_before=(who + ' ') if watch else '', label_maybe_low=label.lower() if watch else label, brand=p['brand']),
                 L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price))
-    if lang in ('de', 'es', 'it'):
+    if lang in ('de', 'es', 'it', 'nl'):
         de_label = L['watch_who'].get(p.get('public')) if p['type'] == 'montres' else None
         de_label = de_label or label
         return (L['title'].format(name=name, de_label=de_label, brand=p['brand']),
@@ -380,7 +387,27 @@ FAQ_T['it'] = dict(title='Domande frequenti', ship_q='Quando riceverò il mio or
                plated=', dorato', rhodium=', rodiato',
                years={'w': '2 anni', 'j': '1 anno'}, type={'montres': 'Questo orologio', 'bagues': 'Questo anello', 'bracelets': 'Questo bracciale', 'colliers': 'Questa collana', 'boucles': 'Questo paio di orecchini', 'ecouteurs': 'Questo prodotto'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
-DATE_FMT = {'fr': lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
+FAQ_T['nl'] = dict(title='Veelgestelde vragen', ship_q='Wanneer ontvang ik mijn bestelling?',
+               ship_in='Op voorraad: verzonden binnen {lead} werkdagen. Levering in de hele Europese Unie voor € 14,90 (Frankrijk: gratis vanaf € 80). Je krijgt een trackinglink zodra je bestelling vertrekt.',
+               ship_pre='Pre-order: beschikbaar vanaf {date}, daarna verzonden binnen enkele werkdagen.',
+               ship_pre_nodate='Pre-order: de leverdatum volgt binnenkort; we laten het je weten zodra het verzonden wordt.',
+               ret_q='Kan ik dit artikel terugsturen?',
+               ret_a='Ja, je hebt 30 dagen na ontvangst om het ongedragen en in de originele verpakking terug te sturen (wettelijke termijn van 14 dagen, door ROLF verlengd). De retourkosten zijn voor jouw rekening, behalve bij een defect artikel.',
+               war_q='Welke garantie geldt er?', war_a='{type} heeft {years} garantie tegen fabricagefouten, naast je wettelijke rechten.',
+               auth_q='Is dit een origineel product?', auth_a='Ja. ROLF is officiële dealer: dit product van {brand} komt rechtstreeks van het merk of van de officiële distributeur in Frankrijk.',
+               wr_q='Is dit horloge waterdicht?',
+               wr={3: 'Waterdicht 3 ATM ({wr}): bestand tegen spatten en regen, maar niet tegen douchen of zwemmen.',
+                   5: 'Waterdicht 5 ATM ({wr}): bestand tegen spatten en af en toe een douche; niet mee zwemmen.',
+                   10: 'Waterdicht {wr}: geschikt om mee te zwemmen.', 20: 'Waterdicht {wr}: geschikt voor zwemmen en snorkelen; een horloge gemaakt voor het water.'},
+               wr_ip='Bescherming {wr}: bestand tegen stof en water. Volg voor zwemmen de aanwijzingen van het merk.',
+               size_q='Hoe kies ik mijn maat?', size_a='Beschikbare maten: {sizes}. Meet de binnendiameter van een ring die je al draagt of laat je vinger opmeten bij een juwelier. Je kunt binnen 30 dagen van maat ruilen.',
+               gold_q='Is het massief goud?', gold_a='Ja: 14 karaat goud (585), krasbestendiger dan 18 karaat, ideaal om elke dag te dragen.',
+               silver_q='Van welk materiaal is dit sieraad?', silver_a='925 sterling zilver (92,5 % puur zilver){plating}.',
+               plated=', verguld', rhodium=', gerhodineerd',
+               years={'w': '2 jaar', 'j': '1 jaar'}, type={'montres': 'Dit horloge', 'bagues': 'Deze ring', 'bracelets': 'Deze armband', 'colliers': 'Deze ketting', 'boucles': 'Dit paar oorbellen', 'ecouteurs': 'Dit product'},
+               lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
+DATE_FMT = {'nl': lambda d: f"{d.day} {['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][d.month-1]} {d.year}",
+            'fr': lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
             'en': lambda d: f"{d.day} {['January','February','March','April','May','June','July','August','September','October','November','December'][d.month-1]} {d.year}",
             'de': lambda d: f"{d.day}. {['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.month-1]} {d.year}",
             'it': lambda d: f"{d.day} {['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][d.month-1]} {d.year}",

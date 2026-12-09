@@ -363,6 +363,13 @@ EXTRA['it'] = dict(types={'bagues': ('anelli', 'Anelli'), 'boucles': ('orecchini
                            'Argento sterling 925 rodiato per mantenere la lucentezza o dorato, con pietre naturali: gioielli in argento eleganti a prezzi contenuti.'),
                    watch_brand=('orologi-{slug}', 'Orologi {name}', 'Tutti gli orologi {name} da ROLF, rivenditore ufficiale.'),
                    jewel_brand=('gioielli-{bare}', 'Gioielli {name}', 'Tutti i gioielli {name} da ROLF, rivenditore ufficiale.'))
+EXTRA['nl'] = dict(types={'bagues': ('ringen', 'Ringen'), 'boucles': ('oorbellen', 'Oorbellen'), 'bracelets': ('armbanden', 'Armbanden'), 'colliers': ('kettingen', 'Kettingen')},
+                   gold=('gouden-{s}', 'Gouden {hl}', '{h} van massief 14 karaat goud (585) van Jackie Gold.',
+                         'Massief geel of wit goud, vaak met topaas, saffier of parels: sieraden in 14 karaat goud om elke dag te dragen, sterker dan 18 karaat.'),
+                   silver=('zilveren-{s}', 'Zilveren {hl}', '{h} van 925 sterling zilver van Orus Bijoux, gerhodineerd of verguld.',
+                           'Sterling zilver, gerhodineerd voor blijvende glans of verguld, met natuurstenen: elegante zilveren sieraden voor een zachte prijs.'),
+                   watch_brand=('{slug}-horloges', '{name} horloges', 'Alle horloges van {name} bij ROLF, officiële dealer.'),
+                   jewel_brand=('{bare}-sieraden', '{name} sieraden', 'Alle sieraden van {name} bij ROLF, officiële dealer.'))
 for _lang in ALL_LANGS[3:]:
     _f = ROOT / 'data' / 'i18n' / 'categories' / f'{_lang}.json'
     if not _f.exists():
@@ -376,12 +383,12 @@ for _lang in ALL_LANGS[3:]:
             slug = c['key'][6:]
             name, kind = BRANDS[slug]
             pat = _x['watch_brand'] if kind == 'w' else _x['jewel_brand']
-            c[_lang] = (pat[0].format(slug=slug, bare=slug.replace('-bijoux', '')), pat[1].format(name=name).replace('Joyas Orus Bijoux', 'Joyas Orus').replace('Gioielli Orus Bijoux', 'Gioielli Orus'), pat[2].format(name=name), None)
+            c[_lang] = (pat[0].format(slug=slug, bare=slug.replace('-bijoux', '')), pat[1].format(name=name).replace('Joyas Orus Bijoux', 'Joyas Orus').replace('Gioielli Orus Bijoux', 'Gioielli Orus').replace('Orus Bijoux sieraden', 'Orus sieraden'), pat[2].format(name=name), None)
         elif _x and re.fullmatch(r'(bagues|boucles|bracelets|colliers)-(or|argent)', c['key']):
             t, mat = c['key'].split('-')
             s_, h_ = _x['types'][t]
             pat = _x['gold'] if mat == 'or' else _x['silver']
-            c[_lang] = (pat[0].format(s=s_), pat[1].format(h=h_), pat[2].format(h=h_), pat[3])
+            c[_lang] = (pat[0].format(s=s_), pat[1].format(h=h_, hl=h_.lower()), pat[2].format(h=h_), pat[3])
 
 
 # ---------------------------------------------------------------- texts around the products
@@ -427,6 +434,14 @@ UI['it'] = dict(home='Home', coll='Collezione', more='Vedi anche',
                desc='{h1}: {n} modelli{brands} da {min} a {max}. Rivenditore ufficiale, spedizione in tutta l\'UE, resi entro 30 giorni.',
                price=lambda v: f"{v:,.0f} €".replace(',', '.') if v == int(v) else f"{v:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.'),
                see='Vedi', items='articoli')
+UI['nl'] = dict(home='Home', coll='Collectie', more='Zie ook',
+               groups={'watches': 'Horloges', 'jewellery': 'Sieraden', 'brands': 'Merken'},
+               facts="Onze selectie telt {n} modellen{brands}, van {min} tot {max}. Verzending naar de hele EU, 30 dagen retour, {war} garantie.",
+               war={'w': '2 jaar', 'j': '1 jaar', 'x': '2 jaar (horloges) of 1 jaar (sieraden)'},
+               brands_prefix=' van ', title='{h1} — {n} modellen vanaf {min} | ROLF',
+               desc='{h1}: {n} modellen{brands} van {min} tot {max}. Officiële dealer, verzending naar de hele EU, 30 dagen retour.',
+               price=lambda v: f"€ {v:,.0f}".replace(',', '.') if v == int(v) else f"€ {v:,.2f}".replace(',', 'X').replace('.', ',').replace('X', '.'),
+               see='Bekijk', items='artikelen')
 TEMPLATE = {l: ROOT / ('collection.html' if l == 'fr' else f'{l}/collection.html') for l in ALL_LANGS}
 
 
