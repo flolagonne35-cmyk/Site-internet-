@@ -1,0 +1,55 @@
+name: Deploy Cloudflare
+
+# Publishes the site on Cloudflare (static Worker « rolf », see wrangler.jsonc) after every
+# change on main: pushes, and the commits of the robots (stock, Sheet, photos, Jackie),
+# which do not trigger « push » events themselves.
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — token « Edit Cloudflare Workers » of the Cloudflare account
+#   CLOUDFLARE_ACCOUNT_ID — the account ID (Cloudflare dashboard, right column)
+# Without them the job does nothing. Free plan: static requests are free and unlimited,
+# at most 20,000 files (scripts/build_site_dir.py checks it).
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Stock sync', 'Sheet sync', 'Photos (Dropbox)', 'Jackie stock (Dropbox)']
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true      # only the latest version matters
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then echo "No Cloudflare secrets yet — nothing to do."; echo "ready=false" >> "$GITHUB_OUTPUT"
+          else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          ref: main                 # the robots' latest commit, not the one that started the run
+
+      - name: Build the public folder
+        if: steps.check.outputs.ready == 'true'
+        run: python3 scripts/build_site_dir.py
+
+      - name: Publish on Cloudflare
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.168.0 deploy

@@ -1,0 +1,13 @@
+// Cloudflare hosting of ROLF: a Worker that only serves the static site (no code runs,
+// static requests are free and unlimited). Published by .github/workflows/deploy-cloudflare.yml
+// from the _site folder built by scripts/build_site_dir.py.
+{
+  "name": "rolf",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./_site",
+    // keep the .html addresses exactly as written in the pages, sitemap and Google feeds
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

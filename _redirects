@@ -1,0 +1,11 @@
+/ /index.html 200
+/en/ /en/index.html 200
+/de/ /de/index.html 200
+/es/ /es/index.html 200
+/it/ /it/index.html 200
+/nl/ /nl/index.html 200
+/en /en/ 301
+/de /de/ 301
+/es /es/ 301
+/it /it/ 301
+/nl /nl/ 301
