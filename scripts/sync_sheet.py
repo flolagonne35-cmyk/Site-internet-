@@ -14,9 +14,10 @@ What it does to data/products.json:
   * the public price follows the Sheet's PP column;
   * a row without a valid EAN does not count: that product stays off ROLF
     (Trendy catalogue can list it, the public shop cannot);
-  * refs present in the Sheet but not yet on ROLF are listed in
-    data/sheet_report.json ("nouveautes") — they need a name, a category
-    and photos before going online.
+  * refs present in the Sheet but not yet on ROLF are added automatically
+    (scripts/sheet_products.py, brands sold on ROLF only); they go online once
+    they have a photo and stock. data/sheet_report.json lists what was added
+    ("ajoutes"), what to check ("a_relire") and what could not be added.
 Nothing is ever deleted.
 """
 import json
@@ -26,6 +27,9 @@ import unicodedata
 from pathlib import Path
 
 from openpyxl import load_workbook
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sheet_products import add_new  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
@@ -108,12 +112,42 @@ def read_sheet(path):
 
 
 def read_export(path):
-    """JSON served by the Apps Script of the Sheet (docs/apps-script-rolf.gs):
-    {"tabs": {"TAB": [[ref, ean, pp], ...]}} — public columns only, never the PA."""
+    """JSON served by the Apps Script of the Sheet (docs/apps-script-rolf.gs), public columns only
+    (never the PA, the comments or the quantities):
+      current  {"tabs": {"TAB": {"headers": [...], "rows": [[...], ...]}}}  — the whole row,
+               so that new refs can be added to ROLF with their description;
+      older    {"tabs": {"TAB": [[ref, ean, pp], ...]}}."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     refs = {}
-    for tab, rows in data['tabs'].items():
-        for row in rows:
+    for tab, content in data['tabs'].items():
+        if isinstance(content, dict):
+            heads = [norm(h) for h in content.get('headers', [])]
+            if 'REFERENCE' not in heads:
+                continue
+            ri, ei = heads.index('REFERENCE'), (heads.index('EAN') if 'EAN' in heads else None)
+            pi = heads.index('PP') if 'PP' in heads else None
+            for row in content.get('rows', []):
+                row = [str(v if v is not None else '').strip() for v in row]
+                for shift in (0, 1, -1):          # rows sometimes shifted by one column
+                    ref = clean_ref(row[ri + shift]) if 0 <= ri + shift < len(row) else None
+                    if ref:
+                        break
+                if not ref:
+                    continue
+                cell = lambda i: row[i + shift] if i is not None and 0 <= i + shift < len(row) else None  # noqa: E731
+                ean = clean_ean(cell(ei))
+                if not ean:
+                    continue
+                fields = {h: cell(i) or '' for i, h in enumerate(heads) if h}
+                if ref not in refs:
+                    refs[ref] = {'tab': tab, 'pp': to_price(cell(pi)), 'ean': ean, 'row': fields, 'sizes': []}
+                elif not refs[ref].get('pp'):
+                    refs[ref]['pp'] = to_price(cell(pi))
+                size = fields.get('TAILLE', '').strip()
+                if size and size not in refs[ref].setdefault('sizes', []):
+                    refs[ref]['sizes'].append(size)     # rings: one row per size (tab JACKIE 2)
+            continue
+        for row in content:
             ref = clean_ref(row[0] if row else None)
             ean = clean_ean(row[1] if len(row) > 1 else None)
             if ref and ean:
@@ -162,16 +196,24 @@ def main(source):
             p['price'] = row['pp']
             repriced += 1
 
+    # New refs of the Sheet become ROLF products (online once they have a photo and stock)
+    added, to_check, not_added = add_new(sheet, products, CLEARANCE_TABS)
+
     PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    old = json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else {}
     report = {
         'sheet_refs': len(sheet),
         'retired_total': sum(1 for p in products if p.get('retired')),
-        'nouveautes': sorted(({'ref': r, 'onglet': v['tab'], 'pp': v['pp']} for r, v in sheet.items() if r not in on_site and v['tab'] not in CLEARANCE_TABS),
+        'ajoutes': sorted(set(old.get('ajoutes', [])) | set(added)),
+        'a_relire': sorted({x['ref']: x for x in old.get('a_relire', []) + to_check}.values(), key=lambda x: x['ref']),
+        'non_ajoutes': sorted(not_added, key=lambda x: (x['onglet'], x['ref'])),
+        'nouveautes': sorted(({'ref': r, 'onglet': v['tab'], 'pp': v['pp']} for r, v in sheet.items()
+                              if r not in on_site and r not in added and v['tab'] not in CLEARANCE_TABS),
                              key=lambda x: (x['onglet'], x['ref'])),
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"Sheet: {len(sheet)} refs | retired now: {retired} | back: {revived} | price changes: {repriced} | "
-          f"new refs to integrate: {len(report['nouveautes'])}")
+          f"added: {len(added)} (to check: {len(to_check)}) | not added: {len(not_added)} | other new refs: {len(report['nouveautes'])}")
 
 
 if __name__ == '__main__':

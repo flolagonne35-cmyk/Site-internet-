@@ -169,10 +169,13 @@ def main():
         data = read()
         h = hashlib.sha1(data).hexdigest()
         hashes[key] = h
+        p = by_ref[m.group('ref').lower()]
+        no_photo_yet = not p.get('img') or not (IMAGES / p['img']).exists()
         if key in state:
-            if state[key] != h:
+            if state[key] != h or no_photo_yet:
                 changed.append((key, name, data))
-        elif not since or date >= since:
+        elif not since or date >= since or no_photo_yet:
+            # a product added from the Sheet takes the photos already in the Dropbox, whatever their date
             changed.append((key, name, data))
     front_hashes = {h: k for k, h in hashes.items() if NAME.match(k).group('n') is None}
 

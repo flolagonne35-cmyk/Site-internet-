@@ -1,38 +1,40 @@
 /**
- * ROLF — export public du Sheet « pricelist trendy ».
+ * ROLF — export public du Sheet « pricelist trendy » (lecture seule : ce script n'écrit jamais dans le Sheet).
  *
  * À coller dans le Sheet : Extensions → Apps Script → remplacer tout → Enregistrer,
  * puis Déployer → Nouveau déploiement → type « Application Web » :
  *   Exécuter en tant que : Moi        Qui a accès : Tout le monde
+ * L'adresse obtenue va dans GitHub, secret SHEET_EXPORT_URL.
+ * Après une modification du script : Déployer → Gérer les déploiements → Modifier → Nouvelle version
+ * (l'adresse reste la même).
  *
- * Renvoie UNIQUEMENT la référence, l'EAN et le prix public (PP) de chaque onglet.
- * Jamais le prix d'achat (PA) ni les commentaires : le Sheet reste privé (« Limité »).
+ * Renvoie, pour chaque onglet, les colonnes publiques (référence, EAN, prix public, collection,
+ * description, dimensions, tailles…) pour que ROLF ajoute tout seul les nouvelles références.
+ * JAMAIS le prix d'achat (PA), les commentaires, les quantités ni les photos.
  */
+var HIDDEN = /^(PA|PAEUR|PRIXDACHAT|COMMENTAIRES?|QUANTITE|QTY|PHOTO|AVAILABILITY)$/;
+
 function doGet() {
   const tabs = {};
   SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach(function (sh) {
     const v = sh.getDataRange().getDisplayValues();
-    let h = -1, ri = -1, ei = -1, pi = -1;
+    let h = -1;
     for (let r = 0; r < Math.min(v.length, 20) && h < 0; r++) {
-      const n = v[r].map(norm_);
-      ri = n.indexOf('REFERENCE');
-      if (ri >= 0) { h = r; ei = n.indexOf('EAN'); pi = n.indexOf('PP'); }
+      if (v[r].map(norm_).indexOf('REFERENCE') >= 0) h = r;
     }
     if (h < 0) return;
+    const heads = v[h].map(function (name) { return HIDDEN.test(norm_(name)) ? '' : String(name).trim(); });
+    const ri = v[h].map(norm_).indexOf('REFERENCE');
     const rows = [];
     for (let r = h + 1; r < v.length; r++) {
       const row = v[r];
-      // certaines lignes sont décalées d'une colonne : on cherche la référence autour
+      // certaines lignes sont décalées d'une colonne : on les remet en place avant de filtrer
       let shift = null;
       [0, 1, -1].some(function (s) { if (isRef_(row[ri + s])) { shift = s; return true; } return false; });
       if (shift === null) continue;
-      rows.push([
-        String(row[ri + shift]).trim(),
-        ei >= 0 ? String(row[ei + shift] || '').trim() : '',
-        pi >= 0 ? String(row[pi + shift] || '').trim() : ''
-      ]);
+      rows.push(heads.map(function (name, i) { return name ? String(row[i + shift] || '').trim() : ''; }));
     }
-    tabs[sh.getName()] = rows;
+    tabs[sh.getName()] = { headers: heads, rows: rows };
   });
   return ContentService.createTextOutput(JSON.stringify({ updated: new Date().toISOString(), tabs: tabs }))
     .setMimeType(ContentService.MimeType.JSON);

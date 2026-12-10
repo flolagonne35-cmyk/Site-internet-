@@ -1,13 +1,14 @@
 name: Sheet sync
 
-# ROLF follows the Google Sheet « pricelist trendy »: refs removed from the Sheet are
-# hidden on the site, public prices follow the PP column, new refs are listed in
-# data/sheet_report.json. See scripts/sync_sheet.py.
+# ROLF follows the Google Sheet « pricelist trendy » (read only — trendy-catalogue is the only
+# robot that writes in it): refs removed from the Sheet are hidden on the site, public prices
+# follow the PP column, new refs are added automatically (scripts/sheet_products.py) and go
+# online once they have a photo (nightly Dropbox sync) and stock. See scripts/sync_sheet.py.
 #
 # Needs one repository secret (Settings → Secrets and variables → Actions):
 #   SHEET_EXPORT_URL — the web-app URL of the Apps Script pasted in the Sheet
-#                      (docs/apps-script-rolf.gs). It serves ref / EAN / public price
-#                      only, never purchase prices; the Sheet itself stays private.
+#                      (docs/apps-script-rolf.gs). It serves the public columns only
+#                      (ref, EAN, public price, description…), never purchase prices.
 # Without it the job does nothing.
 
 on:
@@ -18,6 +19,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/sync_sheet.py'
+      - 'scripts/sheet_products.py'
       - '.github/workflows/sheet-sync.yml'
 
 permissions:
