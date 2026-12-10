@@ -21,7 +21,7 @@ Tant que le compte n'est pas validé, tu peux tout tester en **mode test**
 - **Paramètres → Image de marque** : logo ROLF + couleur `#12352f` (la page de paiement prendra ce style).
 - **Paramètres → Emails clients** : coche « Paiements réussis » pour que le client reçoive un reçu.
 - **Paramètres → Notifications** (ton profil) : coche « Paiements réussis » pour recevoir un email à chaque vente.
-- **Paramètres → Informations publiques** : nom affiché « ROLF », email contact@rolf.fr.
+- **Paramètres → Informations publiques** : nom affiché « ROLF », email contact@maisonrolf.com.
 
 ## 3. Récupérer les 2 clés et les mettre dans GitHub (≈ 5 min)
 

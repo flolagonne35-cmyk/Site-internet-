@@ -7,30 +7,30 @@ Avant ce jour-là, le site reste **invisible** pour les moteurs de recherche (vo
 
 ## 0. Avant le jour J (à préparer)
 
-- [ ] Le **nom de domaine** est acheté (ex. `rolf.fr`, environ 10 €/an chez OVH, Gandi, IONOS…).
+- [ ] Le **nom de domaine** est acheté (ex. `maisonrolf.com`, environ 10 €/an chez OVH, Gandi, IONOS…).
 - [ ] Le **paiement Stripe** est validé par ton patron et activé (voir `docs/STRIPE.md`).
 - [ ] Les **frais de port** par grande région du monde sont fixés.
-- [ ] L'adresse mail **contact@rolf.fr** fonctionne.
+- [ ] L'adresse mail **contact@maisonrolf.com** fonctionne.
 
 ## 1. Brancher le nom de domaine (15 min)
 
 1. Chez le vendeur du domaine, dans la zone DNS, ajouter :
-   - 4 enregistrements **A** pour `rolf.fr` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - 4 enregistrements **A** pour `maisonrolf.com` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - 1 enregistrement **CNAME** pour `www` → `flolagonne35-cmyk.github.io`
-2. Dire à Claude : « lance le site sur https://www.rolf.fr ». Claude exécute
-   `python3 scripts/launch.py https://www.rolf.fr --apply`, qui en une fois :
+2. Dire à Claude : « lance le site sur https://maisonrolf.com ». Claude exécute
+   `python3 scripts/launch.py https://maisonrolf.com --apply`, qui en une fois :
    - remplace l'ancienne adresse par le domaine partout (2 300 pages, plan du site, paiement) ;
    - ouvre toutes les pages publiques à Google (retire « noindex ») — les pages privées
      (registre, confirmation de commande, compte) restent fermées ;
    - écrit `robots.txt` (tout autorisé + adresse du plan du site) et le fichier `CNAME`.
-3. GitHub → dépôt → **Settings → Pages** : vérifier « Custom domain » = `www.rolf.fr`,
+3. GitHub → dépôt → **Settings → Pages** : vérifier « Custom domain » = `maisonrolf.com`,
    cocher **Enforce HTTPS** (peut demander jusqu'à 24 h la première fois).
 
 ## 2. Google Search Console (15 min) — https://search.google.com/search-console
 
-1. « Ajouter une propriété » → type **Domaine** → `rolf.fr`.
+1. « Ajouter une propriété » → type **Domaine** → `maisonrolf.com`.
 2. Google donne un enregistrement **TXT** : l'ajouter dans la zone DNS, puis « Valider ».
-3. Menu **Sitemaps** → ajouter `https://www.rolf.fr/sitemap.xml` → Envoyer.
+3. Menu **Sitemaps** → ajouter `https://maisonrolf.com/sitemap.xml` → Envoyer.
 4. Menu **Inspection de l'URL** → coller l'adresse de l'accueil → « Demander une indexation ».
    Faire de même pour 5 à 10 pages importantes (collections, meilleures ventes).
 5. Paramètres → **Utilisateurs** : ajouter ton patron si besoin.
@@ -40,7 +40,7 @@ Avant ce jour-là, le site reste **invisible** pour les moteurs de recherche (vo
 ## 3. Bing Webmaster Tools (5 min) — https://www.bing.com/webmasters
 
 Bing alimente aussi **Ecosia, DuckDuckGo, Qwant et Yahoo**.
-1. Se connecter → « Importer depuis Google Search Console » → choisir `rolf.fr`.
+1. Se connecter → « Importer depuis Google Search Console » → choisir `maisonrolf.com`.
    Tout (site + plan du site) est repris automatiquement.
 2. **IndexNow** (Bing, Yandex, Seznam, Naver, Yep) : déjà branché. Le jour du lancement, après
    `scripts/launch.py`, lancer une fois `python3 scripts/indexnow.py --all` (toutes les pages) ;
@@ -58,18 +58,18 @@ Bing alimente aussi **Ecosia, DuckDuckGo, Qwant et Yahoo**.
 ## 4. Google Merchant Center (30 min) — https://merchants.google.com
 
 Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de Google, gratuitement.
-1. Créer le compte avec le même compte Google → nom de la boutique **ROLF**, site `https://www.rolf.fr`.
+1. Créer le compte avec le même compte Google → nom de la boutique **ROLF**, site `https://maisonrolf.com`.
 2. Valider le site : « Vérifier via Search Console » (déjà fait à l'étape 2).
 3. Renseigner : adresse de l'entreprise, **livraison** (tarifs par pays, délais), **retours** (30 jours, frais de retour à la charge du client),
-   service client (contact@rolf.fr).
+   service client (contact@maisonrolf.com).
 4. Produits → **Sources de données** → « Ajouter une source de produits » → **Fichier** → « Récupération
    planifiée » (tous les jours) avec l'adresse du flux de la langue :
-   - France / Belgique / Luxembourg : `https://www.rolf.fr/feeds/google-fr.xml`
-   - Allemagne / Autriche : `https://www.rolf.fr/feeds/google-de.xml`
-   - Espagne : `https://www.rolf.fr/feeds/google-es.xml`
-   - Italie : `https://www.rolf.fr/feeds/google-it.xml`
-   - Pays-Bas et Belgique (flamand) : `https://www.rolf.fr/feeds/google-nl.xml`
-   - Irlande, Malte et autres pays (anglais) : `https://www.rolf.fr/feeds/google-en.xml`
+   - France / Belgique / Luxembourg : `https://maisonrolf.com/feeds/google-fr.xml`
+   - Allemagne / Autriche : `https://maisonrolf.com/feeds/google-de.xml`
+   - Espagne : `https://maisonrolf.com/feeds/google-es.xml`
+   - Italie : `https://maisonrolf.com/feeds/google-it.xml`
+   - Pays-Bas et Belgique (flamand) : `https://maisonrolf.com/feeds/google-nl.xml`
+   - Irlande, Malte et autres pays (anglais) : `https://maisonrolf.com/feeds/google-en.xml`
    Les flux sont régénérés automatiquement à chaque synchro du stock et du Sheet
    (`scripts/build_feeds.py`) : prix, stock, EAN, marque, photos, catégorie Google, genre, couleur, matière.
    Livraison : le flux donne le tarif France (4,90 €, offert dès 80 €) ; dans Merchant Center, ajouter

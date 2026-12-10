@@ -10,7 +10,7 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 // Optional:
 //   SITE_URL            defaults to the GitHub Pages address
-//   ALLOWED_ORIGINS     comma-separated, defaults to the GitHub Pages origin + rolf.fr
+//   ALLOWED_ORIGINS     comma-separated, defaults to the GitHub Pages origin + maisonrolf.com
 
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://flolagonne35-cmyk.github.io/Site-internet-").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
@@ -21,7 +21,7 @@ const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const WELCOME_COUPON = "ROLF-BIENVENUE-10";
 const WELCOME_CODE = /^ROLF10-[A-Z0-9]{6}$/;
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
-  "https://flolagonne35-cmyk.github.io,https://rolf.fr,https://www.rolf.fr").split(",").map((s) => s.trim());
+  "https://flolagonne35-cmyk.github.io,https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev").split(",").map((s) => s.trim());
 
 // Shipping rules — keep in sync with SHIPPING in js/main.js and the "Livraison & retours" page.
 const SHIPPING = {
@@ -220,8 +220,8 @@ Deno.serve(async (req) => {
     custom_text: {
       submit: {
         message: t(
-          "En validant, vous acceptez nos conditions générales de vente (rolf.fr/cgv). TVA non applicable, art. 293 B du CGI.",
-          "By paying, you accept our terms & conditions of sale (rolf.fr/cgv). VAT not applicable, art. 293 B of the French Tax Code.",
+          "En validant, vous acceptez nos conditions générales de vente (maisonrolf.com/cgv.html). TVA non applicable, art. 293 B du CGI.",
+          "By paying, you accept our terms & conditions of sale (maisonrolf.com/cgv.html). VAT not applicable, art. 293 B of the French Tax Code.",
         ),
       },
     },

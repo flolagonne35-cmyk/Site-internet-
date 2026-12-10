@@ -60,8 +60,8 @@
   "prevImg": "Foto anterior",
   "nextImg": "Foto siguiente",
   "size": "Talla",
-  "checkoutSoon": "El pago en línea estará disponible muy pronto. Mientras tanto, escríbenos a contact@rolf.fr para hacer tu pedido.",
-  "checkoutError": "No se pudo iniciar el pago. Inténtalo de nuevo o escríbenos a contact@rolf.fr.",
+  "checkoutSoon": "El pago en línea estará disponible muy pronto. Mientras tanto, escríbenos a contact@maisonrolf.com para hacer tu pedido.",
+  "checkoutError": "No se pudo iniciar el pago. Inténtalo de nuevo o escríbenos a contact@maisonrolf.com.",
   "checkoutLoading": "Redirigiendo al pago seguro…"
  },
  "misc": {

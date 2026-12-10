@@ -23,8 +23,8 @@ const STR = BASE_LANG === 'en' ? {
   prevImg: 'Previous photo',
   nextImg: 'Next photo',
   size: 'Size',
-  checkoutSoon: 'Online payment opens very soon. In the meantime, email us at contact@rolf.fr to order.',
-  checkoutError: 'Payment could not be started. Please try again, or email us at contact@rolf.fr.',
+  checkoutSoon: 'Online payment opens very soon. In the meantime, email us at contact@maisonrolf.com to order.',
+  checkoutError: 'Payment could not be started. Please try again, or email us at contact@maisonrolf.com.',
   checkoutLoading: 'Redirecting to secure payment…',
 } : {
   remove: 'Retirer',
@@ -40,8 +40,8 @@ const STR = BASE_LANG === 'en' ? {
   prevImg: 'Photo précédente',
   nextImg: 'Photo suivante',
   size: 'Taille',
-  checkoutSoon: 'Le paiement en ligne ouvre très bientôt. En attendant, écrivez-nous à contact@rolf.fr pour commander.',
-  checkoutError: "Le paiement n'a pas pu démarrer. Réessayez, ou écrivez-nous à contact@rolf.fr.",
+  checkoutSoon: 'Le paiement en ligne ouvre très bientôt. En attendant, écrivez-nous à contact@maisonrolf.com pour commander.',
+  checkoutError: "Le paiement n'a pas pu démarrer. Réessayez, ou écrivez-nous à contact@maisonrolf.com.",
   checkoutLoading: 'Redirection vers le paiement sécurisé…',
 };
 if (I18N.STR) Object.assign(STR, I18N.STR);

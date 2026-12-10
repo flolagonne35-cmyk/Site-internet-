@@ -12,7 +12,7 @@ comme ROLF, c'est le levier n°1 après le contenu, et le seul qu'on ne peut pas
 - Faire ce kit **après le lancement** sur le vrai domaine (`docs/LANCEMENT.md`), sinon les
   liens pointeront vers l'adresse GitHub provisoire.
 
-> Remplace `www.rolf.fr` par le domaine définitif et `contact@rolf.fr` par l'adresse
+> Remplace `maisonrolf.com` par le domaine définitif et `contact@maisonrolf.com` par l'adresse
 > réellement en service au moment de l'envoi.
 
 ---
@@ -49,7 +49,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 >
 > Je suis Florian Gonnet, fondateur de ROLF, boutique en ligne de montres et bijoux
 > basée en Bretagne. Nous distribuons officiellement [Marque] depuis [mois/année] et
-> notre site est maintenant en ligne : https://www.rolf.fr/[page de la marque]
+> notre site est maintenant en ligne : https://maisonrolf.com/[page de la marque]
 >
 > Le site est traduit en six langues (français, anglais, allemand, espagnol, italien et
 > néerlandais), avec livraison en France et en Europe.
@@ -64,7 +64,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 > Merci d'avance, et bonne journée,
 >
 > Florian Gonnet, ROLF
-> 06 95 49 21 83, contact@rolf.fr
+> 06 95 49 21 83, contact@maisonrolf.com
 
 ### Mail en anglais (marques étrangères : Earnshaw, AVI-8, Spinnaker, Nubeo…)
 
@@ -74,7 +74,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 >
 > I'm Florian Gonnet, founder of ROLF, an online watch and jewellery shop based in
 > Brittany, France. We have been an authorised [Brand] retailer since [month/year], and
-> our website is now live: https://www.rolf.fr/[brand page]
+> our website is now live: https://maisonrolf.com/[brand page]
 >
 > The shop is available in six languages (French, English, German, Spanish, Italian and
 > Dutch) and ships across France and Europe.
@@ -88,7 +88,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 > Many thanks and kind regards,
 >
 > Florian Gonnet, ROLF
-> +33 6 95 49 21 83, contact@rolf.fr
+> +33 6 95 49 21 83, contact@maisonrolf.com
 
 ---
 
@@ -99,7 +99,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 ```
 ROLF, montres et bijoux de marque
 Siège : 14 rue de la Baleine, 35400 Saint-Malo
-Tél. : 06 95 49 21 83, contact@rolf.fr, https://www.rolf.fr
+Tél. : 06 95 49 21 83, contact@maisonrolf.com, https://maisonrolf.com
 Boutique en ligne de montres et bijoux multimarques (Jackie Gold, Orus, Earnshaw, AVI-8,
 Lee Cooper…), revendeur officiel, livraison France et Europe, retours 30 jours.
 ```
@@ -145,7 +145,7 @@ Angles qui marchent (tous **vrais**, ne rien exagérer) :
 > Bonjour,
 >
 > Je m'appelle Florian Gonnet, j'ai [âge] ans et j'habite Val d'Anast. Je viens de lancer
-> ROLF (www.rolf.fr), une boutique en ligne de montres et de bijoux de marque, traduite
+> ROLF (maisonrolf.com), une boutique en ligne de montres et de bijoux de marque, traduite
 > en six langues et livrée dans toute l'Europe.
 >
 > J'ai monté le site moi-même. Je travaille avec des marques peu présentes en France,

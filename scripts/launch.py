@@ -1,7 +1,7 @@
 """Launch day: open the site to search engines on its own domain — one command.
 
-Usage:  python3 scripts/launch.py https://www.rolf.fr        (dry run: shows what would change)
-        python3 scripts/launch.py https://www.rolf.fr --apply
+Usage:  python3 scripts/launch.py https://maisonrolf.com        (dry run: shows what would change)
+        python3 scripts/launch.py https://maisonrolf.com --apply
 
   1. replaces the GitHub Pages address by the domain everywhere (pages, sitemap,
      product page builder, Supabase functions defaults);
@@ -23,7 +23,7 @@ NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex, nofollow" />')
 
 def main(domain, apply):
     if not re.fullmatch(r'https://[a-z0-9.-]+\.[a-z]{2,}', domain):
-        sys.exit('Domain must look like https://www.rolf.fr (no trailing slash).')
+        sys.exit('Domain must look like https://maisonrolf.com (no trailing slash).')
     new = domain + '/'
     changed = opened = 0
     files = list(ROOT.glob('*.html')) + [f for d in ('en', 'de', 'es', 'it', 'nl') for f in ROOT.glob(d + '/*.html')] + [
