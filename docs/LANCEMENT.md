@@ -102,3 +102,10 @@ Fait apparaître les produits avec **photo et prix dans l'onglet Shopping** de G
 
 Voir `docs/LIENS.md` : mails prêts à envoyer aux marques (« Où acheter »), annuaires gratuits,
 presse locale et blogs, plus les codes de vérification (Pinterest, Yandex…).
+
+## Hébergement : Cloudflare
+
+Le site est publié sur Cloudflare (Worker statique « rolf », gratuit) par `.github/workflows/deploy-cloudflare.yml`
+après chaque changement. Secrets GitHub : `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+Le jour du lancement : attacher le domaine au Worker « rolf » (Workers et Pages → rolf → Domaines),
+mettre les photos sur R2, puis fermer GitHub Pages.
