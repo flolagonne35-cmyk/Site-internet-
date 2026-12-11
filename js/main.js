@@ -1094,6 +1094,15 @@ function rolfCatalogState() {
     (document.getElementById('collectionSearch')?.value || '').trim()]);
 }
 
+// A catalogue address with filters (?brand=…, ?page=2, ?q=…) must never be indexed: the
+// canonical already points to the clean category page; this adds « noindex, follow » too.
+(function rolfNoindexFiltered() {
+  if (!location.search || !document.getElementById('productsGrid')) return;
+  let m = document.querySelector('meta[name="robots"]');
+  if (!m) { m = document.createElement('meta'); m.name = 'robots'; document.head.appendChild(m); }
+  m.content = 'noindex, follow';
+})();
+
 function syncCatalogURL(checked) {
   if (!document.getElementById('productsGrid')) return;
   checked = checked || getActiveFilters();

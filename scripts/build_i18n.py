@@ -22,7 +22,7 @@ def english_layout():
     return obj
 
 
-def build(path):
+def build(path, pages=None):
     data = json.loads(path.read_text(encoding='utf-8'))
     lang = data['lang']
     layout = english_layout()
@@ -53,6 +53,8 @@ def build(path):
         html = re.sub(r'>([^<>]+)<', lambda m: '>' + tr_text(m.group(1)) + '<', html)
         html = re.sub(r'((?:title|placeholder|aria-label|alt)=")([^"]*)(")', lambda m: m.group(1) + tr_text(m.group(2)) + m.group(3), html)
         out_layout[part] = html
+    import build_nav   # Montres / Bijoux menus: written directly in this language
+    build_nav.apply(out_layout, lang, pages)
     i18n = {k: v for k, v in data.items() if k not in ('lang', 'name', 'layout', 'specValue')}
     js_str = []
     for k, v in i18n.get('STR', {}).items():

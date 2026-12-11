@@ -1229,3 +1229,27 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 }
 .tier-card .btn-outline-dark:hover,
 .tier-card .btn-outline-dark:focus-visible { background: var(--accent); color: var(--white); }
+
+/* Méga-menus Montres / Bijoux (ordinateur) : colonnes Pour qui / Type / Prix / Marques… */
+.header-inner { position: relative; }
+.nav-item.nav-mega-item { position: static; align-self: stretch; }
+.nav-mega {
+  left: 50%; top: 100%; width: max-content; max-width: calc(100vw - 48px);
+  display: flex; flex-flow: row wrap;
+  gap: 6px 28px; padding: 24px 28px 18px; border-radius: 0 0 var(--radius) var(--radius); border-top: 0;
+}
+.mega-col { display: flex; flex-direction: column; gap: 1px; flex: 0 0 170px; }
+.mega-title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 6px; padding: 0 12px;
+}
+.nav-mega .mega-col a { padding: 6px 12px; white-space: normal; color: var(--text-dark); }
+.nav-mega .nav-dropdown-all { flex: 0 0 100%; border-top: 1px solid var(--border); padding: 12px 12px 4px !important; margin-top: 8px; width: 100%; }
+
+/* Menu téléphone : petits titres dans l'accordéon */
+.mobile-nav-group.open .mobile-nav-sub { max-height: 2400px; }
+.mobile-nav-title {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin: 12px 0 2px; padding-left: 10px;
+}
+.mobile-nav-sub .mobile-nav-title:first-child { margin-top: 4px; }

@@ -572,6 +572,49 @@ def brand_story(slug, lang):
     return st['paragraphs'] if st else []
 
 
+def _is_watch(cat):
+    return cat['f'].get('type') == ['montres']
+
+
+# « Voir aussi » : 10 to 15 links, the closest pages first (the ones sharing the most products),
+# grouped under Montres / Bijoux / Marques. Same result in every language.
+def related(cat, items, pages):
+    mine = {p['ref'] for p in items}
+    watch = _is_watch(cat)
+    scored = []
+    for c, its in pages:
+        if c is cat:
+            continue
+        other = {p['ref'] for p in its}
+        common = len(mine & other) / max(1, min(len(mine), len(other)))
+        scored.append((common, len(its), c))
+    scored.sort(key=lambda t: (-t[0], -t[1]))
+    out = {'watches': [], 'jewellery': [], 'brands': []}
+    same = 'watches' if watch else 'jewellery'
+    other_kind = 'jewellery' if watch else 'watches'
+    # same kind: the parent page first, then the closest pages
+    parent = next((c for _, _, c in scored if c['key'] == ('montres' if watch else 'bijoux')), None)
+    if parent:
+        out[same].append(parent)
+    for _, _, c in scored:
+        if len(out[same]) >= 7:
+            break
+        if c['group'] == same and c not in out[same]:
+            out[same].append(c)
+    # brands: those of this page first, then the other brands of the same kind
+    for common, _, c in scored:
+        if len(out['brands']) >= 4:
+            break
+        if c['group'] == 'brands' and _is_watch(c) == watch and (common > 0 or cat['group'] == 'brands'):
+            out['brands'].append(c)
+    # the other kind: its 3 main pages
+    keys = ['bijoux', 'bijoux-or', 'bijoux-argent'] if watch else ['montres', 'montres-femme', 'montres-homme']
+    by_key = {c['key']: c for c, _ in pages}
+    out[other_kind] = [by_key[k] for k in keys if k in by_key]
+    order_ = [same, 'brands', other_kind]
+    return {g: out[g] for g in order_ if out[g]}
+
+
 def build_page(cat, lang, items, pages):
     L = UI[lang]
     slug, h1, lead, body = cat[lang]
@@ -619,10 +662,10 @@ def build_page(cat, lang, items, pages):
     s = s.replace('<span id="resultCount">…</span>', f'<span id="resultCount">{n}</span>', 1)
     # text + links to the other categories, after the products
     groups = {}
-    for c, l_ in pages:
-        if c is not cat:
-            groups.setdefault(c['group'], []).append(f'<a href="{esc(c[lang][0])}.html">{esc(c[lang][1])}</a>')
-    links = ''.join(f'<p class="cat-links-group"><strong>{esc(L["groups"][g])}</strong> {" · ".join(v)}</p>'
+    for g, chosen in related(cat, items, pages).items():
+        for c in chosen:
+            groups.setdefault(g, []).append(f'<a href="{esc(c[lang][0])}.html">{esc(c[lang][1])}</a>')
+    links =''.join(f'<p class="cat-links-group"><strong>{esc(L["groups"][g])}</strong> {" · ".join(v)}</p>'
                     for g, v in groups.items())
     # The brand story stays in its banner at the top of brand pages (renderBrandStory), not repeated here
     paras = ''.join(f'<p>{esc(x)}</p>' for x in (body, facts) if x)
@@ -693,7 +736,8 @@ def sitemap(pages):
     SITEMAP.write_text(head + ''.join(keep) + ''.join(out) + '</urlset>\n', encoding='utf-8')
 
 
-def main():
+def category_pages():
+    """The category pages that exist: enough products, and not the same products as an earlier page."""
     products = [p for p in json.loads(PRODUCTS.read_text(encoding='utf-8')) if listed(p)]
     pages, seen = [], set()
     for cat in CATS:
@@ -702,6 +746,11 @@ def main():
         if len(items) >= MIN_PRODUCTS and refs not in seen:   # same products as an earlier page → no duplicate
             seen.add(refs)
             pages.append((cat, items))
+    return pages
+
+
+def main():
+    pages = category_pages()
     slugs = [prefix(l) + c[l][0] for c, _ in pages for l in LANGS]
     assert len(slugs) == len(set(slugs)), 'two categories share an address'
     wanted = set()
@@ -728,6 +777,9 @@ def main():
     print(f'Category pages: {len(pages)} categories → {len(wanted)} pages, {removed} removed.')
     for cat, items in pages:
         print(f'  {cat["fr"][0]:40} {len(items)}')
+    # the Montres / Bijoux menus only link to pages that exist: refresh them
+    import build_nav
+    build_nav.main(pages)
 
 
 if __name__ == '__main__':
