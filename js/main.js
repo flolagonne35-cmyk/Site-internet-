@@ -1088,13 +1088,7 @@ function applyCatalogFilters(opts) {
   if (rolfPresetRefs) list = list.filter(p => rolfPresetRefs.has(p.ref));
   rolfUpdateFilterCounts(checked, priceMin, priceMax);
 
-  if (query) {
-    list = list
-      .map(p => ({ p, score: queryScore(p, query) }))
-      .filter(x => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map(x => x.p);
-  }
+  if (query) list = rolfSearchList(list, query);
 
   // No brand chosen, relevance order: Spinnaker leads any listing that includes watches,
   // Orus's Spiral collection leads jewellery-only listings.
@@ -1432,31 +1426,115 @@ function rolfObserveTracks(root) {
   }
 }
 
-/* ========== HEADER SEARCH (live suggestions, exact-ref and full-text) ========== */
-function queryScore(p, q) {
-  const ref = p.ref.toLowerCase();
-  const name = (localizedName(p) + ' ' + p.name).toLowerCase();
-  const brand = p.brand.toLowerCase();
-  const desc = (localizedDesc(p) + ' ' + (p.desc || '')).toLowerCase();
-  if (ref === q) return 100;
-  if (ref.startsWith(q)) return 90;
-  if (name.startsWith(q)) return 80;
-  if (ref.includes(q)) return 70;
-  if (name.includes(q)) return 60;
-  if (brand.includes(q)) return 50;
-  if (desc.includes(q)) return 20;
-  return 0;
+/* ========== HEADER SEARCH (live suggestions, exact-ref and full-text) ==========
+   Word by word, in any order, without accents or plurals, with the trade words of the 6
+   languages (« bague or », « montre femme dorée », « gold ring », « Damenuhr »…) and one typo
+   forgiven on long words (« earnshow » → Earnshaw). Used by the header and the catalogue. */
+const SEARCH_STOP = new Set(('de des du d la le les l un une en et pour a au aux avec sur ' +
+  'the for with and of in on von der die das und fur mit el los las para con y il lo gli di per e ' +
+  'voor met het een van').split(' '));
+const SEARCH_KW = {
+  type: {
+    montres: 'montre watch uhr reloj orologio horloge',
+    bagues: 'bague ring anillo anello',
+    boucles: 'boucle oreille earring ohrring pendiente orecchino oorbel',
+    colliers: 'collier necklace kette halskette collar collana ketting',
+    bracelets: 'bracelet armband pulsera bracciale',
+    ecouteurs: 'ecouteur earbud kopfhorer auricular auricolare oordopje',
+  },
+  public: {
+    femme: 'femme women woman lady dame damen mujer donna dames',
+    homme: 'homme men man herren hombre uomo heren',
+    enfant: 'enfant kid child junior kinder nino bambino kinderen',
+    mixte: 'mixte unisex',
+  },
+  material: {
+    or: 'or gold oro goud', argent: 'argent silver silber plata argento zilver 925',
+    acier: 'acier steel stahl acero acciaio staal inox', silicone: 'silicone', plastique: 'plastique plastic',
+  },
+  color: {
+    or: 'dore golden goldfarben dorado dorato goudkleurig', argent: 'argente silvery', noir: 'noir black schwarz negro nero zwart',
+    rose: 'rose pink rosa roze', bleu: 'bleu blue blau azul blu blauw', blanc: 'blanc white weiss blanco bianco wit',
+    vert: 'vert green grun verde groen', rouge: 'rouge red rot rojo rosso rood',
+  },
+  brand: { smarty: 'connectee smartwatch connected', 'jackie-gold': 'or gold 14 carat', 'orus-bijoux': 'argent silver 925' },
+};
+const rolfNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const rolfStem = w => (w.length > 3 && /[sx]$/.test(w) ? w.slice(0, -1) : w);
+const rolfWords = s => rolfNorm(s).split(' ').filter(Boolean).map(rolfStem);
+
+function rolfSearchFields(p) {
+  if (p._search && p._search.lang === LANG) return p._search;
+  const kw = [SEARCH_KW.type[p.type], SEARCH_KW.public[p.public], SEARCH_KW.material[p.material],
+    SEARCH_KW.color[p.color], SEARCH_KW.brand[p.brand_slug],
+    p.type === 'bagues' && p.specs && p.specs.size ? 'taille size grosse ' + p.specs.size : '',
+    p.type === 'montres' ? ({ femme: 'damenuhr dameshorloge', homme: 'herrenuhr herenhorloge', enfant: 'kinderuhr kinderhorloge' }[p.public] || '') : ''].join(' ');
+  const specs = p.specs ? Object.values(p.specs).join(' ') : '';
+  p._search = {
+    lang: LANG,
+    ref: rolfNorm(p.ref).replace(/ /g, ''),
+    name: rolfWords(localizedName(p) + ' ' + p.name + ' ' + (p.name_en || '')),
+    brand: rolfWords(p.brand),
+    kw: rolfWords(kw),
+    specs: rolfWords(specs),
+    desc: rolfWords(localizedDesc(p) + ' ' + (p.desc || '')),
+  };
+  return p._search;
+}
+
+function rolfEdit1(a, b) {   // true if a and b differ by at most one letter (typo, missing or extra letter, swap)
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (i === a.length || i === b.length) return true;
+  if (a.length === b.length && a[i + 1] === b[i] && a[i] === b[i + 1]) return a.slice(i + 2) === b.slice(i + 2);
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+}
+
+function rolfQueryTokens(q) {
+  const all = rolfWords(q);
+  const kept = all.filter(w => !SEARCH_STOP.has(w));
+  return kept.length ? kept : all;
+}
+
+// Score of a product for a query (0 = not a match). Every word of the query must be found.
+function queryScore(p, q, fuzzy) {
+  const tokens = Array.isArray(q) ? q : rolfQueryTokens(q);
+  if (!tokens.length) return 0;
+  const f = rolfSearchFields(p);
+  const compact = tokens.join('');
+  if (f.ref === compact) return 1000;
+  if (compact.length >= 4 && f.ref.startsWith(compact)) return 900;
+  const fields = [['name', 30], ['brand', 25], ['kw', 20], ['specs', 10], ['desc', 5]];
+  let score = 0;
+  for (const t of tokens) {
+    let best = 0;
+    for (const [k, w] of fields) {
+      if (w <= best) continue;
+      const words = f[k];
+      const hit = t.length < 3 ? words.includes(t) : words.some(x => x.startsWith(t));
+      if (hit || (fuzzy && t.length >= 5 && words.some(x => x.length >= 4 && rolfEdit1(t, x)))) best = w;
+    }
+    if (!best && t.length >= 3 && f.ref.includes(t)) best = 40;
+    if (!best) return 0;
+    score += best;
+  }
+  if (rolfNorm(localizedName(p)).startsWith(rolfNorm(Array.isArray(q) ? q.join(' ') : q))) score += 15;
+  return score;
+}
+
+// Products matching a query, best first; one typo is forgiven only when nothing matches exactly
+function rolfSearchList(list, query) {
+  const tokens = rolfQueryTokens(query);
+  if (!tokens.length) return list;
+  const run = fuzzy => list.map(p => ({ p, score: queryScore(p, tokens, fuzzy) })).filter(x => x.score > 0);
+  let hits = run(false);
+  if (!hits.length) hits = run(true);
+  return hits.sort((a, b) => b.score - a.score).map(x => x.p);
 }
 
 function searchProducts(query, limit) {
-  const q = query.trim().toLowerCase();
-  if (!q || !CATALOG.length) return [];
-  return CATALOG
-    .map(p => ({ p, score: queryScore(p, q) }))
-    .filter(x => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit || 50)
-    .map(x => x.p);
+  if (!query.trim() || !CATALOG.length) return [];
+  return rolfSearchList(CATALOG, query).slice(0, limit || 50);
 }
 
 function renderSearchResults(rawQuery) {
