@@ -51,7 +51,8 @@
   "Payment methods": "Betaalmethoden",
   "Women's watches": "Dameshorloges",
   "Men's watches": "Herenhorloges",
-  "Bracelets": "Armbanden"
+  "Bracelets": "Armbanden",
+  "Secure payment — Free delivery in France": "Veilig betalen — verzending naar heel Europa"
  },
  "STR": {
   "remove": "Verwijderen",
@@ -111,7 +112,17 @@
   "caseXs": "Klein (onder 34 mm)",
   "caseS": "Middel (34 tot 39 mm)",
   "caseM": "Groot (40 tot 43 mm)",
-  "caseL": "Extra groot (44 mm en meer)"
+  "caseL": "Extra groot (44 mm en meer)",
+  "zoneFR": "Frankrijk (incl. Corsica) — gratis",
+  "zoneEU1": "Buurlanden — € 14,90",
+  "zoneEU2": "Rest van Europa — € 19,90",
+  "zoneWORLD": "Andere landen — op offerte",
+  "zoneQuote": "Andere landen, overzeese gebieden, eilanden en Scandinavië: levering op offerte. Stuur ons je winkelmand en bestemming, we antwoorden snel met de kosten.",
+  "askQuote": "Offerte aanvragen →",
+  "onQuote": "Op offerte",
+  "quoteMsg": "Hallo, ik wil graag een verzendofferte voor:",
+  "quoteDest": "Bestemming (land, stad): ",
+  "refShort": "ref."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

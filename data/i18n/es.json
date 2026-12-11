@@ -51,7 +51,8 @@
   "Payment methods": "Métodos de pago",
   "Women's watches": "Relojes de mujer",
   "Men's watches": "Relojes de hombre",
-  "Bracelets": "Pulseras"
+  "Bracelets": "Pulseras",
+  "Secure payment — Free delivery in France": "Pago seguro — envío a toda Europa"
  },
  "STR": {
   "remove": "Eliminar",
@@ -111,7 +112,17 @@
   "caseXs": "Pequeña (menos de 34 mm)",
   "caseS": "Mediana (34 a 39 mm)",
   "caseM": "Grande (40 a 43 mm)",
-  "caseL": "Muy grande (44 mm o más)"
+  "caseL": "Muy grande (44 mm o más)",
+  "zoneFR": "Francia (incl. Córcega) — gratis",
+  "zoneEU1": "Europa vecina — 14,90 €",
+  "zoneEU2": "Resto de Europa — 19,90 €",
+  "zoneWORLD": "Otros países — bajo presupuesto",
+  "zoneQuote": "Otros países, territorios de ultramar, islas y Escandinavia: envío bajo presupuesto. Envíanos tu cesta y tu destino y te respondemos rápido con el coste.",
+  "askQuote": "Pedir presupuesto →",
+  "onQuote": "Bajo presupuesto",
+  "quoteMsg": "Hola, quisiera un presupuesto de envío para:",
+  "quoteDest": "Destino (país, ciudad): ",
+  "refShort": "ref."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",

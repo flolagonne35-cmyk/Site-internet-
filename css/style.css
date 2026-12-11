@@ -1298,3 +1298,4 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 
 /* Pied de page : logo aligné à gauche (le R de ROLF sur le M de MONTRES et sur le texte) */
 .footer-brand .logo-text { align-items: flex-start; }
+.cart-ship-info { font-size: 0.75rem; line-height: 1.45; color: var(--text-grey); margin: -6px 0 12px; }

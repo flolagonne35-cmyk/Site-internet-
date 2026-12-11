@@ -5,8 +5,8 @@ Usage: python3 scripts/build_feeds.py   (after build_product_pages.py)
 Writes feeds/google-<lang>.xml (RSS 2.0 + g: namespace, Google's product data specification):
 id, title, description, link, images, price, availability (+ date for pre-orders), brand, GTIN,
 MPN, condition, Google category, product type, gender, age group, colour, material and the
-shipping cost for France (same as SHIPPING in js/main.js); for the other EU countries set
-one shipping rule in Merchant Center (14,90 €), it applies to every product.
+shipping cost of every country the shop delivers (same zones as SHIPPING in js/main.js:
+France free, neighbouring Europe 14,90 €, rest of continental Europe 19,90 €).
 In Merchant Center: Products → Add products from a file → scheduled fetch of the feed address,
 target country = the country / language of the feed (fr → FR, BE…; de → DE, AT…; en → IE, MT…).
 Only products on sale with a page in that language are listed.
@@ -87,7 +87,6 @@ def item(p, lang):
     imgs = [p['img']] + [f for f in (p.get('images') or []) if f != p['img']]
     avail = AVAIL.get(p.get('availability') or 'in', 'in_stock')
     price = p['price']
-    ship_fr = 0 if price >= B.SHIP_FR_FREE else B.SHIP_FR
     x = ['    <item>',
          f'      <g:id>{esc(p["ref"])}</g:id>',
          f'      <g:title>{esc(title)}</g:title>',
@@ -114,7 +113,9 @@ def item(p, lang):
         x.append(f'      <g:color>{COLOR[lang][p["color"]]}</g:color>')
     if p.get('material') in MATERIAL[lang]:
         x.append(f'      <g:material>{MATERIAL[lang][p["material"]]}</g:material>')
-    x.append(f'      <g:shipping><g:country>FR</g:country><g:price>{ship_fr:.2f} EUR</g:price></g:shipping>')
+    for cost, countries in B.SHIP_ZONES:
+        for c in countries:
+            x.append(f'      <g:shipping><g:country>{c}</g:country><g:price>{cost:.2f} EUR</g:price></g:shipping>')
     x.append('    </item>')
     return '\n'.join(x)
 

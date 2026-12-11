@@ -10,10 +10,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="rolf-logo-192.png" />
   <link rel="apple-touch-icon" href="rolf-logo-180.png" />
   <title id="pageTitle">Fiche produit | ROLF</title>
-  <meta name="description" id="pageMetaDesc" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte dès 80€." />
+  <meta name="description" id="pageMetaDesc" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte en France." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612110947" />
+  <link rel="stylesheet" href="css/style.css?v=202612111158" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -30,21 +30,21 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ROLF" />
   <meta property="og:title" content="" />
-  <meta property="og:description" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte dès 80€." />
+  <meta property="og:description" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte en France." />
   <meta property="og:url" content="https://maisonrolf.com/product.html" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:locale:alternate" content="en_GB" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="" />
-  <meta name="twitter:description" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte dès 80€." />
+  <meta name="twitter:description" content="Montres et bijoux multi-marques, distributeur officiel, garantie 2 ans, livraison offerte en France." />
 </head>
 <body>
 
 <div class="announcement-bar">
-  <span data-icon="truck"></span> Livraison offerte en France dès 80€ — <a href="collection.html">Découvrir les collections →</a>
+  <span data-icon="truck"></span> Livraison offerte en France — <a href="collection.html">Découvrir les collections →</a>
 </div>
 
-<script src="js/layout.js?v=202612110947"></script>
+<script src="js/layout.js?v=202612111158"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Retour</a></div>
 
@@ -78,7 +78,7 @@
         <div class="reassurance-badges">
           <div class="r-badge"><span class="ic"><span data-icon="badge-check"></span></span> <span id="productBrandBadge">Distributeur officiel</span></div>
           <div class="r-badge"><span class="ic"><span data-icon="shield"></span></span> <span id="productWarrantyBadge">Garantie 2 ans</span></div>
-          <div class="r-badge"><span class="ic"><span data-icon="truck"></span></span> Livraison offerte dès 80€</div>
+          <div class="r-badge"><span class="ic"><span data-icon="truck"></span></span> Livraison offerte en France</div>
           <div class="r-badge"><span class="ic"><span data-icon="return"></span></span> Retours sous 30 jours</div>
         </div>
 
@@ -175,8 +175,8 @@
 <script>rolfFooter()</script>
 
 <script src="js/vendor/supabase-js-2.118.0.js"></script>
-<script src="js/account.js?v=202612110947"></script>
-<script src="js/main.js?v=202612110947"></script>
+<script src="js/account.js?v=202612111158"></script>
+<script src="js/main.js?v=202612111158"></script>
 <script>
   const PRODUCT_REF = new URLSearchParams(location.search).get('ref') || 'ES-8326-01';
   const SITE_BASE_URL = 'https://maisonrolf.com/';
@@ -197,7 +197,7 @@
       '@type': 'Product',
       name: localizedName(p),
       image: productImages(p).map(src => /^https?:\/\//.test(src) ? src : SITE_BASE_URL + src.replace(/^\.\.\//, '')),
-      description: localizedDesc(p) || `${localizedName(p)} — ${p.brand}. Distributeur officiel, garantie 2 ans, livraison offerte dès 80€.`,
+      description: localizedDesc(p) || `${localizedName(p)} — ${p.brand}. Distributeur officiel, garantie 2 ans, livraison offerte en France.`,
       sku: p.ref,
       mpn: p.ref,
       ...(/^\d{13}$/.test(p.ean || '') ? { gtin13: p.ean } : /^(\d{8}|\d{12}|\d{14})$/.test(p.ean || '') ? { gtin: p.ean } : {}),
@@ -235,7 +235,7 @@
   function populateProductPage(p, allProducts) {
     _rolfProductData = p;
     const pageTitle = `${localizedName(p)} — ${TYPE_LABELS_SINGULAR[p.type] || p.type} | ROLF`;
-    const pageDesc = `${localizedName(p)} — ${p.brand}. Distributeur officiel, garantie 2 ans, livraison offerte dès 80€.`;
+    const pageDesc = `${localizedName(p)} — ${p.brand}. Distributeur officiel, garantie 2 ans, livraison offerte en France.`;
     const pageUrl = p.slug && rolfIsListed(p) ? `${SITE_BASE_URL}${p.slug}.html` : `${SITE_BASE_URL}product.html?ref=${encodeURIComponent(p.ref)}`;
     // Generated product pages (scripts/build_product_pages.py) already carry their SEO head
     if (!document.getElementById('pageTitle')?.dataset.static) {

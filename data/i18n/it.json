@@ -51,7 +51,8 @@
   "Payment methods": "Metodi di pagamento",
   "Women's watches": "Orologi da donna",
   "Men's watches": "Orologi da uomo",
-  "Bracelets": "Bracciali"
+  "Bracelets": "Bracciali",
+  "Secure payment — Free delivery in France": "Pagamento sicuro — spedizione in tutta Europa"
  },
  "STR": {
   "remove": "Rimuovi",
@@ -111,7 +112,17 @@
   "caseXs": "Piccola (meno di 34 mm)",
   "caseS": "Media (da 34 a 39 mm)",
   "caseM": "Grande (da 40 a 43 mm)",
-  "caseL": "Molto grande (44 mm e oltre)"
+  "caseL": "Molto grande (44 mm e oltre)",
+  "zoneFR": "Francia (Corsica inclusa) — gratuita",
+  "zoneEU1": "Europa confinante — 14,90 €",
+  "zoneEU2": "Resto d’Europa — 19,90 €",
+  "zoneWORLD": "Altri paesi — su preventivo",
+  "zoneQuote": "Altri paesi, territori d’oltremare, isole e Scandinavia: spedizione su preventivo. Inviaci il carrello e la destinazione, ti rispondiamo presto con il costo.",
+  "askQuote": "Chiedi un preventivo →",
+  "onQuote": "Su preventivo",
+  "quoteMsg": "Buongiorno, vorrei un preventivo di spedizione per:",
+  "quoteDest": "Destinazione (paese, città): ",
+  "refShort": "rif."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Orologi",

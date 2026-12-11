@@ -68,7 +68,8 @@
   "Payment methods": "Zahlungsarten",
   "Women's watches": "Damenuhren",
   "Men's watches": "Herrenuhren",
-  "Bracelets": "Armbänder"
+  "Bracelets": "Armbänder",
+  "Secure payment — Free delivery in France": "Sichere Zahlung — Versand in ganz Europa"
  },
  "STR": {
   "remove": "Entfernen",
@@ -128,7 +129,17 @@
   "caseXs": "Klein (unter 34 mm)",
   "caseS": "Mittel (34 bis 39 mm)",
   "caseM": "Groß (40 bis 43 mm)",
-  "caseL": "Sehr groß (ab 44 mm)"
+  "caseL": "Sehr groß (ab 44 mm)",
+  "zoneFR": "Frankreich (inkl. Korsika) — kostenlos",
+  "zoneEU1": "Nachbarländer — 14,90 €",
+  "zoneEU2": "Übriges Europa — 19,90 €",
+  "zoneWORLD": "Andere Länder — auf Anfrage",
+  "zoneQuote": "Andere Länder, Überseegebiete, Inseln und Skandinavien: Lieferung auf Anfrage. Senden Sie uns Ihren Warenkorb und Ihr Ziel, wir nennen Ihnen schnell die Versandkosten.",
+  "askQuote": "Angebot anfragen →",
+  "onQuote": "Auf Anfrage",
+  "quoteMsg": "Guten Tag, ich möchte ein Versandangebot für:",
+  "quoteDest": "Ziel (Land, Stadt): ",
+  "refShort": "Ref."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

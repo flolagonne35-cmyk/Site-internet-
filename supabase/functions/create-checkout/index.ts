@@ -24,11 +24,17 @@ const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
 
 // Shipping rules — keep in sync with SHIPPING in js/main.js and the "Livraison & retours" page.
+// Like Trendy Elements (who ship the parcels): free in metropolitan France (Corsica included),
+// abroad by distance. Other countries, overseas, islands, Scandinavia: on quote (no online payment).
 const SHIPPING = {
-  FR: { cents: 490, freeFromCents: 8000, countries: ["FR", "MC"], label: { fr: "Livraison France — Colissimo", en: "Delivery France — Colissimo" }, days: [2, 4] },
-  EU: {
-    cents: 1490, freeFromCents: null, label: { fr: "Livraison Europe", en: "Delivery Europe" }, days: [4, 8],
-    countries: ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
+  FR: { cents: 0, freeFromCents: null, countries: ["FR", "MC"], label: { fr: "Livraison France — offerte", en: "Delivery France — free" }, days: [2, 4] },
+  EU1: {
+    cents: 1490, freeFromCents: null, label: { fr: "Livraison Europe frontalière", en: "Delivery neighbouring Europe" }, days: [4, 8],
+    countries: ["BE", "LU", "DE", "NL", "ES", "IT"],
+  },
+  EU2: {
+    cents: 1990, freeFromCents: null, label: { fr: "Livraison Europe proche", en: "Delivery rest of Europe" }, days: [4, 8],
+    countries: ["AT", "PT", "PL", "CZ", "SK", "HU", "SI", "HR", "RO", "BG", "LT", "LV", "EE"],
   },
 } as const;
 
@@ -130,7 +136,8 @@ export async function handler(req: Request): Promise<Response> {
   // Site language: fr, en, de (es, it, nl later). Messages: French for fr, English otherwise.
   const lang = ["en", "de", "es", "it", "nl"].includes(String(body.lang)) ? String(body.lang) : "fr";
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en);
-  const zoneKey = body.zone === "EU" ? "EU" : "FR";
+  if (body.zone === "WORLD") return json({ error: t("Livraison sur devis pour cette destination : contactez-nous.", "Delivery on quote for this destination: please contact us.") }, 400, origin);
+  const zoneKey = body.zone === "EU1" || body.zone === "EU" ? "EU1" : body.zone === "EU2" ? "EU2" : "FR";
   const zone = SHIPPING[zoneKey];
   const items = Array.isArray(body.items) ? body.items : [];
   if (items.length === 0 || items.length > 50) return json({ error: t("Panier vide ou trop grand.", "Cart is empty or too large.") }, 400, origin);
@@ -202,7 +209,8 @@ export async function handler(req: Request): Promise<Response> {
     discounts = [{ promotion_code: w.id! }];
   }
 
-  const shippingCents = zone.freeFromCents !== null && subtotalCents >= zone.freeFromCents ? 0 : zone.cents;
+  const freeFrom = zone.freeFromCents as number | null;
+  const shippingCents = freeFrom !== null && subtotalCents >= freeFrom ? 0 : zone.cents;
   const base = lang === "fr" ? SITE_URL : `${SITE_URL}/${lang}`;
   const session = {
     mode: "payment",
