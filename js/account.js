@@ -5,7 +5,14 @@ const SUPABASE_KEY = 'sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN';
 // the page keeps working — account functions just report that the service is unavailable.
 // « Mot de passe oublié » : le lien du mail revient ici avec type=recovery dans l'adresse.
 // Lu tout de suite, avant que Supabase ne nettoie l'adresse.
-const ROLF_RECOVERY = /(^|[#&?])type=recovery(&|$)/.test(location.hash + '&' + location.search);
+// Lien du mail ROLF : maisonrolf.com/fidelite.html?type=recovery&token_hash=… — le lien n'est
+// « consommé » qu'au clic sur « Enregistrer » (les robots qui testent les liens ne l'abîment pas).
+const ROLF_RECOVERY_TOKEN = (() => {
+  const q = new URLSearchParams(location.search);
+  const t = q.get('token_hash') || '';
+  return q.get('type') === 'recovery' && /^[A-Za-z0-9_-]{10,200}$/.test(t) ? t : '';
+})();
+const ROLF_RECOVERY = !!ROLF_RECOVERY_TOKEN || /(^|[#&?])type=recovery(&|$)/.test(location.hash + '&' + location.search);
 const sbClient = typeof supabase !== 'undefined' ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const ROLF_NO_ACCOUNT = { fr: 'Service de compte momentanément indisponible. Réessayez plus tard.', en: 'Account service temporarily unavailable. Please try again later.',
   de: 'Kontodienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.', es: 'Servicio de cuenta no disponible por el momento. Inténtalo más tarde.',
@@ -23,31 +30,43 @@ function rolfAuthError(message) {
     'Invalid login credentials': 'Onjuist e-mailadres of wachtwoord.',
     'Password should be at least 6 characters': 'Het wachtwoord moet minstens 6 tekens hebben.',
     'Email not confirmed': 'Bevestig eerst je e-mailadres (kijk in je inbox).',
+    'Token has expired or is invalid': 'Deze link is verlopen of al gebruikt. Vraag een nieuwe aan via « Wachtwoord vergeten? ».',
+    'Email link is invalid or has expired': 'Deze link is verlopen of al gebruikt. Vraag een nieuwe aan via « Wachtwoord vergeten? ».',
   } : document.documentElement.lang === 'it' ? {
     'User already registered': 'Esiste già un account con questa email.',
     'Invalid login credentials': 'Email o password errate.',
     'Password should be at least 6 characters': 'La password deve contenere almeno 6 caratteri.',
     'Email not confirmed': 'Conferma la tua email prima di accedere (controlla la posta in arrivo).',
+    'Token has expired or is invalid': 'Questo link è scaduto o è già stato usato. Richiedine uno nuovo con « Password dimenticata? ».',
+    'Email link is invalid or has expired': 'Questo link è scaduto o è già stato usato. Richiedine uno nuovo con « Password dimenticata? ».',
   } : document.documentElement.lang === 'es' ? {
     'User already registered': 'Ya existe una cuenta con este correo.',
     'Invalid login credentials': 'Correo o contraseña incorrectos.',
     'Password should be at least 6 characters': 'La contraseña debe tener al menos 6 caracteres.',
     'Email not confirmed': 'Confirma tu correo antes de iniciar sesión (revisa tu bandeja de entrada).',
+    'Token has expired or is invalid': 'Este enlace ha caducado o ya se ha usado. Pide uno nuevo con « ¿Olvidaste tu contraseña? ».',
+    'Email link is invalid or has expired': 'Este enlace ha caducado o ya se ha usado. Pide uno nuevo con « ¿Olvidaste tu contraseña? ».',
   } : document.documentElement.lang === 'de' ? {
     'User already registered': 'Mit dieser E-Mail-Adresse besteht bereits ein Konto.',
     'Invalid login credentials': 'E-Mail oder Passwort ist falsch.',
     'Password should be at least 6 characters': 'Das Passwort muss mindestens 6 Zeichen haben.',
     'Email not confirmed': 'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse (siehe Posteingang).',
+    'Token has expired or is invalid': 'Dieser Link ist abgelaufen oder wurde schon benutzt. Fordern Sie über « Passwort vergessen? » einen neuen an.',
+    'Email link is invalid or has expired': 'Dieser Link ist abgelaufen oder wurde schon benutzt. Fordern Sie über « Passwort vergessen? » einen neuen an.',
   } : ROLF_LANG === 'en' ? {
     'User already registered': 'An account already exists with this email.',
     'Invalid login credentials': 'Incorrect email or password.',
     'Password should be at least 6 characters': 'Password must be at least 6 characters.',
     'Email not confirmed': 'Confirm your email before signing in (check your inbox).',
+    'Token has expired or is invalid': 'This link has expired or was already used. Request a new one with « Forgot password? ».',
+    'Email link is invalid or has expired': 'This link has expired or was already used. Request a new one with « Forgot password? ».',
   } : {
     'User already registered': 'Un compte existe déjà avec cet email.',
     'Invalid login credentials': 'Email ou mot de passe incorrect.',
     'Password should be at least 6 characters': 'Le mot de passe doit faire au moins 6 caractères.',
     'Email not confirmed': 'Confirmez votre email avant de vous connecter (vérifiez votre boîte de réception).',
+    'Token has expired or is invalid': 'Ce lien a expiré ou a déjà servi. Redemandez-en un avec « Mot de passe oublié ? ».',
+    'Email link is invalid or has expired': 'Ce lien a expiré ou a déjà servi. Redemandez-en un avec « Mot de passe oublié ? ».',
   };
   return known[message] || message;
 }
@@ -92,8 +111,16 @@ function rolfOnPasswordRecovery(cb) {
   if (ROLF_RECOVERY) once();
   if (sbClient) sbClient.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') once(); });
 }
+let rolfRecoveryVerified = false;
 async function rolfUpdatePassword(password) {
   rolfNeedClient();
+  if (!password || password.length < 6) throw new Error(rolfAuthError('Password should be at least 6 characters'));
+  if (ROLF_RECOVERY_TOKEN && !rolfRecoveryVerified) {
+    const v = await sbClient.auth.verifyOtp({ token_hash: ROLF_RECOVERY_TOKEN, type: 'recovery' });
+    if (v.error) throw new Error(rolfAuthError(v.error.message));
+    rolfRecoveryVerified = true;
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+  }
   const { error } = await sbClient.auth.updateUser({ password });
   if (error) throw new Error(rolfAuthError(error.message));
 }

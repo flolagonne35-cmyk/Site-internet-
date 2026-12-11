@@ -33,7 +33,10 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 - [ ] ⏰ **Clé SMTP Brevo « Supabase »** : expire le **11 déc. 2027** (et après **90 jours sans aucun envoi**).
       La renouveler avant : Brevo → SMTP et API → nouvelle clé → Supabase → Authentication → Emails → SMTP → Password.
       Si les mails de compte cessent d'arriver, c'est la première chose à vérifier.
-- [ ] 🟡 Modèles des mails Supabase (confirmation, mot de passe oublié) encore en anglais par défaut → les traduire.
+- [x] Modèles des mails Supabase en français aux couleurs ROLF (11 déc.) — textes dans `docs/emails/`.
+- [x] Brevo : sous-domaine de marque `em.maisonrolf.com` (liens en `r.em.maisonrolf.com`), suivi anonyme (11 déc.).
+- [ ] 🟡 Mail « mot de passe oublié » : recoller `docs/emails/mot-de-passe.html` dans Supabase (lien direct vers
+      Mon compte, consommé seulement au clic sur « Enregistrer » → les robots anti-spam ne l'abîment plus).
 - [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
 
 ## Le jour du lancement
