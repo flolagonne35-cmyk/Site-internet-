@@ -1,66 +1,86 @@
 {
- "sheet_refs": 1283,
- "retired_total": 72,
- "nouveautes": [
-  {
-   "ref": "AV-4011-0Q",
-   "onglet": "AVI-8",
-   "pp": 235.0
-  },
+ "sheet_refs": 1280,
+ "retired_total": 77,
+ "ajoutes": [
+  "AV-4011-0Q",
+  "LC08355.360",
+  "NB-6137-03",
+  "NB-6137-11",
+  "NB-6137-22",
+  "SW093A",
+  "SW093B",
+  "SW093C",
+  "SW093D",
+  "SW093E",
+  "SW093F",
+  "SW093G",
+  "SW094A"
+ ],
+ "a_relire": [
   {
    "ref": "NB-6137-03",
-   "onglet": "NUBEO",
-   "pp": 1050.0
+   "nom": "Nubeo Continium Automatic",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "NB-6137-11",
-   "onglet": "NUBEO",
-   "pp": 1050.0
+   "nom": "Nubeo Continium Automatic",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "NB-6137-22",
-   "onglet": "NUBEO",
-   "pp": 1050.0
+   "nom": "Nubeo Continium Automatic",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW093A",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
+   "nom": "Smarty Challenge",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW093B",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
+   "nom": "Smarty Challenge",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW093C",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
+   "nom": "Smarty Challenge",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW093D",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
-  },
-  {
-   "ref": "SW093E",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
+   "nom": "Smarty Challenge",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW093F",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
-  },
-  {
-   "ref": "SW093G",
-   "onglet": "SMARTY 2.0",
-   "pp": 59.9
+   "nom": "Smarty Challenge",
+   "a_completer": [
+    "description anglaise"
+   ]
   },
   {
    "ref": "SW094A",
-   "onglet": "SMARTY 2.0",
-   "pp": 179.0
+   "nom": "Smarty Gps Motion Trail",
+   "a_completer": [
+    "description anglaise"
+   ]
   }
- ]
+ ],
+ "non_ajoutes": [],
+ "nouveautes": []
 }
