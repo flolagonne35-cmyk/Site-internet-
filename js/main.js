@@ -854,7 +854,7 @@ function rolfProductHref(p) {
   return slug && hasPage && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
 }
 
-// Brands on pause (data/paused_brands.json → data/catalog_pause.json, written by the build)
+// Brands on pause (data/catalog_pause.json, written by the build from the pause settings)
 let ROLF_PAUSED = new Set();
 let ROLF_PAUSED_PAGES = new Set();
 // While a brand is on pause, links to its pages (and to categories that only exist with it) are

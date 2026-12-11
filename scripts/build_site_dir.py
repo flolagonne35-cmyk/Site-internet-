@@ -12,14 +12,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 DIRS = ['css', 'js', 'images', 'fonts', 'feeds', 'en', 'de', 'es', 'it', 'nl']
-FILES = ['data/products.json', 'CNAME', '_redirects', '_headers']
+FILES = ['data/products.json', 'data/catalog_pause.json', 'CNAME', '_redirects', '_headers']
 ROOT_EXT = {'.html', '.png', '.svg', '.ico', '.txt', '.webmanifest', '.xml'}
 LIMIT = 20000          # Cloudflare free plan: files per version
 REDIRECT_LIMIT = 2000  # Cloudflare: static rules in _redirects
 LANG_DIRS = ['', 'en/', 'de/', 'es/', 'it/', 'nl/']
 
 
+def check_published_data():
+    """Rule: every data file the site's scripts or pages fetch must be published (else the live
+    site silently runs without it — e.g. a brand on pause shown again)."""
+    import re
+    wanted = set()
+    for f in list((ROOT / 'js').glob('*.js')) + [ROOT / '404.html']:
+        wanted |= set(re.findall(r"data/[a-z_]+\.json", f.read_text(encoding='utf-8')))
+    missing = sorted(w for w in wanted if w not in FILES)
+    if missing:
+        raise SystemExit(f'build_site_dir: data used by the site but not published: {missing} — add them to FILES')
+
+
 def main():
+    check_published_data()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
