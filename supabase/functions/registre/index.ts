@@ -15,7 +15,15 @@
 // Pas de DELETE : un registre légal ne s'efface pas, on annote dans « remarques ».
 
 const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
-const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Server key: the legacy service_role JWT, or the new secret key (sb_secret_…) that Supabase now
+// provides in SUPABASE_SECRET_KEYS. A new key is not a JWT: it goes in « apikey » only.
+function serverKey(): string {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  if (legacy) return legacy;
+  try { return String(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? ""); } catch { return ""; }
+}
+const DB_KEY = serverKey();
+const DB_AUTH: Record<string, string> = DB_KEY.startsWith("eyJ") ? { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } : { apikey: DB_KEY };
 const PASSWORD = Deno.env.get("REGISTRE_PASSWORD") ?? "";
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
@@ -67,7 +75,7 @@ function pick(body: Record<string, unknown>) {
 function db(path: string, init: RequestInit = {}) {
   return fetch(`${DB_URL}/rest/v1/${path}`, {
     ...init,
-    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json", Prefer: "return=representation", ...(init.headers ?? {}) },
+    headers: { ...DB_AUTH, "Content-Type": "application/json", Prefer: "return=representation", ...(init.headers ?? {}) },
   });
 }
 
@@ -110,7 +118,7 @@ function clientIp(req: Request) {
 async function rpc(name: string, args: Record<string, unknown>) {
   const res = await fetch(`${DB_URL}/rest/v1/rpc/${name}`, {
     method: "POST",
-    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json" },
+    headers: { ...DB_AUTH, "Content-Type": "application/json" },
     body: JSON.stringify(args),
   });
   if (!res.ok) throw new Error(`rpc ${name} ${res.status}`);

@@ -8,14 +8,22 @@
 // Secrets :
 //   STRIPE_SECRET_KEY        déjà utilisé par create-checkout
 //   STRIPE_WEBHOOK_SECRET    whsec_… (Stripe → Développeurs → Webhooks → le point de terminaison)
-//   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY   fournis automatiquement par Supabase
+//   SUPABASE_URL / SUPABASE_SECRET_KEYS (ou l'ancienne SUPABASE_SERVICE_ROLE_KEY)   fournis automatiquement par Supabase
 
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://maisonrolf.com").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const WEBHOOK_SECRET = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
 const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";
 const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
-const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Server key: the legacy service_role JWT, or the new secret key (sb_secret_…) that Supabase now
+// provides in SUPABASE_SECRET_KEYS. A new key is not a JWT: it goes in « apikey » only.
+function serverKey(): string {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  if (legacy) return legacy;
+  try { return String(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? ""); } catch { return ""; }
+}
+const DB_KEY = serverKey();
+const DB_AUTH: Record<string, string> = DB_KEY.startsWith("eyJ") ? { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } : { apikey: DB_KEY };
 
 // Fidélité (même barème que create-checkout et supabase/fidelite.sql) : 1 point par euro payé
 // pour les articles, points utilisés débités, parrain crédité de 200 points (= 10 €).
@@ -26,7 +34,7 @@ async function dbInsert(table: string, rows: unknown, onConflict: string) {
   return await fetch(`${DB_URL}/rest/v1/${table}?on_conflict=${onConflict}`, {
     method: "POST",
     headers: {
-      apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json",
+      ...DB_AUTH, "Content-Type": "application/json",
       Prefer: "resolution=ignore-duplicates,return=minimal",
     },
     body: JSON.stringify(rows),
@@ -156,7 +164,7 @@ export async function handler(req: Request): Promise<Response> {
   if (promo && DB_URL && DB_KEY) {
     await fetch(`${DB_URL}/rest/v1/newsletter?code=eq.${encodeURIComponent(promo)}&code_used_at=is.null`, {
       method: "PATCH",
-      headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { ...DB_AUTH, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ code_used_at: new Date().toISOString(), code_order: s.id }),
     }).catch((e) => console.error("promo", e));
   }
@@ -205,7 +213,7 @@ export async function handler(req: Request): Promise<Response> {
   const ins = await fetch(`${DB_URL}/rest/v1/livre_police?on_conflict=stripe_session,ref,taille,unite`, {
     method: "POST",
     headers: {
-      apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json",
+      ...DB_AUTH, "Content-Type": "application/json",
       Prefer: "resolution=ignore-duplicates,return=minimal",
     },
     body: JSON.stringify(rows),

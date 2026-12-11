@@ -7,7 +7,7 @@
 // Secrets (set by .github/workflows/deploy-checkout.yml):
 //   STRIPE_SECRET_KEY   sk_test_... while testing, sk_live_... once the account is validated
 // Provided automatically by Supabase (welcome codes, table public.newsletter):
-//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+//   SUPABASE_URL, SUPABASE_SECRET_KEYS (or the legacy SUPABASE_SERVICE_ROLE_KEY)
 // Optional:
 //   SITE_URL            defaults to https://maisonrolf.com
 //   ALLOWED_ORIGINS     comma-separated, defaults to the GitHub Pages origin + maisonrolf.com
@@ -16,7 +16,15 @@ const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://maisonrolf.com").replace(
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";
 const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
-const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Server key: the legacy service_role JWT, or the new secret key (sb_secret_…) that Supabase now
+// provides in SUPABASE_SECRET_KEYS. A new key is not a JWT: it goes in « apikey » only.
+function serverKey(): string {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  if (legacy) return legacy;
+  try { return String(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? ""); } catch { return ""; }
+}
+const DB_KEY = serverKey();
+const DB_AUTH: Record<string, string> = DB_KEY.startsWith("eyJ") ? { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } : { apikey: DB_KEY };
 // Newsletter welcome code: ROLF10-XXXXXX, one per subscriber, 10 % off the items, single use.
 const WELCOME_COUPON = "ROLF-BIENVENUE-10";
 const WELCOME_CODE = /^ROLF10-[A-Z0-9]{6}$/;
@@ -106,7 +114,7 @@ async function stripeCall(path: string, method = "GET", params?: unknown) {
 async function welcomeDiscount(code: string): Promise<{ id?: string; error?: "unknown" | "used" | "down" }> {
   if (!DB_URL || !DB_KEY) return { error: "down" };
   const q = await fetch(`${DB_URL}/rest/v1/newsletter?code=eq.${encodeURIComponent(code)}&select=code,code_used_at`, {
-    headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` },
+    headers: { ...DB_AUTH },
   });
   if (!q.ok) return { error: "down" };
   const rows = await q.json();
@@ -133,7 +141,7 @@ async function welcomeDiscount(code: string): Promise<{ id?: string; error?: "un
 // Database read with the server key (never sent to the browser)
 async function dbRows(path: string): Promise<Record<string, unknown>[] | null> {
   if (!DB_URL || !DB_KEY) return null;
-  const r = await fetch(`${DB_URL}/rest/v1/${path}`, { headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } });
+  const r = await fetch(`${DB_URL}/rest/v1/${path}`, { headers: { ...DB_AUTH } });
   return r.ok ? await r.json() : null;
 }
 

@@ -36,6 +36,7 @@ const PAST_ORDER = new Set([CAROL]);
 const CODES: Record<string, string> = { "PARRAIN-AAAAAA": ALICE };
 const stripeSessions: URLSearchParams[] = [];
 let failConsent = false;
+const dbHeaders: Record<string, string>[] = [];
 const stripeCoupons: URLSearchParams[] = [];
 const loyaltyWrites: { table: string; url: string; rows: unknown }[] = [];
 const realFetch = globalThis.fetch;
@@ -50,6 +51,7 @@ globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) =>
     if (init?.method === "PATCH" || init?.method === "POST") dbWrites.push(JSON.parse(body));
     return new Response(JSON.stringify([{ id: 1, ref: "JKR20.026", client_nom: "Client Réel" }]));
   }
+  if (url.startsWith("http://db.test/rest/v1/")) dbHeaders.push((init?.headers ?? {}) as Record<string, string>);
   if (url.startsWith("http://db.test/auth/v1/user")) {
     const tok = String((init?.headers as Record<string, string>)?.Authorization ?? "").replace("Bearer ", "");
     return TOKENS[tok] ? new Response(JSON.stringify({ id: TOKENS[tok], email: "client@example.test" })) : new Response("{}", { status: 401 });
@@ -266,6 +268,21 @@ if (!BEFORE) {
     !(rev.find((x) => x.reason === "remboursement achat")?.points === -230 && rev.find((x) => x.reason === "remboursement utilisation")?.points === 200
       && rev.find((x) => x.reason === "remboursement parrainage")?.points === -200 && loyaltyWrites.every((w) => w.url.includes("on_conflict="))), JSON.stringify(rev.map((x) => [x.reason, x.points])));
   check("Webhook : le parrain reçoit 200 pts (= 10 €) (doit marcher)", !(par && par.user_id === ALICE && par.points === 200), JSON.stringify(par ?? null));
+}
+
+// ======================= NOUVELLES CLÉS SUPABASE (sb_secret_…) =======================
+// Supabase ne fournit plus l'ancienne clé de service : les fonctions doivent lire SUPABASE_SECRET_KEYS
+// et l'envoyer dans « apikey » seulement (ce n'est pas un JWT : en « Authorization: Bearer » elle est refusée).
+if (!BEFORE) {
+  Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.set("SUPABASE_SECRET_KEYS", JSON.stringify({ default: "sb_secret_test_only" }));
+  const fresh = await load("create-checkout", "newkeys");
+  dbHeaders.length = 0;
+  r = await fresh(req("POST", { "content-type": "application/json" }, JSON.stringify({ items: [{ ref: "ES-8006-01", qty: 1 }], promo: "ROLF10-ABCDEF", validateOnly: true })));
+  const h = dbHeaders[0] ?? {};
+  check("Nouvelle clé Supabase : la base est bien interrogée (code -10 %)", !(h.apikey === "sb_secret_test_only" && !("Authorization" in h)), `statut ${r.status}, en-têtes ${JSON.stringify(Object.keys(h))}`);
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-service-key");
+  Deno.env.delete("SUPABASE_SECRET_KEYS");
 }
 
 let bad = 0;
