@@ -1253,3 +1253,24 @@ a.cart-item-name { display: block; color: var(--text-dark); }
   color: var(--accent); margin: 12px 0 2px; padding-left: 10px;
 }
 .mobile-nav-sub .mobile-nav-title:first-child { margin-top: 4px; }
+
+/* Barre d'achat en bas de l'écran (téléphone, fiche produit), visible seulement quand le bouton principal est hors écran */
+.sticky-buy { display: none; }
+@media (max-width: 900px) {
+  .sticky-buy {
+    display: flex; align-items: center; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 800;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 1px solid var(--border); box-shadow: 0 -6px 20px var(--shadow-sm);
+    transform: translateY(110%); transition: transform 0.25s ease;
+  }
+  .sticky-buy.show { transform: translateY(0); }
+  .sticky-buy-name {
+    flex: 1; min-width: 0; font-family: var(--font-serif); font-weight: 600; font-size: 0.92rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sticky-buy .btn { flex-shrink: 0; padding: 12px 18px; font-size: 0.78rem; min-height: 44px; }
+}
+@media (max-width: 900px) {
+  body:has(.sticky-buy.show) .lang-suggest { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}

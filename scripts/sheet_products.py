@@ -57,7 +57,9 @@ def brand_of(tab):
 def title(s):
     s = (s or '').strip()
     if s.isupper() or s.islower():
-        return ' '.join(w if re.search(r'\d', w) else w.capitalize() for w in s.split())
+        # numbers and roman numerals stay as they are (« Emily II », not « Emily Ii »)
+        return ' '.join(w if re.search(r'\d', w) else w.upper() if re.fullmatch(r'(I{1,3}|IV|VI{0,3}|IX|X)', w, re.I)
+                        else w.capitalize() for w in s.split())
     return s
 
 

@@ -1954,3 +1954,40 @@ document.querySelectorAll('.faq-item').forEach(item => {
   // the product name and photo are filled in by the page script: build once they are there
   window.addEventListener('load', () => setTimeout(build, 300));
 })();
+
+/* ========== STICKY BUY BAR (phone, product page) ==========
+   The « Add to cart » button sits below the photos and the text: once it has left the screen,
+   a slim bar at the bottom repeats it (same label, same price, same action). Nothing else moves. */
+(function rolfStickyBuy() {
+  const main = document.getElementById('addToCartBtn');
+  if (!main || !('IntersectionObserver' in window)) return;
+  const bar = document.createElement('div');
+  bar.className = 'sticky-buy';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span class="sticky-buy-name"></span><button type="button" class="btn btn-gold" tabindex="-1"></button>';
+  document.body.appendChild(bar);
+  const btn = bar.querySelector('button');
+  const name = bar.querySelector('.sticky-buy-name');
+  const sync = () => {
+    btn.textContent = main.textContent;
+    btn.disabled = main.disabled;
+    name.textContent = (document.getElementById('productName') || document.querySelector('h1') || {}).textContent || '';
+  };
+  sync();
+  new MutationObserver(sync).observe(main, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+  let offScreen = false;
+  const show = () => bar.classList.toggle('show', offScreen && !main.disabled && !!main.textContent.trim());
+  new IntersectionObserver(([e]) => { offScreen = !e.isIntersecting; show(); }).observe(main);
+  new MutationObserver(show).observe(main, { attributes: true, childList: true });
+  btn.addEventListener('click', () => {
+    const sizeRow = document.getElementById('sizeRow');
+    const sizeSel = document.getElementById('productSize');
+    if (sizeRow && sizeRow.style.display !== 'none' && sizeSel && !sizeSel.value) {
+      // a ring: the size is chosen next to the main button
+      main.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => main.click(), 400);
+      return;
+    }
+    main.click();
+  });
+})();
