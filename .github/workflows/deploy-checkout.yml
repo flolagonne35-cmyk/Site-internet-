@@ -1,7 +1,7 @@
 # Deploys the Supabase functions (paiement Stripe + livre de police).
 # Repository secrets (Settings → Secrets and variables → Actions):
-#   SUPABASE_ACCESS_TOKEN  — supabase.com → Account → Access Tokens          (toujours)
-#   STRIPE_SECRET_KEY      — Stripe → Developers → API keys (sk_test_/sk_live_) → create-checkout
+#   SUPABASE_ACCESS_TOKEN  — supabase.com → Account → Access Tokens, limité au projet : Project settings (lecture), Edge Functions + secrets (écriture)
+#   STRIPE_SECRET_KEY      — Stripe → Developers → API keys (sk_/rk_ test ou live, « accès complet sauf opérations sensibles ») → create-checkout + stripe-webhook
 #   STRIPE_WEBHOOK_SECRET  — Stripe → Developers → Webhooks → whsec_…           → stripe-webhook
 #   REGISTRE_PASSWORD      — mot de passe de la page privée registre.html       → registre
 # Each function is deployed only once its secrets exist; nothing happens before.
