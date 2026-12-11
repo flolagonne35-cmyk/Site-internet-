@@ -1,0 +1,44 @@
+# Lancement de maisonrolf.com — liste à cocher
+
+Mis à jour par Claude dans la nuit du 10 au 11 décembre 2026.
+Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « go »).
+
+## Avant d'ouvrir le site (dans l'ordre)
+
+- [ ] 👤 **Supabase → SQL Editor** : coller et lancer `supabase/messages.sql`, puis `supabase/securite.sql`
+      (formulaire de contact, newsletter et code -10 % enregistrés + toutes les protections testées).
+- [ ] 👤 **Stripe** (quand le patron valide) : créer le compte, puis mettre dans GitHub (Settings → Secrets → Actions)
+      `STRIPE_SECRET_KEY` (sk_live_…) et `STRIPE_WEBHOOK_SECRET` (whsec_…). Guide : `docs/STRIPE.md`.
+- [ ] 🤖 Activer le paiement sur le site (`CHECKOUT_ENABLED`) dès que les clés sont en place, et faire un vrai
+      paiement test de 1 € remboursé.
+- [ ] 👤 **Brancher le Sheet** : script `docs/apps-script-rolf.gs` dans le Sheet → Déployer en Application Web →
+      adresse dans le secret GitHub `SHEET_EXPORT_URL`.
+- [ ] 🤖 **Bascule des adresses** sur `https://maisonrolf.com` (pages, plan du site, flux Google, retour de paiement)
+      et ouverture du site aux moteurs de recherche (`scripts/launch.py`).
+
+## Le jour du lancement
+
+- [ ] 👤 **Éteindre l'ancienne version GitHub Pages** (rappel demandé) : GitHub → dépôt Site-internet- →
+      **Settings → Pages** → désactiver. À faire **après** la bascule des adresses ci-dessus.
+- [ ] 👤 Google Search Console : ajouter `maisonrolf.com`, envoyer `https://maisonrolf.com/sitemap.xml`.
+- [ ] 👤 Bing Webmaster Tools : importer depuis Search Console.
+- [ ] 👤 Google Merchant Center : ajouter les flux `https://maisonrolf.com/feeds/google-fr.xml` (et de, es, it, nl, en).
+
+## Sécurité (recommandé, 15 min)
+
+- [ ] 👤 Double authentification (code SMS ou appli) sur Cloudflare, GitHub, Google, Supabase, Stripe.
+- [ ] 👤 Cloudflare → maisonrolf.com → **DNS → Paramètres → activer DNSSEC**.
+- [ ] 👤 Remettre le Google Sheet en partage « Limité » quand trendy-catalogue n'en a plus besoin
+      (il contient les prix d'achat).
+- [ ] 👤 Cloudflare → maisonrolf.com → **Sécurité → Règles WAF → règle personnalisée** « bloquer les robots pirates »
+      (texte exact dans `docs/SECURITE.md`).
+
+## Plus tard
+
+- [ ] Réseaux sociaux : créer les comptes, Claude ajoute les liens dans le pied de page.
+- [ ] Boîte mail pro : `contact@maisonrolf.com` arrive aujourd'hui dans `maisonrolf.contact@gmail.com`.
+      Régler « Envoyer en tant que contact@maisonrolf.com » dans ce Gmail (Claude guide).
+- [ ] 5 janvier 2027 : fin de Jacques du Manoir et JDM Military (automatique). Le site passera de 11 à 9 marques :
+      Claude met à jour la phrase « 11 marques ».
+- [ ] 1er janvier 2027 : le stock Orus repasse automatiquement sur le fichier du fournisseur.
+- [ ] Déclaration douane (Saumur) : signer et envoyer.

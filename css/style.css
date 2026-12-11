@@ -1202,3 +1202,30 @@ a.cart-item-name { display: block; color: var(--text-dark); }
   #productsGrid.cols-2 .atc-label, .suggest-grid .atc-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 .atc-btn { position: relative; }
+
+/* ===== Footer: same on every page, 5 columns, larger and lighter text on the green ===== */
+.footer { color: rgba(255,255,255,0.84); }
+.footer-grid.footer-grid-5 { grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.2fr; gap: 40px; }
+.footer-brand p { font-size: 0.95rem; color: rgba(255,255,255,0.86); max-width: 300px; }
+.footer-heading { font-size: 0.95rem; }
+.footer-links { gap: 11px; }
+.footer-links a { font-size: 0.95rem; color: rgba(255,255,255,0.82); }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--gold-muted); }
+.footer-bottom { font-size: 0.85rem; color: rgba(255,255,255,0.75); gap: 16px; flex-wrap: wrap; }
+.footer-payments { flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .footer-grid.footer-grid-5 { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-grid.footer-grid-5 .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .footer-grid.footer-grid-5 { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+}
+
+/* Boutons du bloc fidélité (accueil) : plus grands, vert du site, bien lisibles */
+.tier-card .btn-outline-dark {
+  padding: 13px 26px !important; font-size: 0.8rem !important;
+  border-color: var(--accent); color: var(--accent); font-weight: 600;
+  min-height: 44px;
+}
+.tier-card .btn-outline-dark:hover,
+.tier-card .btn-outline-dark:focus-visible { background: var(--accent); color: var(--white); }
