@@ -2384,7 +2384,13 @@ function rolfRenderProductSuggestions(p, all) {
   // Generated product pages already list similar products in the HTML: keep them for a first visit,
   // personalise once the visitor has a viewing history.
   const keepStatic = grid && grid.querySelector('[data-static]') && !rolfGetViewed().some(r => r !== p.ref);
-  if (recSection && !keepStatic) {
+  if (recSection && keepStatic) {
+    // Same products as the HTML (kept for search engines), redrawn as full cards so their photos can be swiped
+    const file = h => String(h || '').split('/').pop();
+    const byFile = new Map(all.map(x => [file(rolfProductHref(x)), x]));
+    const same = [...grid.querySelectorAll('[data-static] a.card-track')].map(a => byFile.get(file(a.getAttribute('href'))));
+    if (same.length && same.every(Boolean)) rolfFillSuggestGrid(grid, same);
+  } else if (recSection) {
     if (recs.length) rolfFillSuggestGrid(grid, recs);
     else recSection.style.display = 'none';
   }
