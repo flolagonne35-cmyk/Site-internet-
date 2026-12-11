@@ -20,6 +20,13 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 - [x] 🤖 **Bascule des adresses** sur `https://maisonrolf.com` (pages, plan du site, flux Google, retour de paiement) — fait le 11/12.
 - [ ] 🤖 **Au lancement** : ouvrir le site aux moteurs de recherche (`python3 scripts/launch.py https://maisonrolf.com --apply`).
 
+- [ ] 👤 **Activation du compte Stripe** (Kbis, pièce d'identité, IBAN), puis dans Stripe :
+      - Paramètres → Informations publiques → **Conditions d'utilisation** : `https://maisonrolf.com/cgv.html`
+        (la case « J'accepte les CGV » apparaît alors toute seule sur la page de paiement) ;
+      - **E-mail de contact** : remplacer `maisonrolf.contact@gmail.com` par **`contact@maisonrolf.com`** (demandé par Florian le 11 déc.) ;
+      - plus tard, au choix : domaine d'envoi `maisonrolf.com` (reçus envoyés à ton nom, lignes DNS dans Cloudflare).
+- [x] Reçus Stripe « Paiements réussis » et « Remboursements » activés (11 déc.)
+
 ## Le jour du lancement
 
 - [x] 👤 **Éteindre l'ancienne version GitHub Pages** (fait le 11/12) (rappel demandé) : GitHub → dépôt Site-internet- →
