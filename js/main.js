@@ -735,6 +735,103 @@ function buildCaseSizeGroup() {
     `<label class="filter-option"><input type="checkbox" data-group="case_size" value="${k}" /> ${escapeHtml(rolfCaseSizeLabel(k))} <span class="filter-count">${counts.get(k)}</span></label>`).join('');
 }
 
+/* More filters (inspired by the big watch & jewellery shops), computed from the product texts.
+   A product only gets a value when its sheet says so (never guessed); a section only shows
+   when it has products on the page. Values can be several (a ring with topaz and pearl). */
+const rolfTxt = p => rolfNorm([p.name, p.desc, p.specs ? Object.values(p.specs).join(' ') : ''].join(' '));
+const EXTRA_FILTERS = [
+  { group: 'movement', kind: 'w', title: ['Movement', 'Mouvement'], opts: [
+    ['auto', 'Automatic', 'Automatique', t => /automati/.test(t)],
+    ['quartz', 'Quartz', 'Quartz', t => /quartz|ronda/.test(t) && !/meca ?quartz/.test(t)],
+    ['mecaquartz', 'Meca-quartz', 'Méca-quartz', t => /meca ?quartz/.test(t)],
+    ['smart', 'Smartwatch', 'Connectée', (t, p) => p.brand_slug === 'smarty' || /connecte|smartwatch/.test(t)],
+  ] },
+  { group: 'function', kind: 'w', title: ['Functions', 'Fonctions'], opts: [
+    ['chrono', 'Chronograph', 'Chronographe', t => /chrono/.test(t)],
+    ['skeleton', 'Skeleton', 'Squelette', t => /squelet|skeleton/.test(t)],
+    ['gmt', 'GMT', 'GMT', t => /\bgmt\b/.test(t)],
+    ['date', 'Date', 'Date', t => /\bdate\b|dateur/.test(t)],
+    ['moon', 'Moon phase', 'Phase de lune', t => /phase de lune|moon ?phase/.test(t)],
+  ] },
+  { group: 'origin', kind: 'w', title: ['Movement origin', 'Origine du mouvement'], opts: [
+    ['swiss', 'Swiss', 'Suisse', t => /suisse|swiss|ronda|\beta\b|sellita/.test(t)],
+    ['japan', 'Japanese', 'Japonais', t => /japon|japan|miyota|seiko|citizen/.test(t)],
+  ] },
+  { group: 'shape', kind: 'w', title: ['Case shape', 'Forme du boîtier'], opts: [
+    ['round', 'Round', 'Rond', t => /boitier rond|round case/.test(t)],
+    ['rect', 'Rectangular', 'Rectangulaire', t => /rectang/.test(t)],
+    ['square', 'Square', 'Carré', t => /boitier carre|square case/.test(t)],
+    ['tonneau', 'Tonneau', 'Tonneau', t => /tonneau/.test(t)],
+    ['octa', 'Octagonal', 'Octogonal', t => /octogon|octagon/.test(t)],
+    ['oval', 'Oval', 'Ovale', t => /oval/.test(t)],
+  ] },
+  { group: 'strap', kind: 'w', title: ['Strap', 'Bracelet'], opts: [
+    ['steel', 'Steel', 'Acier', t => /bracelet[^,]{0,40}acier|steel (strap|bracelet)/.test(t)],
+    ['leather', 'Leather', 'Cuir', t => /cuir|leather/.test(t)],
+    ['mesh', 'Milanese mesh', 'Milanais', t => /milanais|mesh/.test(t)],
+    ['silicone', 'Silicone', 'Silicone', t => /silicone/.test(t)],
+  ] },
+  { group: 'water', kind: 'w', title: ['Water resistance', 'Étanchéité'], opts: [
+    ['3', '3 ATM (30 m)', '3 ATM (30 m)', (t, p) => rolfAtm(p) === 3],
+    ['5', '5 ATM (50 m)', '5 ATM (50 m)', (t, p) => rolfAtm(p) === 5],
+    ['10', '10 ATM and more (100 m+)', '10 ATM et plus (100 m+)', (t, p) => rolfAtm(p) >= 10],
+  ] },
+  { group: 'stone', kind: 'j', title: ['Stone', 'Pierre'], opts: [
+    ['topaz', 'Topaz', 'Topaze', t => /topaz/.test(t)],
+    ['pearl', 'Pearl', 'Perle', t => /perle|pearl/.test(t)],
+    ['sapphire', 'Sapphire', 'Saphir', t => /saphir|sapphire/.test(t)],
+    ['spinel', 'Spinel', 'Spinelle', t => /spinel/.test(t)],
+    ['tourmaline', 'Tourmaline', 'Tourmaline', t => /tourmalin/.test(t)],
+    ['ruby', 'Ruby', 'Rubis', t => /rubis|ruby/.test(t)],
+    ['emerald', 'Emerald', 'Émeraude', t => /emeraude|emerald/.test(t)],
+    ['onyx', 'Onyx', 'Onyx', t => /onyx/.test(t)],
+    ['amazonite', 'Amazonite', 'Amazonite', t => /amazonit/.test(t)],
+    ['amethyst', 'Amethyst', 'Améthyste', t => /amethy/.test(t)],
+    ['mother', 'Mother-of-pearl', 'Nacre', t => /nacre|mother of pearl/.test(t)],
+  ] },
+  { group: 'metalcolor', kind: 'j', title: ['Metal colour', 'Couleur du métal'], opts: [
+    ['gold', 'Gold-coloured', 'Doré', (t, p) => (p.specs && p.specs.metal_color === 'Doré') || p.brand_slug === 'jackie-gold' && !/or blanc|white gold/.test(t)],
+    ['silver', 'Silver-coloured', 'Argenté', (t, p) => (p.specs && p.specs.metal_color === 'Rhodié') || /or blanc|white gold/.test(t)],
+  ] },
+  { group: 'motif', kind: 'j', title: ['Motif', 'Motif'], opts: [
+    ['star', 'Star', 'Étoile', t => /etoile|\bstar/.test(t)],
+    ['flower', 'Flower', 'Fleur', t => /fleur|flower/.test(t)],
+    ['heart', 'Heart', 'Cœur', t => /coeur|heart/.test(t)],
+  ] },
+];
+function rolfAtm(p) {
+  const w = String((p.specs && p.specs.water_resistance) || '');
+  const atm = w.match(/(\d+)\s*atm/i), m = w.match(/(\d+)\s*m\b/i);
+  return atm ? +atm[1] : m ? Math.round(+m[1] / 10) : 0;
+}
+function rolfExtraValues(p) {
+  const t = rolfTxt(p), isW = p.type === 'montres';
+  EXTRA_FILTERS.forEach(f => {
+    if ((f.kind === 'w') !== isW) return;
+    const v = f.opts.filter(o => o[3](t, p)).map(o => o[0]);
+    if (v.length) p[f.group] = v;
+  });
+}
+function buildExtraFilterGroups() {
+  const before = document.getElementById('filterMaterial')?.closest('.filter-group');
+  if (!before) return;
+  EXTRA_FILTERS.forEach(f => {
+    const id = 'filterX_' + f.group;
+    let box = document.getElementById(id);
+    if (!box) {
+      const g = document.createElement('div');
+      g.className = 'filter-group filter-extra';
+      g.innerHTML = `<h3>${escapeHtml(tr('fx_' + f.group, f.title[0], f.title[1]))}</h3><div class="filter-options" id="${id}"></div>`;
+      before.parentNode.insertBefore(g, before);
+      box = g.querySelector('#' + id);
+    }
+    const counts = new Map();
+    CATALOG.forEach(p => (p[f.group] || []).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)));
+    box.innerHTML = f.opts.filter(o => counts.has(o[0])).map(o =>
+      `<label class="filter-option"><input type="checkbox" data-group="${f.group}" value="${o[0]}" /> ${escapeHtml(tr('fx_' + f.group + '_' + o[0], o[1], o[2]))} <span class="filter-count">${counts.get(o[0])}</span></label>`).join('');
+  });
+}
+
 function loadCatalog() {
   if (catalogLoadPromise) return catalogLoadPromise;
   catalogLoadPromise = fetch(SITE_ROOT + 'data/products.json')
@@ -743,7 +840,7 @@ function loadCatalog() {
       return res.json();
     })
     .then(data => {
-      data.forEach((p, i) => { p._idx = i; p.case_size = rolfCaseSize(p); });
+      data.forEach((p, i) => { p._idx = i; p.case_size = rolfCaseSize(p); rolfExtraValues(p); });
       CATALOG = data.filter(rolfIsListed);
       rolfFillHomeSelection();
       return CATALOG;
@@ -1083,6 +1180,7 @@ function buildFilterOptions() {
   buildFilterGroup('filterColor', 'color', 'color', k => COLOR_LABELS[k] || k);
   buildFilterGroup('filterStyle', 'style', 'style', k => STYLE_LABELS[k] || k);
   buildCaseSizeGroup();
+  buildExtraFilterGroups();
 }
 
 // Active filters shown as removable chips above the products (e.g. « Mixte ✕ »)
@@ -1119,6 +1217,7 @@ function matchesFilters(p, checked) {
     if (!values.length) continue;
     const field = group === 'brand' ? 'brand_slug' : group;
     if (group === 'public') { if (!values.some(v => rolfPublicMatches(p.public, v))) return false; continue; }
+    if (Array.isArray(p[field])) { if (!values.some(v => p[field].includes(v))) return false; continue; }
     if (!values.includes(String(p[field]))) return false;
   }
   return true;
@@ -1136,15 +1235,18 @@ function rolfUpdateFilterCounts(checked, priceMin, priceMax) {
       const others = Object.assign({}, checked); delete others[group];
       const field = group === 'brand' ? 'brand_slug' : group;
       const n = base.filter(p => matchesFilters(p, others) &&
-        (group === 'public' ? rolfPublicMatches(p.public, cb.value) : String(p[field]) === cb.value)).length;
+        (group === 'public' ? rolfPublicMatches(p.public, cb.value)
+          : Array.isArray(p[field]) ? p[field].includes(cb.value) : String(p[field]) === cb.value)).length;
       const span = label.querySelector('.filter-count');
       if (span) span.textContent = n;
       label.classList.toggle('is-empty', n === 0);
       label.style.display = n === 0 && !cb.checked ? 'none' : '';
     });
   });
-  const cs = document.getElementById('filterCaseSize');
-  if (cs) cs.closest('.filter-group').style.display = [...cs.querySelectorAll('label.filter-option')].some(l => l.style.display !== 'none') ? '' : 'none';
+  // sections added by the script (case size, movement, stone…) disappear when nothing on the page matches
+  document.querySelectorAll('#filterCaseSize, .filter-extra .filter-options').forEach(cs => {
+    cs.closest('.filter-group').style.display = [...cs.querySelectorAll('label.filter-option')].some(l => l.style.display !== 'none') ? '' : 'none';
+  });
   // a section shows how many of its options are ticked, even when folded
   document.querySelectorAll('.filters-sidebar .filter-group').forEach(g => {
     const h = g.querySelector('h3.filter-acc');
@@ -1233,7 +1335,7 @@ function applyCatalogFilters(opts) {
   syncCatalogURL(checked);
 }
 
-const URL_FILTER_GROUPS = ['brand', 'public', 'type', 'case_size', 'material', 'color', 'style'];
+const URL_FILTER_GROUPS = ['brand', 'public', 'type', 'case_size', 'movement', 'function', 'origin', 'shape', 'strap', 'water', 'stone', 'metalcolor', 'motif', 'material', 'color', 'style'];
 let rolfPresetState = null;   // filters of a category page, as first shown
 let rolfPresetRefs = null;    // exact products of a category page the filters cannot express (automatic watches…)
 
