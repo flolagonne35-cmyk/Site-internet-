@@ -1176,7 +1176,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 /* ===== Filters column (collection pages): its own scroll + accordion sections ===== */
 @media (min-width: 901px) {
   .collection-layout .filters-sidebar {
-    max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: auto;
+    max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: contain;
     padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
   }
   .collection-layout .filters-sidebar-hdr { position: sticky; top: 0; z-index: 2; background: var(--white); padding: 4px 0 10px; }

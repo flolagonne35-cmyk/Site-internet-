@@ -1348,7 +1348,8 @@ function rolfUpdateFilterCounts(checked, priceMin, priceMax) {
 // Accordion: only « Rechercher », « Marque » and the sections with a ticked option are open at first
 // The filters column always fits in the visible part of the screen (computer): at the top of the
 // page it starts below the title, so it must be shorter, otherwise its last filters are below the
-// screen and can't be reached. At its end, the wheel goes on scrolling the page.
+// screen and can't be reached. At its end the wheel stops there (overscroll-behavior: contain):
+// the page scrolls only when the pointer is outside the filters.
 function rolfFitFilters() {
   const s = document.querySelector('.collection-layout .filters-sidebar');
   if (!s || !window.matchMedia('(min-width: 901px)').matches) { if (s) s.style.maxHeight = ''; return; }
