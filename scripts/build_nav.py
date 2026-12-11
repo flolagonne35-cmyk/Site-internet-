@@ -128,6 +128,9 @@ def menus(pages, lang):
     out = {}
     for name, m in MENUS.items():
         top = cats.get(name)
+        if top is None:   # no page for this menu (e.g. every jewellery brand on pause): menu left out, markers kept
+            out[name] = (f'<!--nav-{name}--><!--/nav-{name}-->', f'<!--mnav-{name}--><!--/mnav-{name}-->')
+            continue
         href_top = f'{top[lang][0]}.html' if top else 'collection.html'
         cols = []
         for col, keys in m['cols']:

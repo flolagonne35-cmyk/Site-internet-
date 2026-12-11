@@ -19,6 +19,7 @@ Pages keep the template's robots meta: while the site is « noindex » (before l
 are they. Run after every catalogue change (the sync workflows do it).
 """
 import sys
+import urllib.parse
 import html
 import json
 import re
@@ -558,6 +559,12 @@ def page(template, p, lang, langs, products=()):
     s = s.replace('</head>', f'  <meta property="og:image" content="{BASE}images/products/{esc(p["img"])}" />\n'
                              f'  <script type="application/ld+json" id="productLd">{product_ld(p, lang, url)}</script>\n</head>', 1)
     s = re.sub(r'(<span id="productWarrantyBadge">)[^<]*(</span>)', lambda m: m.group(1) + war_of(p, lang, WAR_BADGE) + m.group(2), s, count=1)
+    # Main photo in the HTML (same address js/main.js gives it): it starts loading at once instead of
+    # after the catalogue — the slowest step of the page on phones (Lighthouse LCP)
+    root = '' if lang == 'fr' else '../'
+    main_src = root + 'images/products/' + urllib.parse.quote(p['img'], safe="-_.!~*'()")
+    s = s.replace('<img id="productMainImg" src="" alt="" />',
+                  f'<img id="productMainImg" src="{esc(main_src)}" alt="{esc(pname(p, lang))}" fetchpriority="high" />', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)

@@ -2148,6 +2148,20 @@ function renderIcons(root) {
     const svg = ICONS[el.dataset.icon];
     if (svg) el.innerHTML = svg;
   });
+  rolfA11yNames(root);
+}
+// Icon-only buttons and links get a name read by screen readers (heart, eye, sort menu…)
+function rolfA11yNames(root) {
+  (root || document).querySelectorAll('.qa-btn, #sortSelect, .cart-hdr-close, .filters-close').forEach(el => {
+    if (el.getAttribute('aria-label') || el.tagName !== 'SELECT' && el.textContent.trim().length > 1 && !/^[✕×]$/.test(el.textContent.trim())) return;
+    const name = el.closest('.product-card')?.querySelector('.product-name')?.textContent.trim() || '';
+    let label = '';
+    if (el.id === 'sortSelect') label = tr('sortLabel', 'Sort products', 'Trier les produits');
+    else if (el.matches('.cart-hdr-close, .filters-close')) label = tr('closeLabel', 'Close', 'Fermer');
+    else if (el.tagName === 'A') label = tr('viewProduct', 'View the product', 'Voir le produit') + (name ? ' : ' + name : '');
+    else label = tr('wishTitle', 'My wishlist', 'Mes favoris') + (name ? ' : ' + name : '');
+    el.setAttribute('aria-label', label);
+  });
 }
 
 /* ========== PRODUCT PAGE HELPERS ========== */
@@ -2595,3 +2609,4 @@ document.querySelectorAll('.faq-item').forEach(item => {
   if (sel) sel.selectedIndex = sel.options.length - 1;     // « Other »
   setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
 })();
+rolfA11yNames(document);
