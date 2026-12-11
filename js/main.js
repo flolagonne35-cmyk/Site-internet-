@@ -1075,7 +1075,7 @@ function rolfFitFilters() {
   if (!s || !window.matchMedia('(min-width: 901px)').matches) { if (s) s.style.maxHeight = ''; return; }
   const stick = parseFloat(getComputedStyle(s).top) || 100;
   const top = Math.max(s.getBoundingClientRect().top, stick);
-  s.style.maxHeight = Math.max(240, window.innerHeight - top - 16) + 'px';
+  s.style.maxHeight = Math.max(120, window.innerHeight - top - 16) + 'px';
 }
 (function () {
   let raf = 0;
