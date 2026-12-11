@@ -12,9 +12,7 @@
   <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
   <title id="pageTitle" data-static="1">JDM Military Sierra Chrono JDM-WG019-05 — Orologio da uomo | ROLF</title>
   <meta name="description" id="pageMetaDesc" content="JDM Military Sierra Chrono (JDM-WG019-05) — Orologio da uomo JDM Military a 329 €. Rivenditore ufficiale, garanzia 2 anni, spedizione in tutta Europa." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612112212" />
+  <link rel="stylesheet" href="../css/style.css?v=202612112257" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -49,7 +47,7 @@
 </div>
 
 <script src="../js/i18n-it.js"></script>
-<script src="../js/layout.js?v=202612112212"></script>
+<script src="../js/layout.js?v=202612112257"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Indietro</a></div>
 
@@ -182,8 +180,8 @@
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612112212"></script>
-<script src="../js/main.js?v=202612112212"></script>
+<script src="../js/account.js?v=202612112257"></script>
+<script src="../js/main.js?v=202612112257"></script>
 <script>
   const PRODUCT_REF = "JDM-WG019-05";
   const SITE_BASE_URL = 'https://maisonrolf.com/';
@@ -359,6 +357,19 @@
     const wishBtn = document.getElementById('wishBtn');
     if (rolfIsWished(p.ref)) wishBtn.classList.add('active');
     wishBtn.onclick = () => rolfToggleWish(p.ref, wishBtn);
+    wishBtn.dataset.wish = p.ref;
+    // Heart on the main photo too (same favourite as the button under the price)
+    const galMain = document.querySelector('.product-gallery-main');
+    if (galMain && !galMain.querySelector('.pp-wish')) {
+      const h = document.createElement('button');
+      const on = rolfIsWished(p.ref);
+      h.type = 'button'; h.className = 'qa-btn pp-wish' + (on ? ' active' : '');
+      h.dataset.wish = p.ref; h.setAttribute('aria-pressed', String(on)); h.setAttribute('aria-label', wishBtn.title);
+      h.innerHTML = '<span data-icon="heart"></span>';
+      h.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); rolfToggleWish(p.ref, h); });
+      galMain.appendChild(h);
+      renderIcons(h);
+    }
 
     rolfShowDeliveryEstimate(p);
     rolfRenderProductSuggestions(p, allProducts);

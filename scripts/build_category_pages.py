@@ -15,6 +15,7 @@ catalogue: window.ROLF_PRESET pre-selects the filters, the visitor can refine th
 A category with fewer than MIN_PRODUCTS products on sale gets no page (no thin pages);
 pages of categories that became too small are removed. sitemap.xml gets the pages.
 """
+import sys
 import html
 import json
 import re
@@ -22,6 +23,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from pause import is_paused, write_state  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -545,6 +548,7 @@ def url(cat, lang):
 
 def listed(p):
     return (not p.get('retired') and p.get('img') and (p.get('availability') or 'in') != 'out'
+            and not is_paused(p)   # brand on pause (data/paused_brands.json)
             and (ROOT / 'images' / 'products' / p['img']).exists())
 
 
@@ -827,9 +831,10 @@ def sitemap(pages):
     SITEMAP.write_text(head + ''.join(keep) + ''.join(out) + '</urlset>\n', encoding='utf-8')
 
 
-def category_pages():
+def category_pages(ignore_pause=False):
     """The category pages that exist: enough products, and not the same products as an earlier page."""
-    products = [p for p in json.loads(PRODUCTS.read_text(encoding='utf-8')) if listed(p)]
+    products = [p for p in json.loads(PRODUCTS.read_text(encoding='utf-8'))
+                if listed(p) or (ignore_pause and is_paused(p) and listed({**p, 'brand_slug': ''}))]
     pages, seen = [], set()
     for cat in CATS:
         items = order([p for p in products if matches(p, cat)], cat)
@@ -863,6 +868,9 @@ def main():
             path.unlink()
             removed += 1
     MANIFEST.write_text(json.dumps(sorted(wanted), ensure_ascii=False, indent=0), encoding='utf-8')
+    # pages that only exist when no brand is on pause: the site hides its links to them meanwhile
+    full = {prefix(l) + c[l][0] + '.html' for c, _ in category_pages(ignore_pause=True) for l in LANGS}
+    write_state(sorted(full - wanted))
     sitemap(pages)
     print(f'Guide pages linked to categories: {guide_links(pages)}')
     print(f'Category pages: {len(pages)} categories → {len(wanted)} pages, {removed} removed.')

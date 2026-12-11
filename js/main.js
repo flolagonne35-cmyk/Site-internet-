@@ -668,7 +668,6 @@ document.addEventListener('keydown', e => {
 
 /* ========== PRODUCT TABS ========== */
 const tabBtns = document.querySelectorAll('.tab-btn');
-const productCards = document.querySelectorAll('.product-card[data-cat]');
 
 tabBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -676,9 +675,10 @@ tabBtns.forEach(btn => {
     btn.classList.add('active');
     const filter = btn.dataset.filter;
 
-    productCards.forEach(card => {
-      const cat = card.dataset.cat;
-      const show = filter === 'all' || cat === filter;
+    // read at click time: the cards are redrawn once the catalogue has loaded
+    document.querySelectorAll('.product-card[data-cat]').forEach(card => {
+      const cat = card.dataset.cat.split(' ');
+      const show = filter === 'all' || cat.includes(filter);
       card.style.display = show ? '' : 'none';
     });
   });
@@ -854,10 +854,34 @@ function rolfProductHref(p) {
   return slug && hasPage && rolfIsListed(q) ? slug + '.html' : 'product.html?ref=' + encodeURIComponent(ref);
 }
 
+// Brands on pause (data/paused_brands.json → data/catalog_pause.json, written by the build)
+let ROLF_PAUSED = new Set();
+let ROLF_PAUSED_PAGES = new Set();
+// While a brand is on pause, links to its pages (and to categories that only exist with it) are
+// hidden: a card or list item disappears, a link inside a sentence becomes plain text.
+function rolfHidePausedLinks(root) {
+  if (!ROLF_PAUSED.size) return;
+  const brands = [...ROLF_PAUSED];
+  (root || document).querySelectorAll('a[href]').forEach(a => {
+    let u;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || !/\.html$/.test(u.pathname)) return;
+    const rel = u.pathname.replace(/^\/+/, '');
+    const file = rel.split('/').pop();
+    if (!ROLF_PAUSED_PAGES.has(rel) && !brands.some(b => file.includes(b))) return;
+    const box = a.closest('.feature, .cat-card, .guide-card, .product-card, .tier-card, li');
+    if (box && !box.closest('p')) { box.style.display = 'none'; return; }
+    const span = document.createElement('span');
+    span.textContent = a.textContent;
+    a.replaceWith(span);
+  });
+  const tab = document.querySelector('.tab-btn[data-filter="bijoux"]');
+  if (tab && ![...document.querySelectorAll('.product-card[data-cat]')].some(c => c.dataset.cat.split(' ').includes('bijoux'))) tab.style.display = 'none';
+}
 function rolfIsListed(p) {
   // retired = no longer in the « pricelist trendy » Sheet (scripts/sync_sheet.py)
   // no photo = not on ROLF
-  return !p.retired && !!p.img && (p.availability || 'in') !== 'out';
+  return !p.retired && !!p.img && (p.availability || 'in') !== 'out' && !ROLF_PAUSED.has(p.brand_slug);
 }
 
 function rolfFillHomeSelection() {
@@ -867,13 +891,22 @@ function rolfFillHomeSelection() {
   const cards = [...grid.querySelectorAll('.product-card')];
   const wanted = cards.length;
   const shown = new Set();
+  const byRef = new Map(CATALOG.map(p => [p.ref, p]));
   cards.forEach(card => {
     const m = (card.querySelector('a[href*="ref="]')?.getAttribute('href') || '').match(/ref=([^&"]+)/);
     const ref = card.dataset.ref || (m ? decodeURIComponent(m[1]) : null);
-    if (ref && listed.has(ref)) shown.add(ref);
-    else card.remove();
+    if (ref && listed.has(ref)) {
+      shown.add(ref);
+      // Photos redrawn as in the catalogue: every photo, swipeable (the HTML card only has one).
+      // Only the photo block is swapped, so the rest of the card (buttons, links) stays in place.
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderProductCard(byRef.get(ref)).trim();
+      const freshImgs = tmp.querySelector('.product-img-wrap'), oldImgs = card.querySelector('.product-img-wrap');
+      if (freshImgs && oldImgs && freshImgs.querySelectorAll('.card-track img').length > 1) oldImgs.replaceWith(freshImgs);
+    } else card.remove();
   });
-  if (shown.size >= wanted) return;
+  const done = () => { renderIcons(grid); rolfObserveTracks(grid); };
+  if (shown.size >= wanted) { done(); return; }
   const usedBrands = new Set(CATALOG.filter(p => shown.has(p.ref)).map(p => p.brand_slug));
   const pool = CATALOG.filter(p => !shown.has(p.ref) && (p.availability || 'in') === 'in' && p.img);
   const pick = [];
@@ -886,9 +919,9 @@ function rolfFillHomeSelection() {
     if (shown.size + pick.length >= wanted) break;
     if (!pick.includes(p)) pick.push(p);
   }
-  grid.insertAdjacentHTML('beforeend', pick.map(renderProductCard).join(''));
-  renderIcons(grid);
-  rolfObserveTracks(grid);
+  grid.insertAdjacentHTML('beforeend', pick.map(p => renderProductCard(p).replace('<div class="product-card"',
+    `<div class="product-card" data-cat="${p.type !== 'montres' ? 'bijoux' : p.public === 'mixte' ? 'homme femme' : p.public === 'femme' ? 'femme' : 'homme'}"`)).join(''));
+  done();
 }
 
 /* Case size of a watch (filter « Taille du boîtier »): the first number of specs.diameter, in mm */
@@ -1025,15 +1058,19 @@ function buildExtraFilterGroups() {
 
 function loadCatalog() {
   if (catalogLoadPromise) return catalogLoadPromise;
+  const pause = fetch(SITE_ROOT + 'data/catalog_pause.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   catalogLoadPromise = fetch(SITE_ROOT + 'data/products.json')
     .then(res => {
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+      return Promise.all([res.json(), pause]);
     })
-    .then(data => {
+    .then(([data, ps]) => {
+      ROLF_PAUSED = new Set((ps && ps.brands) || []);
+      ROLF_PAUSED_PAGES = new Set((ps && ps.pages) || []);
       data.forEach((p, i) => { p._idx = i; p.case_size = rolfCaseSize(p); rolfExtraValues(p); });
       CATALOG = data.filter(rolfIsListed);
       rolfFillHomeSelection();
+      rolfHidePausedLinks();
       return CATALOG;
     })
     .catch(err => {

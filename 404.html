@@ -12,13 +12,11 @@
       var p = location.pathname, i = p.indexOf('/Site-internet-/');
       document.write('<base href="' + (i === 0 ? '/Site-internet-/' : '/') + '">');
       // written after <base> so that they load from the site root, never from the wrong folder
-      document.write('<link rel="stylesheet" href="css/style.css?v=202612112212" />');
+      document.write('<link rel="stylesheet" href="css/style.css?v=202612112257" />');
     })();
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="rolf-logo-32.png" />
   <link rel="icon" type="image/svg+xml" href="rolf-logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     .nf { padding: 140px 0 90px; text-align: center; }
     .nf h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
@@ -30,13 +28,26 @@
 </head>
 <body>
 
-<script>document.write('<script src="js/layout.js?v=202612112212"><\/script>')</script>
+<script>document.write('<script src="js/layout.js?v=202612112257"><\/script>')</script>
 
 <section class="nf">
   <div class="container">
     <h1>Page introuvable</h1>
     <p>Cette page n'existe pas ou a changé d'adresse.</p>
     <p lang="en">This page doesn't exist or has moved.</p>
+    <p id="nfPause" hidden style="margin-top:14px;font-weight:600"></p>
+    <script>
+    // A jewellery page while its brand is on pause (data/catalog_pause.json): say when it comes back
+    fetch('/data/catalog_pause.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) {
+      if (!s || !s.brands || !s.brands.length || !s.until) return;
+      var rel = location.pathname.replace(/^\/+/, ''), file = rel.split('/').pop();
+      if ((s.pages || []).indexOf(rel) < 0 && !s.brands.some(function (b) { return file.indexOf(b) >= 0; })) return;
+      var day = new Date(s.until + 'T12:00:00'), fr = day.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+      var el = document.getElementById('nfPause');
+      el.textContent = 'Nos bijoux reviennent le ' + fr + ' — Our jewellery is back on ' + day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + '.';
+      el.hidden = false;
+    }).catch(function () {});
+    </script>
     <form action="collection.html" method="get" role="search">
       <input type="search" name="q" placeholder="Rechercher une montre, un bijou… / Search" aria-label="Rechercher" />
       <button class="btn btn-gold" type="submit">OK</button>
@@ -52,6 +63,6 @@
 
 <script>rolfFooter()</script>
 
-<script>document.write('<script src="js/main.js?v=202612112212"><\/script>')</script>
+<script>document.write('<script src="js/main.js?v=202612112257"><\/script>')</script>
 </body>
 </html>

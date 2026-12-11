@@ -73,6 +73,13 @@ async function getCatalog(): Promise<Map<string, Product>> {
   const res = await fetch(`${SITE_URL}/data/products.json`, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`catalogue ${res.status}`);
   const list: Product[] = await res.json();
+  // Brands on pause (data/catalog_pause.json, written by the site build): not for sale
+  let paused = new Set<string>();
+  try {
+    const pr = await fetch(`${SITE_URL}/data/catalog_pause.json`, { headers: { "Cache-Control": "no-cache" } });
+    if (pr.ok) paused = new Set(((await pr.json())?.brands ?? []).map(String));
+  } catch { /* no pause file: nothing paused */ }
+  for (const p of list) if (paused.has(p.brand_slug)) p.retired = true;
   catalog = new Map(list.map((p) => [p.ref, p]));
   catalogAt = Date.now();
   return catalog;

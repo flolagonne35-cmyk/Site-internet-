@@ -1,0 +1,5 @@
+{
+  "_comment": "Marques en pause : cachées partout (catalogue, fiches, pages, menus, flux Google, paiement) jusqu'à la date « until » (exclue, heure de Paris). Les données sont gardées. Le premier rebuild automatique à partir de cette date les remet en ligne.",
+  "until": "2027-01-04",
+  "brands": ["jackie-gold", "orus-bijoux"]
+}

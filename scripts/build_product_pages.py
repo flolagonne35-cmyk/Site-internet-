@@ -18,6 +18,7 @@ Usage: python3 scripts/build_product_pages.py
 Pages keep the template's robots meta: while the site is « noindex » (before launch), so
 are they. Run after every catalogue change (the sync workflows do it).
 """
+import sys
 import html
 import json
 import re
@@ -26,6 +27,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from pause import is_paused, write_state  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -143,6 +146,7 @@ def make_slug(p, lang):
 
 def listed(p):
     return (not p.get('retired') and p.get('img') and (p.get('availability') or 'in') != 'out'
+            and not is_paused(p)   # brand on pause (data/paused_brands.json)
             and (ROOT / 'images' / 'products' / p['img']).exists())
 
 
@@ -576,6 +580,9 @@ def sitemap(entries):
 
 
 def main():
+    pause = write_state()   # data/catalog_pause.json, read by the site and the payment function
+    if pause['brands']:
+        print(f"Brands on pause until {pause['until']}: {', '.join(pause['brands'])}")
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     seen = {}
     for p in products:

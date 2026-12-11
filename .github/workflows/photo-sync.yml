@@ -68,7 +68,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- images/products images/thumbs data feeds '*.html' sitemap.xml
+          git add -A -- images/products images/thumbs data js/layout.js 'js/i18n-*.js' feeds '*.html' sitemap.xml
           git commit -q -m "Photos (Dropbox)"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && break

@@ -73,7 +73,11 @@ globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) =>
     return new Response(JSON.stringify([
       { ref: "ES-8006-01", name: "Earnshaw Longitude", brand: "Earnshaw", brand_slug: "earnshaw", type: "montres", price: 240, img: "x.jpg", availability: "in" },
       { ref: "SP-PETIT", name: "Petit prix", brand: "Spinnaker", brand_slug: "spinnaker", type: "montres", price: 50, img: "y.jpg", availability: "in" },
+      { ref: "JK-PAUSE", name: "Collier en pause", brand: "Jackie Gold 14K", brand_slug: "jackie-gold", type: "colliers", price: 300, img: "z.jpg", availability: "in" },
     ]));
+  }
+  if (url.startsWith("http://site.test/data/catalog_pause.json")) {
+    return new Response(JSON.stringify({ brands: ["jackie-gold"], until: "2027-01-04" }));
   }
   if (url.startsWith("http://stripe.test/v1/checkout/sessions")) {
     const prm = new URLSearchParams(body);
@@ -219,6 +223,8 @@ if (!BEFORE) {
   check("Code parrain alors qu'on a déjà commandé", r.status === 200, `statut ${r.status}`);
   r = await pay({ items: [{ ref: "SP-PETIT", qty: 1 }], promo: "PARRAIN-AAAAAA" }, "tok-bob-xxxxxxxxxxxxxxxxxx");
   check("Code parrain sous 80 € d'achat", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: [{ ref: "JK-PAUSE", qty: 1 }] });
+  check("Acheter un bijou d'une marque en pause (data/catalog_pause.json)", r.status === 200, `statut ${r.status}`);
   r = await pay({ items: watch, promo: "PARRAIN-ZZZZZZ" }, "tok-bob-xxxxxxxxxxxxxxxxxx");
   check("Code parrain inventé", r.status === 200, `statut ${r.status}`);
   r = await pay({ items: watch, promo: "PARRAIN-AAAAAA" }, "tok-bob-xxxxxxxxxxxxxxxxxx");

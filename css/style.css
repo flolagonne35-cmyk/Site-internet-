@@ -1,3 +1,131 @@
+/* Polices hébergées sur le site (plus rapide, aucune adresse IP envoyée à Google) — Playfair Display, Inter, licence SIL OFL */
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-ext-e3f2b0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-8143a9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-ext-e3f2b0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-8143a9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-ext-e3f2b0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-8143a9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-ext-e3f2b0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Inter-latin-8143a9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-ext-413626.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-48d1e9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-ext-413626.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-48d1e9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-ext-413626.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/PlayfairDisplay-latin-48d1e9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ==================== VARIABLES ==================== */
 :root {
   --dark:       #0a0a0a;
@@ -926,7 +1054,22 @@ img.is-pack, .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .
 /* Small phones: header fits 360px (language switch stays in the menu) */
 @media (max-width: 400px) {
   .container { padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 440px) {
   .header-actions .hdr-lang { display: none; }
+}
+/* Phones up to 440 px: the header fits without zooming the page out (all 6 languages) */
+@media (max-width: 440px) {
+  .header .container { padding-left: 12px; padding-right: 12px; }
+  .header-actions { gap: 0; }
+  .header .hdr-btn { width: 36px; height: 36px; }
+  .header .logo { gap: 6px; }
+  .header .logo-mark { width: 34px; height: 34px; }
+  .header .logo-tag { letter-spacing: 0.16em; }
+}
+@media (max-width: 339px) {
+  .header .hdr-btn { width: 34px; height: 34px; }
+  .header .logo-word { height: 21px; }
 }
 
 /* Collection cards: the hover-only CTA must not push the label up on touch screens */
@@ -1230,7 +1373,13 @@ a.cart-item-name { display: block; color: var(--text-dark); }
   .footer-grid.footer-grid-5 .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .footer-grid.footer-grid-5 { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .footer-grid.footer-grid-5 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; }
+  .footer-grid.footer-grid-5 > * { min-width: 0; }
+  .footer-links a, .footer-contact, .footer-grid a[href^="mailto:"] { overflow-wrap: anywhere; }
+}
+/* Phones: a long label (German, Dutch…) goes on two lines instead of widening the page */
+@media (max-width: 440px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
 }
 
 /* Boutons du bloc fidélité (accueil) : plus grands, vert du site, bien lisibles */
@@ -1336,3 +1485,17 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .no-results-more a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .order-no { margin: 6px 0 14px; font-size: 1rem; }
 .order-no strong { letter-spacing: 0.04em; }
+
+/* Touch screens: small text links get a taller invisible tap area (≥ 24 px), the layout does not move */
+@media (hover: none), (max-width: 900px) {
+  .footer-links a, .breadcrumb a, .breadcrumb-row a, .auth-switch a, .review-link, .footer-bottom a, .filters-sidebar-hdr button {
+    display: inline-block; padding-top: 5px; padding-bottom: 5px; margin-top: -5px; margin-bottom: -5px;
+  }
+}
+
+/* Product page: heart on the main photo */
+.product-gallery-main { position: relative; }
+.pp-wish { position: absolute; top: 12px; right: 12px; z-index: 4; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.94); color: var(--text-dark); box-shadow: 0 2px 10px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; }
+.pp-wish.active { background: var(--accent); color: var(--white); }
+.pp-wish.active svg path { fill: currentColor; }
