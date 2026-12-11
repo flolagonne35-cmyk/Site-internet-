@@ -27,6 +27,12 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
       - plus tard, au choix : domaine d'envoi `maisonrolf.com` (reçus envoyés à ton nom, lignes DNS dans Cloudflare).
 - [x] Reçus Stripe « Paiements réussis » et « Remboursements » activés (11 déc.)
 
+- [ ] 🔴 **E-mails des comptes clients** (bloquant avant d'ouvrir le site) : le service d'envoi intégré à Supabase
+      n'écrit qu'aux membres de l'équipe Supabase. Brancher **Brevo** (SMTP gratuit, expéditeur `noreply@maisonrolf.com`,
+      lignes DNS dans Cloudflare) dans Supabase → Authentication → Emails → SMTP, puis **réactiver « Confirm email »**
+      (désactivé le 11 déc. le temps du paiement test).
+- [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
+
 ## Le jour du lancement
 
 - [x] 👤 **Éteindre l'ancienne version GitHub Pages** (fait le 11/12) (rappel demandé) : GitHub → dépôt Site-internet- →
