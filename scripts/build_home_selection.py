@@ -19,6 +19,9 @@ import build_product_pages as B  # noqa: E402
 
 CONFIG = ROOT / 'data' / 'home_selection.json'
 COUNT = 8
+ATC = {"fr": ["Ajouter", "Choisir"], "en": ["Add", "Choose"], "de": ["Hinzufügen", "Auswählen"], "es": ["Añadir", "Elegir"], "it": ["Aggiungi", "Scegli"], "nl": ["Toevoegen", "Kiezen"]}  # card button: (add to cart, choose a ring size)
+CART_SVG = '<svg viewBox="0 0 20 20" fill="none"><path d="M5 7h10l-.8 9.2a1 1 0 01-1 .8H6.8a1 1 0 01-1-.8L5 7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 7V5.5a2.5 2.5 0 015 0V7" stroke="currentColor" stroke-width="1.6"/></svg>'
+
 LABELS = {
     'fr': ({'homme': 'Homme', 'femme': 'Femme', 'mixte': 'Mixte', 'enfant': 'Enfant'},
            {'montres': 'Montre', 'bagues': 'Bague', 'bracelets': 'Bracelet', 'colliers': 'Collier', 'boucles': "Boucles d'oreilles", 'ecouteurs': 'Oreillettes Bluetooth'}),
@@ -83,7 +86,7 @@ def card(p, lang):
             <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">{esc(short(B.pdesc(p, lang) or B.pdesc(p, 'en')))}</div>
             <div class="product-footer">
               <div class="product-price"><span class="price-now">{price(p['price'])}</span></div>
-              <button class="atc-btn" onclick="{f"location.href='{href}'" if p['type'] == 'bagues' else f"addToCart('{esc(js(name))}', {p['price']:g}, this, '{js(p['img'])}', '{js(p['ref'])}', '', 1, {1 if p.get('last_one') else 0})"}">+</button>
+              <button class="atc-btn" title="{esc(ATC[lang][1 if p['type'] == 'bagues' else 0])}" onclick="{f"location.href='{href}'" if p['type'] == 'bagues' else f"addToCart('{esc(js(name))}', {p['price']:g}, this, '{js(p['img'])}', '{js(p['ref'])}', '', 1, {1 if p.get('last_one') else 0})"}"><span data-icon="cart">{CART_SVG}</span><span class="atc-label">{esc(ATC[lang][1 if p['type'] == 'bagues' else 0])}</span></button>
             </div>
           </div>
         </div>

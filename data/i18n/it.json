@@ -77,6 +77,8 @@
   "stockLimit1": "Resta un solo pezzo disponibile.",
   "stockLimitN": "Quantità massima disponibile raggiunta.",
   "zoomClick": "Doppio clic per ingrandire",
+  "atcAdd": "Aggiungi",
+  "atcChoose": "Scegli",
   "nlKnown": "Questo indirizzo è già iscritto. Il codice di benvenuto è stato mostrato al momento dell’iscrizione.",
   "nlAlready": "✓ Già iscritto",
   "nlError": "Non salvato — riprova",

@@ -876,7 +876,7 @@ function renderProductCard(p) {
         <div class="product-stars" style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0;font-style:italic">${escapeHtml(localizedDesc(p))}</div>
         <div class="product-footer">
           <div class="product-price">${priceHtml}</div>
-          <button class="atc-btn" onclick="${p.type === 'bagues' ? `location.href='${rolfProductHref(p)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}', '', 1, ${p.last_one ? 1 : 0})`}">+</button>
+          <button class="atc-btn" title="${p.type === 'bagues' ? escapeHtml(tr('atcChoose', 'Choose', 'Choisir')) : escapeHtml(tr('atcAdd', 'Add', 'Ajouter'))}" onclick="${p.type === 'bagues' ? `location.href='${rolfProductHref(p)}'` : `addToCart('${jsAttrString(localizedName(p))}', ${p.price}, this, '${p.img ? jsAttrString(p.img) : ''}', '${jsAttrString(p.ref)}', '', 1, ${p.last_one ? 1 : 0})`}"><span data-icon="cart"></span><span class="atc-label">${p.type === 'bagues' ? escapeHtml(tr('atcChoose', 'Choose', 'Choisir')) : escapeHtml(tr('atcAdd', 'Add', 'Ajouter'))}</span></button>
         </div>
       </div>
     </div>`;
@@ -989,6 +989,55 @@ function matchesFilters(p, checked) {
   return true;
 }
 
+// Counts next to each filter follow the other active filters (« Femme 70 » on the Lee Cooper
+// page, not 846 for the whole shop). Options that would give 0 products are hidden unless ticked.
+function rolfUpdateFilterCounts(checked, priceMin, priceMax) {
+  const base = CATALOG.filter(p => p.price >= priceMin && p.price <= priceMax && (!rolfPresetRefs || rolfPresetRefs.has(p.ref)));
+  document.querySelectorAll('.filters-sidebar .filter-options').forEach(box => {
+    box.querySelectorAll('label.filter-option').forEach(label => {
+      const cb = label.querySelector('input[data-group]');
+      if (!cb) return;
+      const group = cb.dataset.group;
+      const others = Object.assign({}, checked); delete others[group];
+      const field = group === 'brand' ? 'brand_slug' : group;
+      const n = base.filter(p => matchesFilters(p, others) &&
+        (group === 'public' ? rolfPublicMatches(p.public, cb.value) : String(p[field]) === cb.value)).length;
+      const span = label.querySelector('.filter-count');
+      if (span) span.textContent = n;
+      label.classList.toggle('is-empty', n === 0);
+      label.style.display = n === 0 && !cb.checked ? 'none' : '';
+    });
+  });
+  // a section shows how many of its options are ticked, even when folded
+  document.querySelectorAll('.filters-sidebar .filter-group').forEach(g => {
+    const h = g.querySelector('h3.filter-acc');
+    if (!h) return;
+    const n = g.querySelectorAll('input[data-group]:checked').length;
+    let badge = h.querySelector('.filter-acc-n');
+    if (n && !badge) { badge = document.createElement('span'); badge.className = 'filter-acc-n'; h.appendChild(badge); }
+    if (badge) { if (n) badge.textContent = n; else badge.remove(); }
+  });
+}
+
+// Accordion: only « Rechercher », « Marque » and the sections with a ticked option are open at first
+function rolfFilterAccordion() {
+  document.querySelectorAll('.filters-sidebar .filter-group').forEach((g, i) => {
+    const h = g.querySelector('h3');
+    if (!h || h.classList.contains('filter-acc')) return;
+    const isSearch = !!g.querySelector('#collectionSearch');
+    if (isSearch) return;
+    const isBrand = !!g.querySelector('#filterBrand');
+    h.classList.add('filter-acc');
+    h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+    const open = isBrand || g.querySelector('input:checked') || (g.querySelector('#priceMin') && (document.getElementById('priceMin').value > 0 || document.getElementById('priceMax').value));
+    g.classList.toggle('collapsed', !open);
+    h.setAttribute('aria-expanded', String(!!open));
+    const toggle = () => { const c = g.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!c)); };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+}
+
 function applyCatalogFilters(opts) {
   if (!CATALOG.length) return;
   const keepPage = !!(opts && opts.keepPage === true);
@@ -1003,6 +1052,7 @@ function applyCatalogFilters(opts) {
 
   let list = CATALOG.filter(p => matchesFilters(p, checked) && p.price >= priceMin && p.price <= priceMax);
   if (rolfPresetRefs) list = list.filter(p => rolfPresetRefs.has(p.ref));
+  rolfUpdateFilterCounts(checked, priceMin, priceMax);
 
   if (query) {
     list = list
@@ -1224,6 +1274,7 @@ function initCollectionCatalog() {
     applyURLParams();
     wireFilterEvents();
     applyCatalogFilters({ keepPage: true });
+    rolfFilterAccordion();
     rolfRestoreCatalogScroll();
   });
 }
