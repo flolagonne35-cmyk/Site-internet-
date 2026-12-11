@@ -18,9 +18,11 @@ const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 // Server key: the legacy service_role JWT, or the new secret key (sb_secret_…) that Supabase now
 // provides in SUPABASE_SECRET_KEYS. A new key is not a JWT: it goes in « apikey » only.
 function serverKey(): string {
-  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  if (legacy) return legacy;
-  try { return String(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? ""); } catch { return ""; }
+  try {
+    const k = String(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default ?? "");
+    if (k) return k;                     // new secret key first: legacy keys may be switched off
+  } catch { /* not set */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 }
 const DB_KEY = serverKey();
 const DB_AUTH: Record<string, string> = DB_KEY.startsWith("eyJ") ? { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } : { apikey: DB_KEY };
