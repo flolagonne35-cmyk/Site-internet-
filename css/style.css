@@ -1295,3 +1295,6 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 /* Pages catégorie : 2-3 phrases de présentation en haut, sous le titre */
 .page-hero .cat-intro { max-width: 760px; margin: 12px auto 0; font-size: 0.92rem; line-height: 1.65; color: var(--text-grey); }
 @media (max-width: 700px) { .page-hero .cat-intro { font-size: 0.85rem; margin-top: 8px; } }
+
+/* Pied de page : logo aligné à gauche (le R de ROLF sur le M de MONTRES et sur le texte) */
+.footer-brand .logo-text { align-items: flex-start; }

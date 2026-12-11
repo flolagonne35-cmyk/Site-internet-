@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
+BASE = 'https://maisonrolf.com/'
 LOCALE = {'fr': 'fr_FR', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES', 'it': 'it_IT', 'nl': 'nl_NL'}
 INLANG = {'fr': 'fr-FR', 'en': 'en-GB', 'de': 'de-DE', 'es': 'es-ES', 'it': 'it-IT', 'nl': 'nl-NL'}
 sys.path.insert(0, str(ROOT / 'scripts'))

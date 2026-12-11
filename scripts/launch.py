@@ -2,6 +2,8 @@
 
 Usage:  python3 scripts/launch.py https://maisonrolf.com        (dry run: shows what would change)
         python3 scripts/launch.py https://maisonrolf.com --apply
+        python3 scripts/launch.py https://maisonrolf.com --apply --addresses-only
+            (step 1 only: every address on the domain, the site stays closed to search engines)
 
   1. replaces the GitHub Pages address by the domain everywhere (pages, sitemap,
      product page builder, Supabase functions defaults);
@@ -21,7 +23,7 @@ PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product
 NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex, nofollow" />')
 
 
-def main(domain, apply):
+def main(domain, apply, addresses_only=False):
     if not re.fullmatch(r'https://[a-z0-9.-]+\.[a-z]{2,}', domain):
         sys.exit('Domain must look like https://maisonrolf.com (no trailing slash).')
     new = domain + '/'
@@ -37,7 +39,7 @@ def main(domain, apply):
             continue
         s = f.read_text(encoding='utf-8')
         t = s.replace(OLD, new).replace(OLD.rstrip('/'), domain)
-        if f.suffix == '.html' and f.name not in PRIVATE:
+        if f.suffix == '.html' and f.name not in PRIVATE and not addresses_only:
             t2 = NOINDEX.sub('', t)
             opened += t2 != t
             t = t2
@@ -47,6 +49,9 @@ def main(domain, apply):
                 f.write_text(t, encoding='utf-8')
     robots = f'User-agent: *\nAllow: /\nDisallow: /registre.html\nDisallow: /commande-confirmee.html\n\nSitemap: {new}sitemap.xml\n'
     host = domain.split('://', 1)[1]
+    if apply and addresses_only:
+        print(f'Applied: {changed} files with the new address. Still closed to search engines (noindex + robots.txt).')
+        return
     if apply:
         (ROOT / 'robots.txt').write_text(robots, encoding='utf-8')
         (ROOT / 'CNAME').write_text(host + '\n', encoding='utf-8')
@@ -63,4 +68,4 @@ def main(domain, apply):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1].rstrip('/'), '--apply' in sys.argv[2:])
+    main(sys.argv[1].rstrip('/'), '--apply' in sys.argv[2:], '--addresses-only' in sys.argv[2:])

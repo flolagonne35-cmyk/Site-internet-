@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
-BASE = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
+BASE = 'https://maisonrolf.com/'
 MARK = '<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->'
 MIN_PRODUCTS = 4
 PAGE_SIZE = 30          # = CATALOG_PAGE_SIZE in js/main.js
