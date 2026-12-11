@@ -53,7 +53,8 @@
   "Men's watches": "Orologi da uomo",
   "Bracelets": "Bracciali",
   "Secure payment — Free delivery in France": "Pagamento sicuro — spedizione in tutta Europa",
-  "My wishlist": "I miei preferiti"
+  "My wishlist": "I miei preferiti",
+  "Secure payment — Free delivery in France from €70": "Pagamento sicuro — spedizione in tutta Europa"
  },
  "STR": {
   "remove": "Rimuovi",
@@ -114,9 +115,7 @@
   "caseS": "Media (da 34 a 39 mm)",
   "caseM": "Grande (da 40 a 43 mm)",
   "caseL": "Molto grande (44 mm e oltre)",
-  "zoneFR": "Francia (Corsica inclusa) — gratuita",
-  "zoneEU1": "Europa confinante — 14,90 €",
-  "zoneEU2": "Resto d’Europa — 19,90 €",
+  "zoneFR": "Francia — 7,90 €, gratuita da 70 €",
   "zoneWORLD": "Altri paesi — su preventivo",
   "zoneQuote": "Altri paesi, territori d’oltremare, isole e Scandinavia: spedizione su preventivo. Inviaci il carrello e la destinazione, ti rispondiamo presto con il costo.",
   "askQuote": "Chiedi un preventivo →",
@@ -179,7 +178,16 @@
   "wishChoose": "Scegli la misura",
   "wishRemove": "Rimuovi",
   "wishAdded": "Aggiunto ai preferiti",
-  "wishRemoved": "Rimosso dai preferiti"
+  "wishRemoved": "Rimosso dai preferiti",
+  "zoneBE": "Belgio — 6,90 €",
+  "zoneEU": "Unione Europea — 15,00 €",
+  "zoneCH": "Svizzera — 18,00 €",
+  "zoneEUX": "Europa extra UE (Regno Unito, Norvegia…) — 18,00 €",
+  "zoneDOM": "Oltremare francese — 25,08 €",
+  "zoneAM": "Americhe (esclusi USA) — 35,00 €",
+  "zoneAS": "Asia e Medio Oriente — 35,00 €",
+  "zonePAC": "Pacifico — 49,00 €",
+  "customsNote": "eventuali dazi e tasse locali a carico del destinatario."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Orologi",

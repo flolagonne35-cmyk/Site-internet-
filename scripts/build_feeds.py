@@ -5,8 +5,8 @@ Usage: python3 scripts/build_feeds.py   (after build_product_pages.py)
 Writes feeds/google-<lang>.xml (RSS 2.0 + g: namespace, Google's product data specification):
 id, title, description, link, images, price, availability (+ date for pre-orders), brand, GTIN,
 MPN, condition, Google category, product type, gender, age group, colour, material and the
-shipping cost of every country the shop delivers (same zones as SHIPPING in js/main.js:
-France free, neighbouring Europe 14,90 €, rest of continental Europe 19,90 €).
+shipping cost of every country the shop delivers (same zones as SHIPPING in js/main.js,
+Ocarat grid: France 7,90 € / free from 70 €, Belgium 6,90 €, EU 15 €, …).
 In Merchant Center: Products → Add products from a file → scheduled fetch of the feed address,
 target country = the country / language of the feed (fr → FR, BE…; de → DE, AT…; en → IE, MT…).
 Only products on sale with a page in that language are listed.
@@ -113,9 +113,9 @@ def item(p, lang):
         x.append(f'      <g:color>{COLOR[lang][p["color"]]}</g:color>')
     if p.get('material') in MATERIAL[lang]:
         x.append(f'      <g:material>{MATERIAL[lang][p["material"]]}</g:material>')
-    for cost, countries in B.SHIP_ZONES:
-        for c in countries:
-            x.append(f'      <g:shipping><g:country>{c}</g:country><g:price>{cost:.2f} EUR</g:price></g:shipping>')
+    for z in B.SHIP_ZONES:
+        for c in z[2]:
+            x.append(f'      <g:shipping><g:country>{c}</g:country><g:price>{B.ship_cost(price, z):.2f} EUR</g:price></g:shipping>')
     x.append('    </item>')
     return '\n'.join(x)
 

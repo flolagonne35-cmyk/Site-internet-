@@ -50,7 +50,7 @@ LANGS = {
         'label': {'montres': 'Montre', 'bagues': 'Bague', 'bracelets': 'Bracelet', 'colliers': 'Collier', 'boucles': "Boucles d'oreilles", 'ecouteurs': 'Écouteurs'},
         'who': {'homme': 'homme', 'femme': 'femme', 'mixte': 'mixte', 'enfant': 'enfant'},
         'title': '{name} — {label}{who_after} {brand} | ROLF',
-        'desc': '{name} ({ref}) — {label_low} {brand} à {price} €. Distributeur officiel, garantie 2 ans, livraison offerte en France.',
+        'desc': '{name} ({ref}) — {label_low} {brand} à {price} €. Distributeur officiel, garantie 2 ans, livraison offerte en France dès 70 €.',
     },
     'en': {
         'slug': {'montres': 'watch', 'bagues': 'ring', 'bracelets': 'bracelet', 'colliers': 'necklace', 'boucles': 'earrings', 'ecouteurs': 'earbuds'},
@@ -170,12 +170,20 @@ def title_desc(p, lang):
 
 
 # Shipping zones — keep in line with SHIPPING in js/main.js and supabase/functions/create-checkout
-# (like Trendy Elements: free in France, abroad by distance, other countries on quote)
-SHIP_ZONES = [(0, ['FR', 'MC']),
-              (14.90, ['BE', 'LU', 'DE', 'NL', 'ES', 'IT']),
-              (19.90, ['AT', 'PT', 'PL', 'CZ', 'SK', 'HU', 'SI', 'HR', 'RO', 'BG', 'LT', 'LV', 'EE'])]
-EU_COUNTRIES = SHIP_ZONES[1][1] + SHIP_ZONES[2][1]
-SHIP_FR, SHIP_FR_FREE = 0, 0
+# (Ocarat grid, final prices): (cost, free from, countries)
+SHIP_ZONES = [(7.90, 70, ['FR', 'MC']), (6.90, None, ['BE']),
+              (15.00, None, ['AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE']),
+              (18.00, None, ['CH', 'LI']), (18.00, None, ['GB', 'NO', 'IS', 'TR', 'RS', 'SM', 'AD', 'ME', 'AL', 'MK', 'BA']),
+              (25.08, None, ['GP', 'MQ', 'GF', 'RE', 'YT', 'PF', 'PM', 'BL', 'MF']),
+              (35.00, None, ['CA', 'MX', 'BR', 'AR', 'CL', 'CO', 'PE', 'UY']),
+              (35.00, None, ['CN', 'JP', 'IN', 'SG', 'AE', 'SA', 'HK', 'KR', 'TW', 'TH', 'MY', 'QA', 'KW', 'BH', 'OM']),
+              (49.00, None, ['NC', 'AU', 'NZ', 'PH', 'WF'])]
+EU_COUNTRIES = SHIP_ZONES[1][2] + SHIP_ZONES[2][2]
+
+
+def ship_cost(price, zone):
+    cost, free, _ = zone
+    return 0 if free is not None and price >= free else cost
 
 
 def offer_extras(price):
@@ -184,7 +192,7 @@ def offer_extras(price):
                 'shippingRate': {'@type': 'MonetaryAmount', 'value': value, 'currency': 'EUR'},
                 'shippingDestination': [{'@type': 'DefinedRegion', 'addressCountry': c} for c in countries]}
     return {
-        'shippingDetails': [rate(cost, countries) for cost, countries in SHIP_ZONES],
+        'shippingDetails': [rate(ship_cost(price, z), z[2]) for z in SHIP_ZONES],
         'hasMerchantReturnPolicy': {
             '@type': 'MerchantReturnPolicy', 'applicableCountry': ['FR'] + EU_COUNTRIES,
             'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
@@ -328,7 +336,7 @@ def _atm(wr):
 
 FAQ_T = {
     'fr': dict(title='Questions fréquentes', ship_q='Quand vais-je recevoir ma commande ?',
-               ship_in='En stock : expédition sous {lead} ouvrés. Livraison offerte en France ; Europe : 14,90 € ou 19,90 € selon le pays. Un lien de suivi vous est envoyé dès l\'expédition.',
+               ship_in='En stock : expédition sous {lead} ouvrés. Livraison en France 7,90 €, offerte dès 70 € ; Union européenne 15 € ; autres pays selon la destination. Un lien de suivi vous est envoyé dès l\'expédition.',
                ship_pre='Précommande : disponible à partir du {date}, puis expédition sous quelques jours ouvrés.',
                ship_pre_nodate='Précommande : la date de disponibilité sera bientôt communiquée ; nous vous prévenons dès l\'expédition.',
                ret_q='Puis-je retourner cet article ?',
@@ -347,7 +355,7 @@ FAQ_T = {
                years={'w': '2 ans', 'j': '1 an'}, type={'montres': 'Cette montre est couverte', 'bagues': 'Cette bague est couverte', 'bracelets': 'Ce bracelet est couvert', 'colliers': 'Ce collier est couvert', 'boucles': 'Cette paire de boucles d\'oreilles est couverte', 'ecouteurs': 'Ce produit est couvert'},
                lead={'w': '2 à 4 jours', 'orus': '10 jours', 'jackie': '15 jours'}),
     'en': dict(title='Frequently asked questions', ship_q='When will I receive it?',
-               ship_in='In stock: ships within {lead} business days. Free delivery in France; Europe: €14.90 or €19.90 depending on the country. A tracking link is sent as soon as it ships.',
+               ship_in='In stock: ships within {lead} business days. Delivery in France €7.90, free from €70; European Union €15; other countries depending on the destination. A tracking link is sent as soon as it ships.',
                ship_pre='Pre-order: available from {date}, then ships within a few business days.',
                ship_pre_nodate='Pre-order: the availability date will be announced soon; you will be notified as soon as it ships.',
                ret_q='Can I return this item?',
@@ -366,7 +374,7 @@ FAQ_T = {
                years={'w': '2-year', 'j': '1-year'}, type={'montres': 'This watch', 'bagues': 'This ring', 'bracelets': 'This bracelet', 'colliers': 'This necklace', 'boucles': 'This pair of earrings', 'ecouteurs': 'This product'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'}),
     'de': dict(title='Häufige Fragen', ship_q='Wann kommt meine Bestellung an?',
-               ship_in='Auf Lager: Versand innerhalb von {lead} Werktagen. Lieferung in Europa für 14,90 € oder 19,90 € je nach Land (Frankreich: kostenlos). Sobald das Paket unterwegs ist, erhalten Sie einen Link zur Sendungsverfolgung.',
+               ship_in='Auf Lager: Versand innerhalb von {lead} Werktagen. Lieferung in die EU für 15 €, andere Länder je nach Ziel (Frankreich: 7,90 €, ab 70 € kostenlos). Sobald das Paket unterwegs ist, erhalten Sie einen Link zur Sendungsverfolgung.',
                ship_pre='Vorbestellung: verfügbar ab {date}, danach Versand innerhalb weniger Werktage.',
                ship_pre_nodate='Vorbestellung: Das Verfügbarkeitsdatum wird bald bekannt gegeben; Sie werden beim Versand benachrichtigt.',
                ret_q='Kann ich den Artikel zurückgeben?',
@@ -386,7 +394,7 @@ FAQ_T = {
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'}),
 }
 FAQ_T['es'] = dict(title='Preguntas frecuentes', ship_q='¿Cuándo recibiré mi pedido?',
-               ship_in='En stock: envío en {lead} días laborables. Entrega en Europa por 14,90 € o 19,90 € según el país (Francia: gratis). Recibirás un enlace de seguimiento en cuanto se envíe.',
+               ship_in='En stock: envío en {lead} días laborables. Entrega en la UE por 15 €, otros países según el destino (Francia: 7,90 €, gratis desde 70 €). Recibirás un enlace de seguimiento en cuanto se envíe.',
                ship_pre='Reserva: disponible a partir del {date}; después, envío en pocos días laborables.',
                ship_pre_nodate='Reserva: la fecha de disponibilidad se anunciará pronto; te avisaremos en cuanto se envíe.',
                ret_q='¿Puedo devolver este artículo?',
@@ -405,7 +413,7 @@ FAQ_T['es'] = dict(title='Preguntas frecuentes', ship_q='¿Cuándo recibiré mi 
                years={'w': '2 años', 'j': '1 año'}, type={'montres': 'Este reloj', 'bagues': 'Este anillo', 'bracelets': 'Esta pulsera', 'colliers': 'Este collar', 'boucles': 'Este par de pendientes', 'ecouteurs': 'Este producto'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
 FAQ_T['it'] = dict(title='Domande frequenti', ship_q='Quando riceverò il mio ordine?',
-               ship_in='Disponibile: spedizione in {lead} giorni lavorativi. Consegna in Europa a 14,90 € o 19,90 € a seconda del paese (Francia: gratuita). Riceverai un link di tracciamento appena l’ordine parte.',
+               ship_in='Disponibile: spedizione in {lead} giorni lavorativi. Consegna nell’UE a 15 €, altri paesi secondo la destinazione (Francia: 7,90 €, gratuita da 70 €). Riceverai un link di tracciamento appena l’ordine parte.',
                ship_pre='Preordine: disponibile dal {date}, poi spedizione in pochi giorni lavorativi.',
                ship_pre_nodate='Preordine: la data di disponibilità sarà comunicata a breve; ti avviseremo alla spedizione.',
                ret_q='Posso restituire questo articolo?',
@@ -424,7 +432,7 @@ FAQ_T['it'] = dict(title='Domande frequenti', ship_q='Quando riceverò il mio or
                years={'w': '2 anni', 'j': '1 anno'}, type={'montres': 'Questo orologio', 'bagues': 'Questo anello', 'bracelets': 'Questo bracciale', 'colliers': 'Questa collana', 'boucles': 'Questo paio di orecchini', 'ecouteurs': 'Questo prodotto'},
                lead={'w': '2–4', 'orus': '10', 'jackie': '15'})
 FAQ_T['nl'] = dict(title='Veelgestelde vragen', ship_q='Wanneer ontvang ik mijn bestelling?',
-               ship_in='Op voorraad: verzonden binnen {lead} werkdagen. Levering in Europa voor € 14,90 of € 19,90 afhankelijk van het land (Frankrijk: gratis). Je krijgt een trackinglink zodra je bestelling vertrekt.',
+               ship_in='Op voorraad: verzonden binnen {lead} werkdagen. Levering in de EU voor € 15, andere landen afhankelijk van de bestemming (Frankrijk: € 7,90, gratis vanaf € 70). Je krijgt een trackinglink zodra je bestelling vertrekt.',
                ship_pre='Pre-order: beschikbaar vanaf {date}, daarna verzonden binnen enkele werkdagen.',
                ship_pre_nodate='Pre-order: de leverdatum volgt binnenkort; we laten het je weten zodra het verzonden wordt.',
                ret_q='Kan ik dit artikel terugsturen?',

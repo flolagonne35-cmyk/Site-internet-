@@ -53,7 +53,8 @@
   "Men's watches": "Herenhorloges",
   "Bracelets": "Armbanden",
   "Secure payment — Free delivery in France": "Veilig betalen — verzending naar heel Europa",
-  "My wishlist": "Mijn favorieten"
+  "My wishlist": "Mijn favorieten",
+  "Secure payment — Free delivery in France from €70": "Veilig betalen — verzending naar heel Europa"
  },
  "STR": {
   "remove": "Verwijderen",
@@ -114,9 +115,7 @@
   "caseS": "Middel (34 tot 39 mm)",
   "caseM": "Groot (40 tot 43 mm)",
   "caseL": "Extra groot (44 mm en meer)",
-  "zoneFR": "Frankrijk (incl. Corsica) — gratis",
-  "zoneEU1": "Buurlanden — € 14,90",
-  "zoneEU2": "Rest van Europa — € 19,90",
+  "zoneFR": "Frankrijk — € 7,90, gratis vanaf € 70",
   "zoneWORLD": "Andere landen — op offerte",
   "zoneQuote": "Andere landen, overzeese gebieden, eilanden en Scandinavië: levering op offerte. Stuur ons je winkelmand en bestemming, we antwoorden snel met de kosten.",
   "askQuote": "Offerte aanvragen →",
@@ -179,7 +178,16 @@
   "wishChoose": "Maat kiezen",
   "wishRemove": "Verwijderen",
   "wishAdded": "Toegevoegd aan favorieten",
-  "wishRemoved": "Verwijderd uit favorieten"
+  "wishRemoved": "Verwijderd uit favorieten",
+  "zoneBE": "België — € 6,90",
+  "zoneEU": "Europese Unie — € 15,00",
+  "zoneCH": "Zwitserland — € 18,00",
+  "zoneEUX": "Europa buiten de EU (VK, Noorwegen…) — € 18,00",
+  "zoneDOM": "Franse overzeese gebieden — € 25,08",
+  "zoneAM": "Amerika (behalve VS) — € 35,00",
+  "zoneAS": "Azië en Midden-Oosten — € 35,00",
+  "zonePAC": "Stille Oceaan — € 49,00",
+  "customsNote": "douanerechten en lokale belastingen kunnen voor de ontvanger zijn."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

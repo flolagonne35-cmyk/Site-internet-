@@ -188,8 +188,8 @@ function updateCartUI() {
     zoneSel.innerHTML = SHIP_ZONES.map(z => `<option value="${z}">${escapeHtml(rolfShipZoneLabel(z))}</option>`).join('');
     let saved = null;
     try { saved = localStorage.getItem('rolf_ship_zone'); } catch (e) {}
-    if (saved === 'EU') saved = 'EU1';                       // zone name used before December 2026
-    zoneSel.value = SHIP_ZONES.includes(saved) ? saved : (LANG === 'fr' ? 'FR' : 'EU1');
+    if (saved === 'EU1' || saved === 'EU2') saved = 'EU';       // zone names used for a few hours on 11/12/2026
+    zoneSel.value = SHIP_ZONES.includes(saved) ? saved : (LANG === 'fr' ? 'FR' : 'EU');
     zoneSel.addEventListener('change', () => { try { localStorage.setItem('rolf_ship_zone', zoneSel.value); } catch (e) {} });
   }
   const zone = zoneSel?.value || 'FR';
@@ -205,7 +205,7 @@ function updateCartUI() {
     }
     info.textContent = SHIPPING[zone]?.quote
       ? tr('zoneQuote', 'Other countries, overseas territories, islands and Scandinavia: delivery on quote. Send us your cart and destination, we reply quickly with the cost.', 'Autres pays, DOM-TOM, îles et Scandinavie : livraison sur devis. Envoyez-nous votre panier et votre destination, nous vous répondons rapidement avec le coût du transport.')
-      : rolfZoneCountries(zone);
+      : rolfZoneCountries(zone) + (SHIPPING[zone]?.customs ? ' — ' + tr('customsNote', 'customs duties and local taxes may be charged on delivery.', 'droits de douane et taxes locales éventuels à la charge du destinataire.') : '');
     const go = document.querySelector('#cartFtr .btn-gold');
     if (go) {
       if (!go.dataset.label) go.dataset.label = go.textContent;
@@ -302,26 +302,37 @@ function addToCart(name, price, btn, img, ref, size, qty, max) {
 }
 
 /* Shipping rules — keep in sync with supabase/functions/create-checkout/index.ts.
-   Like Trendy Elements: free in metropolitan France (Corsica included); abroad, by distance.
-   WORLD (other countries, overseas, islands, Scandinavia…) is on quote: no online payment. */
+   Same grid as Ocarat (standard home delivery). Prices are final (no VAT is charged: art. 293 B);
+   outside the EU, customs duties may be asked to the customer on delivery. USA: unavailable. */
 const SHIPPING = {
-  FR: { cost: 0, freeFrom: null, countries: ['FR', 'MC'] },
-  EU1: { cost: 14.90, freeFrom: null, countries: ['BE', 'LU', 'DE', 'NL', 'ES', 'IT'] },
-  EU2: { cost: 19.90, freeFrom: null, countries: ['AT', 'PT', 'PL', 'CZ', 'SK', 'HU', 'SI', 'HR', 'RO', 'BG', 'LT', 'LV', 'EE'] },
+  FR: { cost: 7.90, freeFrom: 70, countries: ['FR', 'MC'] },
+  BE: { cost: 6.90, freeFrom: null, countries: ['BE'] },
+  EU: { cost: 15.00, freeFrom: null, countries: ['AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'] },
+  CH: { cost: 18.00, freeFrom: null, countries: ['CH', 'LI'], customs: true },
+  EUX: { cost: 18.00, freeFrom: null, countries: ['GB', 'NO', 'IS', 'TR', 'RS', 'SM', 'AD', 'ME', 'AL', 'MK', 'BA'], customs: true },
+  DOM: { cost: 25.08, freeFrom: null, countries: ['GP', 'MQ', 'GF', 'RE', 'YT', 'PF', 'PM', 'BL', 'MF'], customs: true },
+  AM: { cost: 35.00, freeFrom: null, countries: ['CA', 'MX', 'BR', 'AR', 'CL', 'CO', 'PE', 'UY'], customs: true },
+  AS: { cost: 35.00, freeFrom: null, countries: ['CN', 'JP', 'IN', 'SG', 'AE', 'SA', 'HK', 'KR', 'TW', 'TH', 'MY', 'QA', 'KW', 'BH', 'OM'], customs: true },
+  PAC: { cost: 49.00, freeFrom: null, countries: ['NC', 'AU', 'NZ', 'PH', 'WF'], customs: true },
   WORLD: { quote: true },
 };
-const SHIP_ZONES = ['FR', 'EU1', 'EU2', 'WORLD'];
+const SHIP_ZONES = ['FR', 'BE', 'EU', 'CH', 'EUX', 'DOM', 'AM', 'AS', 'PAC', 'WORLD'];
 function rolfShipZoneLabel(z) {
-  return {
-    FR: tr('zoneFR', 'France (incl. Corsica) — free', 'France (Corse comprise) — offerte'),
-    EU1: tr('zoneEU1', 'Neighbouring Europe — €14.90', 'Europe frontalière — 14,90 €'),
-    EU2: tr('zoneEU2', 'Rest of Europe — €19.90', 'Europe proche — 19,90 €'),
+  const L = {
+    FR: tr('zoneFR', 'France — €7.90, free from €70', 'France — 7,90 €, offerte dès 70 €'),
+    BE: tr('zoneBE', 'Belgium — €6.90', 'Belgique — 6,90 €'),
+    EU: tr('zoneEU', 'European Union — €15.00', 'Union européenne — 15,00 €'),
+    CH: tr('zoneCH', 'Switzerland — €18.00', 'Suisse — 18,00 €'),
+    EUX: tr('zoneEUX', 'Europe outside the EU (UK, Norway…) — €18.00', 'Europe hors UE (Royaume-Uni, Norvège…) — 18,00 €'),
+    DOM: tr('zoneDOM', 'French overseas — €25.08', 'Outre-mer — 25,08 €'),
+    AM: tr('zoneAM', 'Americas (except USA) — €35.00', 'Amériques (hors USA) — 35,00 €'),
+    AS: tr('zoneAS', 'Asia & Middle East — €35.00', 'Asie et Moyen-Orient — 35,00 €'),
+    PAC: tr('zonePAC', 'Pacific — €49.00', 'Pacifique — 49,00 €'),
     WORLD: tr('zoneWORLD', 'Other countries — on quote', 'Autres pays — sur devis'),
-  }[z];
+  };
+  return L[z];
 }
-const ROLF_COUNTRY_NAMES = {
-  fr: { FR: 'France', MC: 'Monaco', BE: 'Belgique', LU: 'Luxembourg', DE: 'Allemagne', NL: 'Pays-Bas', ES: 'Espagne', IT: 'Italie', AT: 'Autriche', PT: 'Portugal', PL: 'Pologne', CZ: 'Tchéquie', SK: 'Slovaquie', HU: 'Hongrie', SI: 'Slovénie', HR: 'Croatie', RO: 'Roumanie', BG: 'Bulgarie', LT: 'Lituanie', LV: 'Lettonie', EE: 'Estonie' },
-};
+const ROLF_COUNTRY_NAMES = { fr: { FR: 'France', MC: 'Monaco' } };
 function rolfZoneCountries(z) {
   const c = (SHIPPING[z] || {}).countries || [];
   let names;
@@ -332,7 +343,7 @@ function rolfZoneCountries(z) {
 /* Estimated delivery window, shown on the product page (like Amazon). Business days, from the
    shipping times of retours.html / CGV — keep in line with leadDays and SHIPPING.days in
    supabase/functions/create-checkout/index.ts. France for the French site, EU for the others. */
-const SHIP_DAYS = { FR: [2, 4], EU1: [4, 8], EU2: [4, 8] };
+const SHIP_DAYS = { FR: [2, 4], BE: [2, 4], EU: [5, 8], CH: [5, 8], EUX: [5, 8], DOM: [5, 7], AM: [3, 8], AS: [5, 7], PAC: [5, 10] };
 function rolfLeadDays(p) {
   if (p.availability === 'order' || p.availability === 'preorder') return 15;
   return { 'jackie-gold': 15, 'orus-bijoux': 10 }[p.brand_slug] || 0;
@@ -354,7 +365,7 @@ function rolfShowDeliveryEstimate(p) {
     el.className = 'product-delivery';
     note.insertAdjacentElement('afterend', el);
   }
-  const zone = LANG === 'fr' ? 'FR' : 'EU1';
+  const zone = LANG === 'fr' ? 'FR' : 'EU';
   let start = new Date(); start.setHours(0, 0, 0, 0);
   let lead = rolfLeadDays(p);
   if (p.availability === 'preorder' && /^\d{4}-\d{2}-\d{2}$/.test(p.restock || '')) {
@@ -377,7 +388,7 @@ function rolfShippingCost(subtotal, zone) {
 
 /* Shipping and return terms for Google (Product structured data). Keep in line with
    SHIPPING above, retours.html and scripts/build_product_pages.py (offer_extras). */
-const ROLF_EU_COUNTRIES = [...SHIPPING.EU1.countries, ...SHIPPING.EU2.countries];
+const ROLF_EU_COUNTRIES = [...SHIPPING.BE.countries, ...SHIPPING.EU.countries];
 function rolfOfferExtras(price) {
   const rate = (value, countries) => ({
     '@type': 'OfferShippingDetails',
@@ -385,7 +396,7 @@ function rolfOfferExtras(price) {
     shippingDestination: countries.map(c => ({ '@type': 'DefinedRegion', addressCountry: c })),
   });
   return {
-    shippingDetails: ['FR', 'EU1', 'EU2'].map(z => rate(rolfShippingCost(price, z), SHIPPING[z].countries)),
+    shippingDetails: SHIP_ZONES.filter(z => !SHIPPING[z].quote).map(z => rate(rolfShippingCost(price, z), SHIPPING[z].countries)),
     hasMerchantReturnPolicy: {
       '@type': 'MerchantReturnPolicy',
       applicableCountry: ['FR', ...ROLF_EU_COUNTRIES],

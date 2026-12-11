@@ -24,19 +24,22 @@ const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
 
 // Shipping rules — keep in sync with SHIPPING in js/main.js and the "Livraison & retours" page.
-// Like Trendy Elements (who ship the parcels): free in metropolitan France (Corsica included),
-// abroad by distance. Other countries, overseas, islands, Scandinavia: on quote (no online payment).
-const SHIPPING = {
-  FR: { cents: 0, freeFromCents: null, countries: ["FR", "MC"], label: { fr: "Livraison France — offerte", en: "Delivery France — free" }, days: [2, 4] },
-  EU1: {
-    cents: 1490, freeFromCents: null, label: { fr: "Livraison Europe frontalière", en: "Delivery neighbouring Europe" }, days: [4, 8],
-    countries: ["BE", "LU", "DE", "NL", "ES", "IT"],
-  },
-  EU2: {
-    cents: 1990, freeFromCents: null, label: { fr: "Livraison Europe proche", en: "Delivery rest of Europe" }, days: [4, 8],
-    countries: ["AT", "PT", "PL", "CZ", "SK", "HU", "SI", "HR", "RO", "BG", "LT", "LV", "EE"],
-  },
-} as const;
+// Same grid as Ocarat (standard home delivery), final prices (no VAT charged: art. 293 B).
+// Other destinations (USA…) are on quote: no online payment.
+const Z = (cents: number, freeFromCents: number | null, days: [number, number], countries: string[], fr: string, en: string) =>
+  ({ cents, freeFromCents, days, countries, label: { fr, en } });
+export const SHIPPING = {
+  FR: Z(790, 7000, [2, 4], ["FR", "MC"], "Livraison France — 48 h", "Delivery France — 48 h"),
+  BE: Z(690, null, [2, 4], ["BE"], "Livraison Belgique — 48 h", "Delivery Belgium — 48 h"),
+  EU: Z(1500, null, [5, 8], ["AT", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"], "Livraison Union européenne", "Delivery European Union"),
+  CH: Z(1800, null, [5, 8], ["CH", "LI"], "Livraison Suisse (droits de douane éventuels à la charge du destinataire)", "Delivery Switzerland (any customs duties paid by the recipient)"),
+  EUX: Z(1800, null, [5, 8], ["GB", "NO", "IS", "TR", "RS", "SM", "AD", "ME", "AL", "MK", "BA"], "Livraison Europe hors UE (droits de douane éventuels à la charge du destinataire)", "Delivery Europe outside the EU (any customs duties paid by the recipient)"),
+  DOM: Z(2508, null, [5, 7], ["GP", "MQ", "GF", "RE", "YT", "PF", "PM", "BL", "MF"], "Livraison Outre-mer (taxes locales éventuelles à la charge du destinataire)", "Delivery French overseas (any local taxes paid by the recipient)"),
+  AM: Z(3500, null, [3, 8], ["CA", "MX", "BR", "AR", "CL", "CO", "PE", "UY"], "Livraison Amériques (droits de douane éventuels à la charge du destinataire)", "Delivery Americas (any customs duties paid by the recipient)"),
+  AS: Z(3500, null, [5, 7], ["CN", "JP", "IN", "SG", "AE", "SA", "HK", "KR", "TW", "TH", "MY", "QA", "KW", "BH", "OM"], "Livraison Asie et Moyen-Orient (droits de douane éventuels à la charge du destinataire)", "Delivery Asia & Middle East (any customs duties paid by the recipient)"),
+  PAC: Z(4900, null, [5, 10], ["NC", "AU", "NZ", "PH", "WF"], "Livraison Pacifique (droits de douane éventuels à la charge du destinataire)", "Delivery Pacific (any customs duties paid by the recipient)"),
+};
+type ZoneKey = keyof typeof SHIPPING;
 
 type Product = {
   ref: string; name: string; name_en?: string; brand: string; brand_slug: string; type: string; price: number;
@@ -137,7 +140,8 @@ export async function handler(req: Request): Promise<Response> {
   const lang = ["en", "de", "es", "it", "nl"].includes(String(body.lang)) ? String(body.lang) : "fr";
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en);
   if (body.zone === "WORLD") return json({ error: t("Livraison sur devis pour cette destination : contactez-nous.", "Delivery on quote for this destination: please contact us.") }, 400, origin);
-  const zoneKey = body.zone === "EU1" || body.zone === "EU" ? "EU1" : body.zone === "EU2" ? "EU2" : "FR";
+  const z = String(body.zone ?? "FR");
+  const zoneKey: ZoneKey = z === "EU1" || z === "EU2" ? "EU" : (Object.hasOwn(SHIPPING, z) ? z as ZoneKey : "FR");
   const zone = SHIPPING[zoneKey];
   const items = Array.isArray(body.items) ? body.items : [];
   if (items.length === 0 || items.length > 50) return json({ error: t("Panier vide ou trop grand.", "Cart is empty or too large.") }, 400, origin);
@@ -209,7 +213,7 @@ export async function handler(req: Request): Promise<Response> {
     discounts = [{ promotion_code: w.id! }];
   }
 
-  const freeFrom = zone.freeFromCents as number | null;
+  const freeFrom = zone.freeFromCents;
   const shippingCents = freeFrom !== null && subtotalCents >= freeFrom ? 0 : zone.cents;
   const base = lang === "fr" ? SITE_URL : `${SITE_URL}/${lang}`;
   const session = {

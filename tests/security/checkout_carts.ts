@@ -64,22 +64,22 @@ const results: { name: string; good: boolean; detail: string }[] = [];
 const check = (name: string, good: boolean, detail = "") => results.push({ name, good, detail });
 
 // zones of the page (js/main.js) and of the payment function: same prices, same countries
-const ZONES = ["FR", "EU1", "EU2"] as const;
-const pageZone = (z: string) => {
-  const m = mainJs.match(new RegExp(`\\b${z}: \\{ cost: ([\\d.]+), freeFrom: null, countries: \\[([^\\]]*)\\]`));
-  return m ? { cents: Math.round(Number(m[1]) * 100), countries: [...m[2].matchAll(/'([A-Z]{2})'/g)].map((x) => x[1]) } : null;
-};
-const fnZone = (z: string) => {
-  const m = fnTs.match(new RegExp(`\\b${z}: \\{\\s*cents: (\\d+)[\\s\\S]*?countries: \\[([^\\]]*)\\]`));
-  return m ? { cents: Number(m[1]), countries: [...m[2].matchAll(/"([A-Z]{2})"/g)].map((x) => x[1]) } : null;
-};
-const EXPECT: Record<string, number> = { FR: 0, EU1: 1490, EU2: 1990 };
+const pageLit = mainJs.slice(mainJs.indexOf("const SHIPPING = ") + 17, mainJs.indexOf("};", mainJs.indexOf("const SHIPPING = ")) + 1);
+const PAGE: Record<string, { cost?: number; freeFrom?: number | null; countries?: string[]; quote?: boolean }> = new Function("return " + pageLit)();
+const FN = (mod as { SHIPPING: Record<string, { cents: number; freeFromCents: number | null; countries: string[] }> }).SHIPPING;
+const ZONES = Object.keys(FN);
+// prices decided by the owner on 11/12/2026 (Ocarat grid, final prices)
+const EXPECT: Record<string, number> = { FR: 790, BE: 690, EU: 1500, CH: 1800, EUX: 1800, DOM: 2508, AM: 3500, AS: 3500, PAC: 4900 };
 {
   const bad = ZONES.filter((z) => {
-    const a = pageZone(z), b = fnZone(z);
-    return !a || !b || a.cents !== b.cents || a.cents !== EXPECT[z] || a.countries.join() !== b.countries.join();
+    const a = PAGE[z], b = FN[z];
+    return !a || Math.round((a.cost ?? -1) * 100) !== b.cents || b.cents !== EXPECT[z] ||
+      (a.freeFrom ?? null) !== (b.freeFromCents === null ? null : b.freeFromCents / 100) || (a.countries ?? []).join() !== b.countries.join();
   });
-  check("La page et la fonction annoncent la même livraison (France offerte, 14,90 €, 19,90 €, mêmes pays)", bad.length === 0, bad.length ? `différent : ${bad.join(", ")}` : "");
+  const all = ZONES.flatMap((z) => FN[z].countries);
+  check("La page et la fonction annoncent la même livraison (10 zones, mêmes prix, mêmes pays)", bad.length === 0 && Object.keys(PAGE).length === ZONES.length + 1, bad.length ? `différent : ${bad.join(", ")}` : `${ZONES.length} zones payantes + « sur devis »`);
+  check("Aucun pays dans deux zones", new Set(all).size === all.length);
+  check("USA indisponible en ligne (comme Ocarat)", !all.includes("US"));
 }
 check("Adresse du site par défaut = maisonrolf.com", /Deno\.env\.get\("SITE_URL"\) \?\? "https:\/\/maisonrolf\.com"/.test(fnTs));
 
@@ -94,12 +94,12 @@ for (let i = 0; i < N; i++) {
     const sizes = p.type === "bagues" ? sizesOf(p) : [];
     items.push({ ref: p.ref, qty: 1 + Math.floor(rnd() * 3), size: sizes.length ? pick(sizes) : "", price: 0.01 /* what a cheater sends */ });
   }
-  const zone = pick(["FR", "FR", "FR", "EU1", "EU2"]);
+  const zone = pick(["FR", "FR", "FR", "BE", "EU", "CH", "EUX", "DOM", "AM", "AS", "PAC"]);
   const lang = pick(["fr", "en", "de", "es", "it", "nl"]);
   const r = await call({ items, zone, lang });
   let expect = 0;
   for (const it of items) expect += Math.round(CATALOG.find((p: P) => p.ref === it.ref).price * 100) * it.qty;
-  const ship = EXPECT[zone];
+  const ship = zone === "FR" && expect >= 7000 ? 0 : EXPECT[zone];
   let got = 0, gotShip = -1;
   if (r.session) {
     for (let k = 0; k < items.length; k++) got += Number(r.session.get(`line_items[${k}][price_data][unit_amount]`)) * Number(r.session.get(`line_items[${k}][quantity]`));
@@ -114,24 +114,26 @@ for (let i = 0; i < N; i++) {
 }
 check(`${N} paniers au hasard (1 à 6 articles, FR/Europe, 6 langues) : bon montant, bonne livraison`, bad === 0, bad ? `${bad} faux — ex. ${firstBad}` : "prix lus dans le catalogue, jamais ceux du navigateur");
 
-// 2) zones: France always free, Europe by distance, other countries on quote
+// 2) zones (Ocarat grid)
 const cheap = ok.filter((p) => p.type !== "bagues").sort((a, b) => a.price - b.price)[0];
 const amount = (r: { session: URLSearchParams | null }) => r.session?.get("shipping_options[0][shipping_rate_data][fixed_amount][amount]");
 const countries = (r: { session: URLSearchParams | null }) => r.session ? [...r.session.entries()].filter(([k]) => k.startsWith("shipping_address_collection")).map(([, v]) => v) : [];
 {
   const r = await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "FR" });
-  check("Petit panier France : livraison offerte (comme Trendy Elements)", amount(r) === "0", `${cheap.price} €`);
+  check("France, petit panier : 7,90 €", amount(r) === "790", `${cheap.price} €`);
   check("France : seulement France et Monaco à la page de paiement", countries(r).join() === "FR,MC", countries(r).join());
-  const e1 = await call({ items: [{ ref: cheap.ref, qty: 10 }], zone: "EU1" });
-  check("Europe frontalière : 14,90 € même pour un gros panier", amount(e1) === "1490");
-  check("Europe frontalière : Belgique, Luxembourg, Allemagne, Pays-Bas, Espagne, Italie", countries(e1).join() === "BE,LU,DE,NL,ES,IT", countries(e1).join());
-  const e2 = await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "EU2" });
-  check("Europe proche : 19,90 €", amount(e2) === "1990");
-  check("Europe proche : ni la France, ni les îles, ni la Scandinavie", !countries(e2).some((c) => ["FR", "DK", "SE", "FI", "IE", "GR", "CY", "MT"].includes(c)), countries(e2).join());
-  const old = await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "EU" });
-  check("Ancien panier « EU » (avant décembre) : traité comme Europe frontalière", amount(old) === "1490");
+  const at70 = ok.find((p) => p.type !== "bagues" && p.price >= 70 && p.price < 80);
+  if (at70) check("France : offerte dès 70 €", amount(await call({ items: [{ ref: at70.ref, qty: 1 }], zone: "FR" })) === "0", `${at70.price} €`);
+  check("Belgique : 6,90 €", amount(await call({ items: [{ ref: cheap.ref, qty: 3 }], zone: "BE" })) === "690");
+  const eu = await call({ items: [{ ref: cheap.ref, qty: 10 }], zone: "EU" });
+  check("Union européenne : 15,00 € même pour un gros panier, sans la France ni la Belgique", amount(eu) === "1500" && !countries(eu).some((c) => c === "FR" || c === "BE"), countries(eu).length + " pays");
+  const ch = await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "CH" });
+  check("Suisse : 18,00 € et mention des droits de douane", amount(ch) === "1800" && /douane/.test(ch.session?.get("shipping_options[0][shipping_rate_data][display_name]") ?? ""));
+  check("Pacifique : 49,00 €", amount(await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "PAC" })) === "4900");
+  check("Ancien panier « EU1 » : Union européenne", amount(await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "EU1" })) === "1500");
+  check("Zone piégée « constructor » / « __proto__ » : traitée comme France, jamais un prix inventé", amount(await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "constructor" })) === "790" && amount(await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "__proto__" })) === "790");
   const w = await call({ items: [{ ref: cheap.ref, qty: 1 }], zone: "WORLD" });
-  check("Autres pays : refusé en ligne, « sur devis » (aucun paiement)", w.status === 400 && !w.session && /devis/.test(w.data.error ?? ""), w.data.error ?? "");
+  check("Autres pays (USA…) : refusé en ligne, « sur devis » (aucun paiement)", w.status === 400 && !w.session && /devis/.test(w.data.error ?? ""), w.data.error ?? "");
 }
 
 // 3) unavailable items are refused
