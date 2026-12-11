@@ -77,6 +77,7 @@
   "stockLimit1": "Solo queda una pieza en stock.",
   "stockLimitN": "Cantidad máxima en stock alcanzada.",
   "zoomClick": "Doble clic para ampliar",
+  "nlKnown": "Esta dirección ya está suscrita. Su código de bienvenida se mostró al suscribirse.",
   "nlAlready": "✓ Ya suscrito",
   "nlError": "No guardado — inténtalo de nuevo",
   "sending": "Enviando…",

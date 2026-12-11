@@ -56,7 +56,8 @@ jobs:
 
       - name: Apply the Sheet to the catalogue
         if: steps.check.outputs.ready == 'true'
-        run: pip install -q openpyxl && python3 scripts/sync_sheet.py "$RUNNER_TEMP/sheet.json"
+        timeout-minutes: 3          # a booby-trapped or huge file never blocks the robot: yesterday's data stays
+        run: pip install -q openpyxl==3.1.5 defusedxml==0.7.1 && python3 scripts/sync_sheet.py "$RUNNER_TEMP/sheet.json"
 
       - name: Rebuild the product pages and the sitemap
         if: steps.check.outputs.ready == 'true'

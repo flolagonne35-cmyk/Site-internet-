@@ -112,14 +112,20 @@ async function welcomeDiscount(code: string): Promise<{ id?: string; error?: "un
   return { id: promo.id };
 }
 
-Deno.serve(async (req) => {
+const MAX_BODY = 10 * 1024;   // 10 Ko : un panier de 50 articles en fait moins de 4
+
+export async function handler(req: Request): Promise<Response> {
   const origin = req.headers.get("Origin");
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
   if (!STRIPE_KEY) return json({ error: "Paiement non configuré." }, 503, origin);
 
+  if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
   let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string };
-  try { body = await req.json(); } catch { return json({ error: "Requête invalide." }, 400, origin); }
+  try { body = JSON.parse(raw); } catch { return json({ error: "Requête invalide." }, 400, origin); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Requête invalide." }, 400, origin);
 
   // Site language: fr, en, de (es, it, nl later). Messages: French for fr, English otherwise.
   const lang = ["en", "de", "es", "it", "nl"].includes(String(body.lang)) ? String(body.lang) : "fr";
@@ -152,7 +158,7 @@ Deno.serve(async (req) => {
     if ((p.availability ?? "in") === "out" || p.retired || !p.img) {
       return json({ error: t(`« ${name} » n'est plus disponible. Retirez-le du panier.`, `“${name}” is no longer available. Please remove it from your cart.`) }, 409, origin);
     }
-    let size = String(it.size ?? "").trim();
+    let size = String(it.size ?? "").trim().slice(0, 10);
     if (p.type === "bagues") {
       const allowed = (p.availability ?? "in") === "in" && p.sizes_in_stock?.length
         ? p.sizes_in_stock : String(p.specs?.size ?? "").split(/[,;]\s*/).filter(Boolean);
@@ -240,4 +246,6 @@ Deno.serve(async (req) => {
     return json({ error: t("Le paiement n'a pas pu démarrer. Réessayez dans un instant.", "Payment could not be started. Please try again shortly.") }, 502, origin);
   }
   return json({ url: data.url }, 200, origin);
-});
+}
+
+if (!Deno.env.get("ROLF_TEST")) Deno.serve(handler);

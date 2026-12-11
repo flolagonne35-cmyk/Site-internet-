@@ -67,7 +67,10 @@ function address(a?: Record<string, string> | null) {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method", { status: 405 });
+  // Taille maximum (un événement Stripe fait quelques Ko) : refusé avant toute lecture
+  if (Number(req.headers.get("content-length") ?? "0") > 256 * 1024) return new Response("too large", { status: 413 });
   const payload = await req.text();
+  if (payload.length > 256 * 1024) return new Response("too large", { status: 413 });
   if (!(await verify(payload, req.headers.get("stripe-signature")))) return new Response("bad signature", { status: 400 });
 
   const event = JSON.parse(payload);

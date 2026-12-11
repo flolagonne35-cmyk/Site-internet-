@@ -1,0 +1,15 @@
+# Security headers for every page (Cloudflare reads this file; see tests/security/site_attacks.mjs)
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Referrer-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+
+# Private pages: never kept in a cache
+/registre.html
+  Cache-Control: no-store
+/commande-confirmee.html
+  Cache-Control: no-store

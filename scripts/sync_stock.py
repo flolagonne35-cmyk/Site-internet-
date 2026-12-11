@@ -22,6 +22,7 @@ ref;size;qty;incoming_qty;incoming_date. Quantities are never written out.
 """
 import csv
 import json
+import os
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -102,6 +103,7 @@ def main(csv_path):
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     before = json.dumps(products, ensure_ascii=False, separators=(',', ':'))
     summary = defaultdict(lambda: defaultdict(int))
+    ftp_ruled = []                       # products whose stock comes from the supplier file
     for p in products:
         ref = p['ref'].strip().upper()
         sizes = None
@@ -124,6 +126,7 @@ def main(csv_path):
             size_qty = j.get('size_qty') if j else None
         else:
             s = stock.get(ref)
+            ftp_ruled.append(p)
             in_stock = bool(s and s['qty'] > 0)
             restock = s['restock'] if s else None
             last = bool(s and s['qty'] == 1)
@@ -155,6 +158,22 @@ def main(csv_path):
         summary[p['brand']][state] += 1
 
     after = json.dumps(products, ensure_ascii=False, separators=(',', ':'))
+    # Safety net: a broken or truncated stock file must not empty the shop. If this run would hide
+    # more than half of the products visible now, nothing is written (yesterday's stock stays).
+    # A deliberate big change can be forced with ROLF_ALLOW_BIG_CHANGE=1.
+    vis_before = sum(1 for p in json.loads(before) if not p.get('retired') and (p.get('availability') or 'in') != 'out')
+    vis_after = sum(1 for p in products if not p.get('retired') and (p.get('availability') or 'in') != 'out')
+    # Same rule for the part of the catalogue ruled by the supplier file alone (a file « all at 0 »).
+    old = {p['ref']: p for p in json.loads(before)}
+    ftp_before = sum(1 for p in ftp_ruled if not p.get('retired') and (old[p['ref']].get('availability') or 'in') != 'out')
+    ftp_after = sum(1 for p in ftp_ruled if not p.get('retired') and p['availability'] != 'out')
+    if os.environ.get('ROLF_ALLOW_BIG_CHANGE') != '1':
+        if vis_before >= 100 and vis_after < vis_before / 2:
+            sys.exit(f'Refused: this stock file would hide {vis_before - vis_after} of {vis_before} visible products '
+                     f'(more than half). Catalogue unchanged.')
+        if ftp_before >= 100 and ftp_after < ftp_before / 2:
+            sys.exit(f'Refused: the supplier file would hide {ftp_before - ftp_after} of its {ftp_before} visible products '
+                     f'(more than half — broken file?). Catalogue unchanged.')
     if after != before:
         PRODUCTS.write_text(after, encoding='utf-8')
     LAST_SYNC.write_text(json.dumps({'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'rows': rows}), encoding='utf-8')

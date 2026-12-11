@@ -21,6 +21,7 @@ What it does to data/products.json:
 Nothing is ever deleted.
 """
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -195,6 +196,14 @@ def main(source):
         if row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
             p['price'] = row['pp']
             repriced += 1
+
+    # Safety net: never retire more than half of the active catalogue in one run (bad export,
+    # renamed tabs…). A deliberate big change can be forced with ROLF_ALLOW_BIG_CHANGE=1.
+    active_after = sum(1 for p in products if not p.get('retired'))
+    active_before = active_after + retired - revived
+    if active_before >= 100 and active_after < active_before / 2 and os.environ.get('ROLF_ALLOW_BIG_CHANGE') != '1':
+        sys.exit(f'Refused: the Sheet would remove {active_before - active_after} of {active_before} products '
+                 f'(more than half). Catalogue unchanged.')
 
     # New refs of the Sheet become ROLF products (online once they have a photo and stock)
     added, to_check, not_added = add_new(sheet, products, CLEARANCE_TABS)

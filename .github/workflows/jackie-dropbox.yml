@@ -32,10 +32,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Read the newest Jackie stock file
+        timeout-minutes: 3          # a booby-trapped or huge file never blocks the robot: yesterday's stock stays
         env:
           DROPBOX_JACKIE_URL: ${{ secrets.DROPBOX_JACKIE_URL }}
         run: |
-          pip install -q xlrd openpyxl
+          pip install -q xlrd==2.0.1 openpyxl==3.1.5 defusedxml==0.7.1
           python3 scripts/jackie_dropbox.py
 
       - name: Commit and push if the Jackie stock changed

@@ -12,8 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 DIRS = ['css', 'js', 'images', 'feeds', 'en', 'de', 'es', 'it', 'nl']
-FILES = ['data/products.json', 'CNAME', '_redirects']
-ROOT_EXT = {'.html', '.png', '.svg', '.ico', '.txt', '.webmanifest'}
+FILES = ['data/products.json', 'CNAME', '_redirects', '_headers']
+ROOT_EXT = {'.html', '.png', '.svg', '.ico', '.txt', '.webmanifest', '.xml'}
 LIMIT = 20000          # Cloudflare free plan: files per version
 
 

@@ -127,8 +127,12 @@ const COLS = [
 // Champs dont l'absence rend une ligne « à compléter »
 const REQUIRED = ['date_reception', 'fournisseur', 'facture_achat', 'poids_g'];
 
+// Le mot de passe n'est jamais gardé : seulement une session signée (8 h, cet onglet) et un
+// jeton « appareil connu » (1 an) qui évite d'être bloqué si quelqu'un essaie de deviner le mot de passe.
 let pw = '';
-try { pw = sessionStorage.getItem('rolf_registre_pw') || ''; } catch (e) {}
+let sess = '';
+try { sess = sessionStorage.getItem('rolf_registre_session') || ''; } catch (e) {}
+const deviceToken = () => { try { return localStorage.getItem('rolf_registre_device') || ''; } catch (e) { return ''; } };
 let rows = [];
 const $ = (id) => document.getElementById(id);
 
@@ -137,11 +141,17 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 async function api(method, body) {
   const res = await fetch(API, {
     method,
-    headers: { 'Content-Type': 'application/json', 'x-registre-password': pw },
+    headers: Object.assign({ 'Content-Type': 'application/json' },
+      sess ? { 'x-registre-session': sess } : { 'x-registre-password': pw },
+      deviceToken() ? { 'x-registre-device': deviceToken() } : {}),
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) { logout(); throw new Error('Mot de passe incorrect.'); }
+  const ns = res.headers.get('x-registre-session'), nd = res.headers.get('x-registre-device');
+  if (ns) { sess = ns; pw = ''; try { sessionStorage.setItem('rolf_registre_session', ns); } catch (e) {} }
+  if (nd) { try { localStorage.setItem('rolf_registre_device', nd); } catch (e) {} }
+  if (res.status === 401) { const m = data.error || 'Mot de passe incorrect.'; logout(); throw new Error(m); }
+  if (res.status === 429) { pw = ''; throw new Error(data.error || 'Trop d\'essais, réessayez plus tard.'); }
   if (!res.ok) throw new Error(data.error || data.message || ('Erreur ' + res.status));
   return data;
 }
@@ -261,7 +271,7 @@ $('onlyMissing').onchange = render;
 
 function showApp() { $('login').hidden = true; $('app').hidden = false; $('logoutBtn').hidden = false; }
 function logout() {
-  pw = ''; try { sessionStorage.removeItem('rolf_registre_pw'); } catch (e) {}
+  pw = ''; sess = ''; try { sessionStorage.removeItem('rolf_registre_session'); sessionStorage.removeItem('rolf_registre_pw'); } catch (e) {}
   $('app').hidden = true; $('login').hidden = false; $('logoutBtn').hidden = true;
 }
 $('logoutBtn').onclick = logout;
@@ -270,15 +280,14 @@ $('login').addEventListener('submit', async (e) => {
   e.preventDefault(); $('loginErr').textContent = '';
   pw = $('pw').value;
   try {
-    await load(); showApp();
-    try { sessionStorage.setItem('rolf_registre_pw', pw); } catch (e) {}
+    await load(); showApp(); $('pw').value = '';
   } catch (err) {
     $('loginErr').textContent = /fetch|network/i.test(err.message) ? 'Le registre n\'est pas encore activé (voir docs/STRIPE.md).' : err.message;
     pw = '';
   }
 });
 
-if (pw) load().then(showApp).catch(() => logout());
+if (sess) load().then(showApp).catch(() => logout());
 </script>
 </body>
 </html>

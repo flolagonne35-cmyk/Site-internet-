@@ -42,6 +42,29 @@ jobs:
         with:
           ref: main                 # the robots' latest commit, not the one that started the run
 
+      # ---- Security gate: every attack test runs on local copies first. If ONE fails, the job
+      # ---- stops here and nothing is put online (tests/security/run_all.mjs).
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - uses: denoland/setup-deno@v2
+        if: steps.check.outputs.ready == 'true'
+        with:
+          deno-version: v2.1.4
+      - name: Install the test tools (exact versions)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          pip install -q openpyxl==3.1.5 defusedxml==0.7.1
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          (cd tests/security && npm ci --no-audit --no-fund)
+      - name: Security tests (blocking)
+        if: steps.check.outputs.ready == 'true'
+        timeout-minutes: 25
+        run: node tests/security/run_all.mjs
+
       - name: Build the public folder
         if: steps.check.outputs.ready == 'true'
         run: python3 scripts/build_site_dir.py

@@ -100,10 +100,11 @@ class Tables:
         self.name = {k: v.most_common(1)[0][0] for k, v in nm.items()}
 
     def desc_en(self, desc):
-        parts = [s.strip() for s in SPLIT.split(desc or '') if s.strip()]
+        parts = [s.strip().replace('’', "'").replace('”', '"') for s in SPLIT.split(desc or '') if s.strip()]
         return ', '.join(self.phrase[x] for x in parts) if parts and all(x in self.phrase for x in parts) else None
 
     def name_en(self, typ, rest):
+        rest = rest.replace('’', "'")
         if rest in self.name:
             return self.name[rest], True
         words = rest.split(' ', 1)
@@ -142,8 +143,18 @@ def colour(low):
     return 'argent'
 
 
+def clean(v):
+    """Text from outside (the Sheet): never markup. < > ` become look-alikes, quotes become typographic."""
+    if not isinstance(v, str):
+        return v
+    return (v.replace('<', '‹').replace('>', '›').replace('`', 'ʼ').replace('"', '”').replace("'", '’')
+            .replace('\x00', '').strip())
+
+
 def build(ref, row, sizes, tables):
     """One new product from its Sheet row ({normalised header: value}), or None (not sellable as is)."""
+    row = {k: clean(v) for k, v in row.items()}
+    sizes = [clean(x) for x in sizes]
     brand = brand_of(row['_tab'])
     if not brand:
         return None

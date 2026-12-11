@@ -466,7 +466,7 @@ async function handleNewsletter(e) {
   let box = form.parentElement.querySelector('.nl-code');
   if (!box) { box = document.createElement('div'); box.className = 'nl-code'; form.insertAdjacentElement('afterend', box); }
   btn.disabled = false;
-  if (!out || !out.code) {
+  if (!out || (!out.code && out.new !== false)) {
     btn.textContent = tr('nlError', 'Not saved — try again', 'Non enregistré — réessayez');
     btn.style.background = '#b3261e';
     setTimeout(() => { btn.textContent = label; btn.style.background = ''; }, 3500);
@@ -477,6 +477,10 @@ async function handleNewsletter(e) {
   btn.textContent = out.new ? STR.newsletterThanks : tr('nlAlready', '✓ Already subscribed', '✓ Déjà inscrit');
   btn.style.background = '#27ae60';
   setTimeout(() => { btn.textContent = label; btn.style.background = ''; }, 3500);
+  if (!out.code) {   // already subscribed: for privacy the code is only shown once, at sign-up
+    box.innerHTML = `<p>${escapeHtml(tr('nlKnown', 'This address is already subscribed. Your welcome code was shown when you signed up.', 'Cette adresse est déjà inscrite. Votre code de bienvenue vous a été affiché lors de votre inscription.'))}</p>`;
+    return;
+  }
   if (out.used) {
     box.innerHTML = `<p>${escapeHtml(tr('nlCodeUsed', 'Your welcome code has already been used.', 'Votre code de bienvenue a déjà été utilisé.'))}</p>`;
     return;
