@@ -67,7 +67,7 @@ jobs:
       - uses: supabase/setup-cli@v1
         if: steps.check.outputs.ready == 'true'
         with:
-          version: latest
+          version: 2.122.1   # fixed: « latest » asks the GitHub API, which can refuse (rate limit)
       - name: Site address
         if: steps.check.outputs.ready == 'true'
         run: supabase secrets set --project-ref "$PROJECT_REF" SITE_URL="$SITE_URL"
