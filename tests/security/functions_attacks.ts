@@ -278,6 +278,81 @@ if (!BEFORE) {
   check("Webhook : le parrain reçoit 200 pts (= 10 €) (doit marcher)", !(par && par.user_id === ALICE && par.points === 200), JSON.stringify(par ?? null));
 }
 
+// ======================= FORMULAIRE DE CONTACT → MAIL =======================
+// contact-notify est publique (appelée par la base). Elle ne doit envoyer que de vrais messages,
+// une seule fois, toujours vers contact@maisonrolf.com, jamais plus de 20 par heure.
+{
+  Deno.env.set("BREVO_API_KEY", "xkeysib-test-only");
+  Deno.env.set("BREVO_API_BASE", "http://brevo.test");
+  type Msg = { id: number; first_name: string; last_name: string; email: string; subject: string | null; message: string; lang: string; page: string; created_at: string; notified_at: string | null };
+  const now = () => new Date().toISOString();
+  const MSGS: Record<number, Msg> = {};
+  const add = (id: number, o: Partial<Msg> = {}) => (MSGS[id] = { id, first_name: "Jean", last_name: "Client", email: "jean@example.test", subject: "Question montre", message: "Bonjour, est-elle étanche ?", lang: "fr", page: "/contact.html", created_at: now(), notified_at: null, ...o });
+  const mails: Record<string, unknown>[] = [];
+  let brevoFail = false;
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (url.startsWith("http://brevo.test/v3/smtp/email")) {
+      if (brevoFail) return new Response("{}", { status: 500 });
+      mails.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify({ messageId: "m" }), { status: 201 });
+    }
+    if (url.startsWith("http://db.test/rest/v1/contact_messages")) {
+      const q = new URL(url).searchParams;
+      const id = Number((q.get("id") ?? "").replace(/^eq\./, ""));
+      if (init?.method === "PATCH") {
+        const patch = JSON.parse(String(init.body));
+        const m = MSGS[id];
+        const ok = m && (q.get("notified_at") !== "is.null" || m.notified_at === null) &&
+          (!q.get("created_at") || m.created_at >= q.get("created_at")!.replace(/^gte\./, ""));
+        if (!ok) return new Response("[]");
+        Object.assign(m, patch); return new Response(JSON.stringify([m]));
+      }
+      const since = (q.get("notified_at") ?? "").replace(/^gte\./, "");
+      const excl = Number((q.get("id") ?? "").replace(/^neq\./, ""));
+      const n = Object.values(MSGS).filter((m) => m.notified_at && m.notified_at >= since && m.id !== excl).length;
+      return new Response("[]", { headers: { "content-range": `0-0/${n}` } });
+    }
+    return prevFetch(input as Request, init);
+  }) as typeof fetch;
+
+  let notify: Handler | null = null;
+  try { notify = await load("contact-notify", "c"); } catch { notify = null; }
+  const call = async (body: unknown, method = "POST") => notify ? await notify(new Request("http://fn.test/", { method, headers: { "content-type": "application/json" }, body: method === "GET" ? undefined : JSON.stringify(body) })) : new Response("", { status: 404 });
+
+  add(1);
+  let rr = await call({ id: 1 });
+  const m1 = mails[0] as Record<string, any> | undefined;
+  check("Contact : un vrai message envoie un mail à contact@maisonrolf.com (doit marcher)", !(rr.status === 200 && mails.length === 1 && m1?.to?.[0]?.email === "contact@maisonrolf.com"), notify ? `${mails.length} mail(s)` : "aucun mail : la fonction n'existe pas");
+  check("Contact : « Répondre » écrit au visiteur (doit marcher)", !(m1?.replyTo?.email === "jean@example.test"), JSON.stringify(m1?.replyTo ?? null));
+  rr = await call({ id: 1 }); await call({ id: 1 });
+  check("Contact : rappeler la fonction renvoie le même mail en boucle", mails.length > 1, `${mails.length} mail(s)`);
+  mails.length = 0;
+  rr = await call({ id: 999 });
+  check("Contact : un numéro inventé déclenche un mail", mails.length > 0, `${mails.length} mail(s)`);
+  rr = await call({ id: 2, to: "victime@example.test", message: "spam", email: "x@y.z" });
+  check("Contact : un appel direct avec un faux contenu / une autre adresse envoie un mail", mails.length > 0, `${mails.length} mail(s)`);
+  add(3, { email: "pirate@example.test\nBcc: victime@example.test", subject: "Promo\r\nBcc: victime@example.test", message: "<script>alert(1)</script><img src=x onerror=alert(2)>" });
+  await call({ id: 3 });
+  const m3 = mails[0] as Record<string, any> | undefined;
+  check("Contact : un retour à la ligne dans le sujet ou l'email ajoute des destinataires", !m3 || /[\r\n]/.test(String(m3.subject)) || JSON.stringify(m3.to) !== JSON.stringify([{ email: "contact@maisonrolf.com" }]) || "bcc" in m3 || (m3.replyTo && /[\r\n]/.test(m3.replyTo.email)), m3 ? `sujet « ${m3.subject} », replyTo ${JSON.stringify(m3.replyTo ?? null)}` : "pas de mail");
+  check("Contact : du code caché dans le message s'exécute dans le mail", !m3 || /<script|<img/i.test(String(m3.htmlContent)), m3 ? "code affiché comme texte" : "pas de mail");
+  add(4, { created_at: new Date(Date.now() - 3 * 86400_000).toISOString() });
+  mails.length = 0; await call({ id: 4 });
+  check("Contact : un vieux message (3 jours) est renvoyé par un appel tardif", mails.length > 0, `${mails.length} mail(s)`);
+  mails.length = 0;
+  for (let i = 100; i < 140; i++) { add(i); await call({ id: i }); }
+  check("Contact : un robot qui remplit le formulaire 40 fois noie la boîte (> 20 mails / heure)", mails.length > 20, `${mails.length} mail(s) envoyés, les autres restent dans Supabase`);
+  // an hour later: the flood is over
+  for (const m of Object.values(MSGS)) if (m.notified_at) m.notified_at = new Date(Date.now() - 2 * 3600_000).toISOString();
+  brevoFail = true; add(200); await call({ id: 200 }); brevoFail = false;
+  mails.length = 0; await call({ id: 200 });
+  check("Contact : si Brevo est en panne, le message est perdu pour de bon (doit être renvoyable)", mails.length !== 1, `${mails.length} mail(s) au 2e essai`);
+  rr = await call({}, "GET");
+  check("Contact : la fonction répond à autre chose qu'un POST", rr.status !== 405 && !!notify, `statut ${rr.status}`);
+  globalThis.fetch = prevFetch;
+}
+
 // ======================= NOUVELLES CLÉS SUPABASE (sb_secret_…) =======================
 // Supabase ne fournit plus l'ancienne clé de service : les fonctions doivent lire SUPABASE_SECRET_KEYS
 // et l'envoyer dans « apikey » seulement (ce n'est pas un JWT : en « Authorization: Bearer » elle est refusée).

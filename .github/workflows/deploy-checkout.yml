@@ -86,3 +86,6 @@ jobs:
         run: |
           supabase secrets set --project-ref "$PROJECT_REF" REGISTRE_PASSWORD="$REGISTRE_PASSWORD"
           supabase functions deploy registre --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy contact form mail (contact-notify)
+        if: steps.check.outputs.ready == 'true'
+        run: supabase functions deploy contact-notify --project-ref "$PROJECT_REF" --no-verify-jwt

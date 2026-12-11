@@ -37,6 +37,9 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 - [x] Brevo : sous-domaine de marque `em.maisonrolf.com` (liens en `r.em.maisonrolf.com`), suivi anonyme (11 déc.).
 - [ ] 🟡 Mail « mot de passe oublié » : recoller `docs/emails/mot-de-passe.html` dans Supabase (lien direct vers
       Mon compte, consommé seulement au clic sur « Enregistrer » → les robots anti-spam ne l'abîment plus).
+- [ ] 🟠 **Formulaire de contact → mail** vers contact@ : clé API Brevo dans Supabase (Edge Functions → Secrets →
+      `BREVO_API_KEY`), puis coller `supabase/contact-mail.sql` dans le SQL Editor. Max 20 mails/heure ; tout reste
+      aussi dans Table Editor → contact_messages.
 - [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
 
 ## Le jour du lancement

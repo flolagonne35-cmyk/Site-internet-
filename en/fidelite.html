@@ -13,7 +13,7 @@
   <meta name="description" content="ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612112007" />
+  <link rel="stylesheet" href="../css/style.css?v=202612112027" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -54,7 +54,7 @@
 
 <div class="announcement-bar"><span data-icon="truck"></span> Free delivery in France from €70 — <a href="collection.html">Discover the collections →</a></div>
 
-<script src="../js/layout.js?v=202612112007"></script>
+<script src="../js/layout.js?v=202612112027"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Home</a> / My Account</div>
 
@@ -165,8 +165,8 @@
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612112007"></script>
-<script src="../js/main.js?v=202612112007"></script>
+<script src="../js/account.js?v=202612112027"></script>
+<script src="../js/main.js?v=202612112027"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');
@@ -264,6 +264,10 @@
   let rolfRecovering = false;
   rolfOnPasswordRecovery(() => {
     rolfRecovering = true;
+    const h1 = document.querySelector('#loggedOutView h1');
+    if (h1) h1.textContent = tr('recoverTitle', 'Choose a new password', 'Choisissez un nouveau mot de passe');
+    const tagEl = document.querySelector('#recoverForm .section-tag');
+    if (tagEl) tagEl.style.display = 'none';
     document.getElementById('loggedInView').style.display = 'none';
     document.getElementById('loggedOutView').style.display = 'block';
     document.getElementById('loginForm').style.display = 'none';
