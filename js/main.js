@@ -476,7 +476,7 @@ function rolfOfferExtras(price) {
    The function re-reads every price from data/products.json on the live site, so the
    amounts sent from this browser are never trusted. Set CHECKOUT_ENABLED to true once
    the function is deployed with the Stripe keys (see docs/STRIPE.md). */
-const CHECKOUT_ENABLED = false;
+const CHECKOUT_ENABLED = true;
 const CHECKOUT_ENDPOINT = 'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/create-checkout';
 
 function rolfCartMsg(text, isError) {
