@@ -3,6 +3,9 @@ const SUPABASE_URL = 'https://yuyfurkzeomniwynfjyj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tLP59OmTBrU7nK-_aF4QXQ_HuPA3laN';
 // The account library comes from a CDN: if it is blocked (ad blocker, network), the rest of
 // the page keeps working — account functions just report that the service is unavailable.
+// « Mot de passe oublié » : le lien du mail revient ici avec type=recovery dans l'adresse.
+// Lu tout de suite, avant que Supabase ne nettoie l'adresse.
+const ROLF_RECOVERY = /(^|[#&?])type=recovery(&|$)/.test(location.hash + '&' + location.search);
 const sbClient = typeof supabase !== 'undefined' ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const ROLF_NO_ACCOUNT = { fr: 'Service de compte momentanément indisponible. Réessayez plus tard.', en: 'Account service temporarily unavailable. Please try again later.',
   de: 'Kontodienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.', es: 'Servicio de cuenta no disponible por el momento. Inténtalo más tarde.',
@@ -84,8 +87,10 @@ async function rolfResetPassword(email) {
   if (error) throw new Error(rolfAuthError(error.message));
 }
 function rolfOnPasswordRecovery(cb) {
-  if (!sbClient) return;
-  sbClient.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') cb(); });
+  let done = false;
+  const once = () => { if (!done) { done = true; cb(); } };
+  if (ROLF_RECOVERY) once();
+  if (sbClient) sbClient.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') once(); });
 }
 async function rolfUpdatePassword(password) {
   rolfNeedClient();
