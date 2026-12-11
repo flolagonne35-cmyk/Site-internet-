@@ -430,7 +430,20 @@ document.getElementById('searchBtn')?.addEventListener('click', () => {
   searchOverlay?.classList.add('open');
   document.getElementById('searchInput')?.focus();
 });
-document.getElementById('searchClose')?.addEventListener('click', () => searchOverlay?.classList.remove('open'));
+// The ✕ in the search field: first clears what was typed (and the results), then closes
+document.getElementById('searchClose')?.addEventListener('click', () => {
+  const input = document.getElementById('searchInput');
+  if (input && input.value) {
+    input.value = '';
+    renderSearchResults('');
+    input.focus();
+    return;
+  }
+  searchOverlay?.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && searchOverlay?.classList.contains('open')) searchOverlay.classList.remove('open');
+});
 searchOverlay?.addEventListener('click', e => { if (e.target === searchOverlay) searchOverlay.classList.remove('open'); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { searchOverlay?.classList.remove('open'); closeCart(); closeMenu(); }
@@ -1054,6 +1067,25 @@ function rolfUpdateFilterCounts(checked, priceMin, priceMax) {
 }
 
 // Accordion: only « Rechercher », « Marque » and the sections with a ticked option are open at first
+// The filters column always fits in the visible part of the screen (computer): at the top of the
+// page it starts below the title, so it must be shorter, otherwise its last filters are below the
+// screen and can't be reached. At its end, the wheel goes on scrolling the page.
+function rolfFitFilters() {
+  const s = document.querySelector('.collection-layout .filters-sidebar');
+  if (!s || !window.matchMedia('(min-width: 901px)').matches) { if (s) s.style.maxHeight = ''; return; }
+  const stick = parseFloat(getComputedStyle(s).top) || 100;
+  const top = Math.max(s.getBoundingClientRect().top, stick);
+  s.style.maxHeight = Math.max(240, window.innerHeight - top - 16) + 'px';
+}
+(function () {
+  let raf = 0;
+  const go = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; rolfFitFilters(); }); };
+  window.addEventListener('scroll', go, { passive: true });
+  window.addEventListener('resize', go);
+  document.addEventListener('DOMContentLoaded', go);
+  window.addEventListener('load', go);
+})();
+
 function rolfFilterAccordion() {
   document.querySelectorAll('.filters-sidebar .filter-group').forEach((g, i) => {
     const h = g.querySelector('h3');
@@ -1582,7 +1614,8 @@ function initHeaderSearch() {
     e.preventDefault();
     const q = input.value.trim();
     if (!q) return;
-    const exact = CATALOG.find(p => p.ref.toLowerCase() === q.toLowerCase());
+    const nq = rolfNorm(q).replace(/ /g, '');
+    const exact = CATALOG.find(p => rolfNorm(p.ref).replace(/ /g, '') === nq);
     location.href = exact
       ? rolfProductHref(exact)
       : `collection.html?q=${encodeURIComponent(q)}`;

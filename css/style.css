@@ -1176,7 +1176,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 /* ===== Filters column (collection pages): its own scroll + accordion sections ===== */
 @media (min-width: 901px) {
   .collection-layout .filters-sidebar {
-    max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: auto;
     padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
   }
   .collection-layout .filters-sidebar-hdr { position: sticky; top: 0; z-index: 2; background: var(--white); padding: 4px 0 10px; }
@@ -1274,3 +1274,20 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 @media (max-width: 900px) {
   body:has(.sticky-buy.show) .lang-suggest { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+
+/* Menus Montres / Bijoux : la souris peut descendre du mot jusqu'au menu sans qu'il se ferme
+   (le menu occupe toute la hauteur de l'en-tête + une « passerelle » invisible + petit délai avant fermeture) */
+.header-inner > .nav { align-self: stretch; }
+.nav-item.nav-mega-item { display: flex; align-items: center; }
+.nav-mega::before { content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 24px; }
+.nav-mega { transition: opacity 0.18s ease 0.12s, transform 0.18s ease 0.12s, visibility 0s linear 0.3s; }
+.nav-item:hover .nav-mega, .nav-item:focus-within .nav-mega { transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s; }
+
+/* Accueil « Nos collections » : le texte descend en bas de la case (le lien « Voir la collection »
+   ne prend de la place qu'au survol) et reste lisible même sur une photo claire */
+.cat-overlay { padding: 22px 24px; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0) 55%); }
+.cat-name { text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+.cat-count { color: rgba(255,255,255,0.85); }
+.cat-cta { max-height: 0; margin-top: 0; overflow: hidden; transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease, margin-top 0.3s ease; }
+.cat-card:hover .cat-cta { max-height: 24px; margin-top: 10px; }
+@media (max-width: 900px) { .cat-overlay { padding: 14px 16px; } }
