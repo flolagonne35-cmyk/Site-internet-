@@ -50,44 +50,56 @@ LANGS = {
         'label': {'montres': 'Montre', 'bagues': 'Bague', 'bracelets': 'Bracelet', 'colliers': 'Collier', 'boucles': "Boucles d'oreilles", 'ecouteurs': 'Écouteurs'},
         'who': {'homme': 'homme', 'femme': 'femme', 'mixte': 'mixte', 'enfant': 'enfant'},
         'title': '{name} — {label}{who_after} {brand} | ROLF',
-        'desc': '{name} ({ref}) — {label_low} {brand} à {price} €. Distributeur officiel, garantie 2 ans, livraison offerte en France dès 70 €.',
+        'desc': '{name} ({ref}) — {label_low} {brand} à {price} €. Distributeur officiel, garantie {war}, livraison offerte en France dès 70 €.',
     },
     'en': {
         'slug': {'montres': 'watch', 'bagues': 'ring', 'bracelets': 'bracelet', 'colliers': 'necklace', 'boucles': 'earrings', 'ecouteurs': 'earbuds'},
         'label': {'montres': 'Watch', 'bagues': 'Ring', 'bracelets': 'Bracelet', 'colliers': 'Necklace', 'boucles': 'Earrings', 'ecouteurs': 'Earbuds'},
         'who': {'homme': "men's", 'femme': "women's", 'mixte': 'unisex', 'enfant': "kids'"},
         'title': '{name} — {who_before}{label_maybe_low} by {brand} | ROLF',
-        'desc': '{name} ({ref}) — {brand} {label_low}, €{price}. Official retailer, 2-year warranty, delivery across Europe.',
+        'desc': '{name} ({ref}) — {brand} {label_low}, €{price}. Official retailer, {war} warranty, delivery across Europe.',
     },
     'de': {
         'slug': {'montres': 'uhr', 'bagues': 'ring', 'bracelets': 'armband', 'colliers': 'halskette', 'boucles': 'ohrringe', 'ecouteurs': 'kopfhoerer'},
         'label': {'montres': 'Uhr', 'bagues': 'Ring', 'bracelets': 'Armband', 'colliers': 'Halskette', 'boucles': 'Ohrringe', 'ecouteurs': 'Kopfhörer'},
         'watch_who': {'homme': 'Herrenuhr', 'femme': 'Damenuhr', 'mixte': 'Unisex-Uhr', 'enfant': 'Kinderuhr'},
         'title': '{name} — {de_label} von {brand} | ROLF',
-        'desc': '{name} ({ref}) — {de_label} von {brand} für {price} €. Offizieller Händler, 2 Jahre Garantie, Versand in ganz Europa.',
+        'desc': '{name} ({ref}) — {de_label} von {brand} für {price} €. Offizieller Händler, {war} Garantie, Versand in ganz Europa.',
     },
     'es': {
         'slug': {'montres': 'reloj', 'bagues': 'anillo', 'bracelets': 'pulsera', 'colliers': 'collar', 'boucles': 'pendientes', 'ecouteurs': 'auriculares'},
         'label': {'montres': 'Reloj', 'bagues': 'Anillo', 'bracelets': 'Pulsera', 'colliers': 'Collar', 'boucles': 'Pendientes', 'ecouteurs': 'Auriculares'},
         'watch_who': {'homme': 'Reloj de hombre', 'femme': 'Reloj de mujer', 'mixte': 'Reloj unisex', 'enfant': 'Reloj infantil'},
         'title': '{name} — {de_label} {brand} | ROLF',
-        'desc': '{name} ({ref}) — {de_label} {brand} por {price} €. Distribuidor oficial, 2 años de garantía, envío a toda Europa.',
+        'desc': '{name} ({ref}) — {de_label} {brand} por {price} €. Distribuidor oficial, {war} de garantía, envío a toda Europa.',
     },
     'it': {
         'slug': {'montres': 'orologio', 'bagues': 'anello', 'bracelets': 'bracciale', 'colliers': 'collana', 'boucles': 'orecchini', 'ecouteurs': 'auricolari'},
         'label': {'montres': 'Orologio', 'bagues': 'Anello', 'bracelets': 'Bracciale', 'colliers': 'Collana', 'boucles': 'Orecchini', 'ecouteurs': 'Auricolari'},
         'watch_who': {'homme': 'Orologio da uomo', 'femme': 'Orologio da donna', 'mixte': 'Orologio unisex', 'enfant': 'Orologio per bambini'},
         'title': '{name} — {de_label} {brand} | ROLF',
-        'desc': '{name} ({ref}) — {de_label} {brand} a {price} €. Rivenditore ufficiale, garanzia 2 anni, spedizione in tutta Europa.',
+        'desc': '{name} ({ref}) — {de_label} {brand} a {price} €. Rivenditore ufficiale, garanzia {war}, spedizione in tutta Europa.',
     },
     'nl': {
         'slug': {'montres': 'horloge', 'bagues': 'ring', 'bracelets': 'armband', 'colliers': 'ketting', 'boucles': 'oorbellen', 'ecouteurs': 'oordopjes'},
         'label': {'montres': 'Horloge', 'bagues': 'Ring', 'bracelets': 'Armband', 'colliers': 'Ketting', 'boucles': 'Oorbellen', 'ecouteurs': 'Oordopjes'},
         'watch_who': {'homme': 'Herenhorloge', 'femme': 'Dameshorloge', 'mixte': 'Unisex horloge', 'enfant': 'Kinderhorloge'},
         'title': '{name} — {de_label} van {brand} | ROLF',
-        'desc': '{name} ({ref}) — {de_label} van {brand} voor € {price}. Officiële dealer, 2 jaar garantie, verzending naar heel Europa.',
+        'desc': '{name} ({ref}) — {de_label} van {brand} voor € {price}. Officiële dealer, {war} garantie, verzending naar heel Europa.',
     },
 }
+
+
+# Warranty per kind of product: watches 2 years, jewellery 1 year (same as the FAQ and the page script)
+WAR = {'fr': ('2 ans', '1 an'), 'en': ('2-year', '1-year'), 'de': ('2 Jahre', '1 Jahr'),
+       'es': ('2 años', '1 año'), 'it': ('2 anni', '1 anno'), 'nl': ('2 jaar', '1 jaar')}
+WAR_BADGE = {'fr': ('Garantie 2 ans', 'Garantie 1 an'), 'en': ('2-year warranty', '1-year warranty'),
+             'de': ('2 Jahre Garantie', '1 Jahr Garantie'), 'es': ('2 años de garantía', '1 año de garantía'),
+             'it': ('Garanzia 2 anni', 'Garanzia 1 anno'), 'nl': ('2 jaar garantie', '1 jaar garantie')}
+
+
+def war_of(p, lang, table=WAR):
+    return table[lang][0 if p['type'] == 'montres' else 1]
 
 
 def slugify(s):
@@ -155,17 +167,17 @@ def title_desc(p, lang):
         who = L['who'].get(p.get('public'), '')
         wa = ' ' + who if who and p['type'] == 'montres' else ''
         return (L['title'].format(name=name, label=label, who_after=wa, brand=p['brand']),
-                L['desc'].format(name=name, ref=p['ref'], label_low=label.lower(), brand=p['brand'], price=price.replace('.', ',')))
+                L['desc'].format(name=name, ref=p['ref'], label_low=label.lower(), brand=p['brand'], price=price.replace('.', ','), war=war_of(p, lang)))
     if lang == 'en':
         who = L['who'].get(p.get('public'), '')
         watch = who and p['type'] == 'montres'
         return (L['title'].format(name=name, who_before=(who + ' ') if watch else '', label_maybe_low=label.lower() if watch else label, brand=p['brand']),
-                L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price))
+                L['desc'].format(name=name, ref=p['ref'], brand=p['brand'], label_low=label.lower(), price=price, war=war_of(p, lang)))
     if lang in ('de', 'es', 'it', 'nl'):
         de_label = L['watch_who'].get(p.get('public')) if p['type'] == 'montres' else None
         de_label = de_label or label
         return (L['title'].format(name=name, de_label=de_label, brand=p['brand']),
-                L['desc'].format(name=name, ref=p['ref'], de_label=de_label, brand=p['brand'], price=price.replace('.', ',')))
+                L['desc'].format(name=name, ref=p['ref'], de_label=de_label, brand=p['brand'], price=price.replace('.', ','), war=war_of(p, lang)))
     raise ValueError(lang)
 
 
@@ -541,6 +553,7 @@ def page(template, p, lang, langs, products=()):
         s = re.sub(rf'<meta {tag} content="[^"]*" />', f'<meta {tag} content="{esc(desc)}" />', s, count=1)
     s = s.replace('</head>', f'  <meta property="og:image" content="{BASE}images/products/{esc(p["img"])}" />\n'
                              f'  <script type="application/ld+json" id="productLd">{product_ld(p, lang, url)}</script>\n</head>', 1)
+    s = re.sub(r'(<span id="productWarrantyBadge">)[^<]*(</span>)', lambda m: m.group(1) + war_of(p, lang, WAR_BADGE) + m.group(2), s, count=1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
