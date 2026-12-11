@@ -98,7 +98,7 @@ service marketing. Un seul mail par fournisseur peut couvrir plusieurs marques.
 
 ```
 ROLF, montres et bijoux de marque
-Siège : 5 résidence des Iris, 35330 Val d'Anast
+Siège : 14 rue de la Baleine, 35400 Saint-Malo
 Tél. : 06 95 49 21 83, contact@maisonrolf.com, https://maisonrolf.com
 Boutique en ligne de montres et bijoux multimarques (Jackie Gold, Orus, Earnshaw, AVI-8,
 Lee Cooper…), revendeur officiel, livraison France et Europe, retours 30 jours.

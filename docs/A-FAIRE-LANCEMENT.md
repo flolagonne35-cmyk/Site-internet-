@@ -39,6 +39,9 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 
 ## Plus tard
 
+- [ ] 👤 **Adresse** : si l'activité est maintenant à Val d'Anast, déclarer le transfert sur formalites.entreprises.gouv.fr
+      (gratuit). Avec le nouveau Kbis, Claude met la nouvelle adresse et le nouveau RCS dans les mentions légales.
+
 - [ ] Réseaux sociaux : créer les comptes, Claude ajoute les liens dans le pied de page.
 - [ ] Boîte mail pro : `contact@maisonrolf.com` arrive aujourd'hui dans `maisonrolf.contact@gmail.com`.
       Régler « Envoyer en tant que contact@maisonrolf.com » dans ce Gmail (Claude guide).
