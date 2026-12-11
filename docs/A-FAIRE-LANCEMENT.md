@@ -27,10 +27,13 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
       - plus tard, au choix : domaine d'envoi `maisonrolf.com` (reçus envoyés à ton nom, lignes DNS dans Cloudflare).
 - [x] Reçus Stripe « Paiements réussis » et « Remboursements » activés (11 déc.)
 
-- [ ] 🔴 **E-mails des comptes clients** (bloquant avant d'ouvrir le site) : le service d'envoi intégré à Supabase
-      n'écrit qu'aux membres de l'équipe Supabase. Brancher **Brevo** (SMTP gratuit, expéditeur `noreply@maisonrolf.com`,
-      lignes DNS dans Cloudflare) dans Supabase → Authentication → Emails → SMTP, puis **réactiver « Confirm email »**
-      (désactivé le 11 déc. le temps du paiement test).
+- [x] **E-mails des comptes clients** via **Brevo** (11 déc.) : domaine maisonrolf.com authentifié (DKIM, DMARC p=none,
+      ajoutés automatiquement dans Cloudflare), SMTP Brevo branché dans Supabase (expéditeur `noreply@maisonrolf.com`),
+      « Confirm email » réactivé. Essai : mail de confirmation reçu en 2 s, en boîte de réception.
+- [ ] ⏰ **Clé SMTP Brevo « Supabase »** : expire le **11 déc. 2027** (et après **90 jours sans aucun envoi**).
+      La renouveler avant : Brevo → SMTP et API → nouvelle clé → Supabase → Authentication → Emails → SMTP → Password.
+      Si les mails de compte cessent d'arriver, c'est la première chose à vérifier.
+- [ ] 🟡 Modèles des mails Supabase (confirmation, mot de passe oublié) encore en anglais par défaut → les traduire.
 - [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
 
 ## Le jour du lancement
