@@ -1,0 +1,20 @@
+# Rule 3 — every morning, check the live site like a visitor (scripts/monitor.py).
+# If something is broken, this run fails and GitHub emails the owner of the repository.
+name: Site check
+
+on:
+  schedule:
+    - cron: '37 5 * * *'   # ~6h37-7h37 in France
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check maisonrolf.com (pages, catalogue, payment, redirects, certificate)
+        run: python3 scripts/monitor.py
