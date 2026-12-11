@@ -10,7 +10,7 @@
 //   STRIPE_WEBHOOK_SECRET    whsec_… (Stripe → Développeurs → Webhooks → le point de terminaison)
 //   SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY   fournis automatiquement par Supabase
 
-const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://flolagonne35-cmyk.github.io/Site-internet-").replace(/\/$/, "");
+const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://maisonrolf.com").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const WEBHOOK_SECRET = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
 const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";

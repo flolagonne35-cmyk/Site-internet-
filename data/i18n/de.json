@@ -120,7 +120,10 @@
   "reviewAskText": "Sobald Sie Ihre Bestellung erhalten haben, sagen Sie uns Ihre Meinung:",
   "reviewAskBtn": "Bewerten →",
   "share": "Teilen",
-  "copyLink": "Link kopieren"
+  "copyLink": "Link kopieren",
+  "qtyLimit": "Maximal 10 Stück pro Artikel und Bestellung.",
+  "cartGone": "„{name}“ ist nicht mehr verfügbar und wurde aus dem Warenkorb entfernt.",
+  "cartPrice": "Der Preis von „{name}“ beträgt jetzt {price}."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

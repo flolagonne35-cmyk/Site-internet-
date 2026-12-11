@@ -190,10 +190,11 @@ function addToCart(name, price, btn, img, ref, size, qty, max) {
   const item = existing || { ref, size, name, price, qty: 0, img };
   if (max) item.max = max;
   const want = item.qty + qty;
-  item.qty = item.max ? Math.min(want, item.max) : want;
+  const cap = Math.min(item.max || CART_MAX_QTY, CART_MAX_QTY);
+  item.qty = Math.min(want, cap);
   if (!existing) cart.push(item);
   saveCart(); updateCartUI();
-  if (item.max && want > item.max) rolfCartMsg(rolfStockLimitMsg(item.max), true);
+  if (want > cap) rolfCartMsg(cap < CART_MAX_QTY ? rolfStockLimitMsg(item.max) : rolfQtyLimitMsg(), true);
 
   if (btn) {
     const label = btn.textContent;
@@ -304,6 +305,7 @@ async function rolfCheckout(btn) {
   if (!CHECKOUT_ENABLED) { rolfCartMsg(STR.checkoutSoon); return; }
   const zone = document.getElementById('cartShipZone')?.value || 'FR';
   btn.disabled = true;
+  if (await rolfRefreshCart()) { btn.disabled = false; return; }   // price or stock changed: show it first
   rolfCartMsg(STR.checkoutLoading);
   try {
     const res = await fetch(CHECKOUT_ENDPOINT, {
@@ -322,6 +324,36 @@ async function rolfCheckout(btn) {
   }
 }
 
+// Same limit as the payment function (supabase/functions/create-checkout): 10 of each item
+const CART_MAX_QTY = 10;
+function rolfQtyLimitMsg() {
+  return tr('qtyLimit', 'Maximum 10 of each item per order.', 'Maximum 10 exemplaires par article et par commande.');
+}
+
+/* The cart keeps the price seen when the item was added. Before showing or paying, re-read the
+   catalogue (same rules as the payment function): new price → updated and said; item no longer
+   on sale → removed and said. Returns true if something changed. */
+async function rolfRefreshCart() {
+  if (!cart.length) return false;
+  const list = await loadCatalog();
+  if (!list.length) return false;            // catalogue unreachable: the payment function checks anyway
+  const byRef = new Map(list.map(p => [p.ref, p]));
+  const notes = [];
+  let changed = false;
+  cart = cart.filter(i => {
+    const p = byRef.get(i.ref);
+    if (!p) { notes.push(tr('cartGone', '“{name}” is no longer available and was removed.', "« {name} » n'est plus disponible : il a été retiré du panier.").replace('{name}', i.name)); changed = true; return false; }
+    if (Math.round(p.price * 100) !== Math.round(i.price * 100)) {
+      notes.push(tr('cartPrice', 'The price of “{name}” is now {price}.', 'Le prix de « {name} » est maintenant de {price}.').replace('{name}', i.name).replace('{price}', formatPriceEUR(p.price)));
+      i.price = p.price; changed = true;
+    }
+    if (i.qty > CART_MAX_QTY) { i.qty = CART_MAX_QTY; changed = true; }
+    return true;
+  });
+  if (changed) { saveCart(); updateCartUI(); rolfCartMsg(notes.join(' '), true); }
+  return changed;
+}
+
 function rolfStockLimitMsg(n) {
   return n === 1 ? tr('stockLimit1', 'Only one piece left in stock.', "Il ne reste qu'une pièce en stock.")
                  : tr('stockLimitN', 'Maximum quantity in stock reached.', 'Quantité maximale en stock atteinte.');
@@ -329,6 +361,7 @@ function rolfStockLimitMsg(n) {
 
 function changeQty(idx, delta) {
   if (delta > 0 && cart[idx].max && cart[idx].qty >= cart[idx].max) { rolfCartMsg(rolfStockLimitMsg(cart[idx].max), true); return; }
+  if (delta > 0 && cart[idx].qty >= CART_MAX_QTY) { rolfCartMsg(rolfQtyLimitMsg(), true); return; }
   cart[idx].qty += delta;
   if (cart[idx].qty <= 0) cart.splice(idx, 1);
   saveCart(); updateCartUI();
@@ -341,6 +374,7 @@ function removeFromCart(idx) {
 
 /* ========== CART SIDEBAR ========== */
 function openCart() {
+  rolfRefreshCart();
   document.getElementById('cartSidebar')?.classList.add('open');
   document.getElementById('cartOverlay')?.classList.add('open');
   document.body.style.overflow = 'hidden';

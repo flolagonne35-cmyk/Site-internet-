@@ -9,10 +9,10 @@
 // Provided automatically by Supabase (welcome codes, table public.newsletter):
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 // Optional:
-//   SITE_URL            defaults to the GitHub Pages address
+//   SITE_URL            defaults to https://maisonrolf.com
 //   ALLOWED_ORIGINS     comma-separated, defaults to the GitHub Pages origin + maisonrolf.com
 
-const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://flolagonne35-cmyk.github.io/Site-internet-").replace(/\/$/, "");
+const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://maisonrolf.com").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";
 const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
@@ -21,7 +21,7 @@ const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const WELCOME_COUPON = "ROLF-BIENVENUE-10";
 const WELCOME_CODE = /^ROLF10-[A-Z0-9]{6}$/;
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
-  "https://flolagonne35-cmyk.github.io,https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev").split(",").map((s) => s.trim());
+  "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
 
 // Shipping rules — keep in sync with SHIPPING in js/main.js and the "Livraison & retours" page.
 const SHIPPING = {

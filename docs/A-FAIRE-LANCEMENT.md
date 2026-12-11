@@ -8,7 +8,11 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 - [ ] 👤 **Supabase → SQL Editor** : coller et lancer `supabase/messages.sql`, puis `supabase/securite.sql`
       (formulaire de contact, newsletter et code -10 % enregistrés + toutes les protections testées).
 - [ ] 👤 **Stripe** (quand le patron valide) : créer le compte, puis mettre dans GitHub (Settings → Secrets → Actions)
-      `STRIPE_SECRET_KEY` (sk_live_…) et `STRIPE_WEBHOOK_SECRET` (whsec_…). Guide : `docs/STRIPE.md`.
+      `SUPABASE_ACCESS_TOKEN` (supabase.com → Account → Access Tokens), `STRIPE_SECRET_KEY` (sk_live_…)
+      et `STRIPE_WEBHOOK_SECRET` (whsec_…). Guide : `docs/STRIPE.md`.
+      Aujourd'hui ces secrets manquent : la fonction de paiement n'a jamais été envoyée chez Supabase.
+      Ordre important : lancer `supabase/securite.sql` **avant** (sinon la page registre ne s'ouvre plus).
+      Dès que les secrets sont là, l'envoi se fait tout seul, **après** les tests de sécurité et les 2000 paniers.
 - [ ] 🤖 Activer le paiement sur le site (`CHECKOUT_ENABLED`) dès que les clés sont en place, et faire un vrai
       paiement test de 1 € remboursé.
 - [ ] 👤 **Brancher le Sheet** : script `docs/apps-script-rolf.gs` dans le Sheet → Déployer en Application Web →

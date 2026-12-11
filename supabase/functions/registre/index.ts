@@ -18,7 +18,7 @@ const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const PASSWORD = Deno.env.get("REGISTRE_PASSWORD") ?? "";
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
-  "https://flolagonne35-cmyk.github.io,https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev").split(",").map((s) => s.trim());
+  "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
 
 // Champs modifiables depuis la page (jamais id, created_at, stripe_session, unite, source).
 const EDITABLE = [

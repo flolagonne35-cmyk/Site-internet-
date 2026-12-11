@@ -10,6 +10,7 @@ const suites = [
   ['Base de données (copie locale PGlite)', 'node', ['db_attacks.mjs']],
   ['Données des robots (Sheet, stock, Excel)', 'python3', ['data_attacks.py']],
   ['Fonctions serveur (registre, paiement)', deno, ['run', '-A', 'functions_attacks.ts']],
+  ['Paiement : 2000 paniers (copie locale, faux Stripe)', deno, ['run', '-A', 'checkout_carts.ts']],
   ['Site public (simulateur Cloudflare)', 'node', ['site_attacks.mjs']],
   ['Navigateur (code caché dans les données)', 'node', ['browser_attacks.mjs']],
 ];

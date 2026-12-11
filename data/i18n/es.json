@@ -103,7 +103,10 @@
   "reviewAskText": "Cuando recibas tu pedido, cuéntanos qué te parece:",
   "reviewAskBtn": "Opinar →",
   "share": "Compartir",
-  "copyLink": "Copiar enlace"
+  "copyLink": "Copiar enlace",
+  "qtyLimit": "Máximo 10 unidades por artículo y pedido.",
+  "cartGone": "«{name}» ya no está disponible y se ha retirado de la cesta.",
+  "cartPrice": "El precio de «{name}» es ahora {price}."
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",
