@@ -801,7 +801,7 @@ input, textarea { font-family: inherit; }
 .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
 .blog-card { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: var(--transition); background: var(--white); }
 .blog-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--shadow-lg); }
-.blog-card img { aspect-ratio: 16/10; object-fit: cover; }
+.blog-card img { aspect-ratio: 1; object-fit: cover; width: 100%; } /* photos carrées : la photo entière, rien de coupé */
 .blog-card-body { padding: 20px; }
 .blog-card-tag { font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
 .blog-card h3 { font-family: var(--font-serif); font-size: 1.1rem; margin: 8px 0; }
