@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Saffier sieraden — 34 modellen vanaf € 95 | ROLF</title>
+  <meta name="description" content="Saffier sieraden: 34 modellen van Orus Bijoux en Jackie Gold van € 95 tot € 555. Officiële dealer, verzending naar de hele EU, 30 dagen retour." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111311" />
+  <style>
+.collection-intro { padding: 36px 0 0; font-size: 0.92rem; color: var(--text-grey); max-width: 760px; line-height: 1.7; }
+
+    .collection-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0 60px; }
+    .filters-sidebar { position: sticky; top: 100px; align-self: start; }
+    .filters-sidebar-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filters-sidebar-hdr button { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-group h3 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; color: var(--text-grey); transition: var(--transition); }
+    .filter-option:hover { color: var(--text-dark); }
+    .filter-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+    .collection-search-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; }
+    .collection-search-input:focus { border-color: var(--accent); }
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-input { width: 80px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; }
+    .price-input:focus { border-color: var(--accent); }
+
+    .filter-toggle-btn { display: none; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 100px; background: var(--white); font-size: 0.85rem; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+    .filter-toggle-btn.active { background: var(--dark); color: var(--gold-muted); border-color: var(--dark); }
+
+    .collection-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .collection-count { font-size: 0.88rem; color: var(--text-grey); }
+    .sort-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; cursor: pointer; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+
+    .brand-story { position: relative; display: none; background-size: cover; background-position: center; border-radius: var(--radius-sm); padding: 32px 28px; margin-bottom: 28px; overflow: hidden; isolation: isolate; }
+    .brand-story.visible { display: block; }
+    .brand-story::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(201,161,119,0.3) 0%, rgba(201,161,119,0) 60%), linear-gradient(120deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.82) 100%); z-index: 0; }
+    .brand-story h2, .brand-story p { position: relative; z-index: 1; }
+    .brand-story h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .brand-story p { font-size: 0.88rem; color: rgba(255,255,255,0.86); line-height: 1.75; max-width: 760px; }
+    .brand-story p + p { margin-top: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 48px; }
+    .page-btn {
+      min-width: 40px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 100px;
+      background: var(--white); color: var(--text-dark);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 700; }
+    .page-btn.page-nav { padding: 0 16px; }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-ellipsis { color: var(--text-muted); padding: 0 4px; }
+
+    .filters-handle, .filters-close, .filters-sheet-footer { display: none; }
+    @media (max-width: 900px) {
+      .collection-layout { grid-template-columns: 1fr; }
+      .filters-sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1100;
+        height: 60vh; height: 60dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        background: var(--white); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,0.18);
+        padding: 6px 20px 0; transform: translateY(105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters-sidebar.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      .filters-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 0; }
+      .filters-sidebar-hdr { position: sticky; top: -6px; z-index: 2; background: var(--white); padding: 12px 0; margin-bottom: 8px; gap: 12px; }
+      .filters-sidebar-hdr h2 { margin-right: auto; }
+      .filters-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-dark) !important; font-size: 0.9rem !important; }
+      .filter-group { margin-bottom: 22px; }
+      .filters-sheet-footer { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; z-index: 2; background: var(--white); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 8px; }
+      .filters-clear { font-size: 0.85rem; font-weight: 600; color: var(--text-grey); padding: 10px 4px; }
+      .filters-apply { flex: 1; justify-content: center; }
+      .filter-toggle-btn { display: flex; order: -1; width: 100%; justify-content: center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/bijoux-saphir.html" />
+  <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/sapphire-jewellery.html" />
+  <link rel="alternate" hreflang="de" href="https://maisonrolf.com/de/saphir-schmuck.html" />
+  <link rel="alternate" hreflang="es" href="https://maisonrolf.com/es/joyas-zafiro.html" />
+  <link rel="alternate" hreflang="it" href="https://maisonrolf.com/it/gioielli-zaffiro.html" />
+  <link rel="alternate" hreflang="nl" href="https://maisonrolf.com/nl/saffier-sieraden.html" />
+  <link rel="alternate" hreflang="x-default" href="https://maisonrolf.com/en/sapphire-jewellery.html" />
+  <link rel="canonical" href="https://maisonrolf.com/nl/saffier-sieraden.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Saffier sieraden — 34 modellen vanaf € 95 | ROLF" />
+  <meta property="og:description" content="Saffier sieraden: 34 modellen van Orus Bijoux en Jackie Gold van € 95 tot € 555. Officiële dealer, verzending naar de hele EU, 30 dagen retour." />
+  <meta property="og:url" content="https://maisonrolf.com/nl/saffier-sieraden.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Saffier sieraden — 34 modellen vanaf € 95 | ROLF" />
+  <meta name="twitter:description" content="Saffier sieraden: 34 modellen van Orus Bijoux en Jackie Gold van € 95 tot € 555. Officiële dealer, verzending naar de hele EU, 30 dagen retour." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maisonrolf.com/nl/index.html"}, {"@type": "ListItem", "position": 2, "name": "Saffier sieraden", "item": "https://maisonrolf.com/nl/saffier-sieraden.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Saffier sieraden", "description": "Saffier sieraden: 34 modellen van Orus Bijoux en Jackie Gold van € 95 tot € 555. Officiële dealer, verzending naar de hele EU, 30 dagen retour.", "url": "https://maisonrolf.com/nl/saffier-sieraden.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 34, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1161saphirbleu.html"}, {"@type": "ListItem", "position": 2, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1161saphirbleu.html"}, {"@type": "ListItem", "position": 3, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1161saphirbleu.html"}, {"@type": "ListItem", "position": 4, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1161saphirnoir.html"}, {"@type": "ListItem", "position": 5, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1161saphirnoir.html"}, {"@type": "ListItem", "position": 6, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1161saphirnoir.html"}, {"@type": "ListItem", "position": 7, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1163saphirbleu.html"}, {"@type": "ListItem", "position": 8, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1163saphirbleu.html"}, {"@type": "ListItem", "position": 9, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1163saphirbleu.html"}, {"@type": "ListItem", "position": 10, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1163saphirnoir.html"}, {"@type": "ListItem", "position": 11, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1163saphirnoir.html"}, {"@type": "ListItem", "position": 12, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1163saphirnoir.html"}, {"@type": "ListItem", "position": 13, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1165saphirbleu.html"}, {"@type": "ListItem", "position": 14, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1165saphirjaune.html"}, {"@type": "ListItem", "position": 15, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1165saphirnoir.html"}, {"@type": "ListItem", "position": 16, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1165saphirnoir.html"}, {"@type": "ListItem", "position": 17, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1158jaunesaphir.html"}, {"@type": "ListItem", "position": 18, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1158jaunesaphir.html"}, {"@type": "ListItem", "position": 19, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-saffier-bod1158saphirnoir.html"}, {"@type": "ListItem", "position": 20, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-saffier-brd1158saphirnoir.html"}, {"@type": "ListItem", "position": 21, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-cod1158saphirnoir.html"}, {"@type": "ListItem", "position": 22, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-saffier-con1156saphirbleu.html"}, {"@type": "ListItem", "position": 23, "url": "https://maisonrolf.com/nl/oorbellen-orus-bijoux-natuurlijke-parels-bod1159perlesaphir.html"}, {"@type": "ListItem", "position": 24, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-natuurlijke-parels-brd1159perlesaphir.html"}, {"@type": "ListItem", "position": 25, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-natuurlijke-parels-cod1159perlesaphir.html"}, {"@type": "ListItem", "position": 26, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-natuurlijke-parels-cod1160perlerubis.html"}, {"@type": "ListItem", "position": 27, "url": "https://maisonrolf.com/nl/armband-orus-bijoux-natuurlijke-parels-brd1160perlesaphir.html"}, {"@type": "ListItem", "position": 28, "url": "https://maisonrolf.com/nl/ketting-orus-bijoux-natuurlijke-parels-cod1160perlesaphir.html"}, {"@type": "ListItem", "position": 29, "url": "https://maisonrolf.com/nl/oorbellen-jackie-gold-oorknopjes-driehoek-saffier-jke20-014.html"}, {"@type": "ListItem", "position": 30, "url": "https://maisonrolf.com/nl/oorbellen-jackie-gold-los-oorknopje-driehoek-saffier-jks20-014.html"}]}}</script>
+  <meta property="og:image" content="https://maisonrolf.com/images/products/BOD1161SAPHIRBLEU.jpg" />
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Verzending naar heel Europa — <a href="collection.html">Ontdek de collecties →</a>
+</div>
+
+<script src="../js/i18n-nl.js"></script>
+<script src="../js/layout.js?v=202612111311"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collectie</a> / Saffier sieraden</div>
+    <h1>Saffier sieraden</h1>
+    <p>Sieraden met saffieren in 14 karaat goud.</p>
+    <p class="cat-intro">Saffier is een van de hardste en meest geliefde edelstenen. Het diepe blauw past perfect bij goud.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="collection-layout">
+
+    <!-- FILTRES -->
+    <aside class="filters-sidebar">
+      <div class="filters-handle"></div>
+      <div class="filters-sidebar-hdr">
+        <h2 style="font-size:1rem;font-family:var(--font-serif)">Filteren</h2>
+        <button onclick="clearCatalogFilters()">Wissen</button>
+        <button type="button" class="filters-close" aria-label="Filters sluiten" onclick="rolfToggleFilters(false)">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Zoeken</h3>
+        <input class="collection-search-input" type="text" id="collectionSearch" placeholder="Artikelnummer, naam, merk…" />
+      </div>
+
+      <div class="filter-group">
+        <h3>Merk</h3>
+        <div class="filter-options" id="filterBrand"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Voor</h3>
+        <div class="filter-options" id="filterPublic"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Producttype</h3>
+        <div class="filter-options" id="filterType"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Materiaal</h3>
+        <div class="filter-options" id="filterMaterial"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Kleur</h3>
+        <div class="filter-options" id="filterColor"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Stijl</h3>
+        <div class="filter-options" id="filterStyle"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Prijs</h3>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" value="0" />
+          <span>—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" value="" />
+        </div>
+      </div>
+
+      <div class="filters-sheet-footer">
+        <button type="button" class="filters-clear" onclick="clearCatalogFilters()">Alles wissen</button>
+        <button type="button" class="btn btn-gold filters-apply" onclick="rolfToggleFilters(false)">Toon <span class="js-result-count">…</span> producten</button>
+      </div>
+    </aside>
+
+    <!-- PRODUITS -->
+    <div>
+      <div class="brand-story" id="brandStory"></div>
+
+      <div class="collection-header">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="rolfToggleFilters()"><span data-icon="filter"></span> Filteren</button>
+        <span class="collection-count"><span id="resultCount">34</span> artikelen</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="relevance">Sorteren: relevantie</option>
+          <option value="price-asc">Prijs: laag naar hoog</option>
+          <option value="price-desc">Prijs: hoog naar laag</option>
+        </select>
+        <div class="grid-view" id="gridView"><button type="button" data-cols="1" aria-label="1 per rij" onclick="rolfSetCols(1)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg></button><button type="button" data-cols="2" aria-label="2 per rij" onclick="rolfSetCols(2)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="14" rx="1.2"/><rect x="11" y="3" width="7" height="14" rx="1.2"/></svg></button><button type="button" data-cols="3" aria-label="3 per rij" onclick="rolfSetCols(3)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="3" width="4.6" height="14" rx="1"/><rect x="7.7" y="3" width="4.6" height="14" rx="1"/><rect x="13.9" y="3" width="4.6" height="14" rx="1"/></svg></button></div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="collection-grid" id="productsGrid"><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1161saphirbleu.html" class="card-track"><img src="../images/thumbs/BOD1161SAPHIRBLEU.webp" data-full="../images/products/BOD1161SAPHIRBLEU.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1161saphirbleu.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 145</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1161saphirbleu.html" class="card-track"><img src="../images/thumbs/BRD1161SAPHIRBLEU.webp" data-full="../images/products/BRD1161SAPHIRBLEU.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1161saphirbleu.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 149</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1161saphirbleu.html" class="card-track"><img src="../images/thumbs/COD1161SAPHIRBLEU.webp" data-full="../images/products/COD1161SAPHIRBLEU.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1161saphirbleu.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 185</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1161saphirnoir.html" class="card-track"><img src="../images/thumbs/BOD1161SAPHIRNOIR.webp" data-full="../images/products/BOD1161SAPHIRNOIR.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1161saphirnoir.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 135</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1161saphirnoir.html" class="card-track"><img src="../images/thumbs/BRD1161SAPHIRNOIR.webp" data-full="../images/products/BRD1161SAPHIRNOIR.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1161saphirnoir.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 140</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1161saphirnoir.html" class="card-track"><img src="../images/thumbs/COD1161SAPHIRNOIR.webp" data-full="../images/products/COD1161SAPHIRNOIR.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1161saphirnoir.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 175</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1163saphirbleu.html" class="card-track"><img src="../images/thumbs/BOD1163SAPHIRBLEU.webp" data-full="../images/products/BOD1163SAPHIRBLEU.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1163saphirbleu.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 199</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1163saphirbleu.html" class="card-track"><img src="../images/thumbs/BRD1163SAPHIRBLEU.webp" data-full="../images/products/BRD1163SAPHIRBLEU.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1163saphirbleu.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 175</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1163saphirbleu.html" class="card-track"><img src="../images/thumbs/COD1163SAPHIRBLEU.webp" data-full="../images/products/COD1163SAPHIRBLEU.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1163saphirbleu.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 225</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1163saphirnoir.html" class="card-track"><img src="../images/thumbs/BOD1163SAPHIRNOIR.webp" data-full="../images/products/BOD1163SAPHIRNOIR.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1163saphirnoir.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 185</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1163saphirnoir.html" class="card-track"><img src="../images/thumbs/BRD1163SAPHIRNOIR.webp" data-full="../images/products/BRD1163SAPHIRNOIR.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1163saphirnoir.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 165</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1163saphirnoir.html" class="card-track"><img src="../images/thumbs/COD1163SAPHIRNOIR.webp" data-full="../images/products/COD1163SAPHIRNOIR.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1163saphirnoir.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 209</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1165saphirbleu.html" class="card-track"><img src="../images/thumbs/COD1165SAPHIRBLEU.webp" data-full="../images/products/COD1165SAPHIRBLEU.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1165saphirbleu.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 210</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1165saphirjaune.html" class="card-track"><img src="../images/thumbs/COD1165SAPHIRJAUNE.webp" data-full="../images/products/COD1165SAPHIRJAUNE.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1165saphirjaune.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 210</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1165saphirnoir.html" class="card-track"><img src="../images/thumbs/BRD1165SAPHIRNOIR.webp" data-full="../images/products/BRD1165SAPHIRNOIR.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1165saphirnoir.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 129</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1165saphirnoir.html" class="card-track"><img src="../images/thumbs/COD1165SAPHIRNOIR.webp" data-full="../images/products/COD1165SAPHIRNOIR.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1165saphirnoir.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 199</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1158jaunesaphir.html" class="card-track"><img src="../images/thumbs/BOD1158JAUNESAPHIR.webp" data-full="../images/products/BOD1158JAUNESAPHIR.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1158jaunesaphir.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 125</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1158jaunesaphir.html" class="card-track"><img src="../images/thumbs/BRD1158JAUNESAPHIR.webp" data-full="../images/products/BRD1158JAUNESAPHIR.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1158jaunesaphir.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 109</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-saffier-bod1158saphirnoir.html" class="card-track"><img src="../images/thumbs/BOD1158SAPHIRNOIR.webp" data-full="../images/products/BOD1158SAPHIRNOIR.jpg" alt="Orus Oorbellen Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-saffier-bod1158saphirnoir.html" class="product-name">Orus Oorbellen Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 125</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-saffier-brd1158saphirnoir.html" class="card-track"><img src="../images/thumbs/BRD1158SAPHIRNOIR.webp" data-full="../images/products/BRD1158SAPHIRNOIR.jpg" alt="Orus Armband Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-saffier-brd1158saphirnoir.html" class="product-name">Orus Armband Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 105</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-cod1158saphirnoir.html" class="card-track"><img src="../images/thumbs/COD1158SAPHIRNOIR.webp" data-full="../images/products/COD1158SAPHIRNOIR.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-cod1158saphirnoir.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 149</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-saffier-con1156saphirbleu.html" class="card-track"><img src="../images/thumbs/CON1156SAPHIRBLEU.webp" data-full="../images/products/CON1156SAPHIRBLEU.jpg" alt="Orus Ketting Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-saffier-con1156saphirbleu.html" class="product-name">Orus Ketting Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 555</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-orus-bijoux-natuurlijke-parels-bod1159perlesaphir.html" class="card-track"><img src="../images/thumbs/BOD1159PERLESAPHIR.webp" data-full="../images/products/BOD1159PERLESAPHIR.jpg" alt="Orus Oorbellen Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="oorbellen-orus-bijoux-natuurlijke-parels-bod1159perlesaphir.html" class="product-name">Orus Oorbellen Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 95</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-natuurlijke-parels-brd1159perlesaphir.html" class="card-track"><img src="../images/thumbs/BRD1159PERLESAPHIR.webp" data-full="../images/products/BRD1159PERLESAPHIR.jpg" alt="Orus Armband Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-natuurlijke-parels-brd1159perlesaphir.html" class="product-name">Orus Armband Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 119</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-natuurlijke-parels-cod1159perlesaphir.html" class="card-track"><img src="../images/thumbs/COD1159PERLESAPHIR.webp" data-full="../images/products/COD1159PERLESAPHIR.jpg" alt="Orus Ketting Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-natuurlijke-parels-cod1159perlesaphir.html" class="product-name">Orus Ketting Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 235</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-natuurlijke-parels-cod1160perlerubis.html" class="card-track"><img src="../images/thumbs/COD1160PERLERUBIS.webp" data-full="../images/products/COD1160PERLERUBIS.jpg" alt="Orus Ketting Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-natuurlijke-parels-cod1160perlerubis.html" class="product-name">Orus Ketting Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 170</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="armband-orus-bijoux-natuurlijke-parels-brd1160perlesaphir.html" class="card-track"><img src="../images/thumbs/BRD1160PERLESAPHIR.webp" data-full="../images/products/BRD1160PERLESAPHIR.jpg" alt="Orus Armband Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="armband-orus-bijoux-natuurlijke-parels-brd1160perlesaphir.html" class="product-name">Orus Armband Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 105</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="ketting-orus-bijoux-natuurlijke-parels-cod1160perlesaphir.html" class="card-track"><img src="../images/thumbs/COD1160PERLESAPHIR.webp" data-full="../images/products/COD1160PERLESAPHIR.jpg" alt="Orus Ketting Natuurlijke parels" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="ketting-orus-bijoux-natuurlijke-parels-cod1160perlesaphir.html" class="product-name">Orus Ketting Natuurlijke parels</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 170</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-jackie-gold-oorknopjes-driehoek-saffier-jke20-014.html" class="card-track"><img src="../images/thumbs/JKE20.014.webp" data-full="../images/products/JKE20.014.jpg" alt="Jackie Gold Oorknopjes Driehoek Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="oorbellen-jackie-gold-oorknopjes-driehoek-saffier-jke20-014.html" class="product-name">Jackie Gold Oorknopjes Driehoek Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 199</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="oorbellen-jackie-gold-los-oorknopje-driehoek-saffier-jks20-014.html" class="card-track"><img src="../images/thumbs/JKS20.014.webp" data-full="../images/products/JKS20.014.jpg" alt="Jackie Gold Los oorknopje Driehoek Saffier" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="oorbellen-jackie-gold-los-oorknopje-driehoek-saffier-jks20-014.html" class="product-name">Jackie Gold Los oorknopje Driehoek Saffier</a><div class="product-footer"><div class="product-price"><span class="price-now">€ 99</span></div></div></div></div></div>
+      <div class="no-results" id="noResults">Geen artikelen gevonden met deze filters. <button onclick="clearCatalogFilters()" style="color:var(--accent);font-weight:600">Filters wissen</button></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cat-seo container">
+  <h2>Saffier sieraden</h2>
+  <p>Onze selectie telt 34 modellen van Orus Bijoux en Jackie Gold, van € 95 tot € 555. Verzending naar de hele EU, 30 dagen retour, 1 jaar garantie.</p>
+  <nav class="cat-links" aria-label="Zie ook"><h3>Zie ook</h3><p class="cat-links-group"><strong>Sieraden</strong> <a href="sieraden.html">Sieraden</a> · <a href="zilveren-sieraden.html">Zilveren sieraden 925</a> · <a href="oorbellen.html">Oorbellen</a> · <a href="kettingen.html">Kettingen</a> · <a href="topaas-sieraden.html">Topaas-sieraden</a> · <a href="zilveren-kettingen.html">Zilveren kettingen</a> · <a href="armbanden.html">Armbanden</a></p><p class="cat-links-group"><strong>Horloges</strong> <a href="horloges.html">Horloges</a> · <a href="dameshorloges.html">Dameshorloges</a> · <a href="herenhorloges.html">Herenhorloges</a></p></nav>
+</section>
+
+<section class="newsletter-section" style="margin-top:0">
+  <div class="container">
+    <p class="section-tag">Exclusief aanbod</p>
+    <h2 class="section-title reveal">Ontvang onze nieuwigheden</h2>
+    <p class="section-subtitle reveal">Schrijf je in en krijg <strong style="color:var(--gold-muted)">-10%</strong> korting op je eerste bestelling.</p>
+    <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" type="email" placeholder="Je e-mailadres" required />
+      <button class="btn btn-gold" type="submit">Inschrijven</button>
+    </form>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>window.ROLF_PRESET = {"filters": {"type": ["bagues", "boucles", "bracelets", "colliers"]}, "refs": ["BOD1161SAPHIRBLEU", "BRD1161SAPHIRBLEU", "COD1161SAPHIRBLEU", "BOD1161SAPHIRNOIR", "BRD1161SAPHIRNOIR", "COD1161SAPHIRNOIR", "BOD1163SAPHIRBLEU", "BRD1163SAPHIRBLEU", "COD1163SAPHIRBLEU", "BOD1163SAPHIRNOIR", "BRD1163SAPHIRNOIR", "COD1163SAPHIRNOIR", "COD1165SAPHIRBLEU", "COD1165SAPHIRJAUNE", "BRD1165SAPHIRNOIR", "COD1165SAPHIRNOIR", "BOD1158JAUNESAPHIR", "BRD1158JAUNESAPHIR", "BOD1158SAPHIRNOIR", "BRD1158SAPHIRNOIR", "COD1158SAPHIRNOIR", "CON1156SAPHIRBLEU", "BOD1159PERLESAPHIR", "BRD1159PERLESAPHIR", "COD1159PERLESAPHIR", "COD1160PERLERUBIS", "BRD1160PERLESAPHIR", "COD1160PERLESAPHIR", "JKE20.014", "JKS20.014", "JKE24.014", "JKS24.014", "JKP24.435", "JKR23.364"]};</script>
+<script src="../js/main.js?v=202612111311"></script>
+</body>
+</html>

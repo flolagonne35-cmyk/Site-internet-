@@ -22,6 +22,7 @@ COL = {
     'type':  dict(fr='Type', en='Type', de='Art', es='Tipo', it='Tipo', nl='Soort'),
     'price': dict(fr='Prix', en='Price', de='Preis', es='Precio', it='Prezzo', nl='Prijs'),
     'brand': dict(fr='Marques', en='Brands', de='Marken', es='Marcas', it='Marchi', nl='Merken'),
+    'stone': dict(fr='Pierres & motifs', en='Stones & motifs', de='Steine & Motive', es='Piedras y motivos', it='Pietre e motivi', nl='Stenen & motieven'),
     'mat':   dict(fr='Matière', en='Material', de='Material', es='Material', it='Materiale', nl='Materiaal'),
 }
 # short labels of the links (the page itself keeps its full name)
@@ -41,6 +42,18 @@ LBL = {
     'montres-limitees': dict(fr='Éditions limitées', en='Limited editions', de='Limitierte Editionen', es='Ediciones limitadas', it='Edizioni limitate', nl='Gelimiteerde edities'),
     'montres-femme-moins-100': dict(fr='Femme à moins de 100 €', en='Women under €100', de='Damen unter 100 €', es='Mujer por menos de 100 €', it='Donna sotto 100 €', nl='Dames onder € 100'),
     'montres-homme-moins-100': dict(fr='Homme à moins de 100 €', en='Men under €100', de='Herren unter 100 €', es='Hombre por menos de 100 €', it='Uomo sotto 100 €', nl='Heren onder € 100'),
+    'montres-quartz': dict(fr='Quartz', en='Quartz', de='Quarz', es='Cuarzo', it='Quarzo', nl='Quartz'),
+    'montres-acier': dict(fr='Bracelet acier', en='Steel bracelet', de='Edelstahlarmband', es='Brazalete de acero', it='Bracciale in acciaio', nl='Stalen band'),
+    'montres-etanches': dict(fr='Étanches 100 m', en='Water-resistant 100 m', de='Wasserdicht 100 m', es='Sumergibles 100 m', it='Impermeabili 100 m', nl='Waterdicht 100 m'),
+    'montres-japonaises': dict(fr='Mouvement japonais', en='Japanese movement', de='Japanisches Uhrwerk', es='Movimiento japonés', it='Movimento giapponese', nl='Japans uurwerk'),
+    'bijoux-spinelle': dict(fr='Spinelle', en='Spinel', de='Spinell', es='Espinela', it='Spinello', nl='Spinel'),
+    'bijoux-saphir': dict(fr='Saphir', en='Sapphire', de='Saphir', es='Zafiro', it='Zaffiro', nl='Saffier'),
+    'bijoux-rubis': dict(fr='Rubis', en='Ruby', de='Rubin', es='Rubí', it='Rubino', nl='Robijn'),
+    'bijoux-tourmaline': dict(fr='Tourmaline', en='Tourmaline', de='Turmalin', es='Turmalina', it='Tormalina', nl='Toermalijn'),
+    'topaze': dict(fr='Topaze', en='Topaz', de='Topas', es='Topacio', it='Topazio', nl='Topaas'),
+    'bijoux-etoile': dict(fr='Motif étoile', en='Star motif', de='Sternmotiv', es='Motivo estrella', it='Motivo stella', nl='Stermotief'),
+    'bijoux-fleur': dict(fr='Motif fleur', en='Flower motif', de='Blumenmotiv', es='Motivo flor', it='Motivo fiore', nl='Bloemmotief'),
+    'coeur': dict(fr='Motif cœur', en='Heart motif', de='Herzmotiv', es='Motivo corazón', it='Motivo cuore', nl='Hartmotief'),
     'montres-moins-200': dict(fr='Moins de 200 €', en='Under €200', de='Unter 200 €', es='Menos de 200 €', it='Sotto 200 €', nl='Onder € 200'),
     'bagues': dict(fr='Bagues', en='Rings', de='Ringe', es='Anillos', it='Anelli', nl='Ringen'),
     'colliers': dict(fr='Colliers', en='Necklaces', de='Halsketten', es='Collares', it='Collane', nl='Kettingen'),
@@ -67,7 +80,8 @@ MENUS = {
         cols=[('brand', [k for k, _ in BRANDS]),
               ('who', ['montres-femme', 'montres-homme', 'montres-enfant']),
               ('type', ['montres-automatiques', 'montres-connectees', 'montres-chrono', 'montres-squelette',
-                        'montres-suisses', 'montres-limitees', 'montres-dorees', 'montres-cuir', 'montres-milanais']),
+                        'montres-suisses', 'montres-japonaises', 'montres-quartz', 'montres-limitees', 'montres-dorees',
+                        'montres-cuir', 'montres-milanais', 'montres-acier', 'montres-etanches']),
               ('price', ['montres-femme-moins-100', 'montres-homme-moins-100', 'montres-moins-200'])]),
     'bijoux': dict(
         top=dict(fr='Bijoux', en='Jewellery', de='Schmuck', es='Joyas', it='Gioielli', nl='Sieraden'),
@@ -76,6 +90,7 @@ MENUS = {
         cols=[('brand', [k for k, _ in JEWEL_BRANDS]),
               ('type', ['bagues', 'colliers', 'pendentifs', 'bracelets', 'boucles', 'creoles', 'puces']),
               ('mat', ['bijoux-argent', 'bijoux-or', 'perles']),
+              ('stone', ['topaze', 'bijoux-spinelle', 'bijoux-saphir', 'bijoux-rubis', 'bijoux-tourmaline', 'bijoux-etoile', 'bijoux-fleur', 'coeur']),
               ('who', ['bijoux', 'cadeaux-femme-100'])]),
 }
 MIN_LINKS = 1   # a column with no existing page is left out

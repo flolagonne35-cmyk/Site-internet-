@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Joyas flor — 27 modelos desde 79 € | ROLF</title>
+  <meta name="description" content="Joyas flor: 27 modelos de Orus Bijoux y Jackie Gold de 79 € a 599 €. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111311" />
+  <style>
+.collection-intro { padding: 36px 0 0; font-size: 0.92rem; color: var(--text-grey); max-width: 760px; line-height: 1.7; }
+
+    .collection-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0 60px; }
+    .filters-sidebar { position: sticky; top: 100px; align-self: start; }
+    .filters-sidebar-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filters-sidebar-hdr button { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-group h3 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; color: var(--text-grey); transition: var(--transition); }
+    .filter-option:hover { color: var(--text-dark); }
+    .filter-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+    .collection-search-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; }
+    .collection-search-input:focus { border-color: var(--accent); }
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-input { width: 80px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; }
+    .price-input:focus { border-color: var(--accent); }
+
+    .filter-toggle-btn { display: none; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 100px; background: var(--white); font-size: 0.85rem; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+    .filter-toggle-btn.active { background: var(--dark); color: var(--gold-muted); border-color: var(--dark); }
+
+    .collection-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .collection-count { font-size: 0.88rem; color: var(--text-grey); }
+    .sort-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; cursor: pointer; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+
+    .brand-story { position: relative; display: none; background-size: cover; background-position: center; border-radius: var(--radius-sm); padding: 32px 28px; margin-bottom: 28px; overflow: hidden; isolation: isolate; }
+    .brand-story.visible { display: block; }
+    .brand-story::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(201,161,119,0.3) 0%, rgba(201,161,119,0) 60%), linear-gradient(120deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.82) 100%); z-index: 0; }
+    .brand-story h2, .brand-story p { position: relative; z-index: 1; }
+    .brand-story h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .brand-story p { font-size: 0.88rem; color: rgba(255,255,255,0.86); line-height: 1.75; max-width: 760px; }
+    .brand-story p + p { margin-top: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 48px; }
+    .page-btn {
+      min-width: 40px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 100px;
+      background: var(--white); color: var(--text-dark);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 700; }
+    .page-btn.page-nav { padding: 0 16px; }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-ellipsis { color: var(--text-muted); padding: 0 4px; }
+
+    .filters-handle, .filters-close, .filters-sheet-footer { display: none; }
+    @media (max-width: 900px) {
+      .collection-layout { grid-template-columns: 1fr; }
+      .filters-sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1100;
+        height: 60vh; height: 60dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        background: var(--white); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,0.18);
+        padding: 6px 20px 0; transform: translateY(105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters-sidebar.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      .filters-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 0; }
+      .filters-sidebar-hdr { position: sticky; top: -6px; z-index: 2; background: var(--white); padding: 12px 0; margin-bottom: 8px; gap: 12px; }
+      .filters-sidebar-hdr h2 { margin-right: auto; }
+      .filters-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-dark) !important; font-size: 0.9rem !important; }
+      .filter-group { margin-bottom: 22px; }
+      .filters-sheet-footer { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; z-index: 2; background: var(--white); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 8px; }
+      .filters-clear { font-size: 0.85rem; font-weight: 600; color: var(--text-grey); padding: 10px 4px; }
+      .filters-apply { flex: 1; justify-content: center; }
+      .filter-toggle-btn { display: flex; order: -1; width: 100%; justify-content: center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/bijoux-fleur.html" />
+  <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/flower-jewellery.html" />
+  <link rel="alternate" hreflang="de" href="https://maisonrolf.com/de/blumen-schmuck.html" />
+  <link rel="alternate" hreflang="es" href="https://maisonrolf.com/es/joyas-flor.html" />
+  <link rel="alternate" hreflang="it" href="https://maisonrolf.com/it/gioielli-fiore.html" />
+  <link rel="alternate" hreflang="nl" href="https://maisonrolf.com/nl/bloem-sieraden.html" />
+  <link rel="alternate" hreflang="x-default" href="https://maisonrolf.com/en/flower-jewellery.html" />
+  <link rel="canonical" href="https://maisonrolf.com/es/joyas-flor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Joyas flor — 27 modelos desde 79 € | ROLF" />
+  <meta property="og:description" content="Joyas flor: 27 modelos de Orus Bijoux y Jackie Gold de 79 € a 599 €. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días." />
+  <meta property="og:url" content="https://maisonrolf.com/es/joyas-flor.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Joyas flor — 27 modelos desde 79 € | ROLF" />
+  <meta name="twitter:description" content="Joyas flor: 27 modelos de Orus Bijoux y Jackie Gold de 79 € a 599 €. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://maisonrolf.com/es/index.html"}, {"@type": "ListItem", "position": 2, "name": "Joyas flor", "item": "https://maisonrolf.com/es/joyas-flor.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Joyas flor", "description": "Joyas flor: 27 modelos de Orus Bijoux y Jackie Gold de 79 € a 599 €. Distribuidor oficial, envío a toda la UE, devoluciones en 30 días.", "url": "https://maisonrolf.com/es/joyas-flor.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://maisonrolf.com/es/collar-orus-bijoux-turmalina-cod200tourmaline.html"}, {"@type": "ListItem", "position": 2, "url": "https://maisonrolf.com/es/collar-orus-bijoux-espinela-cod200noirgold.html"}, {"@type": "ListItem", "position": 3, "url": "https://maisonrolf.com/es/pulsera-orus-bijoux-espinela-brd200noirrh.html"}, {"@type": "ListItem", "position": 4, "url": "https://maisonrolf.com/es/collar-orus-bijoux-espinela-cod200noirrh.html"}, {"@type": "ListItem", "position": 5, "url": "https://maisonrolf.com/es/collar-orus-bijoux-onix-verde-cod200onyxvert.html"}, {"@type": "ListItem", "position": 6, "url": "https://maisonrolf.com/es/collar-jackie-gold-protea-jkn26-651.html"}, {"@type": "ListItem", "position": 7, "url": "https://maisonrolf.com/es/collar-jackie-gold-grabado-de-girasol-jkn24-411.html"}, {"@type": "ListItem", "position": 8, "url": "https://maisonrolf.com/es/pulsera-jackie-gold-protea-jkb26-651.html"}, {"@type": "ListItem", "position": 9, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-aros-boulders-beach-jke26-624.html"}, {"@type": "ListItem", "position": 10, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-aro-individual-boulders-beach-jks26-624.html"}, {"@type": "ListItem", "position": 11, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-de-boton-girasol-jke25-519.html"}, {"@type": "ListItem", "position": 12, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-pendiente-de-boton-individual-girasol-jks25-519.html"}, {"@type": "ListItem", "position": 13, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-3-perlas-jkp26-620.html"}, {"@type": "ListItem", "position": 14, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-corazon-topacio-blanco-jkp26-671.html"}, {"@type": "ListItem", "position": 15, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-square-topacio-blanco-jkp24-425.html"}, {"@type": "ListItem", "position": 16, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-lightning-bolt-jkp24-426.html"}, {"@type": "ListItem", "position": 17, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-estrella-con-topacio-blanco-jkp24-427.html"}, {"@type": "ListItem", "position": 18, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-serpiente-jkp24-429.html"}, {"@type": "ListItem", "position": 19, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-barra-con-topacio-blanco-jkp24-430.html"}, {"@type": "ListItem", "position": 20, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-curvo-con-topacio-blanco-jkp24-431.html"}, {"@type": "ListItem", "position": 21, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-3-cuentas-jkp24-432.html"}, {"@type": "ListItem", "position": 22, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-triangulo-con-topacio-blanco-jkp24-433.html"}, {"@type": "ListItem", "position": 23, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-curvo-con-blue-zafiro-jkp24-435.html"}, {"@type": "ListItem", "position": 24, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-curva-en-v-con-topacio-blanco-jkp24-436.html"}, {"@type": "ListItem", "position": 25, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-vintage-con-topacio-blanco-jkp25-537.html"}, {"@type": "ListItem", "position": 26, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-piercing-de-oreja-3-corazones-jkp25-538.html"}, {"@type": "ListItem", "position": 27, "url": "https://maisonrolf.com/es/pendientes-jackie-gold-pave-piercing-de-oreja-topacio-blanco-jkp25-539.html"}]}}</script>
+  <meta property="og:image" content="https://maisonrolf.com/images/products/COD200TOURMALINE.jpg" />
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Envío a toda Europa — <a href="collection.html">Descubre las colecciones →</a>
+</div>
+
+<script src="../js/i18n-es.js"></script>
+<script src="../js/layout.js?v=202612111311"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / <a href="collection.html">Colección</a> / Joyas flor</div>
+    <h1>Joyas flor</h1>
+    <p>Joyas flor en oro y plata: collares, pulseras, pendientes.</p>
+    <p class="cat-intro">La flor es un motivo tierno y femenino, a menudo con piedras de color. Una joya fresca para todos los días.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="collection-layout">
+
+    <!-- FILTRES -->
+    <aside class="filters-sidebar">
+      <div class="filters-handle"></div>
+      <div class="filters-sidebar-hdr">
+        <h2 style="font-size:1rem;font-family:var(--font-serif)">Filtrar</h2>
+        <button onclick="clearCatalogFilters()">Restablecer</button>
+        <button type="button" class="filters-close" aria-label="Cerrar filtros" onclick="rolfToggleFilters(false)">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Buscar</h3>
+        <input class="collection-search-input" type="text" id="collectionSearch" placeholder="Referencia, nombre, marca…" />
+      </div>
+
+      <div class="filter-group">
+        <h3>Marca</h3>
+        <div class="filter-options" id="filterBrand"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Para</h3>
+        <div class="filter-options" id="filterPublic"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Tipo de producto</h3>
+        <div class="filter-options" id="filterType"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Material</h3>
+        <div class="filter-options" id="filterMaterial"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Color</h3>
+        <div class="filter-options" id="filterColor"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Estilo</h3>
+        <div class="filter-options" id="filterStyle"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Precio</h3>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" value="0" />
+          <span>—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" value="" />
+        </div>
+      </div>
+
+      <div class="filters-sheet-footer">
+        <button type="button" class="filters-clear" onclick="clearCatalogFilters()">Borrar todo</button>
+        <button type="button" class="btn btn-gold filters-apply" onclick="rolfToggleFilters(false)">Ver <span class="js-result-count">…</span> productos</button>
+      </div>
+    </aside>
+
+    <!-- PRODUITS -->
+    <div>
+      <div class="brand-story" id="brandStory"></div>
+
+      <div class="collection-header">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="rolfToggleFilters()"><span data-icon="filter"></span> Filtrar</button>
+        <span class="collection-count"><span id="resultCount">27</span> artículos</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="relevance">Ordenar: relevancia</option>
+          <option value="price-asc">Precio: de menor a mayor</option>
+          <option value="price-desc">Precio: de mayor a menor</option>
+        </select>
+        <div class="grid-view" id="gridView"><button type="button" data-cols="1" aria-label="1 por fila" onclick="rolfSetCols(1)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg></button><button type="button" data-cols="2" aria-label="2 por fila" onclick="rolfSetCols(2)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="14" rx="1.2"/><rect x="11" y="3" width="7" height="14" rx="1.2"/></svg></button><button type="button" data-cols="3" aria-label="3 por fila" onclick="rolfSetCols(3)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="3" width="4.6" height="14" rx="1"/><rect x="7.7" y="3" width="4.6" height="14" rx="1"/><rect x="13.9" y="3" width="4.6" height="14" rx="1"/></svg></button></div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="collection-grid" id="productsGrid"><div class="product-card"><div class="product-img-wrap"><a href="collar-orus-bijoux-turmalina-cod200tourmaline.html" class="card-track"><img src="../images/thumbs/COD200TOURMALINE.webp" data-full="../images/products/COD200TOURMALINE.jpg" alt="Orus Collar Turmalina" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collar-orus-bijoux-turmalina-cod200tourmaline.html" class="product-name">Orus Collar Turmalina</a><div class="product-footer"><div class="product-price"><span class="price-now">189 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collar-orus-bijoux-espinela-cod200noirgold.html" class="card-track"><img src="../images/thumbs/COD200NOIRGOLD.webp" data-full="../images/products/COD200NOIRGOLD.jpg" alt="Orus Collar Espinela" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collar-orus-bijoux-espinela-cod200noirgold.html" class="product-name">Orus Collar Espinela</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pulsera-orus-bijoux-espinela-brd200noirrh.html" class="card-track"><img src="../images/thumbs/BRD200NOIRRH.webp" data-full="../images/products/BRD200NOIRRH.jpg" alt="Orus Pulsera Espinela" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="pulsera-orus-bijoux-espinela-brd200noirrh.html" class="product-name">Orus Pulsera Espinela</a><div class="product-footer"><div class="product-price"><span class="price-now">109 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collar-orus-bijoux-espinela-cod200noirrh.html" class="card-track"><img src="../images/thumbs/COD200NOIRRH.webp" data-full="../images/products/COD200NOIRRH.jpg" alt="Orus Collar Espinela" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collar-orus-bijoux-espinela-cod200noirrh.html" class="product-name">Orus Collar Espinela</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collar-orus-bijoux-onix-verde-cod200onyxvert.html" class="card-track"><img src="../images/thumbs/COD200ONYXVERT.webp" data-full="../images/products/COD200ONYXVERT.jpg" alt="Orus Collar Ónix verde" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collar-orus-bijoux-onix-verde-cod200onyxvert.html" class="product-name">Orus Collar Ónix verde</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collar-jackie-gold-protea-jkn26-651.html" class="card-track"><img src="../images/thumbs/JKN26.651.webp" data-full="../images/products/JKN26.651.jpg" alt="Jackie Gold Collar Protea" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="collar-jackie-gold-protea-jkn26-651.html" class="product-name">Jackie Gold Collar Protea</a><div class="product-footer"><div class="product-price"><span class="price-now">559 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collar-jackie-gold-grabado-de-girasol-jkn24-411.html" class="card-track"><img src="../images/thumbs/JKN24.411.webp" data-full="../images/products/JKN24.411.jpg" alt="Jackie Gold Collar Grabado de girasol" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="collar-jackie-gold-grabado-de-girasol-jkn24-411.html" class="product-name">Jackie Gold Collar Grabado de girasol</a><div class="product-footer"><div class="product-price"><span class="price-now">599 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pulsera-jackie-gold-protea-jkb26-651.html" class="card-track"><img src="../images/thumbs/JKB26.651.webp" data-full="../images/products/JKB26.651.jpg" alt="Jackie Gold Pulsera Protea" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pulsera-jackie-gold-protea-jkb26-651.html" class="product-name">Jackie Gold Pulsera Protea</a><div class="product-footer"><div class="product-price"><span class="price-now">359 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-aros-boulders-beach-jke26-624.html" class="card-track"><img src="../images/thumbs/JKE26.624.webp" data-full="../images/products/JKE26.624.jpg" alt="Jackie Gold Aros Boulders Beach" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-aros-boulders-beach-jke26-624.html" class="product-name">Jackie Gold Aros Boulders Beach</a><div class="product-footer"><div class="product-price"><span class="price-now">349 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-aro-individual-boulders-beach-jks26-624.html" class="card-track"><img src="../images/thumbs/JKS26.624.webp" data-full="../images/products/JKS26.624.jpg" alt="Jackie Gold Aro individual Boulders Beach" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-aro-individual-boulders-beach-jks26-624.html" class="product-name">Jackie Gold Aro individual Boulders Beach</a><div class="product-footer"><div class="product-price"><span class="price-now">179 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-de-boton-girasol-jke25-519.html" class="card-track"><img src="../images/thumbs/JKE25.519.webp" data-full="../images/products/JKE25.519.jpg" alt="Jackie Gold Pendientes de botón Girasol" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-de-boton-girasol-jke25-519.html" class="product-name">Jackie Gold Pendientes de botón Girasol</a><div class="product-footer"><div class="product-price"><span class="price-now">219 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-pendiente-de-boton-individual-girasol-jks25-519.html" class="card-track"><img src="../images/thumbs/JKS25.519.webp" data-full="../images/products/JKS25.519.jpg" alt="Jackie Gold Pendiente de botón individual Girasol" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-pendiente-de-boton-individual-girasol-jks25-519.html" class="product-name">Jackie Gold Pendiente de botón individual Girasol</a><div class="product-footer"><div class="product-price"><span class="price-now">109 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-3-perlas-jkp26-620.html" class="card-track"><img src="../images/thumbs/JKP26.620.webp" data-full="../images/products/JKP26.620.jpg" alt="Jackie Gold Piercing de oreja 3 perlas" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-3-perlas-jkp26-620.html" class="product-name">Jackie Gold Piercing de oreja 3 perlas</a><div class="product-footer"><div class="product-price"><span class="price-now">119 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-corazon-topacio-blanco-jkp26-671.html" class="card-track"><img src="../images/thumbs/JKP26.671.webp" data-full="../images/products/JKP26.671.jpg" alt="Jackie Gold Piercing de oreja Corazón Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-corazon-topacio-blanco-jkp26-671.html" class="product-name">Jackie Gold Piercing de oreja Corazón Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">119 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-square-topacio-blanco-jkp24-425.html" class="card-track"><img src="../images/thumbs/JKP24.425.webp" data-full="../images/products/JKP24.425.jpg" alt="Jackie Gold Piercing de oreja Square Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-square-topacio-blanco-jkp24-425.html" class="product-name">Jackie Gold Piercing de oreja Square Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">79 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-lightning-bolt-jkp24-426.html" class="card-track"><img src="../images/thumbs/JKP24.426.webp" data-full="../images/products/JKP24.426.jpg" alt="Jackie Gold Piercing de oreja Lightning Bolt" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-lightning-bolt-jkp24-426.html" class="product-name">Jackie Gold Piercing de oreja Lightning Bolt</a><div class="product-footer"><div class="product-price"><span class="price-now">79 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-estrella-con-topacio-blanco-jkp24-427.html" class="card-track"><img src="../images/thumbs/JKP24.427.webp" data-full="../images/products/JKP24.427.jpg" alt="Jackie Gold Piercing de oreja Estrella con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-estrella-con-topacio-blanco-jkp24-427.html" class="product-name">Jackie Gold Piercing de oreja Estrella con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">119 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-serpiente-jkp24-429.html" class="card-track"><img src="../images/thumbs/JKP24.429.webp" data-full="../images/products/JKP24.429.jpg" alt="Jackie Gold Piercing de oreja Serpiente" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-serpiente-jkp24-429.html" class="product-name">Jackie Gold Piercing de oreja Serpiente</a><div class="product-footer"><div class="product-price"><span class="price-now">129 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-barra-con-topacio-blanco-jkp24-430.html" class="card-track"><img src="../images/thumbs/JKP24.430.webp" data-full="../images/products/JKP24.430.jpg" alt="Jackie Gold Piercing de oreja Barra con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-barra-con-topacio-blanco-jkp24-430.html" class="product-name">Jackie Gold Piercing de oreja Barra con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">109 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-curvo-con-topacio-blanco-jkp24-431.html" class="card-track"><img src="../images/thumbs/JKP24.431.webp" data-full="../images/products/JKP24.431.jpg" alt="Jackie Gold Piercing de oreja Curvo con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-curvo-con-topacio-blanco-jkp24-431.html" class="product-name">Jackie Gold Piercing de oreja Curvo con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">139 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-3-cuentas-jkp24-432.html" class="card-track"><img src="../images/thumbs/JKP24.432.webp" data-full="../images/products/JKP24.432.jpg" alt="Jackie Gold Piercing de oreja 3 cuentas" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-3-cuentas-jkp24-432.html" class="product-name">Jackie Gold Piercing de oreja 3 cuentas</a><div class="product-footer"><div class="product-price"><span class="price-now">89 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-triangulo-con-topacio-blanco-jkp24-433.html" class="card-track"><img src="../images/thumbs/JKP24.433.webp" data-full="../images/products/JKP24.433.jpg" alt="Jackie Gold Piercing de oreja Triángulo con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-triangulo-con-topacio-blanco-jkp24-433.html" class="product-name">Jackie Gold Piercing de oreja Triángulo con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">139 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-curvo-con-blue-zafiro-jkp24-435.html" class="card-track"><img src="../images/thumbs/JKP24.435.webp" data-full="../images/products/JKP24.435.jpg" alt="Jackie Gold Piercing de oreja Curvo con Blue Zafiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-curvo-con-blue-zafiro-jkp24-435.html" class="product-name">Jackie Gold Piercing de oreja Curvo con Blue Zafiro</a><div class="product-footer"><div class="product-price"><span class="price-now">159 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-curva-en-v-con-topacio-blanco-jkp24-436.html" class="card-track"><img src="../images/thumbs/JKP24.436.webp" data-full="../images/products/JKP24.436.jpg" alt="Jackie Gold Piercing de oreja Curva en V con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-curva-en-v-con-topacio-blanco-jkp24-436.html" class="product-name">Jackie Gold Piercing de oreja Curva en V con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">139 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-vintage-con-topacio-blanco-jkp25-537.html" class="card-track"><img src="../images/thumbs/JKP25.537.webp" data-full="../images/products/JKP25.537.jpg" alt="Jackie Gold Piercing de oreja Vintage con Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-vintage-con-topacio-blanco-jkp25-537.html" class="product-name">Jackie Gold Piercing de oreja Vintage con Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">89 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-piercing-de-oreja-3-corazones-jkp25-538.html" class="card-track"><img src="../images/thumbs/JKP25.538.webp" data-full="../images/products/JKP25.538.jpg" alt="Jackie Gold Piercing de oreja 3 Corazones" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-piercing-de-oreja-3-corazones-jkp25-538.html" class="product-name">Jackie Gold Piercing de oreja 3 Corazones</a><div class="product-footer"><div class="product-price"><span class="price-now">99 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="pendientes-jackie-gold-pave-piercing-de-oreja-topacio-blanco-jkp25-539.html" class="card-track"><img src="../images/thumbs/JKP25.539.webp" data-full="../images/products/JKP25.539.jpg" alt="Jackie Gold Pavé Piercing de oreja Topacio blanco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="pendientes-jackie-gold-pave-piercing-de-oreja-topacio-blanco-jkp25-539.html" class="product-name">Jackie Gold Pavé Piercing de oreja Topacio blanco</a><div class="product-footer"><div class="product-price"><span class="price-now">109 €</span></div></div></div></div></div>
+      <div class="no-results" id="noResults">Ningún artículo coincide con estos filtros. <button onclick="clearCatalogFilters()" style="color:var(--accent);font-weight:600">Restablecer filtros</button></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cat-seo container">
+  <h2>Joyas flor</h2>
+  <p>Nuestra selección cuenta con 27 modelos de Orus Bijoux y Jackie Gold, de 79 € a 599 €. Envío a toda la UE, devoluciones en 30 días, garantía de 1 año.</p>
+  <nav class="cat-links" aria-label="Ver también"><h3>Ver también</h3><p class="cat-links-group"><strong>Joyas</strong> <a href="joyas.html">Joyas</a> · <a href="joyas-oro.html">Joyas de oro de 14 quilates</a> · <a href="pendientes.html">Pendientes</a> · <a href="pendientes-oro.html">Pendientes de oro de 14 quilates</a> · <a href="pendientes-boton.html">Pendientes de botón</a> · <a href="joyas-topacio.html">Joyas con topacio</a> · <a href="collares.html">Collares</a></p><p class="cat-links-group"><strong>Relojes</strong> <a href="relojes.html">Relojes</a> · <a href="relojes-mujer.html">Relojes de mujer</a> · <a href="relojes-hombre.html">Relojes de hombre</a></p></nav>
+</section>
+
+<section class="newsletter-section" style="margin-top:0">
+  <div class="container">
+    <p class="section-tag">Oferta exclusiva</p>
+    <h2 class="section-title reveal">Recibe nuestras novedades</h2>
+    <p class="section-subtitle reveal">Suscríbete y obtén un <strong style="color:var(--gold-muted)">-10%</strong> de descuento en tu primer pedido.</p>
+    <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" type="email" placeholder="Tu dirección de correo" required />
+      <button class="btn btn-gold" type="submit">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>window.ROLF_PRESET = {"filters": {"type": ["bagues", "boucles", "bracelets", "colliers"]}, "refs": ["COD200TOURMALINE", "COD200NOIRGOLD", "BRD200NOIRRH", "COD200NOIRRH", "COD200ONYXVERT", "JKN26.651", "JKN24.411", "JKB26.651", "JKE26.624", "JKS26.624", "JKE25.519", "JKS25.519", "JKP26.620", "JKP26.671", "JKP24.425", "JKP24.426", "JKP24.427", "JKP24.429", "JKP24.430", "JKP24.431", "JKP24.432", "JKP24.433", "JKP24.435", "JKP24.436", "JKP25.537", "JKP25.538", "JKP25.539"]};</script>
+<script src="../js/main.js?v=202612111311"></script>
+</body>
+</html>

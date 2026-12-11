@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Gioielli stella — 27 modelli da 115 € | ROLF</title>
+  <meta name="description" content="Gioielli stella: 27 modelli di Orus Bijoux e Jackie Gold da 115 € a 399 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111311" />
+  <style>
+.collection-intro { padding: 36px 0 0; font-size: 0.92rem; color: var(--text-grey); max-width: 760px; line-height: 1.7; }
+
+    .collection-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0 60px; }
+    .filters-sidebar { position: sticky; top: 100px; align-self: start; }
+    .filters-sidebar-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filters-sidebar-hdr button { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-group h3 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; color: var(--text-grey); transition: var(--transition); }
+    .filter-option:hover { color: var(--text-dark); }
+    .filter-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+    .collection-search-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; }
+    .collection-search-input:focus { border-color: var(--accent); }
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-input { width: 80px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; }
+    .price-input:focus { border-color: var(--accent); }
+
+    .filter-toggle-btn { display: none; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 100px; background: var(--white); font-size: 0.85rem; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+    .filter-toggle-btn.active { background: var(--dark); color: var(--gold-muted); border-color: var(--dark); }
+
+    .collection-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .collection-count { font-size: 0.88rem; color: var(--text-grey); }
+    .sort-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; cursor: pointer; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+
+    .brand-story { position: relative; display: none; background-size: cover; background-position: center; border-radius: var(--radius-sm); padding: 32px 28px; margin-bottom: 28px; overflow: hidden; isolation: isolate; }
+    .brand-story.visible { display: block; }
+    .brand-story::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(201,161,119,0.3) 0%, rgba(201,161,119,0) 60%), linear-gradient(120deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.82) 100%); z-index: 0; }
+    .brand-story h2, .brand-story p { position: relative; z-index: 1; }
+    .brand-story h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .brand-story p { font-size: 0.88rem; color: rgba(255,255,255,0.86); line-height: 1.75; max-width: 760px; }
+    .brand-story p + p { margin-top: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 48px; }
+    .page-btn {
+      min-width: 40px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 100px;
+      background: var(--white); color: var(--text-dark);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 700; }
+    .page-btn.page-nav { padding: 0 16px; }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-ellipsis { color: var(--text-muted); padding: 0 4px; }
+
+    .filters-handle, .filters-close, .filters-sheet-footer { display: none; }
+    @media (max-width: 900px) {
+      .collection-layout { grid-template-columns: 1fr; }
+      .filters-sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1100;
+        height: 60vh; height: 60dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        background: var(--white); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,0.18);
+        padding: 6px 20px 0; transform: translateY(105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters-sidebar.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      .filters-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 0; }
+      .filters-sidebar-hdr { position: sticky; top: -6px; z-index: 2; background: var(--white); padding: 12px 0; margin-bottom: 8px; gap: 12px; }
+      .filters-sidebar-hdr h2 { margin-right: auto; }
+      .filters-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-dark) !important; font-size: 0.9rem !important; }
+      .filter-group { margin-bottom: 22px; }
+      .filters-sheet-footer { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; z-index: 2; background: var(--white); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 8px; }
+      .filters-clear { font-size: 0.85rem; font-weight: 600; color: var(--text-grey); padding: 10px 4px; }
+      .filters-apply { flex: 1; justify-content: center; }
+      .filter-toggle-btn { display: flex; order: -1; width: 100%; justify-content: center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/bijoux-etoile.html" />
+  <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/star-jewellery.html" />
+  <link rel="alternate" hreflang="de" href="https://maisonrolf.com/de/stern-schmuck.html" />
+  <link rel="alternate" hreflang="es" href="https://maisonrolf.com/es/joyas-estrella.html" />
+  <link rel="alternate" hreflang="it" href="https://maisonrolf.com/it/gioielli-stella.html" />
+  <link rel="alternate" hreflang="nl" href="https://maisonrolf.com/nl/ster-sieraden.html" />
+  <link rel="alternate" hreflang="x-default" href="https://maisonrolf.com/en/star-jewellery.html" />
+  <link rel="canonical" href="https://maisonrolf.com/it/gioielli-stella.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Gioielli stella — 27 modelli da 115 € | ROLF" />
+  <meta property="og:description" content="Gioielli stella: 27 modelli di Orus Bijoux e Jackie Gold da 115 € a 399 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <meta property="og:url" content="https://maisonrolf.com/it/gioielli-stella.html" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Gioielli stella — 27 modelli da 115 € | ROLF" />
+  <meta name="twitter:description" content="Gioielli stella: 27 modelli di Orus Bijoux e Jackie Gold da 115 € a 399 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maisonrolf.com/it/index.html"}, {"@type": "ListItem", "position": 2, "name": "Gioielli stella", "item": "https://maisonrolf.com/it/gioielli-stella.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Gioielli stella", "description": "Gioielli stella: 27 modelli di Orus Bijoux e Jackie Gold da 115 € a 399 €. Rivenditore ufficiale, spedizione in tutta l'UE, resi entro 30 giorni.", "url": "https://maisonrolf.com/it/gioielli-stella.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://maisonrolf.com/it/collana-orus-bijoux-tormalina-cod210tourmaline.html"}, {"@type": "ListItem", "position": 2, "url": "https://maisonrolf.com/it/collana-orus-bijoux-tormalina-cod052tourmaline.html"}, {"@type": "ListItem", "position": 3, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-spinello-brd052blackrh.html"}, {"@type": "ListItem", "position": 4, "url": "https://maisonrolf.com/it/orecchini-orus-bijoux-smeraldo-bod1161emeraude.html"}, {"@type": "ListItem", "position": 5, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-smeraldo-brd1161emeraude.html"}, {"@type": "ListItem", "position": 6, "url": "https://maisonrolf.com/it/collana-orus-bijoux-smeraldo-cod1161emeraude.html"}, {"@type": "ListItem", "position": 7, "url": "https://maisonrolf.com/it/orecchini-orus-bijoux-rubino-bod1161rubis.html"}, {"@type": "ListItem", "position": 8, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-rubino-brd1161rubis.html"}, {"@type": "ListItem", "position": 9, "url": "https://maisonrolf.com/it/collana-orus-bijoux-rubino-cod1161rubis.html"}, {"@type": "ListItem", "position": 10, "url": "https://maisonrolf.com/it/orecchini-orus-bijoux-zaffiro-bod1161saphirbleu.html"}, {"@type": "ListItem", "position": 11, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-zaffiro-brd1161saphirbleu.html"}, {"@type": "ListItem", "position": 12, "url": "https://maisonrolf.com/it/collana-orus-bijoux-zaffiro-cod1161saphirbleu.html"}, {"@type": "ListItem", "position": 13, "url": "https://maisonrolf.com/it/orecchini-orus-bijoux-zaffiro-bod1161saphirnoir.html"}, {"@type": "ListItem", "position": 14, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-zaffiro-brd1161saphirnoir.html"}, {"@type": "ListItem", "position": 15, "url": "https://maisonrolf.com/it/collana-orus-bijoux-zaffiro-cod1161saphirnoir.html"}, {"@type": "ListItem", "position": 16, "url": "https://maisonrolf.com/it/orecchini-orus-bijoux-diamante-bodn001.html"}, {"@type": "ListItem", "position": 17, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-diamante-brdn001.html"}, {"@type": "ListItem", "position": 18, "url": "https://maisonrolf.com/it/collana-orus-bijoux-perle-naturali-cod060.html"}, {"@type": "ListItem", "position": 19, "url": "https://maisonrolf.com/it/collana-orus-bijoux-perle-naturali-cod061.html"}, {"@type": "ListItem", "position": 20, "url": "https://maisonrolf.com/it/bracciale-orus-bijoux-onice-verde-brd052onyxvert.html"}, {"@type": "ListItem", "position": 21, "url": "https://maisonrolf.com/it/collana-orus-bijoux-amazzonite-cod052amazonitegol.html"}, {"@type": "ListItem", "position": 22, "url": "https://maisonrolf.com/it/collana-orus-bijoux-onice-verde-cod210onyxvert.html"}, {"@type": "ListItem", "position": 23, "url": "https://maisonrolf.com/it/orecchini-jackie-gold-cerchi-apollo-jke25-572.html"}, {"@type": "ListItem", "position": 24, "url": "https://maisonrolf.com/it/orecchini-jackie-gold-a-lobo-tre-stelle-jke20-004.html"}, {"@type": "ListItem", "position": 25, "url": "https://maisonrolf.com/it/orecchini-jackie-gold-cerchi-stella-scintillante-jke24-441.html"}, {"@type": "ListItem", "position": 26, "url": "https://maisonrolf.com/it/orecchini-jackie-gold-cerchio-singolo-stella-scintillante-jks24-441.html"}, {"@type": "ListItem", "position": 27, "url": "https://maisonrolf.com/it/orecchini-jackie-gold-piercing-per-orecchio-stella-con-topazio-bianco-jkp24-427.html"}]}}</script>
+  <meta property="og:image" content="https://maisonrolf.com/images/products/COD210TOURMALINE.jpg" />
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Spedizione in tutta Europa — <a href="collection.html">Scopri le collezioni →</a>
+</div>
+
+<script src="../js/i18n-it.js"></script>
+<script src="../js/layout.js?v=202612111311"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collezione</a> / Gioielli stella</div>
+    <h1>Gioielli stella</h1>
+    <p>Gioielli stella in oro e argento: collane, orecchini, bracciali.</p>
+    <p class="cat-intro">La stella è un portafortuna delicato e luminoso. Da sola o abbinata, un regalo che brilla.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="collection-layout">
+
+    <!-- FILTRES -->
+    <aside class="filters-sidebar">
+      <div class="filters-handle"></div>
+      <div class="filters-sidebar-hdr">
+        <h2 style="font-size:1rem;font-family:var(--font-serif)">Filtra</h2>
+        <button onclick="clearCatalogFilters()">Azzera</button>
+        <button type="button" class="filters-close" aria-label="Chiudi i filtri" onclick="rolfToggleFilters(false)">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Cerca</h3>
+        <input class="collection-search-input" type="text" id="collectionSearch" placeholder="Codice, nome, marca…" />
+      </div>
+
+      <div class="filter-group">
+        <h3>Marca</h3>
+        <div class="filter-options" id="filterBrand"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Per</h3>
+        <div class="filter-options" id="filterPublic"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Tipo di prodotto</h3>
+        <div class="filter-options" id="filterType"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Materiale</h3>
+        <div class="filter-options" id="filterMaterial"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Colore</h3>
+        <div class="filter-options" id="filterColor"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Stile</h3>
+        <div class="filter-options" id="filterStyle"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Prezzo</h3>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" value="0" />
+          <span>—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" value="" />
+        </div>
+      </div>
+
+      <div class="filters-sheet-footer">
+        <button type="button" class="filters-clear" onclick="clearCatalogFilters()">Cancella tutto</button>
+        <button type="button" class="btn btn-gold filters-apply" onclick="rolfToggleFilters(false)">Mostra <span class="js-result-count">…</span> prodotti</button>
+      </div>
+    </aside>
+
+    <!-- PRODUITS -->
+    <div>
+      <div class="brand-story" id="brandStory"></div>
+
+      <div class="collection-header">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="rolfToggleFilters()"><span data-icon="filter"></span> Filtra</button>
+        <span class="collection-count"><span id="resultCount">27</span> articoli</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="relevance">Ordina: rilevanza</option>
+          <option value="price-asc">Prezzo: crescente</option>
+          <option value="price-desc">Prezzo: decrescente</option>
+        </select>
+        <div class="grid-view" id="gridView"><button type="button" data-cols="1" aria-label="1 per riga" onclick="rolfSetCols(1)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg></button><button type="button" data-cols="2" aria-label="2 per riga" onclick="rolfSetCols(2)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="14" rx="1.2"/><rect x="11" y="3" width="7" height="14" rx="1.2"/></svg></button><button type="button" data-cols="3" aria-label="3 per riga" onclick="rolfSetCols(3)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="3" width="4.6" height="14" rx="1"/><rect x="7.7" y="3" width="4.6" height="14" rx="1"/><rect x="13.9" y="3" width="4.6" height="14" rx="1"/></svg></button></div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="collection-grid" id="productsGrid"><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-tormalina-cod210tourmaline.html" class="card-track"><img src="../images/thumbs/COD210TOURMALINE.webp" data-full="../images/products/COD210TOURMALINE.jpg" alt="Orus Collana Tormalina" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-tormalina-cod210tourmaline.html" class="product-name">Orus Collana Tormalina</a><div class="product-footer"><div class="product-price"><span class="price-now">189 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-tormalina-cod052tourmaline.html" class="card-track"><img src="../images/thumbs/COD052TOURMALINE.webp" data-full="../images/products/COD052TOURMALINE.jpg" alt="Orus Collana Tormalina" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-tormalina-cod052tourmaline.html" class="product-name">Orus Collana Tormalina</a><div class="product-footer"><div class="product-price"><span class="price-now">165 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-spinello-brd052blackrh.html" class="card-track"><img src="../images/thumbs/BRD052BLACKRH.webp" data-full="../images/products/BRD052BLACKRH.jpg" alt="Orus Bracciale Spinello" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-spinello-brd052blackrh.html" class="product-name">Orus Bracciale Spinello</a><div class="product-footer"><div class="product-price"><span class="price-now">115 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-orus-bijoux-smeraldo-bod1161emeraude.html" class="card-track"><img src="../images/thumbs/BOD1161EMERAUDE.webp" data-full="../images/products/BOD1161EMERAUDE.jpg" alt="Orus Orecchini Smeraldo" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="orecchini-orus-bijoux-smeraldo-bod1161emeraude.html" class="product-name">Orus Orecchini Smeraldo</a><div class="product-footer"><div class="product-price"><span class="price-now">145 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-smeraldo-brd1161emeraude.html" class="card-track"><img src="../images/thumbs/BRD1161EMERAUDE.webp" data-full="../images/products/BRD1161EMERAUDE.jpg" alt="Orus Bracciale Smeraldo" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-smeraldo-brd1161emeraude.html" class="product-name">Orus Bracciale Smeraldo</a><div class="product-footer"><div class="product-price"><span class="price-now">149 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-smeraldo-cod1161emeraude.html" class="card-track"><img src="../images/thumbs/COD1161EMERAUDE.webp" data-full="../images/products/COD1161EMERAUDE.jpg" alt="Orus Collana Smeraldo" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-smeraldo-cod1161emeraude.html" class="product-name">Orus Collana Smeraldo</a><div class="product-footer"><div class="product-price"><span class="price-now">185 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-orus-bijoux-rubino-bod1161rubis.html" class="card-track"><img src="../images/thumbs/BOD1161RUBIS.webp" data-full="../images/products/BOD1161RUBIS.jpg" alt="Orus Orecchini Rubino" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="orecchini-orus-bijoux-rubino-bod1161rubis.html" class="product-name">Orus Orecchini Rubino</a><div class="product-footer"><div class="product-price"><span class="price-now">145 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-rubino-brd1161rubis.html" class="card-track"><img src="../images/thumbs/BRD1161RUBIS.webp" data-full="../images/products/BRD1161RUBIS.jpg" alt="Orus Bracciale Rubino" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-rubino-brd1161rubis.html" class="product-name">Orus Bracciale Rubino</a><div class="product-footer"><div class="product-price"><span class="price-now">149 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-rubino-cod1161rubis.html" class="card-track"><img src="../images/thumbs/COD1161RUBIS.webp" data-full="../images/products/COD1161RUBIS.jpg" alt="Orus Collana Rubino" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-rubino-cod1161rubis.html" class="product-name">Orus Collana Rubino</a><div class="product-footer"><div class="product-price"><span class="price-now">185 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-orus-bijoux-zaffiro-bod1161saphirbleu.html" class="card-track"><img src="../images/thumbs/BOD1161SAPHIRBLEU.webp" data-full="../images/products/BOD1161SAPHIRBLEU.jpg" alt="Orus Orecchini Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="orecchini-orus-bijoux-zaffiro-bod1161saphirbleu.html" class="product-name">Orus Orecchini Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">145 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-zaffiro-brd1161saphirbleu.html" class="card-track"><img src="../images/thumbs/BRD1161SAPHIRBLEU.webp" data-full="../images/products/BRD1161SAPHIRBLEU.jpg" alt="Orus Bracciale Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-zaffiro-brd1161saphirbleu.html" class="product-name">Orus Bracciale Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">149 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-zaffiro-cod1161saphirbleu.html" class="card-track"><img src="../images/thumbs/COD1161SAPHIRBLEU.webp" data-full="../images/products/COD1161SAPHIRBLEU.jpg" alt="Orus Collana Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-zaffiro-cod1161saphirbleu.html" class="product-name">Orus Collana Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">185 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-orus-bijoux-zaffiro-bod1161saphirnoir.html" class="card-track"><img src="../images/thumbs/BOD1161SAPHIRNOIR.webp" data-full="../images/products/BOD1161SAPHIRNOIR.jpg" alt="Orus Orecchini Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="orecchini-orus-bijoux-zaffiro-bod1161saphirnoir.html" class="product-name">Orus Orecchini Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">135 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-zaffiro-brd1161saphirnoir.html" class="card-track"><img src="../images/thumbs/BRD1161SAPHIRNOIR.webp" data-full="../images/products/BRD1161SAPHIRNOIR.jpg" alt="Orus Bracciale Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-zaffiro-brd1161saphirnoir.html" class="product-name">Orus Bracciale Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">140 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-zaffiro-cod1161saphirnoir.html" class="card-track"><img src="../images/thumbs/COD1161SAPHIRNOIR.webp" data-full="../images/products/COD1161SAPHIRNOIR.jpg" alt="Orus Collana Zaffiro" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-zaffiro-cod1161saphirnoir.html" class="product-name">Orus Collana Zaffiro</a><div class="product-footer"><div class="product-price"><span class="price-now">175 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-orus-bijoux-diamante-bodn001.html" class="card-track"><img src="../images/thumbs/BODN001.webp" data-full="../images/products/BODN001.jpg" alt="Orus Orecchini Diamante" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="orecchini-orus-bijoux-diamante-bodn001.html" class="product-name">Orus Orecchini Diamante</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-diamante-brdn001.html" class="card-track"><img src="../images/thumbs/BRDN001.webp" data-full="../images/products/BRDN001.jpg" alt="Orus Bracciale Diamante" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-diamante-brdn001.html" class="product-name">Orus Bracciale Diamante</a><div class="product-footer"><div class="product-price"><span class="price-now">179 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-perle-naturali-cod060.html" class="card-track"><img src="../images/thumbs/COD060.webp" data-full="../images/products/COD060.jpg" alt="Orus Collana Perle naturali" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-perle-naturali-cod060.html" class="product-name">Orus Collana Perle naturali</a><div class="product-footer"><div class="product-price"><span class="price-now">159 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-perle-naturali-cod061.html" class="card-track"><img src="../images/thumbs/COD061.webp" data-full="../images/products/COD061.jpg" alt="Orus Collana Perle naturali" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-perle-naturali-cod061.html" class="product-name">Orus Collana Perle naturali</a><div class="product-footer"><div class="product-price"><span class="price-now">189 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="bracciale-orus-bijoux-onice-verde-brd052onyxvert.html" class="card-track"><img src="../images/thumbs/BRD052ONYXVERT.webp" data-full="../images/products/BRD052ONYXVERT.jpg" alt="Orus Bracciale Onice verde" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="bracciale-orus-bijoux-onice-verde-brd052onyxvert.html" class="product-name">Orus Bracciale Onice verde</a><div class="product-footer"><div class="product-price"><span class="price-now">115 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-amazzonite-cod052amazonitegol.html" class="card-track"><img src="../images/thumbs/COD052AMAZONITEGOL.webp" data-full="../images/products/COD052AMAZONITEGOL.jpg" alt="Orus Collana Amazzonite" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-amazzonite-cod052amazonitegol.html" class="product-name">Orus Collana Amazzonite</a><div class="product-footer"><div class="product-price"><span class="price-now">175 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="collana-orus-bijoux-onice-verde-cod210onyxvert.html" class="card-track"><img src="../images/thumbs/COD210ONYXVERT.webp" data-full="../images/products/COD210ONYXVERT.jpg" alt="Orus Collana Onice verde" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Orus Bijoux</div><a href="collana-orus-bijoux-onice-verde-cod210onyxvert.html" class="product-name">Orus Collana Onice verde</a><div class="product-footer"><div class="product-price"><span class="price-now">189 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-jackie-gold-cerchi-apollo-jke25-572.html" class="card-track"><img src="../images/thumbs/JKE25.572.webp" data-full="../images/products/JKE25.572.jpg" alt="Jackie Gold Cerchi Apollo" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="orecchini-jackie-gold-cerchi-apollo-jke25-572.html" class="product-name">Jackie Gold Cerchi Apollo</a><div class="product-footer"><div class="product-price"><span class="price-now">399 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-jackie-gold-a-lobo-tre-stelle-jke20-004.html" class="card-track"><img src="../images/thumbs/JKE20.004.webp" data-full="../images/products/JKE20.004.jpg" alt="Jackie Gold Orecchini a lobo Tre stelle" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="orecchini-jackie-gold-a-lobo-tre-stelle-jke20-004.html" class="product-name">Jackie Gold Orecchini a lobo Tre stelle</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-jackie-gold-cerchi-stella-scintillante-jke24-441.html" class="card-track"><img src="../images/thumbs/JKE24.441.webp" data-full="../images/products/JKE24.441.jpg" alt="Jackie Gold Cerchi Stella scintillante" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="orecchini-jackie-gold-cerchi-stella-scintillante-jke24-441.html" class="product-name">Jackie Gold Cerchi Stella scintillante</a><div class="product-footer"><div class="product-price"><span class="price-now">329 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-jackie-gold-cerchio-singolo-stella-scintillante-jks24-441.html" class="card-track"><img src="../images/thumbs/JKS24.441.webp" data-full="../images/products/JKS24.441.jpg" alt="Jackie Gold Cerchio singolo Stella scintillante" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="orecchini-jackie-gold-cerchio-singolo-stella-scintillante-jks24-441.html" class="product-name">Jackie Gold Cerchio singolo Stella scintillante</a><div class="product-footer"><div class="product-price"><span class="price-now">169 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orecchini-jackie-gold-piercing-per-orecchio-stella-con-topazio-bianco-jkp24-427.html" class="card-track"><img src="../images/thumbs/JKP24.427.webp" data-full="../images/products/JKP24.427.jpg" alt="Jackie Gold Piercing per orecchio Stella con Topazio bianco" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jackie Gold 14K</div><a href="orecchini-jackie-gold-piercing-per-orecchio-stella-con-topazio-bianco-jkp24-427.html" class="product-name">Jackie Gold Piercing per orecchio Stella con Topazio bianco</a><div class="product-footer"><div class="product-price"><span class="price-now">119 €</span></div></div></div></div></div>
+      <div class="no-results" id="noResults">Nessun articolo corrisponde a questi filtri. <button onclick="clearCatalogFilters()" style="color:var(--accent);font-weight:600">Azzera i filtri</button></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cat-seo container">
+  <h2>Gioielli stella</h2>
+  <p>La nostra selezione conta 27 modelli di Orus Bijoux e Jackie Gold, da 115 € a 399 €. Spedizione in tutta l&#x27;UE, resi entro 30 giorni, garanzia di 1 anno.</p>
+  <nav class="cat-links" aria-label="Vedi anche"><h3>Vedi anche</h3><p class="cat-links-group"><strong>Gioielli</strong> <a href="gioielli.html">Gioielli</a> · <a href="gioielli-argento.html">Gioielli in argento 925</a> · <a href="gioielli-topazio.html">Gioielli con topazio</a> · <a href="orecchini.html">Orecchini</a> · <a href="collane.html">Collane</a> · <a href="collane-argento.html">Collane in argento 925</a> · <a href="bracciali.html">Bracciali</a></p><p class="cat-links-group"><strong>Orologi</strong> <a href="orologi.html">Orologi</a> · <a href="orologi-donna.html">Orologi da donna</a> · <a href="orologi-uomo.html">Orologi da uomo</a></p></nav>
+</section>
+
+<section class="newsletter-section" style="margin-top:0">
+  <div class="container">
+    <p class="section-tag">Offerta esclusiva</p>
+    <h2 class="section-title reveal">Ricevi le nostre novità</h2>
+    <p class="section-subtitle reveal">Iscriviti e ottieni il <strong style="color:var(--gold-muted)">-10%</strong> di sconto sul primo ordine.</p>
+    <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" type="email" placeholder="Il tuo indirizzo email" required />
+      <button class="btn btn-gold" type="submit">Iscriviti</button>
+    </form>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>window.ROLF_PRESET = {"filters": {"type": ["bagues", "boucles", "bracelets", "colliers"]}, "refs": ["COD210TOURMALINE", "COD052TOURMALINE", "BRD052BLACKRH", "BOD1161EMERAUDE", "BRD1161EMERAUDE", "COD1161EMERAUDE", "BOD1161RUBIS", "BRD1161RUBIS", "COD1161RUBIS", "BOD1161SAPHIRBLEU", "BRD1161SAPHIRBLEU", "COD1161SAPHIRBLEU", "BOD1161SAPHIRNOIR", "BRD1161SAPHIRNOIR", "COD1161SAPHIRNOIR", "BODN001", "BRDN001", "COD060", "COD061", "BRD052ONYXVERT", "COD052AMAZONITEGOL", "COD210ONYXVERT", "JKE25.572", "JKE20.004", "JKE24.441", "JKS24.441", "JKP24.427"]};</script>
+<script src="../js/main.js?v=202612111311"></script>
+</body>
+</html>

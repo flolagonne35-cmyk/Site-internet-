@@ -217,6 +217,13 @@ def _txt(p):
     return (p.get('name_en') or p['name']) + ' | ' + (p.get('desc_en') or '')
 
 
+def _atm(p):
+    w = str((p.get('specs') or {}).get('water_resistance', ''))
+    a = re.search(r'(\d+)\s*atm', w, re.I)
+    m = re.search(r'(\d+)\s*m\b', w, re.I)
+    return int(a.group(1)) if a else (int(m.group(1)) // 10 if m else 0)
+
+
 def _rx(pattern, types=None):
     rx = re.compile(pattern, re.I)
     return lambda p: (types is None or p['type'] in types) and bool(rx.search(_txt(p)))
@@ -350,6 +357,81 @@ CATS += [
              "A branded watch, a pair of 925 silver earrings or a natural-stone bracelet: gifts that please without going over €100, for a birthday, Christmas or Mother's Day."),
          de=('geschenke-fuer-sie-unter-100-euro', 'Geschenke für Sie unter 100 €', 'Uhren und Schmuck als Geschenk für Frauen unter 100 €.',
              'Eine Markenuhr, Ohrringe aus 925er Silber oder ein Armband mit Natursteinen: Geschenke, die Freude machen und unter 100 € bleiben – zum Geburtstag, zu Weihnachten oder zum Muttertag.')),
+    # ---- added 11/12/2026 (inspired by Ocarat): only categories with enough products
+    dict(key='montres-japonaises', group='watches', f={'type': ['montres']}, test=_rx(r'japan|miyota|seiko'),
+         fr=('montres-mouvement-japonais', 'Montres à mouvement japonais', 'Montres à mouvement japonais : la fiabilité des calibres Miyota et Seiko.',
+             "Les mouvements japonais, automatiques ou à quartz, sont réputés pour leur fiabilité et leur précision au quotidien. On les retrouve dans nos montres AVI-8, Spinnaker, Earnshaw, Nubeo et Lee Cooper."),
+         en=('japanese-movement-watches', 'Japanese movement watches', 'Japanese movement watches: the reliability of Miyota and Seiko calibres.',
+             'Japanese movements, automatic or quartz, are known for their everyday reliability and precision. You will find them in our AVI-8, Spinnaker, Earnshaw, Nubeo and Lee Cooper watches.'),
+         de=('uhren-japanisches-uhrwerk', 'Uhren mit japanischem Uhrwerk', 'Uhren mit japanischem Uhrwerk: die Zuverlässigkeit von Miyota und Seiko.',
+             'Japanische Uhrwerke, ob Automatik oder Quarz, sind für ihre Zuverlässigkeit und Präzision im Alltag bekannt. Sie stecken in unseren Uhren von AVI-8, Spinnaker, Earnshaw, Nubeo und Lee Cooper.')),
+    dict(key='montres-quartz', group='watches', f={'type': ['montres']}, test=lambda p: bool(re.search(r'quartz|ronda', _txt(p), re.I)) and not re.search(r'meca-?quartz', _txt(p), re.I),
+         fr=('montres-quartz', 'Montres à quartz', 'Montres à quartz : précises, légères et sans entretien.',
+             "Une montre à quartz fonctionne avec une pile : elle est très précise, légère et ne demande aucun remontage. Le choix idéal pour une montre de tous les jours."),
+         en=('quartz-watches', 'Quartz watches', 'Quartz watches: accurate, light and maintenance-free.',
+             'A quartz watch runs on a battery: it is very accurate, light and never needs winding. The ideal choice for an everyday watch.'),
+         de=('quarzuhren', 'Quarzuhren', 'Quarzuhren: präzise, leicht und wartungsfrei.',
+             'Eine Quarzuhr läuft mit einer Batterie: Sie ist sehr genau, leicht und muss nie aufgezogen werden. Die ideale Uhr für jeden Tag.')),
+    dict(key='montres-acier', group='watches', f={'type': ['montres']}, test=_rx(r'(steel|stainless)[^,|]{0,25}(bracelet|strap)|(bracelet|strap)[^,|]{0,30}steel'),
+         fr=('montres-bracelet-acier', 'Montres bracelet acier', "Montres à bracelet en acier inoxydable : solides et faciles à porter.",
+             "Le bracelet en acier inoxydable résiste à l'eau, à la transpiration et au temps. Il donne une allure habillée comme sportive et se règle facilement au poignet."),
+         en=('steel-bracelet-watches', 'Steel bracelet watches', 'Watches with a stainless steel bracelet: sturdy and easy to wear.',
+             'A stainless steel bracelet withstands water, sweat and time. It looks smart or sporty and is easy to adjust to your wrist.'),
+         de=('uhren-edelstahlarmband', 'Uhren mit Edelstahlarmband', 'Uhren mit Edelstahlarmband: robust und angenehm zu tragen.',
+             'Ein Edelstahlarmband trotzt Wasser, Schweiß und der Zeit. Es wirkt elegant wie sportlich und lässt sich leicht anpassen.')),
+    dict(key='montres-etanches', group='watches', f={'type': ['montres']}, test=lambda p: _atm(p) >= 10,
+         fr=('montres-etanches-100m', 'Montres étanches 100 m', "Montres étanches à 10 ATM (100 m) et plus : pour nager et aller à la mer.",
+             "Une étanchéité de 10 ATM permet de nager et de se baigner avec sa montre. Nos montres de plongée vont encore plus loin."),
+         en=('water-resistant-watches-100m', 'Water-resistant watches 100 m', 'Watches water-resistant to 10 ATM (100 m) and more: for swimming and the sea.',
+             'A water resistance of 10 ATM lets you swim and bathe with your watch. Our dive watches go even further.'),
+         de=('wasserdichte-uhren-100m', 'Wasserdichte Uhren 100 m', 'Uhren wasserdicht bis 10 ATM (100 m) und mehr: zum Schwimmen und für das Meer.',
+             'Mit 10 ATM Wasserdichtigkeit können Sie mit Ihrer Uhr schwimmen und baden. Unsere Taucheruhren gehen sogar noch weiter.')),
+    dict(key='montres-tonneau', group='watches', f={'type': ['montres']}, test=_rx(r'tonneau'),
+         fr=('montres-tonneau', 'Montres tonneau', 'Montres à boîtier tonneau : une forme bombée au caractère affirmé.',
+             "Le boîtier tonneau, aux côtés arrondis comme un petit tonneau, est une forme classique de l'horlogerie. Il se distingue au poignet sans perdre en confort."),
+         en=('tonneau-watches', 'Tonneau watches', 'Tonneau case watches: a curved shape with character.',
+             'The tonneau case, with sides rounded like a small barrel, is a classic watchmaking shape. It stands out on the wrist without losing comfort.'),
+         de=('tonneau-uhren', 'Tonneau-Uhren', 'Uhren mit Tonneau-Gehäuse: eine gewölbte Form mit Charakter.',
+             'Das Tonneau-Gehäuse mit seinen wie ein kleines Fass gerundeten Seiten ist eine klassische Form der Uhrmacherei. Es fällt am Handgelenk auf und bleibt bequem.')),
+    dict(key='montres-octogonales', group='watches', f={'type': ['montres']}, test=_rx(r'octagon'),
+         fr=('montres-octogonales', 'Montres octogonales', 'Montres à boîtier ou lunette octogonale : un design architectural.',
+             "La forme octogonale donne à la montre un style graphique et moderne, inspiré des grandes montres sport-chic. Un choix original pour se démarquer."),
+         en=('octagonal-watches', 'Octagonal watches', 'Watches with an octagonal case or bezel: an architectural design.',
+             'The octagonal shape gives a watch a graphic, modern style inspired by the great sport-chic watches. An original choice to stand out.'),
+         de=('achteckige-uhren', 'Achteckige Uhren', 'Uhren mit achteckigem Gehäuse oder Lünette: ein architektonisches Design.',
+             'Die achteckige Form verleiht der Uhr einen grafischen, modernen Stil im Geist der großen Sport-Chic-Uhren. Eine originelle Wahl.')),
+    dict(key='bijoux-spinelle', group='jewellery', f={'type': JEWEL}, test=_rx('spinel'),
+         fr=('bijoux-spinelle', 'Bijoux spinelle', 'Bijoux sertis de spinelle, en or 14 carats et en argent 925.', "La spinelle est une pierre fine brillante et résistante, souvent noire ou rouge. Elle apporte une touche intense et élégante aux bagues, colliers et boucles d'oreilles."),
+         en=('spinel-jewellery', 'Spinel jewellery', 'Spinel jewellery in 14k gold and 925 silver.', 'Spinel is a bright, durable gemstone, often black or red. It adds an intense, elegant touch to rings, necklaces and earrings.'),
+         de=('spinell-schmuck', 'Spinell-Schmuck', 'Schmuck mit Spinell in 14 Karat Gold und 925er Silber.', 'Der Spinell ist ein glänzender, widerstandsfähiger Edelstein, oft schwarz oder rot. Er verleiht Ringen, Ketten und Ohrringen eine intensive, elegante Note.')),
+    dict(key='bijoux-saphir', group='jewellery', f={'type': JEWEL}, test=_rx('sapphire'),
+         fr=('bijoux-saphir', 'Bijoux saphir', 'Bijoux sertis de saphirs, en or 14 carats.', "Le saphir est l'une des pierres précieuses les plus dures et les plus appréciées. Son bleu profond se marie parfaitement avec l'or."),
+         en=('sapphire-jewellery', 'Sapphire jewellery', 'Sapphire jewellery in 14k gold.', 'Sapphire is one of the hardest and most prized precious stones. Its deep blue pairs perfectly with gold.'),
+         de=('saphir-schmuck', 'Saphirschmuck', 'Schmuck mit Saphiren in 14 Karat Gold.', 'Der Saphir ist einer der härtesten und begehrtesten Edelsteine. Sein tiefes Blau passt perfekt zu Gold.')),
+    dict(key='bijoux-tourmaline', group='jewellery', f={'type': JEWEL}, test=_rx('tourmaline'),
+         fr=('bijoux-tourmaline', 'Bijoux tourmaline', 'Bijoux sertis de tourmaline, en or 14 carats et argent 925.', 'La tourmaline se décline en de nombreuses couleurs, du rose au vert. Une pierre fine pleine de nuances pour des bijoux qui ne ressemblent à aucun autre.'),
+         en=('tourmaline-jewellery', 'Tourmaline jewellery', 'Tourmaline jewellery in 14k gold and 925 silver.', 'Tourmaline comes in many colours, from pink to green. A gemstone full of nuance for jewellery like no other.'),
+         de=('turmalin-schmuck', 'Turmalinschmuck', 'Schmuck mit Turmalin in 14 Karat Gold und 925er Silber.', 'Der Turmalin kommt in vielen Farben vor, von Rosa bis Grün. Ein facettenreicher Edelstein für einzigartigen Schmuck.')),
+    dict(key='bijoux-rubis', group='jewellery', f={'type': JEWEL}, test=_rx('\\brub(y|ies)\\b'),
+         fr=('bijoux-rubis', 'Bijoux rubis', 'Bijoux sertis de rubis, en or 14 carats.', "Le rubis, rouge intense, est la pierre de la passion. Il illumine bagues, colliers et boucles d'oreilles en or."),
+         en=('ruby-jewellery', 'Ruby jewellery', 'Ruby jewellery in 14k gold.', 'The intense red ruby is the stone of passion. It lights up gold rings, necklaces and earrings.'),
+         de=('rubin-schmuck', 'Rubinschmuck', 'Schmuck mit Rubinen in 14 Karat Gold.', 'Der tiefrote Rubin ist der Stein der Leidenschaft. Er bringt goldene Ringe, Ketten und Ohrringe zum Leuchten.')),
+    dict(key='bijoux-onyx', group='jewellery', f={'type': JEWEL}, test=_rx('onyx'),
+         fr=('bijoux-onyx', 'Bijoux onyx', 'Bijoux en onyx, en argent 925 et en or 14 carats.', "L'onyx, noir ou vert, est une pierre au poli profond et graphique. Il s'accorde aussi bien avec l'argent qu'avec l'or."),
+         en=('onyx-jewellery', 'Onyx jewellery', 'Onyx jewellery in 925 silver and 14k gold.', 'Onyx, black or green, has a deep, graphic polish. It pairs as well with silver as with gold.'),
+         de=('onyx-schmuck', 'Onyx-Schmuck', 'Schmuck mit Onyx in 925er Silber und 14 Karat Gold.', 'Onyx, schwarz oder grün, hat einen tiefen, grafischen Glanz. Er passt zu Silber wie zu Gold.')),
+    dict(key='bijoux-amazonite', group='jewellery', f={'type': JEWEL}, test=_rx('amazonite'),
+         fr=('bijoux-amazonite', 'Bijoux amazonite', 'Bijoux en amazonite, la pierre bleu-vert.', "L'amazonite, d'un bleu-vert doux et apaisant, apporte une touche de couleur naturelle aux bracelets, colliers et boucles d'oreilles."),
+         en=('amazonite-jewellery', 'Amazonite jewellery', 'Amazonite jewellery, the blue-green stone.', 'Amazonite, a soft, soothing blue-green, adds a natural touch of colour to bracelets, necklaces and earrings.'),
+         de=('amazonit-schmuck', 'Amazonit-Schmuck', 'Schmuck mit Amazonit, dem blaugrünen Stein.', 'Amazonit in sanftem Blaugrün verleiht Armbändern, Ketten und Ohrringen einen natürlichen Farbakzent.')),
+    dict(key='bijoux-etoile', group='jewellery', f={'type': JEWEL}, test=_rx('\\bstars?\\b'),
+         fr=('bijoux-etoile', 'Bijoux étoile', "Bijoux étoile en or et en argent : colliers, boucles d'oreilles, bracelets.", "L'étoile est un motif porte-bonheur, délicat et lumineux. À porter seule ou à accumuler, pour un cadeau qui fait briller."),
+         en=('star-jewellery', 'Star jewellery', 'Gold and silver star jewellery: necklaces, earrings, bracelets.', 'The star is a delicate, luminous lucky charm. Wear it alone or stacked, for a gift that shines.'),
+         de=('stern-schmuck', 'Sternschmuck', 'Sternschmuck aus Gold und Silber: Ketten, Ohrringe, Armbänder.', 'Der Stern ist ein zartes, leuchtendes Glücksmotiv. Allein oder kombiniert getragen – ein Geschenk, das strahlt.')),
+    dict(key='bijoux-fleur', group='jewellery', f={'type': JEWEL}, test=_rx('flower'),
+         fr=('bijoux-fleur', 'Bijoux fleur', "Bijoux fleur en or et en argent : colliers, bracelets, boucles d'oreilles.", 'La fleur est un motif tendre et féminin, souvent sertie de pierres de couleur. Un bijou plein de fraîcheur pour tous les jours.'),
+         en=('flower-jewellery', 'Flower jewellery', 'Gold and silver flower jewellery: necklaces, bracelets, earrings.', 'The flower is a tender, feminine motif, often set with coloured stones. A fresh piece for every day.'),
+         de=('blumen-schmuck', 'Blumenschmuck', 'Blumenschmuck aus Gold und Silber: Ketten, Armbänder, Ohrringe.', 'Die Blume ist ein zartes, feminines Motiv, oft mit farbigen Steinen besetzt. Ein frisches Schmuckstück für jeden Tag.')),
 ]
 
 

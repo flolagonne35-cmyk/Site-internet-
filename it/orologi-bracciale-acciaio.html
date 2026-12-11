@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- page catégorie générée par scripts/build_category_pages.py — ne pas modifier à la main -->
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12352f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../rolf-logo-32.png" />
+  <link rel="icon" type="image/svg+xml" href="../rolf-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
+  <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
+  <title>Orologi con bracciale in acciaio — 78 modelli da 59,90 € | ROLF</title>
+  <meta name="description" content="Orologi con bracciale in acciaio: 78 modelli da 59,90 € a 600 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111311" />
+  <style>
+.collection-intro { padding: 36px 0 0; font-size: 0.92rem; color: var(--text-grey); max-width: 760px; line-height: 1.7; }
+
+    .collection-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 36px 0 60px; }
+    .filters-sidebar { position: sticky; top: 100px; align-self: start; }
+    .filters-sidebar-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filters-sidebar-hdr button { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .filter-group { margin-bottom: 32px; }
+    .filter-group h3 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; color: var(--text-grey); transition: var(--transition); }
+    .filter-option:hover { color: var(--text-dark); }
+    .filter-option input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+    .collection-search-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; }
+    .collection-search-input:focus { border-color: var(--accent); }
+    .price-range { display: flex; gap: 10px; align-items: center; }
+    .price-input { width: 80px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; }
+    .price-input:focus { border-color: var(--accent); }
+
+    .filter-toggle-btn { display: none; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 100px; background: var(--white); font-size: 0.85rem; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+    .filter-toggle-btn.active { background: var(--dark); color: var(--gold-muted); border-color: var(--dark); }
+
+    .collection-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .collection-count { font-size: 0.88rem; color: var(--text-grey); }
+    .sort-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-sans); outline: none; cursor: pointer; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+
+    .brand-story { position: relative; display: none; background-size: cover; background-position: center; border-radius: var(--radius-sm); padding: 32px 28px; margin-bottom: 28px; overflow: hidden; isolation: isolate; }
+    .brand-story.visible { display: block; }
+    .brand-story::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 10%, rgba(201,161,119,0.3) 0%, rgba(201,161,119,0) 60%), linear-gradient(120deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.82) 100%); z-index: 0; }
+    .brand-story h2, .brand-story p { position: relative; z-index: 1; }
+    .brand-story h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .brand-story p { font-size: 0.88rem; color: rgba(255,255,255,0.86); line-height: 1.75; max-width: 760px; }
+    .brand-story p + p { margin-top: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 48px; }
+    .page-btn {
+      min-width: 40px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 100px;
+      background: var(--white); color: var(--text-dark);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: var(--white); font-weight: 700; }
+    .page-btn.page-nav { padding: 0 16px; }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-ellipsis { color: var(--text-muted); padding: 0 4px; }
+
+    .filters-handle, .filters-close, .filters-sheet-footer { display: none; }
+    @media (max-width: 900px) {
+      .collection-layout { grid-template-columns: 1fr; }
+      .filters-sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1100;
+        height: 60vh; height: 60dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        background: var(--white); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,0.18);
+        padding: 6px 20px 0; transform: translateY(105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters-sidebar.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      .filters-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border); margin: 4px auto 0; }
+      .filters-sidebar-hdr { position: sticky; top: -6px; z-index: 2; background: var(--white); padding: 12px 0; margin-bottom: 8px; gap: 12px; }
+      .filters-sidebar-hdr h2 { margin-right: auto; }
+      .filters-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-dark) !important; font-size: 0.9rem !important; }
+      .filter-group { margin-bottom: 22px; }
+      .filters-sheet-footer { display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; z-index: 2; background: var(--white); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 8px; }
+      .filters-clear { font-size: 0.85rem; font-weight: 600; color: var(--text-grey); padding: 10px 4px; }
+      .filters-apply { flex: 1; justify-content: center; }
+      .filter-toggle-btn { display: flex; order: -1; width: 100%; justify-content: center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/montres-bracelet-acier.html" />
+  <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/steel-bracelet-watches.html" />
+  <link rel="alternate" hreflang="de" href="https://maisonrolf.com/de/uhren-edelstahlarmband.html" />
+  <link rel="alternate" hreflang="es" href="https://maisonrolf.com/es/relojes-brazalete-acero.html" />
+  <link rel="alternate" hreflang="it" href="https://maisonrolf.com/it/orologi-bracciale-acciaio.html" />
+  <link rel="alternate" hreflang="nl" href="https://maisonrolf.com/nl/horloges-stalen-band.html" />
+  <link rel="alternate" hreflang="x-default" href="https://maisonrolf.com/en/steel-bracelet-watches.html" />
+  <link rel="canonical" href="https://maisonrolf.com/it/orologi-bracciale-acciaio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ROLF" />
+  <meta property="og:title" content="Orologi con bracciale in acciaio — 78 modelli da 59,90 € | ROLF" />
+  <meta property="og:description" content="Orologi con bracciale in acciaio: 78 modelli da 59,90 € a 600 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <meta property="og:url" content="https://maisonrolf.com/it/orologi-bracciale-acciaio.html" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Orologi con bracciale in acciaio — 78 modelli da 59,90 € | ROLF" />
+  <meta name="twitter:description" content="Orologi con bracciale in acciaio: 78 modelli da 59,90 € a 600 €. Rivenditore ufficiale, spedizione in tutta l&#x27;UE, resi entro 30 giorni." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maisonrolf.com/it/index.html"}, {"@type": "ListItem", "position": 2, "name": "Orologi con bracciale in acciaio", "item": "https://maisonrolf.com/it/orologi-bracciale-acciaio.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Orologi con bracciale in acciaio", "description": "Orologi con bracciale in acciaio: 78 modelli da 59,90 € a 600 €. Rivenditore ufficiale, spedizione in tutta l'UE, resi entro 30 giorni.", "url": "https://maisonrolf.com/it/orologi-bracciale-acciaio.html", "mainEntity": {"@type": "ItemList", "numberOfItems": 78, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://maisonrolf.com/it/orologio-spinnaker-fleuss-40-automatic-sp-5133-99.html"}, {"@type": "ListItem", "position": 2, "url": "https://maisonrolf.com/it/orologio-spinnaker-fleuss-40-automatic-sp-5133-dd.html"}, {"@type": "ListItem", "position": 3, "url": "https://maisonrolf.com/it/orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-11.html"}, {"@type": "ListItem", "position": 4, "url": "https://maisonrolf.com/it/orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-22.html"}, {"@type": "ListItem", "position": 5, "url": "https://maisonrolf.com/it/orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-33.html"}, {"@type": "ListItem", "position": 6, "url": "https://maisonrolf.com/it/orologio-spinnaker-bradner-automatic-sp-5062-cc.html"}, {"@type": "ListItem", "position": 7, "url": "https://maisonrolf.com/it/orologio-spinnaker-hull-california-automatic-spongebob-squarepants-doodlebob-limited-edition-sp-5174-11.html"}, {"@type": "ListItem", "position": 8, "url": "https://maisonrolf.com/it/orologio-spinnaker-bradner-automatic-sp-5062-55.html"}, {"@type": "ListItem", "position": 9, "url": "https://maisonrolf.com/it/orologio-spinnaker-piccard-automatic-sp-5098-55.html"}, {"@type": "ListItem", "position": 10, "url": "https://maisonrolf.com/it/orologio-spinnaker-croft-mid-size-sp-5100-11.html"}, {"@type": "ListItem", "position": 11, "url": "https://maisonrolf.com/it/orologio-spinnaker-bradner-sp-5062-11.html"}, {"@type": "ListItem", "position": 12, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-emily-ii-jwl05501.html"}, {"@type": "ListItem", "position": 13, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-prime-jwl03904.html"}, {"@type": "ListItem", "position": 14, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-prime-jwl04006.html"}, {"@type": "ListItem", "position": 15, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-prime-jwl04007.html"}, {"@type": "ListItem", "position": 16, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nro-05.html"}, {"@type": "ListItem", "position": 17, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nro-15.html"}, {"@type": "ListItem", "position": 18, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nro-16.html"}, {"@type": "ListItem", "position": 19, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nro-18.html"}, {"@type": "ListItem", "position": 20, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nro-22.html"}, {"@type": "ListItem", "position": 21, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nrop-15.html"}, {"@type": "ListItem", "position": 22, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nrop-16.html"}, {"@type": "ListItem", "position": 23, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-nrop-18.html"}, {"@type": "ListItem", "position": 24, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-inspiration-roman-ii-jwl01307.html"}, {"@type": "ListItem", "position": 25, "url": "https://maisonrolf.com/it/orologio-jacques-du-manoir-pro-scuba-43-jwg02801.html"}, {"@type": "ListItem", "position": 26, "url": "https://maisonrolf.com/it/orologio-jdm-military-alpha-i-jdm-wl030-03.html"}, {"@type": "ListItem", "position": 27, "url": "https://maisonrolf.com/it/orologio-jdm-military-interlaken-jdm-wl024-03.html"}, {"@type": "ListItem", "position": 28, "url": "https://maisonrolf.com/it/orologio-jdm-military-wingman-jdm-wg028-01.html"}, {"@type": "ListItem", "position": 29, "url": "https://maisonrolf.com/it/orologio-jdm-military-oscar-jdm-wg025-02.html"}, {"@type": "ListItem", "position": 30, "url": "https://maisonrolf.com/it/orologio-jdm-military-interlaken-gents-jdm-wg023-02.html"}]}}</script>
+  <meta property="og:image" content="https://maisonrolf.com/images/products/SP-5133-99.jpg" />
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span data-icon="truck"></span> Spedizione in tutta Europa — <a href="collection.html">Scopri le collezioni →</a>
+</div>
+
+<script src="../js/i18n-it.js"></script>
+<script src="../js/layout.js?v=202612111311"></script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collezione</a> / Orologi con bracciale in acciaio</div>
+    <h1>Orologi con bracciale in acciaio</h1>
+    <p>Orologi con bracciale in acciaio inossidabile: robusti e comodi.</p>
+    <p class="cat-intro">Il bracciale in acciaio inossidabile resiste ad acqua, sudore e tempo. Elegante o sportivo, si regola facilmente al polso.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="collection-layout">
+
+    <!-- FILTRES -->
+    <aside class="filters-sidebar">
+      <div class="filters-handle"></div>
+      <div class="filters-sidebar-hdr">
+        <h2 style="font-size:1rem;font-family:var(--font-serif)">Filtra</h2>
+        <button onclick="clearCatalogFilters()">Azzera</button>
+        <button type="button" class="filters-close" aria-label="Chiudi i filtri" onclick="rolfToggleFilters(false)">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Cerca</h3>
+        <input class="collection-search-input" type="text" id="collectionSearch" placeholder="Codice, nome, marca…" />
+      </div>
+
+      <div class="filter-group">
+        <h3>Marca</h3>
+        <div class="filter-options" id="filterBrand"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Per</h3>
+        <div class="filter-options" id="filterPublic"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Tipo di prodotto</h3>
+        <div class="filter-options" id="filterType"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Materiale</h3>
+        <div class="filter-options" id="filterMaterial"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Colore</h3>
+        <div class="filter-options" id="filterColor"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Stile</h3>
+        <div class="filter-options" id="filterStyle"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Prezzo</h3>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" value="0" />
+          <span>—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" value="" />
+        </div>
+      </div>
+
+      <div class="filters-sheet-footer">
+        <button type="button" class="filters-clear" onclick="clearCatalogFilters()">Cancella tutto</button>
+        <button type="button" class="btn btn-gold filters-apply" onclick="rolfToggleFilters(false)">Mostra <span class="js-result-count">…</span> prodotti</button>
+      </div>
+    </aside>
+
+    <!-- PRODUITS -->
+    <div>
+      <div class="brand-story" id="brandStory"></div>
+
+      <div class="collection-header">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="rolfToggleFilters()"><span data-icon="filter"></span> Filtra</button>
+        <span class="collection-count"><span id="resultCount">78</span> articoli</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="relevance">Ordina: rilevanza</option>
+          <option value="price-asc">Prezzo: crescente</option>
+          <option value="price-desc">Prezzo: decrescente</option>
+        </select>
+        <div class="grid-view" id="gridView"><button type="button" data-cols="1" aria-label="1 per riga" onclick="rolfSetCols(1)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg></button><button type="button" data-cols="2" aria-label="2 per riga" onclick="rolfSetCols(2)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="7" height="14" rx="1.2"/><rect x="11" y="3" width="7" height="14" rx="1.2"/></svg></button><button type="button" data-cols="3" aria-label="3 per riga" onclick="rolfSetCols(3)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="1.5" y="3" width="4.6" height="14" rx="1"/><rect x="7.7" y="3" width="4.6" height="14" rx="1"/><rect x="13.9" y="3" width="4.6" height="14" rx="1"/></svg></button></div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="collection-grid" id="productsGrid"><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-fleuss-40-automatic-sp-5133-99.html" class="card-track"><img src="../images/thumbs/SP-5133-99.webp" data-full="../images/products/SP-5133-99.jpg" alt="Spinnaker Fleuss 40 Automatic" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-fleuss-40-automatic-sp-5133-99.html" class="product-name">Spinnaker Fleuss 40 Automatic</a><div class="product-footer"><div class="product-price"><span class="price-now">450 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-fleuss-40-automatic-sp-5133-dd.html" class="card-track"><img src="../images/thumbs/SP-5133-DD.webp" data-full="../images/products/SP-5133-DD.jpg" alt="Spinnaker Fleuss 40 Automatic" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-fleuss-40-automatic-sp-5133-dd.html" class="product-name">Spinnaker Fleuss 40 Automatic</a><div class="product-footer"><div class="product-price"><span class="price-now">450 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-11.html" class="card-track"><img src="../images/thumbs/SP-5173-11.webp" data-full="../images/products/SP-5173-11.jpg" alt="Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-11.html" class="product-name">Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">600 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-22.html" class="card-track"><img src="../images/thumbs/SP-5173-22.webp" data-full="../images/products/SP-5173-22.jpg" alt="Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-22.html" class="product-name">Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">600 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-33.html" class="card-track"><img src="../images/thumbs/SP-5173-33.webp" data-full="../images/products/SP-5173-33.jpg" alt="Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-piccard-automatic-popeye-forearm-fury-limited-edition-sp-5173-33.html" class="product-name">Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">600 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-bradner-automatic-sp-5062-cc.html" class="card-track"><img src="../images/thumbs/SP-5062-CC.webp" data-full="../images/products/SP-5062-CC.jpg" alt="Spinnaker Bradner Automatic" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-bradner-automatic-sp-5062-cc.html" class="product-name">Spinnaker Bradner Automatic</a><div class="product-footer"><div class="product-price"><span class="price-now">370 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-hull-california-automatic-spongebob-squarepants-doodlebob-limited-edition-sp-5174-11.html" class="card-track"><img src="../images/thumbs/SP-5174-11.webp" data-full="../images/products/SP-5174-11.jpg" alt="Spinnaker HULL California Automatic Spongebob Squarepants Doodlebob Limited Edition" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-hull-california-automatic-spongebob-squarepants-doodlebob-limited-edition-sp-5174-11.html" class="product-name">Spinnaker HULL California Automatic Spongebob Squarepants Doodlebob Limited Edition</a><div class="product-footer"><div class="product-price"><span class="price-now">425 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-bradner-automatic-sp-5062-55.html" class="card-track"><img src="../images/thumbs/SP-5062-55.webp" data-full="../images/products/SP-5062-55.jpg" alt="Spinnaker Bradner Automatic" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-bradner-automatic-sp-5062-55.html" class="product-name">Spinnaker Bradner Automatic</a><div class="product-footer"><div class="product-price"><span class="price-now">370 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-piccard-automatic-sp-5098-55.html" class="card-track"><img src="../images/thumbs/SP-5098-55.webp" data-full="../images/products/SP-5098-55.jpg" alt="Spinnaker Piccard Automatic" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-piccard-automatic-sp-5098-55.html" class="product-name">Spinnaker Piccard Automatic</a><div class="product-footer"><div class="product-price"><span class="price-now">550 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-croft-mid-size-sp-5100-11.html" class="card-track"><img src="../images/thumbs/SP-5100-11.webp" data-full="../images/products/SP-5100-11.jpg" alt="Spinnaker Croft Mid-size" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-croft-mid-size-sp-5100-11.html" class="product-name">Spinnaker Croft Mid-size</a><div class="product-footer"><div class="product-price"><span class="price-now">350 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-spinnaker-bradner-sp-5062-11.html" class="card-track"><img src="../images/thumbs/SP-5062-11.webp" data-full="../images/products/SP-5062-11.jpg" alt="Spinnaker Bradner" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Spinnaker</div><a href="orologio-spinnaker-bradner-sp-5062-11.html" class="product-name">Spinnaker Bradner</a><div class="product-footer"><div class="product-price"><span class="price-now">370 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-emily-ii-jwl05501.html" class="card-track"><img src="../images/thumbs/JWL05501.webp" data-full="../images/products/JWL05501.jpg" alt="JDM Emily II" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-emily-ii-jwl05501.html" class="product-name">JDM Emily II</a><div class="product-footer"><div class="product-price"><span class="price-now">219 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-prime-jwl03904.html" class="card-track"><img src="../images/thumbs/JWL03904.webp" data-full="../images/products/JWL03904.jpg" alt="JDM Inspiration Prime" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-prime-jwl03904.html" class="product-name">JDM Inspiration Prime</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-prime-jwl04006.html" class="card-track"><img src="../images/thumbs/JWL04006.webp" data-full="../images/products/JWL04006.jpg" alt="JDM Inspiration Prime" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-prime-jwl04006.html" class="product-name">JDM Inspiration Prime</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-prime-jwl04007.html" class="card-track"><img src="../images/thumbs/JWL04007.webp" data-full="../images/products/JWL04007.jpg" alt="JDM Inspiration Prime" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-prime-jwl04007.html" class="product-name">JDM Inspiration Prime</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nro-05.html" class="card-track"><img src="../images/thumbs/NRO.05.webp" data-full="../images/products/NRO.05.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nro-05.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">229 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nro-15.html" class="card-track"><img src="../images/thumbs/NRO.15.webp" data-full="../images/products/NRO.15.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nro-15.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">259 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nro-16.html" class="card-track"><img src="../images/thumbs/NRO.16.webp" data-full="../images/products/NRO.16.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nro-16.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">249 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nro-18.html" class="card-track"><img src="../images/thumbs/NRO.18.webp" data-full="../images/products/NRO.18.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nro-18.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">259 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nro-22.html" class="card-track"><img src="../images/thumbs/NRO.22.webp" data-full="../images/products/NRO.22.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nro-22.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">259 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nrop-15.html" class="card-track"><img src="../images/thumbs/NROP.15.webp" data-full="../images/products/NROP.15.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nrop-15.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">259 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nrop-16.html" class="card-track"><img src="../images/thumbs/NROP.16.webp" data-full="../images/products/NROP.16.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nrop-16.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">249 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-nrop-18.html" class="card-track"><img src="../images/thumbs/NROP.18.webp" data-full="../images/products/NROP.18.jpg" alt="JDM Inspiration" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-nrop-18.html" class="product-name">JDM Inspiration</a><div class="product-footer"><div class="product-price"><span class="price-now">249 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-inspiration-roman-ii-jwl01307.html" class="card-track"><img src="../images/thumbs/JWL01307.webp" data-full="../images/products/JWL01307.jpg" alt="JDM Inspiration Roman II" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-inspiration-roman-ii-jwl01307.html" class="product-name">JDM Inspiration Roman II</a><div class="product-footer"><div class="product-price"><span class="price-now">229 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jacques-du-manoir-pro-scuba-43-jwg02801.html" class="card-track"><img src="../images/thumbs/JWG02801.webp" data-full="../images/products/JWG02801.jpg" alt="JDM PRO Scuba 43" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">Jacques du Manoir</div><a href="orologio-jacques-du-manoir-pro-scuba-43-jwg02801.html" class="product-name">JDM PRO Scuba 43</a><div class="product-footer"><div class="product-price"><span class="price-now">249 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jdm-military-alpha-i-jdm-wl030-03.html" class="card-track"><img src="../images/thumbs/JDM-WL030-03.webp" data-full="../images/products/JDM-WL030-03.jpg" alt="JDM Military Alpha I" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="orologio-jdm-military-alpha-i-jdm-wl030-03.html" class="product-name">JDM Military Alpha I</a><div class="product-footer"><div class="product-price"><span class="price-now">159 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jdm-military-interlaken-jdm-wl024-03.html" class="card-track"><img src="../images/thumbs/JDM-WL024-03.webp" data-full="../images/products/JDM-WL024-03.jpg" alt="JDM Military Interlaken" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="orologio-jdm-military-interlaken-jdm-wl024-03.html" class="product-name">JDM Military Interlaken</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jdm-military-wingman-jdm-wg028-01.html" class="card-track"><img src="../images/thumbs/JDM-WG028-01.webp" data-full="../images/products/JDM-WG028-01.jpg" alt="JDM Military Wingman" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="orologio-jdm-military-wingman-jdm-wg028-01.html" class="product-name">JDM Military Wingman</a><div class="product-footer"><div class="product-price"><span class="price-now">279 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jdm-military-oscar-jdm-wg025-02.html" class="card-track"><img src="../images/thumbs/JDM-WG025-02.webp" data-full="../images/products/JDM-WG025-02.jpg" alt="JDM Military Oscar" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="orologio-jdm-military-oscar-jdm-wg025-02.html" class="product-name">JDM Military Oscar</a><div class="product-footer"><div class="product-price"><span class="price-now">189 €</span></div></div></div></div><div class="product-card"><div class="product-img-wrap"><a href="orologio-jdm-military-interlaken-gents-jdm-wg023-02.html" class="card-track"><img src="../images/thumbs/JDM-WG023-02.webp" data-full="../images/products/JDM-WG023-02.jpg" alt="JDM Military Interlaken Gents" loading="lazy" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}" /></a></div><div class="product-info"><div class="product-cat">JDM Military</div><a href="orologio-jdm-military-interlaken-gents-jdm-wg023-02.html" class="product-name">JDM Military Interlaken Gents</a><div class="product-footer"><div class="product-price"><span class="price-now">199 €</span></div></div></div></div></div>
+      <div class="no-results" id="noResults">Nessun articolo corrisponde a questi filtri. <button onclick="clearCatalogFilters()" style="color:var(--accent);font-weight:600">Azzera i filtri</button></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cat-seo container">
+  <h2>Orologi con bracciale in acciaio</h2>
+  <p>La nostra selezione conta 78 modelli, da 59,90 € a 600 €. Spedizione in tutta l&#x27;UE, resi entro 30 giorni, garanzia di 2 anni.</p>
+  <nav class="cat-links" aria-label="Vedi anche"><h3>Vedi anche</h3><p class="cat-links-group"><strong>Orologi</strong> <a href="orologi.html">Orologi</a> · <a href="orologi-movimento-svizzero.html">Orologi con movimento svizzero</a> · <a href="orologi-uomo.html">Orologi da uomo</a> · <a href="orologi-impermeabili-100m.html">Orologi impermeabili 100 m</a> · <a href="orologi-donna.html">Orologi da donna</a> · <a href="orologi-automatici.html">Orologi automatici</a> · <a href="orologi-automatici-uomo.html">Orologi automatici da uomo</a></p><p class="cat-links-group"><strong>Marchi</strong> <a href="orologi-jacques-du-manoir.html">Orologi Jacques du Manoir</a> · <a href="orologi-jdm-military.html">Orologi JDM Military</a> · <a href="orologi-spinnaker.html">Orologi Spinnaker</a> · <a href="orologi-earnshaw.html">Orologi Earnshaw</a></p><p class="cat-links-group"><strong>Gioielli</strong> <a href="gioielli.html">Gioielli</a> · <a href="gioielli-oro.html">Gioielli in oro 14 carati</a> · <a href="gioielli-argento.html">Gioielli in argento 925</a></p></nav>
+</section>
+
+<section class="newsletter-section" style="margin-top:0">
+  <div class="container">
+    <p class="section-tag">Offerta esclusiva</p>
+    <h2 class="section-title reveal">Ricevi le nostre novità</h2>
+    <p class="section-subtitle reveal">Iscriviti e ottieni il <strong style="color:var(--gold-muted)">-10%</strong> di sconto sul primo ordine.</p>
+    <form class="newsletter-form reveal" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" type="email" placeholder="Il tuo indirizzo email" required />
+      <button class="btn btn-gold" type="submit">Iscriviti</button>
+    </form>
+  </div>
+</section>
+
+<script>rolfFooter()</script>
+
+<script>window.ROLF_PRESET = {"filters": {"type": ["montres"]}, "refs": ["SP-5133-99", "SP-5133-DD", "SP-5173-11", "SP-5173-22", "SP-5173-33", "SP-5062-CC", "SP-5174-11", "SP-5062-55", "SP-5098-55", "SP-5100-11", "SP-5062-11", "JWL05501", "JWL03904", "JWL04006", "JWL04007", "NRO.05", "NRO.15", "NRO.16", "NRO.18", "NRO.22", "NROP.15", "NROP.16", "NROP.18", "JWL01307", "JWG02801", "JDM-WL030-03", "JDM-WL024-03", "JDM-WG028-01", "JDM-WG025-02", "JDM-WG023-02", "JDM-WG023-03", "JDM-WG005-03", "JDM-WG018-02", "JDM-WG018-04", "TM10137-03", "TM10138-03", "TM10168-01", "TM10168-02", "TM10171-01", "TM10158-03", "TMRG10158-03", "TMRG10148-03", "TMRG10141-03", "TM10126-03", "TMRG10126-03", "ES-8335-44", "ES-8335-55", "ES-8335-66", "ES-8332-33", "ES-8334-11", "ES-8334-77", "ES-8325-33", "ES-8325-44", "ES-8325-55", "ES-8325-99", "ES-8319-11", "ES-8319-22", "ES-8299-22", "ES-8299-44", "ES-8310-22", "ES-8310-33", "ES-8310-44", "ES-8291-11", "ES-8291-22", "ES-8291-55", "ES-8006-11", "ES-8006-33", "ES-8006-55", "SW018H", "JWL01804", "JWL03601", "JWL03603", "JWL03605", "JWL03901", "JWL03902", "JWL04002", "JWL05502", "JDM-WG005-02"]};</script>
+<script src="../js/main.js?v=202612111311"></script>
+</body>
+</html>
