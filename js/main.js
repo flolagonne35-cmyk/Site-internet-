@@ -649,6 +649,41 @@ function rolfFillHomeSelection() {
   rolfObserveTracks(grid);
 }
 
+/* Case size of a watch (filter « Taille du boîtier »): the first number of specs.diameter, in mm */
+const CASE_SIZES = ['xs', 's', 'm', 'l'];
+function rolfCaseSize(p) {
+  if (p.type !== 'montres') return undefined;
+  const m = String((p.specs && p.specs.diameter) || '').match(/(\d+(?:[.,]\d+)?)/);
+  if (!m) return undefined;
+  const v = parseFloat(m[1].replace(',', '.'));
+  return v < 34 ? 'xs' : v < 40 ? 's' : v < 44 ? 'm' : 'l';
+}
+function rolfCaseSizeLabel(k) {
+  return {
+    xs: tr('caseXs', 'Small (under 34 mm)', 'Petite (moins de 34 mm)'),
+    s: tr('caseS', 'Medium (34 to 39 mm)', 'Moyenne (34 à 39 mm)'),
+    m: tr('caseM', 'Large (40 to 43 mm)', 'Grande (40 à 43 mm)'),
+    l: tr('caseL', 'Extra large (44 mm and more)', 'Très grande (44 mm et plus)'),
+  }[k] || k;
+}
+// The « Case size » section is added by the script to every catalogue page, before « Material »
+function buildCaseSizeGroup() {
+  let box = document.getElementById('filterCaseSize');
+  if (!box) {
+    const before = document.getElementById('filterMaterial')?.closest('.filter-group');
+    if (!before) return;
+    const g = document.createElement('div');
+    g.className = 'filter-group filter-case-size';
+    g.innerHTML = `<h3>${escapeHtml(tr('caseTitle', 'Case size', 'Taille du boîtier'))}</h3><div class="filter-options" id="filterCaseSize"></div>`;
+    before.parentNode.insertBefore(g, before);
+    box = g.querySelector('#filterCaseSize');
+  }
+  const counts = new Map();
+  CATALOG.forEach(p => { if (p.case_size) counts.set(p.case_size, (counts.get(p.case_size) || 0) + 1); });
+  box.innerHTML = CASE_SIZES.filter(k => counts.has(k)).map(k =>
+    `<label class="filter-option"><input type="checkbox" data-group="case_size" value="${k}" /> ${escapeHtml(rolfCaseSizeLabel(k))} <span class="filter-count">${counts.get(k)}</span></label>`).join('');
+}
+
 function loadCatalog() {
   if (catalogLoadPromise) return catalogLoadPromise;
   catalogLoadPromise = fetch(SITE_ROOT + 'data/products.json')
@@ -657,7 +692,7 @@ function loadCatalog() {
       return res.json();
     })
     .then(data => {
-      data.forEach((p, i) => { p._idx = i; });
+      data.forEach((p, i) => { p._idx = i; p.case_size = rolfCaseSize(p); });
       CATALOG = data.filter(rolfIsListed);
       rolfFillHomeSelection();
       return CATALOG;
@@ -995,6 +1030,7 @@ function buildFilterOptions() {
   buildFilterGroup('filterMaterial', 'material', 'material', k => MATERIAL_LABELS[k] || k);
   buildFilterGroup('filterColor', 'color', 'color', k => COLOR_LABELS[k] || k);
   buildFilterGroup('filterStyle', 'style', 'style', k => STYLE_LABELS[k] || k);
+  buildCaseSizeGroup();
 }
 
 // Active filters shown as removable chips above the products (e.g. « Mixte ✕ »)
@@ -1055,6 +1091,8 @@ function rolfUpdateFilterCounts(checked, priceMin, priceMax) {
       label.style.display = n === 0 && !cb.checked ? 'none' : '';
     });
   });
+  const cs = document.getElementById('filterCaseSize');
+  if (cs) cs.closest('.filter-group').style.display = [...cs.querySelectorAll('label.filter-option')].some(l => l.style.display !== 'none') ? '' : 'none';
   // a section shows how many of its options are ticked, even when folded
   document.querySelectorAll('.filters-sidebar .filter-group').forEach(g => {
     const h = g.querySelector('h3.filter-acc');
@@ -1143,7 +1181,7 @@ function applyCatalogFilters(opts) {
   syncCatalogURL(checked);
 }
 
-const URL_FILTER_GROUPS = ['brand', 'public', 'type', 'material', 'color', 'style'];
+const URL_FILTER_GROUPS = ['brand', 'public', 'type', 'case_size', 'material', 'color', 'style'];
 let rolfPresetState = null;   // filters of a category page, as first shown
 let rolfPresetRefs = null;    // exact products of a category page the filters cannot express (automatic watches…)
 
@@ -1493,7 +1531,7 @@ const SEARCH_KW = {
 };
 const rolfNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const rolfStem = w => (w.length > 3 && /[sx]$/.test(w) ? w.slice(0, -1) : w);
-const rolfWords = s => rolfNorm(s).split(' ').filter(Boolean).map(rolfStem);
+const rolfWords = s => rolfNorm(s).replace(/(\d)mm\b/g, '$1 mm').split(' ').filter(Boolean).map(rolfStem);
 
 function rolfSearchFields(p) {
   if (p._search && p._search.lang === LANG) return p._search;

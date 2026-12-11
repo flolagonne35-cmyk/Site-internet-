@@ -106,7 +106,12 @@
   "copyLink": "Link kopiëren",
   "qtyLimit": "Maximaal 10 stuks per artikel per bestelling.",
   "cartGone": "\"{name}\" is niet meer beschikbaar en is uit je winkelmand verwijderd.",
-  "cartPrice": "De prijs van \"{name}\" is nu {price}."
+  "cartPrice": "De prijs van \"{name}\" is nu {price}.",
+  "caseTitle": "Kastmaat",
+  "caseXs": "Klein (onder 34 mm)",
+  "caseS": "Middel (34 tot 39 mm)",
+  "caseM": "Groot (40 tot 43 mm)",
+  "caseL": "Extra groot (44 mm en meer)"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

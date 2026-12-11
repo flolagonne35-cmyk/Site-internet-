@@ -123,7 +123,12 @@
   "copyLink": "Link kopieren",
   "qtyLimit": "Maximal 10 Stück pro Artikel und Bestellung.",
   "cartGone": "„{name}“ ist nicht mehr verfügbar und wurde aus dem Warenkorb entfernt.",
-  "cartPrice": "Der Preis von „{name}“ beträgt jetzt {price}."
+  "cartPrice": "Der Preis von „{name}“ beträgt jetzt {price}.",
+  "caseTitle": "Gehäusegröße",
+  "caseXs": "Klein (unter 34 mm)",
+  "caseS": "Mittel (34 bis 39 mm)",
+  "caseM": "Groß (40 bis 43 mm)",
+  "caseL": "Sehr groß (ab 44 mm)"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

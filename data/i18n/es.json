@@ -106,7 +106,12 @@
   "copyLink": "Copiar enlace",
   "qtyLimit": "Máximo 10 unidades por artículo y pedido.",
   "cartGone": "«{name}» ya no está disponible y se ha retirado de la cesta.",
-  "cartPrice": "El precio de «{name}» es ahora {price}."
+  "cartPrice": "El precio de «{name}» es ahora {price}.",
+  "caseTitle": "Tamaño de la caja",
+  "caseXs": "Pequeña (menos de 34 mm)",
+  "caseS": "Mediana (34 a 39 mm)",
+  "caseM": "Grande (40 a 43 mm)",
+  "caseL": "Muy grande (44 mm o más)"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",
