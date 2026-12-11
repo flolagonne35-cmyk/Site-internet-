@@ -105,6 +105,29 @@ async function rolfGetLoyaltyBalance(userId) {
   return data?.balance ?? 0;
 }
 
+/* ========== ORDERS ========== */
+// The customer's paid orders, read from their own loyalty history (RLS: only their rows).
+// One line per order number: date, points earned, refunded or not. null = could not be read.
+async function rolfGetMyOrders() {
+  if (!sbClient) return null;
+  const { data, error } = await sbClient
+    .from('loyalty_transactions')
+    .select('order_id, points, reason, created_at')
+    .in('reason', ['achat', 'remboursement achat'])
+    .not('order_id', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(200);
+  if (error) { console.error('orders:', error); return null; }
+  const byOrder = new Map();
+  for (const r of data || []) {
+    const o = byOrder.get(r.order_id) || { order: r.order_id, date: r.created_at, points: 0, refunded: false };
+    if (r.reason === 'achat') { o.points = r.points; o.date = r.created_at; }
+    else o.refunded = true;
+    byOrder.set(r.order_id, o);
+  }
+  return [...byOrder.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
 /* ========== REFERRAL ========== */
 // The customer's own code PARRAIN-XXXXXX, created by the database the first time (supabase/fidelite.sql)
 async function rolfMyReferralCode() {

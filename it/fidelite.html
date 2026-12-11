@@ -13,7 +13,7 @@
   <meta name="description" content="Programma fedeltà ROLF: 1 punto per euro speso, 100 punti = 5 € di sconto e 10 € per te e per ogni persona che presenti." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612111727" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111845" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -25,8 +25,10 @@
     .orders-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
     .orders-table th, .orders-table td { text-align: left; padding: 12px 14px; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
     .orders-table th { color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.08em; }
-    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: #e8f6ee; color: #27ae60; }
-    @media (max-width: 768px) { .how-it-works { grid-template-columns: 1fr; } }
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: #e8f6ee; color: #1e7a45; }
+    .status-pill.is-refunded { background: #f1f1f1; color: #555; }
+    @media (max-width: 768px) { .how-it-works { grid-template-columns: 1fr; } .orders-table th, .orders-table td { padding: 10px 6px; font-size: 0.78rem; } .orders-table th { font-size: 0.62rem; letter-spacing: 0.04em; } }
+    .orders-table td:nth-child(3), .orders-table td:nth-child(4) { white-space: nowrap; }
   </style>
   <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/fidelite.html" />
   <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/fidelite.html" />
@@ -53,7 +55,7 @@
 <div class="announcement-bar"><span data-icon="truck"></span> Spedizione in tutta Europa — <a href="collection.html">Scopri le collezioni →</a></div>
 
 <script src="../js/i18n-it.js"></script>
-<script src="../js/layout.js?v=202612111727"></script>
+<script src="../js/layout.js?v=202612111845"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Home</a> / Il mio account</div>
 
@@ -155,16 +157,17 @@
 <div class="container" style="padding-top:64px;padding-bottom:64px" id="ordersSection">
   <p class="section-tag" style="text-align:center">Cronologia</p>
   <h2 class="section-title reveal">I miei ordini</h2>
-  <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;max-width:460px;margin:12px auto 0">
-    Ancora nessun ordine: il pagamento online arriva a breve. I tuoi ordini compariranno qui automaticamente.
+  <div id="ordersList" hidden></div>
+  <p id="ordersEmpty" style="text-align:center;color:var(--text-muted);font-size:0.9rem;max-width:460px;margin:12px auto 0">
+    Ancora nessun ordine. Gli ordini pagati dopo aver effettuato l'accesso compariranno qui.
   </p>
 </div>
 
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612111727"></script>
-<script src="../js/main.js?v=202612111727"></script>
+<script src="../js/account.js?v=202612111845"></script>
+<script src="../js/main.js?v=202612111845"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');
@@ -183,8 +186,24 @@
     document.getElementById('accountName').textContent = displayName;
     rolfMyReferralCode().then(c => { if (c) document.getElementById('referralCode').textContent = c; });
 
+    rolfRenderOrders();
     const balance = await rolfGetLoyaltyBalance(session.user.id);
     document.getElementById('accountBalance').textContent = balance + ' pt' + (balance >= 100 ? ' · ' + (Math.floor(balance / 100) * 5) + ' €' : '');
+  }
+
+  async function rolfRenderOrders() {
+    const box = document.getElementById('ordersList'), empty = document.getElementById('ordersEmpty');
+    const orders = await rolfGetMyOrders();
+    if (!orders || !orders.length) { box.hidden = true; empty.hidden = false; return; }
+    const lang = document.documentElement.lang || 'fr';
+    const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const rows = orders.map(o => '<tr><td>' + esc(new Date(o.date).toLocaleDateString(lang)) + '</td><td><strong>' + esc(o.order) + '</strong></td><td>'
+      + (o.refunded ? '—' : '+' + esc(o.points) + ' pts') + '</td><td><span class="status-pill' + (o.refunded ? ' is-refunded' : '') + '">'
+      + esc(o.refunded ? tr('orderRefunded', 'Refunded', 'Remboursée') : tr('orderPaid', 'Paid', 'Payée')) + '</span></td></tr>').join('');
+    box.innerHTML = '<div style="overflow-x:auto"><table class="orders-table"><thead><tr><th>' + esc(tr('orderDate', 'Date', 'Date')) + '</th><th>'
+      + esc(tr('orderNo', 'Order number', 'N° de commande')) + '</th><th>' + esc(tr('orderPoints', 'Points earned', 'Points gagnés')) + '</th><th>'
+      + esc(tr('orderStatus', 'Status', 'Statut')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    box.hidden = false; empty.hidden = true;
   }
 
   function rolfShowLoggedOut() {
@@ -192,6 +211,8 @@
     document.getElementById('loggedInView').style.display = 'none';
     document.getElementById('referralLoggedOut').style.display = 'block';
     document.getElementById('referralLoggedIn').style.display = 'none';
+    document.getElementById('ordersList').hidden = true;
+    document.getElementById('ordersEmpty').hidden = false;
   }
 
   async function rolfHandleLogout() {

@@ -789,6 +789,7 @@ input, textarea { font-family: inherit; }
 .auth-msg.success { background: rgba(140,180,120,0.15); color: #b9e2a4; }
 .account-topline { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
 .account-topline .btn-outline-white { padding: 8px 18px; font-size: 0.72rem; }
+.loyalty-hero .section-tag { color: var(--gold-muted); }
 .points-balance { font-family: var(--font-serif); font-size: 3.2rem; font-weight: 700; color: var(--gold-muted); }
 .points-balance-lbl { font-size: 0.85rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.1em; }
 .loyalty-tiers { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 64px 0; }
