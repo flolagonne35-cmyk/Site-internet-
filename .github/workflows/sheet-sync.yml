@@ -6,7 +6,7 @@ name: Sheet sync
 # online once they have a photo (nightly Dropbox sync) and stock. See scripts/sync_sheet.py.
 #
 # Needs one repository secret (Settings → Secrets and variables → Actions):
-#   SHEET_EXPORT_URL — the web-app URL of the Apps Script pasted in the Sheet
+#   SHEET_EXPORT_URL — the web-app URL of the Apps Script (standalone project « Rolf export »)
 #                      (docs/apps-script-rolf.gs). It serves the public columns only
 #                      (ref, EAN, public price, description…), never purchase prices.
 # Without it the job does nothing.
@@ -24,7 +24,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: catalogue-write
@@ -80,12 +79,6 @@ jobs:
             sleep $((i * 5))
           done
           echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: Request a Pages rebuild
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages rebuild request failed."
 
       - name: Tell Bing / Yandex / Seznam / Naver (IndexNow) about changed pages — only once the site is launched
         if: steps.commit.outputs.changed == 'true'
