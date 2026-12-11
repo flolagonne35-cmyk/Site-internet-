@@ -211,10 +211,24 @@ function rolfRenderPoints(ftr, total, promo) {
 if (rolfAuthToken()) document.addEventListener('DOMContentLoaded', rolfLoadPoints);
 function rolfGetPromo() { try { return localStorage.getItem('rolf_promo') || ''; } catch (e) { return ''; } }
 function rolfSetPromo(code) { try { code ? localStorage.setItem('rolf_promo', code) : localStorage.removeItem('rolf_promo'); } catch (e) {} }
-function rolfApplyPromo() {
+async function rolfApplyPromo() {
   const input = document.getElementById('cartPromoInput');
   const code = (input?.value || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!PROMO_RX.test(code)) { rolfCartMsg(tr('promoBad2', 'This code is not valid (format ROLF10-XXXXXX or PARRAIN-XXXXXX).', "Ce code n'est pas valide (format ROLF10-XXXXXX ou PARRAIN-XXXXXX)."), true); return; }
+  // Checked right away by the payment function (exists, not used, referral rules), nothing is created
+  if (CHECKOUT_ENABLED && cart.length) {
+    rolfCartMsg(tr('promoChecking', 'Checking the code…', 'Vérification du code…'));
+    try {
+      const tok = rolfAuthToken();
+      const res = await fetch(CHECKOUT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) },
+        body: JSON.stringify({ items: cart.map(i => ({ ref: i.ref, size: i.size || '', qty: i.qty })), zone: document.getElementById('cartShipZone')?.value || 'FR', lang: LANG, promo: code, validateOnly: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok && res.status < 500) { rolfCartMsg(data.error || tr('promoBad2', 'This code is not valid.', "Ce code n'est pas valide."), true); return; }
+    } catch (e) { /* payment function unreachable: the code is checked again at payment */ }
+  }
   rolfSetPromo(code);
   rolfCartMsg('');
   updateCartUI();
@@ -1611,6 +1625,18 @@ function renderCatalogPage() {
 
   document.querySelectorAll('#resultCount, .js-result-count').forEach(el => { el.textContent = total; });
   if (noResults) noResults.style.display = total === 0 ? 'block' : 'none';
+  // Nothing found: suggest the main sections of the menu (same words and links as the header)
+  if (noResults && total === 0 && !noResults.querySelector('.no-results-more')) {
+    const links = [...document.querySelectorAll('header .nav > a, header .nav > .nav-item > a')]
+      .filter(a => !/(^|\/)(index|contact)\.html$/.test(a.getAttribute('href') || '')).slice(0, 4);
+    if (links.length) {
+      const more = document.createElement('p');
+      more.className = 'no-results-more';
+      more.innerHTML = escapeHtml(tr('noResultsMore', 'Try another word, or browse:', 'Essayez un autre mot, ou parcourez :')) + ' '
+        + links.map(a => `<a href="${escapeHtml(a.getAttribute('href'))}">${escapeHtml(a.textContent.trim())}</a>`).join(' · ');
+      noResults.appendChild(more);
+    }
+  }
 
   const totalPages = Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE));
   if (catalogPage > totalPages) catalogPage = totalPages;

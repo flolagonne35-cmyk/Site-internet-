@@ -500,9 +500,31 @@ def faq_html(p, lang):
     return f'<section class="pp-faq container"><h2>{esc(T["title"])}</h2>{items}</section>\n\n'
 
 
+# Names shared by several products of the same language (colour variants of one model):
+# their page titles get the reference so that every title is unique (set in main()).
+SHARED_NAMES = set()
+
+
+def seo_title(title, p, lang):
+    """Unique, short page title: the brand is not repeated when the name already has it,
+    variants get their reference, and « | ROLF » is dropped when the title is too long."""
+    name = pname(p, lang)
+    head, sep, tail = title.partition(' — ')
+    brand = p['brand']
+    if sep and brand.lower() in name.lower():
+        tail = re.sub(r'\s*(?:by |von |van )?' + re.escape(brand) + r'(?= \| ROLF$)', '', tail)
+    if (lang, name) in SHARED_NAMES:
+        head = f"{head} {p['ref']}"
+    t = f'{head}{sep}{tail}'
+    if len(t) > 70:
+        t = t[:-len(' | ROLF')] if t.endswith(' | ROLF') else t
+    return t
+
+
 def page(template, p, lang, langs, products=()):
     url = url_of(p, lang)
     title, desc = title_desc(p, lang)
+    title = seo_title(title, p, lang)
     s = template
     s = s.replace("new URLSearchParams(location.search).get('ref') || 'ES-8326-01'", json.dumps(p['ref']))
     s = re.sub(r'<title id="pageTitle"[^>]*>.*?</title>', f'<title id="pageTitle" data-static="1">{esc(title)}</title>', s, count=1)
@@ -555,6 +577,9 @@ def main():
     tpl = {l: (ROOT / ('product.html' if l == 'fr' else f'{l}/product.html')) for l in LANGS}
     tpl = {l: f.read_text(encoding='utf-8') for l, f in tpl.items() if f.exists()}
     wanted, entries = set(), []
+    from collections import Counter
+    names = Counter((l, pname(x, l)) for x in products if listed(x) for l in LANGS)
+    SHARED_NAMES.update(k for k, n in names.items() if n > 1)
     for p in (x for x in products if listed(x)):
         langs = [l for l in LANGS if l in tpl and (l in ('fr', 'en') or pdesc(p, l))]
         entries.append((p, langs))

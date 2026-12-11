@@ -59,6 +59,26 @@ export async function applyLoyalty(s: any): Promise<boolean> {
   return true;
 }
 
+// Remboursement complet (charge.refunded) : on défait les points de la commande — les points
+// gagnés sont retirés, les points utilisés rendus, la récompense du parrain retirée. Une seule fois.
+// deno-lint-ignore no-explicit-any
+export async function reverseLoyalty(s: any): Promise<boolean> {
+  const buyer = String(s.client_reference_id ?? "");
+  if (!UUID.test(buyer) || !DB_URL || !DB_KEY) return true;
+  const order = String(s.id);
+  const rows: Record<string, unknown>[] = [];
+  const earned = Math.floor(Math.max(0, Number(s.amount_subtotal ?? 0) - Number(s.total_details?.amount_discount ?? 0)) / 100);
+  if (earned > 0) rows.push({ user_id: buyer, points: -earned, reason: "remboursement achat", order_id: order });
+  const used = Math.floor(Number(s.metadata?.points_used ?? 0));
+  if (used > 0 && used % 100 === 0) rows.push({ user_id: buyer, points: used, reason: "remboursement utilisation", order_id: order });
+  const referrer = String(s.metadata?.referrer ?? "");
+  if (UUID.test(referrer) && referrer !== buyer) rows.push({ user_id: referrer, points: -REFERRER_POINTS, reason: "remboursement parrainage", order_id: order });
+  if (!rows.length) return true;
+  const r = await dbInsert("loyalty_transactions", rows, "user_id,reason,order_id");
+  if (!r.ok) { console.error("loyalty refund", r.status, await r.text()); return false; }
+  return true;
+}
+
 // Marques en métal précieux → métal et titre légal. Le reste (montres, acier, plaqué) n'entre pas au registre.
 const PRECIOUS: Record<string, { metal: string; titre: number }> = {
   "jackie-gold": { metal: "Or", titre: 585 },
@@ -116,6 +136,14 @@ export async function handler(req: Request): Promise<Response> {
   if (!(await verify(payload, req.headers.get("stripe-signature")))) return new Response("bad signature", { status: 400 });
 
   const event = JSON.parse(payload);
+  if (event.type === "charge.refunded") {
+    const ch = event.data.object;
+    if (!ch.refunded || !ch.payment_intent) return new Response("partial refund: points kept", { status: 200 });
+    const list = await stripe(`checkout/sessions?payment_intent=${encodeURIComponent(String(ch.payment_intent))}&limit=1`);
+    const sess = list.data?.[0];
+    if (!sess) return new Response("no checkout session", { status: 200 });
+    return (await reverseLoyalty(sess)) ? new Response("points reversed", { status: 200 }) : new Response("db error", { status: 500 });
+  }
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return new Response("ignored", { status: 200 });
   }

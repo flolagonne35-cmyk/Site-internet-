@@ -13,7 +13,7 @@
   <meta name="description" content="Merci pour votre commande chez ROLF." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612111537" />
+  <link rel="stylesheet" href="css/style.css?v=202612111727" />
   <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/commande-confirmee.html" />
   <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/commande-confirmee.html" />
   <link rel="alternate" hreflang="de" href="https://maisonrolf.com/de/commande-confirmee.html" />
@@ -37,12 +37,13 @@
 
 <div class="announcement-bar"><span data-icon="truck"></span> Livraison offerte en France dès 70 € — <a href="collection.html">Découvrir les collections →</a></div>
 
-<script src="js/layout.js?v=202612111537"></script>
+<script src="js/layout.js?v=202612111727"></script>
 
 <div class="page-hero">
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Accueil</a> / Commande confirmée</div>
     <h1>Merci pour votre commande !</h1>
+    <p class="order-no" id="orderNo" hidden>Numéro de commande : <strong></strong></p>
   </div>
 </div>
 
@@ -57,9 +58,19 @@
 
 <div class="container review-ask" id="reviewAsk"></div>
 <script>try { localStorage.removeItem('rolf_cart'); localStorage.removeItem('rolf_promo'); } catch (e) {}</script>
+<script>
+  // Order number given by the payment function (ROLF-AAMMJJ-XXXXXX), shown only if it has the right form
+  (function () {
+    const n = new URLSearchParams(location.search).get('order') || '';
+    if (!/^ROLF-\d{6}-[A-Z0-9]{6}$/.test(n)) return;
+    const el = document.getElementById('orderNo');
+    el.querySelector('strong').textContent = n;
+    el.hidden = false;
+  })();
+</script>
 
 <script>rolfFooter()</script>
 
-<script src="js/main.js?v=202612111537"></script>
+<script src="js/main.js?v=202612111727"></script>
 </body>
 </html>

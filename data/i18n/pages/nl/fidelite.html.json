@@ -81,5 +81,12 @@
  "From 100 points, tick “Use my points” in the cart: 100 points = €5 off.": "Vanaf 100 punten vink je in het winkelmandje „Mijn punten gebruiken” aan: 100 punten = € 5 korting.",
  "€10 for you, €10 for your friend": "€ 10 voor jou, € 10 voor je vriend",
  "Share your code: your friend creates a ROLF account and gets €10 off their first order (from €80). You receive 200 points (= €10) once it is paid.": "Deel je code: je vriend maakt een ROLF-account aan en krijgt € 10 korting op zijn eerste bestelling (vanaf € 80). Jij ontvangt 200 punten (= € 10) zodra die betaald is.",
- "ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer.": "ROLF-loyaliteitsprogramma: 1 punt per uitgegeven euro, 100 punten = € 5 korting en € 10 voor jou en elke vriend die je aanbrengt."
+ "ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer.": "ROLF-loyaliteitsprogramma: 1 punt per uitgegeven euro, 100 punten = € 5 korting en € 10 voor jou en elke vriend die je aanbrengt.",
+ "Forgot your password?": "Wachtwoord vergeten?",
+ "If an account exists with this email, a link to choose a new password has just been sent to you.": "Als er een account met dit e-mailadres bestaat, hebben we je zojuist een link gestuurd om een nieuw wachtwoord te kiezen.",
+ "First enter your email above, then click “Forgot your password?”.": "Vul eerst hierboven je e-mailadres in en klik dan op „Wachtwoord vergeten?”.",
+ "Password changed — you are signed in.": "Wachtwoord gewijzigd — je bent ingelogd.",
+ "New password (6 characters min.)": "Nieuw wachtwoord (min. 6 tekens)",
+ "Choose a new password": "Kies een nieuw wachtwoord",
+ "Save password": "Wachtwoord opslaan"
 }

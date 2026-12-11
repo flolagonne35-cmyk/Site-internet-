@@ -171,7 +171,7 @@ export async function handler(req: Request): Promise<Response> {
   if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
-  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string; usePoints?: boolean };
+  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string; usePoints?: boolean; validateOnly?: boolean };
   try { body = JSON.parse(raw); } catch { return json({ error: "Requête invalide." }, 400, origin); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Requête invalide." }, 400, origin);
 
@@ -288,6 +288,15 @@ export async function handler(req: Request): Promise<Response> {
     }
   }
 
+  // Cart check only (« Apply » in the cart): the code is valid for this cart, nothing is created
+  if (body.validateOnly === true) {
+    return json({ ok: true, kind: extraMeta.referral ? "referral" : extraMeta.promo ? "welcome" : extraMeta.points_used ? "points" : "none" }, 200, origin);
+  }
+
+  // Order number, shown on the confirmation page and on the payment (Stripe dashboard, receipt)
+  const day = new Date().toISOString().slice(2, 10).replace(/-/g, "");
+  const orderNo = `ROLF-${day}-${crypto.randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+
   const freeFrom = zone.freeFromCents;
   const shippingCents = freeFrom !== null && subtotalCents >= freeFrom ? 0 : zone.cents;
   const base = lang === "fr" ? SITE_URL : `${SITE_URL}/${lang}`;
@@ -295,7 +304,7 @@ export async function handler(req: Request): Promise<Response> {
     mode: "payment",
     locale: lang,
     line_items: lineItems,
-    success_url: `${base}/commande-confirmee.html?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${base}/commande-confirmee.html?order=${orderNo}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}/index.html?panier=1`,
     shipping_address_collection: { allowed_countries: zone.countries },
     shipping_options: [{
@@ -310,7 +319,15 @@ export async function handler(req: Request): Promise<Response> {
     billing_address_collection: "auto",
     // Stripe accepts either a code typed on its page or a discount applied here, not both
     ...(discounts ? { discounts } : { allow_promotion_codes: true }),
+    // The customer must tick « I accept the terms of sale » (Stripe: needs the terms URL in Settings → Public details)
+    consent_collection: { terms_of_service: "required" },
     custom_text: {
+      terms_of_service_acceptance: {
+        message: t(
+          "J'accepte les [conditions générales de vente](https://maisonrolf.com/cgv.html) et je reconnais avoir pris connaissance de mon droit de rétractation de 14 jours.",
+          "I accept the [terms and conditions of sale](https://maisonrolf.com/en/cgv.html) and acknowledge my 14-day right of withdrawal.",
+        ),
+      },
       submit: {
         message: t(
           "En validant, vous acceptez nos conditions générales de vente (maisonrolf.com/cgv.html). TVA non applicable, art. 293 B du CGI.",
@@ -320,16 +337,26 @@ export async function handler(req: Request): Promise<Response> {
     },
     // signed-in customer: points are credited to this account when the payment is confirmed
     ...(user ? { client_reference_id: user.id, ...(user.email ? { customer_email: user.email } : {}) } : {}),
-    metadata: { zone: zoneKey, items: summary.join(", ").slice(0, 500), ...extraMeta },
-    payment_intent_data: { description: `ROLF — ${summary.join(", ")}`.slice(0, 1000) },
+    metadata: { order: orderNo, zone: zoneKey, items: summary.join(", ").slice(0, 500), ...extraMeta },
+    payment_intent_data: { description: `Commande ${orderNo} — ${summary.join(", ")}`.slice(0, 1000), metadata: { order: orderNo } },
   };
 
-  const res = await fetch(`${STRIPE_API}/v1/checkout/sessions`, {
+  const create = (sess: unknown) => fetch(`${STRIPE_API}/v1/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: formEncode(session),
+    body: formEncode(sess),
   });
-  const data = await res.json();
+  let res = await create(session);
+  let data = await res.json();
+  // Terms URL not yet set in the Stripe dashboard: never block a sale for it (the terms stay
+  // written on the payment button); the log says what to set.
+  if (!res.ok && /terms of service|terms_of_service|consent/i.test(String(data?.error?.message ?? ""))) {
+    console.error("consent_collection refused — set the terms URL in Stripe → Settings → Public details:", data?.error?.message);
+    const { consent_collection: _c, ...rest } = session;
+    const { terms_of_service_acceptance: _m, ...ct } = session.custom_text;
+    res = await create({ ...rest, custom_text: ct });
+    data = await res.json();
+  }
   if (!res.ok) {
     console.error("stripe", res.status, JSON.stringify(data?.error ?? data));
     return json({ error: t("Le paiement n'a pas pu démarrer. Réessayez dans un instant.", "Payment could not be started. Please try again shortly.") }, 502, origin);

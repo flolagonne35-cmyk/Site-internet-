@@ -81,5 +81,12 @@
  "From 100 points, tick “Use my points” in the cart: 100 points = €5 off.": "Da 100 punti, spunta «Usa i miei punti» nel carrello: 100 punti = 5 € di sconto.",
  "€10 for you, €10 for your friend": "10 € per te, 10 € per chi presenti",
  "Share your code: your friend creates a ROLF account and gets €10 off their first order (from €80). You receive 200 points (= €10) once it is paid.": "Condividi il tuo codice: la persona che presenti crea un account ROLF e ha 10 € di sconto sul primo ordine (da 80 €). Tu ricevi 200 punti (= 10 €) appena è pagato.",
- "ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer.": "Programma fedeltà ROLF: 1 punto per euro speso, 100 punti = 5 € di sconto e 10 € per te e per ogni persona che presenti."
+ "ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer.": "Programma fedeltà ROLF: 1 punto per euro speso, 100 punti = 5 € di sconto e 10 € per te e per ogni persona che presenti.",
+ "Forgot your password?": "Password dimenticata?",
+ "If an account exists with this email, a link to choose a new password has just been sent to you.": "Se esiste un account con questa email, ti abbiamo appena inviato un link per scegliere una nuova password.",
+ "First enter your email above, then click “Forgot your password?”.": "Inserisci prima la tua email qui sopra, poi clicca su «Password dimenticata?».",
+ "Password changed — you are signed in.": "Password cambiata: hai effettuato l’accesso.",
+ "New password (6 characters min.)": "Nuova password (min. 6 caratteri)",
+ "Choose a new password": "Scegli una nuova password",
+ "Save password": "Salva la password"
 }

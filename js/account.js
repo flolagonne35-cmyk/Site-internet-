@@ -77,6 +77,22 @@ async function rolfGetSession() {
   return data.session;
 }
 
+/* ========== FORGOTTEN PASSWORD ========== */
+async function rolfResetPassword(email) {
+  rolfNeedClient();
+  const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) throw new Error(rolfAuthError(error.message));
+}
+function rolfOnPasswordRecovery(cb) {
+  if (!sbClient) return;
+  sbClient.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') cb(); });
+}
+async function rolfUpdatePassword(password) {
+  rolfNeedClient();
+  const { error } = await sbClient.auth.updateUser({ password });
+  if (error) throw new Error(rolfAuthError(error.message));
+}
+
 /* ========== LOYALTY ========== */
 async function rolfGetLoyaltyBalance(userId) {
   if (!sbClient) return 0;

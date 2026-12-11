@@ -35,6 +35,7 @@ const BALANCE: Record<string, number> = { [ALICE]: 250, [BOB]: 0, [CAROL]: 40 };
 const PAST_ORDER = new Set([CAROL]);
 const CODES: Record<string, string> = { "PARRAIN-AAAAAA": ALICE };
 const stripeSessions: URLSearchParams[] = [];
+let failConsent = false;
 const stripeCoupons: URLSearchParams[] = [];
 const loyaltyWrites: { table: string; url: string; rows: unknown }[] = [];
 const realFetch = globalThis.fetch;
@@ -72,7 +73,13 @@ globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) =>
       { ref: "SP-PETIT", name: "Petit prix", brand: "Spinnaker", brand_slug: "spinnaker", type: "montres", price: 50, img: "y.jpg", availability: "in" },
     ]));
   }
-  if (url.startsWith("http://stripe.test/v1/checkout/sessions")) { stripeSessions.push(new URLSearchParams(body)); return new Response(JSON.stringify({ url: "https://checkout.test/s" })); }
+  if (url.startsWith("http://stripe.test/v1/checkout/sessions")) {
+    const prm = new URLSearchParams(body);
+    if (failConsent && prm.has("consent_collection[terms_of_service]")) {
+      return new Response(JSON.stringify({ error: { message: "You cannot collect consent to your terms of service unless a URL is set in the Stripe Dashboard." } }), { status: 400 });
+    }
+    stripeSessions.push(prm); return new Response(JSON.stringify({ url: "https://checkout.test/s" }));
+  }
   if (url.startsWith("http://stripe.test/v1/coupons") && init?.method === "POST") { stripeCoupons.push(new URLSearchParams(body)); return new Response(JSON.stringify({ id: "coupon_points_1" })); }
   if (url.startsWith("http://stripe.test/")) return new Response(JSON.stringify({ url: "https://checkout.test/s" }));
   if (url.startsWith("http://db.test/")) return new Response("[]");
@@ -217,6 +224,24 @@ if (!BEFORE) {
   check("Vrai filleul, 1re commande de 240 € : -10 € et parrain noté (doit marcher)",
     !(r.status === 200 && ss?.get("discounts[0][coupon]") === "ROLF-PARRAINAGE-10" && ss?.get("metadata[referrer]") === ALICE), `statut ${r.status}`);
 
+  // Commande : CGV à accepter, numéro de commande, contrôle du code sans créer de paiement
+  let nS = stripeSessions.length;
+  r = await pay({ items: watch });
+  let ss2 = stripeSessions[stripeSessions.length - 1];
+  const orderNo = ss2?.get("metadata[order]") ?? "";
+  check("Paiement : case « J'accepte les CGV » obligatoire", ss2?.get("consent_collection[terms_of_service]") !== "required", String(ss2?.get("consent_collection[terms_of_service]")));
+  check("Paiement : numéro de commande ROLF-AAMMJJ-XXXXXX (page de confirmation)", !(/^ROLF-\d{6}-[A-Z0-9]{6}$/.test(orderNo) && (ss2?.get("success_url") ?? "").includes(`order=${orderNo}`)), orderNo);
+  failConsent = true; nS = stripeSessions.length;
+  r = await pay({ items: watch });
+  failConsent = false;
+  check("Adresse des CGV pas encore réglée chez Stripe : la vente n'est pas bloquée", !(r.status === 200 && stripeSessions.length === nS + 1), `statut ${r.status}`);
+  nS = stripeSessions.length;
+  r = await pay({ items: watch, promo: "ROLF10-ZZZZZZ", validateOnly: true });
+  check("Panier : code inventé refusé dès la saisie", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-AAAAAA", validateOnly: true }, "tok-bob-xxxxxxxxxxxxxxxxxx");
+  check("Panier : vrai code parrain accepté dès la saisie (doit marcher)", r.status !== 200, `statut ${r.status}`);
+  check("Panier : la vérification du code ne crée aucun paiement", stripeSessions.length !== nS, `${stripeSessions.length - nS} paiement créé`);
+
   // Webhook : crédit des points (fonction appelée après vérification de la signature Stripe)
   const wh = await import(`file://${ROOT}supabase/functions/stripe-webhook/index.ts?l`);
   loyaltyWrites.length = 0;
@@ -234,6 +259,12 @@ if (!BEFORE) {
   loyaltyWrites.length = 0;
   await wh.applyLoyalty({ id: "cs_4", client_reference_id: BOB, amount_subtotal: 24000, total_details: { amount_discount: 1000 }, metadata: { referral: "PARRAIN-AAAAAA", referrer: ALICE } });
   const par = loyaltyWrites.flatMap((w) => w.rows as { user_id: string; points: number; reason: string }[]).find((x) => x.reason === "parrainage");
+  loyaltyWrites.length = 0;
+  await wh.reverseLoyalty({ id: "cs_4", client_reference_id: BOB, amount_subtotal: 24000, total_details: { amount_discount: 1000 }, metadata: { points_used: "200", referral: "PARRAIN-AAAAAA", referrer: ALICE } });
+  const rev = loyaltyWrites.flatMap((w) => w.rows as { user_id: string; points: number; reason: string }[]);
+  check("Remboursement : -230 pts gagnés, +200 pts utilisés rendus, -200 pts au parrain",
+    !(rev.find((x) => x.reason === "remboursement achat")?.points === -230 && rev.find((x) => x.reason === "remboursement utilisation")?.points === 200
+      && rev.find((x) => x.reason === "remboursement parrainage")?.points === -200 && loyaltyWrites.every((w) => w.url.includes("on_conflict="))), JSON.stringify(rev.map((x) => [x.reason, x.points])));
   check("Webhook : le parrain reçoit 200 pts (= 10 €) (doit marcher)", !(par && par.user_id === ALICE && par.points === 200), JSON.stringify(par ?? null));
 }
 

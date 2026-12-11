@@ -13,7 +13,7 @@
   <meta name="description" content="ROLF-loyaliteitsprogramma: 1 punt per uitgegeven euro, 100 punten = € 5 korting en € 10 voor jou en elke vriend die je aanbrengt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612111449" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111727" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -53,7 +53,7 @@
 <div class="announcement-bar"><span data-icon="truck"></span> Verzending naar heel Europa — <a href="collection.html">Ontdek de collecties →</a></div>
 
 <script src="../js/i18n-nl.js"></script>
-<script src="../js/layout.js?v=202612111449"></script>
+<script src="../js/layout.js?v=202612111727"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Home</a> / Mijn account</div>
 
@@ -63,14 +63,25 @@
 
     <div id="loggedOutView">
       <p class="section-tag">Mijn account</p>
-      <h2 class="section-title reveal visible" style="color:var(--white)">Log in om je punten te zien</h2>
+      <h1 class="section-title reveal visible" style="color:var(--white)">Log in om je punten te zien</h1>
 
       <form class="auth-form" id="loginForm" onsubmit="return false">
         <input type="email" class="nl-input" id="loginEmail" placeholder="E-mail" required />
         <input type="password" class="nl-input" id="loginPassword" placeholder="Wachtwoord" required />
         <div class="auth-msg error" id="loginError"></div>
         <button class="btn btn-gold" id="loginSubmit">Inloggen</button>
+        <div class="auth-switch"><a id="forgotLink" href="#" onclick="rolfForgot(event)">Wachtwoord vergeten?</a></div>
+        <div class="auth-msg success" id="resetSent">Als er een account met dit e-mailadres bestaat, hebben we je zojuist een link gestuurd om een nieuw wachtwoord te kiezen.</div>
+        <div class="auth-msg error" id="resetNeedEmail">Vul eerst hierboven je e-mailadres in en klik dan op „Wachtwoord vergeten?”.</div>
         <div class="auth-switch">Nog geen account? <a onclick="rolfToggleAuthForm()">Account aanmaken</a></div>
+      </form>
+
+      <form class="auth-form" id="recoverForm" onsubmit="return false" style="display:none">
+        <p class="section-tag">Kies een nieuw wachtwoord</p>
+        <input type="password" class="nl-input" id="newPassword" placeholder="Nieuw wachtwoord (min. 6 tekens)" required minlength="6" autocomplete="new-password" />
+        <div class="auth-msg error" id="recoverError"></div>
+        <div class="auth-msg success" id="recoverOk">Wachtwoord gewijzigd — je bent ingelogd.</div>
+        <button class="btn btn-gold" id="recoverSubmit">Wachtwoord opslaan</button>
       </form>
 
       <form class="auth-form" id="signupForm" onsubmit="return false" style="display:none">
@@ -152,8 +163,8 @@
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612111449"></script>
-<script src="../js/main.js?v=202612111449"></script>
+<script src="../js/account.js?v=202612111727"></script>
+<script src="../js/main.js?v=202612111727"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');
@@ -216,6 +227,34 @@
       okEl.style.display = 'block';
     } catch (e) {
       errEl.textContent = e.message;
+      errEl.style.display = 'block';
+    }
+  });
+
+  // Forgotten password: Supabase emails a link back to this page; the link opens the « new password » form
+  async function rolfForgot(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    ['resetSent', 'resetNeedEmail', 'loginError'].forEach(id => document.getElementById(id).style.display = 'none');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { document.getElementById('resetNeedEmail').style.display = 'block'; return; }
+    try { await rolfResetPassword(email); } catch (err) { console.error(err); }
+    document.getElementById('resetSent').style.display = 'block';      // same answer either way: no account fishing
+  }
+  rolfOnPasswordRecovery(() => {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('signupForm').style.display = 'none';
+    document.getElementById('recoverForm').style.display = 'flex';
+  });
+  document.getElementById('recoverSubmit').addEventListener('click', async () => {
+    const errEl = document.getElementById('recoverError');
+    errEl.style.display = 'none';
+    try {
+      await rolfUpdatePassword(document.getElementById('newPassword').value);
+      document.getElementById('recoverOk').style.display = 'block';
+      const session = await rolfGetSession();
+      if (session) setTimeout(() => { document.getElementById('recoverForm').style.display = 'none'; rolfShowLoggedIn(session); }, 1200);
+    } catch (err) {
+      errEl.textContent = err.message;
       errEl.style.display = 'block';
     }
   });
