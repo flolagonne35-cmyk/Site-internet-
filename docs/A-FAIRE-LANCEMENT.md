@@ -37,9 +37,13 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 - [x] Brevo : sous-domaine de marque `em.maisonrolf.com` (liens en `r.em.maisonrolf.com`), suivi anonyme (11 déc.).
 - [ ] 🟡 Mail « mot de passe oublié » : recoller `docs/emails/mot-de-passe.html` dans Supabase (lien direct vers
       Mon compte, consommé seulement au clic sur « Enregistrer » → les robots anti-spam ne l'abîment plus).
-- [ ] 🟠 **Formulaire de contact → mail** vers contact@ : clé API Brevo dans Supabase (Edge Functions → Secrets →
-      `BREVO_API_KEY`), puis coller `supabase/contact-mail.sql` dans le SQL Editor. Max 20 mails/heure ; tout reste
-      aussi dans Table Editor → contact_messages.
+- [x] **Formulaire de contact → mail** vers contact@ (11 déc.) : fonction contact-notify + `supabase/contact-mail.sql`,
+      max 20 mails/heure, « Répondre » écrit au client. Essai réel OK.
+- [ ] ⏰ **Clé API Brevo « Supabase contact »** (secret Supabase `BREVO_API_KEY`) : expire le **11 déc. 2027** ou après
+      **90 jours sans message de contact**. Si les mails du formulaire s'arrêtent : nouvelle clé Brevo (Restreint →
+      Emails transactionnels : Tous) → Supabase → Edge Functions → Secrets → BREVO_API_KEY.
+- [ ] Ménage avant lancement : commande test ROLF-261211-50B7E3 (loyalty_transactions), messages « Test » de
+      contact_messages, adresses test-auto-… de newsletter.
 - [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
 
 ## Le jour du lancement
