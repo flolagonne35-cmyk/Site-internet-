@@ -18,6 +18,8 @@ What it does to data/products.json:
     (scripts/sheet_products.py, brands sold on ROLF only); they go online once
     they have a photo and stock. data/sheet_report.json lists what was added
     ("ajoutes"), what to check ("a_relire") and what could not be added.
+  * refs listed in data/exclusions.json (exact ref or start of ref, e.g. « SW093 ») are never
+    sold on ROLF, even if they are in the Sheet: they are retired and never added again.
 Nothing is ever deleted.
 """
 import json
@@ -36,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
 REPORT = ROOT / 'data' / 'sheet_report.json'
 CLEARANCE = ROOT / 'data' / 'stock' / 'clearance.json'
+EXCLUSIONS = ROOT / 'data' / 'exclusions.json'
 # Sheet tabs of the end-of-series brands: no new product is added from them
 CLEARANCE_TABS = {'JACQUES DU MANOIR', 'JDM MILITARY'}
 
@@ -43,6 +46,14 @@ REF_RE = re.compile(r'^[A-Z0-9][A-Z0-9.\-]{3,24}$')
 # Safety net: if the Sheet suddenly looks almost empty (bad export, renamed tab…),
 # do not retire half the catalogue.
 MIN_REFS = 800
+
+
+def load_exclusions():
+    """Starts of refs the owner never wants on ROLF (data/exclusions.json)."""
+    if not EXCLUSIONS.exists():
+        return ()
+    refs = json.loads(EXCLUSIONS.read_text(encoding='utf-8')).get('refs', [])
+    return tuple(r.strip().upper() for r in refs if isinstance(r, str) and len(r.strip()) >= 3)
 
 
 def norm(s):
@@ -161,6 +172,11 @@ def main(source):
     if len(sheet) < MIN_REFS:
         sys.exit(f'Only {len(sheet)} refs read from the Sheet — refusing to update (expected > {MIN_REFS}).')
 
+    # Refs the owner refuses: as if they were not in the Sheet (retired, never re-added)
+    excluded = load_exclusions()
+    if excluded:
+        sheet = {r: v for r, v in sheet.items() if not r.startswith(excluded)}
+
     # Brands in end-of-series (Jacques du Manoir, JDM Military): their own stock list
     # decides which refs exist, not the Sheet (see clearance_stock.py).
     clearance = json.loads(CLEARANCE.read_text(encoding='utf-8')) if CLEARANCE.exists() else None
@@ -173,6 +189,11 @@ def main(source):
     for p in products:
         ref = p['ref'].strip().upper()
         on_site.add(ref)
+        if excluded and ref.startswith(excluded):
+            if not p.get('retired'):
+                p['retired'] = True
+                retired += 1
+            continue
         row = sheet.get(ref)
         if p.get('brand_slug') in clear_brands:
             listed = ref in clear_refs and (row is not None or clean_ean(p.get('ean')))

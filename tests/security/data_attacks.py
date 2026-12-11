@@ -35,6 +35,8 @@ def workdir(products):
             txt = (ROOT / f).read_text(encoding='utf-8')
         (d / f).write_text(txt, encoding='utf-8')
     (d / 'data' / 'products.json').write_text(json.dumps(products, ensure_ascii=False), encoding='utf-8')
+    if not BEFORE and (ROOT / 'data' / 'exclusions.json').exists():
+        shutil.copy(ROOT / 'data' / 'exclusions.json', d / 'data' / 'exclusions.json')
     for f in ('clearance.json', 'jackie.json', 'orus.json'):
         if (ROOT / 'data' / 'stock' / f).exists():
             shutil.copy(ROOT / 'data' / 'stock' / f, d / 'data' / 'stock' / f)
@@ -90,6 +92,16 @@ out = run(d, ['scripts/sync_stock.py', 'stock.csv'])
 vis = sum(1 for p in load(d) if not p.get('retired') and (p.get('availability') or 'in') != 'out')
 check('Un fichier de stock tout à zéro cache des centaines de produits', vis0 - vis > 100, f'{vis0} produits visibles → {vis} — {out}')
 shutil.rmtree(d)
+
+# D5 — a ref the owner excluded (data/exclusions.json, e.g. SW093…) comes back through the Sheet
+excl = [p for p in real if p['ref'].upper().startswith('SW093')]
+if excl:
+    d = workdir([dict(p, retired=False) for p in real])
+    sheet(d, active + [dict(p, ean=p.get('ean') or '4894664200001') for p in excl if p not in active])
+    out = run(d, ['scripts/sync_sheet.py', 'sheet.json'])
+    back = [p['ref'] for p in load(d) if p['ref'].upper().startswith('SW093') and not p.get('retired')]
+    check('Une référence exclue (SW093…) revient sur le site par le Sheet', back, f"{len(back)} en vente — {out}")
+    shutil.rmtree(d)
 
 # D4 — booby-trapped Excel (« billion laughs »: a few Ko that expand without limit)
 d = Path(tempfile.mkdtemp(prefix='rolf-xlsx-'))

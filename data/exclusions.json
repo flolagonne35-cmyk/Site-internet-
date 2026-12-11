@@ -1,0 +1,6 @@
+{
+ "_aide": "Références que ROLF ne doit JAMAIS vendre, même si elles sont dans le Sheet. Un début de référence suffit : « SW093 » exclut SW093A, SW093B… Pour en remettre une, on l'enlève de la liste.",
+ "refs": [
+  "SW093"
+ ]
+}
