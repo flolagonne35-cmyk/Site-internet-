@@ -17,12 +17,12 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
       paiement test de 1 € remboursé.
 - [ ] 👤 **Brancher le Sheet** : script `docs/apps-script-rolf.gs` dans le Sheet → Déployer en Application Web →
       adresse dans le secret GitHub `SHEET_EXPORT_URL`.
-- [ ] 🤖 **Bascule des adresses** sur `https://maisonrolf.com` (pages, plan du site, flux Google, retour de paiement)
-      et ouverture du site aux moteurs de recherche (`scripts/launch.py`).
+- [x] 🤖 **Bascule des adresses** sur `https://maisonrolf.com` (pages, plan du site, flux Google, retour de paiement) — fait le 11/12.
+- [ ] 🤖 **Au lancement** : ouvrir le site aux moteurs de recherche (`python3 scripts/launch.py https://maisonrolf.com --apply`).
 
 ## Le jour du lancement
 
-- [ ] 👤 **Éteindre l'ancienne version GitHub Pages** (rappel demandé) : GitHub → dépôt Site-internet- →
+- [x] 👤 **Éteindre l'ancienne version GitHub Pages** (fait le 11/12) (rappel demandé) : GitHub → dépôt Site-internet- →
       **Settings → Pages** → désactiver. À faire **après** la bascule des adresses ci-dessus.
 - [ ] 👤 Google Search Console : ajouter `maisonrolf.com`, envoyer `https://maisonrolf.com/sitemap.xml`.
 - [ ] 👤 Bing Webmaster Tools : importer depuis Search Console.
