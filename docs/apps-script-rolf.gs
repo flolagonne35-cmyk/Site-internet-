@@ -1,8 +1,12 @@
 /**
  * ROLF — export public du Sheet « pricelist trendy » (lecture seule : ce script n'écrit jamais dans le Sheet).
  *
- * À coller dans le Sheet : Extensions → Apps Script → remplacer tout → Enregistrer,
- * puis Déployer → Nouveau déploiement → type « Application Web » :
+ * Deux façons de l'installer :
+ *  A) projet séparé (conseillé si le Sheet a déjà d'autres scripts) : script.google.com → Nouveau projet
+ *     → coller ce fichier → remplir SHEET_ID ci-dessous avec l'identifiant du Sheet (dans son adresse,
+ *     entre /d/ et /edit) → Enregistrer ;
+ *  B) dans le Sheet : Extensions → Apps Script → nouveau fichier → coller (laisser SHEET_ID vide).
+ * Puis Déployer → Nouveau déploiement → type « Application Web » :
  *   Exécuter en tant que : Moi        Qui a accès : Tout le monde
  * L'adresse obtenue va dans GitHub, secret SHEET_EXPORT_URL.
  * Après une modification du script : Déployer → Gérer les déploiements → Modifier → Nouvelle version
@@ -12,11 +16,14 @@
  * description, dimensions, tailles…) pour que ROLF ajoute tout seul les nouvelles références.
  * JAMAIS le prix d'achat (PA), les commentaires, les quantités ni les photos.
  */
+ // L'identifiant du Sheet ne doit JAMAIS être recopié dans le dépôt GitHub : seulement ici, dans Google.
+var SHEET_ID = '';
+
 var HIDDEN = /^(PA|PAEUR|PRIXDACHAT|COMMENTAIRES?|QUANTITE|QTY|PHOTO|AVAILABILITY)$/;
 
 function doGet() {
   const tabs = {};
-  SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach(function (sh) {
+  (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets().forEach(function (sh) {
     const v = sh.getDataRange().getDisplayValues();
     let h = -1;
     for (let r = 0; r < Math.min(v.length, 20) && h < 0; r++) {
