@@ -5,7 +5,7 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 
 ## Avant d'ouvrir le site (dans l'ordre)
 
-- [ ] 👤 **Supabase → SQL Editor** : coller et lancer `supabase/messages.sql`, puis `supabase/securite.sql`
+- [x] 👤 **Supabase → SQL Editor** : `messages.sql`, base des comptes (`schema-comptes.sql`), puis `securite.sql` — fait le 11 déc.
       (formulaire de contact, newsletter et code -10 % enregistrés + toutes les protections testées).
 - [ ] 👤 **Stripe** (quand le patron valide) : créer le compte, puis mettre dans GitHub (Settings → Secrets → Actions)
       `SUPABASE_ACCESS_TOKEN` (supabase.com → Account → Access Tokens), `STRIPE_SECRET_KEY` (sk_live_…)
