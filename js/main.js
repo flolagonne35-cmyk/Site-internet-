@@ -61,11 +61,87 @@ function rolfGetWishlist() {
 function rolfIsWished(ref) { return rolfGetWishlist().includes(ref); }
 function rolfToggleWish(ref, btn) {
   let list = rolfGetWishlist();
-  if (list.includes(ref)) list = list.filter(r => r !== ref);
-  else list.push(ref);
-  localStorage.setItem('rolf_wishlist', JSON.stringify(list));
-  if (btn) btn.classList.toggle('active');
+  const on = !list.includes(ref);
+  list = on ? [...list, ref] : list.filter(r => r !== ref);
+  try { localStorage.setItem('rolf_wishlist', JSON.stringify(list)); } catch (e) {}
+  // every heart of this product on the page follows (card, product page…)
+  document.querySelectorAll(`[data-wish="${CSS.escape(ref)}"]`).forEach(b => { b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  if (btn) { btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', String(on)); }
+  rolfWishBadge();
+  rolfToast(on ? tr('wishAdded', 'Added to your wishlist', 'Ajouté à vos favoris') : tr('wishRemoved', 'Removed from your wishlist', 'Retiré de vos favoris'));
+  if (document.getElementById('wishPanel')?.classList.contains('open')) rolfRenderWishlist();
 }
+function rolfWishBadge() {
+  const n = rolfGetWishlist().length;
+  document.querySelectorAll('#wishCount').forEach(el => { el.textContent = n; el.hidden = !n; });
+}
+function rolfToast(text) {
+  let t = document.getElementById('rolfToast');
+  if (!t) { t = document.createElement('div'); t.id = 'rolfToast'; t.className = 'rolf-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 1800);
+}
+/* The wishlist panel (heart in the header): saved products, add to cart or remove */
+function rolfWishPanel() {
+  let panel = document.getElementById('wishPanel');
+  if (panel) return panel;
+  panel = document.createElement('aside');
+  panel.id = 'wishPanel';
+  panel.className = 'cart-sidebar wish-panel';
+  panel.setAttribute('aria-label', tr('wishTitle', 'My wishlist', 'Mes favoris'));
+  panel.innerHTML = `<div class="cart-hdr"><h2>${escapeHtml(tr('wishTitle', 'My wishlist', 'Mes favoris'))}</h2><button class="cart-hdr-close" type="button" aria-label="✕">✕</button></div><div class="cart-body" id="wishBody"></div>`;
+  const overlay = document.createElement('div');
+  overlay.className = 'cart-overlay wish-overlay';
+  document.body.append(overlay, panel);
+  const close = () => { panel.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; };
+  panel.querySelector('.cart-hdr-close').onclick = close;
+  overlay.onclick = close;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
+  return panel;
+}
+async function rolfRenderWishlist() {
+  const body = document.getElementById('wishBody');
+  if (!body) return;
+  const refs = rolfGetWishlist();
+  if (!refs.length) { body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon"><span data-icon="heart"></span></div><p>${escapeHtml(tr('wishEmpty', 'Your wishlist is empty. Tap the ♡ of a product to save it here.', 'Votre liste de favoris est vide. Touchez le ♡ d\'un produit pour le garder ici.'))}</p></div>`; renderIcons(body); return; }
+  body.innerHTML = `<p class="cart-empty">${escapeHtml(STR.searchLoading || '…')}</p>`;
+  const list = await loadCatalog();
+  const byRef = new Map(list.map(p => [p.ref, p]));
+  const items = refs.map(r => byRef.get(r)).filter(Boolean);   // products no longer on sale are not shown
+  body.innerHTML = items.map(p => {
+    const img = productImageSrc(p);
+    const ring = p.type === 'bagues';
+    return `<div class="cart-item">
+      <a href="${rolfProductHref(p)}" class="cart-item-link"><img class="cart-item-img" src="${rolfThumb(img)}" data-full="${img}" alt="${escapeHtml(localizedName(p))}" onerror="${ROLF_THUMB_ERR}" /></a>
+      <div class="cart-item-info">
+        <a href="${rolfProductHref(p)}" class="cart-item-name">${escapeHtml(localizedName(p))}</a>
+        <div class="cart-item-price">${formatPriceEUR(p.price)}</div>
+        ${ring ? `<a class="wish-add" href="${rolfProductHref(p)}">${escapeHtml(tr('wishChoose', 'Choose a size', 'Choisir la taille'))} →</a>`
+               : `<button type="button" class="wish-add" data-ref="${escapeHtml(p.ref)}">${escapeHtml(tr('wishAdd', 'Add to cart', 'Ajouter au panier'))}</button>`}
+      </div>
+      <button class="cart-item-del" type="button" data-del="${escapeHtml(p.ref)}" title="${escapeHtml(tr('wishRemove', 'Remove', 'Retirer'))}">✕</button>
+    </div>`;
+  }).join('') || `<p class="cart-empty">${escapeHtml(tr('wishEmpty', 'Your wishlist is empty. Tap the ♡ of a product to save it here.', 'Votre liste de favoris est vide. Touchez le ♡ d\'un produit pour le garder ici.'))}</p>`;
+  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => rolfToggleWish(b.dataset.del));
+  body.querySelectorAll('button.wish-add').forEach(b => b.onclick = () => {
+    const p = byRef.get(b.dataset.ref);
+    if (!p) return;
+    document.getElementById('wishPanel')?.classList.remove('open');
+    document.querySelector('.wish-overlay')?.classList.remove('open');
+    addToCart(localizedName(p), p.price, null, p.img, p.ref, '', 1, p.last_one ? 1 : 0);
+  });
+}
+function rolfOpenWishlist() {
+  const panel = rolfWishPanel();
+  panel.classList.add('open');
+  document.querySelector('.wish-overlay')?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  rolfRenderWishlist();
+}
+document.getElementById('hdrWishBtn')?.addEventListener('click', rolfOpenWishlist);
+rolfWishBadge();
 
 /* Welcome code (newsletter): ROLF10-XXXXXX, 10 % off the items, checked again at payment */
 const PROMO_RX = /^ROLF10-[A-Z0-9]{6}$/;
@@ -1099,7 +1175,7 @@ function renderProductCard(p) {
         <a href="${href}" class="card-track">${slides}</a>
         ${badgeHtml}${sliderUi}
       </div>
-      <div class="product-quick-actions"><button class="qa-btn${wished ? ' active' : ''}" onclick="rolfToggleWish('${p.ref}', this)"><span data-icon="heart"></span></button><a class="qa-btn" href="${href}"><span data-icon="eye"></span></a></div>
+      <div class="product-quick-actions"><button type="button" class="qa-btn${wished ? ' active' : ''}" data-wish="${escapeHtml(p.ref)}" aria-pressed="${wished}" aria-label="${escapeHtml(tr('wishTitle', 'My wishlist', 'Mes favoris'))}" onclick="event.preventDefault();event.stopPropagation();rolfToggleWish('${p.ref}', this)"><span data-icon="heart"></span></button><a class="qa-btn" href="${href}"><span data-icon="eye"></span></a></div>
       <div class="product-info">
         <div class="product-cat">${catLine}</div>
         <a href="${href}" class="product-name">${nameSafe}</a>

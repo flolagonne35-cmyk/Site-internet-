@@ -69,7 +69,8 @@
   "Women's watches": "Damenuhren",
   "Men's watches": "Herrenuhren",
   "Bracelets": "Armbänder",
-  "Secure payment — Free delivery in France": "Sichere Zahlung — Versand in ganz Europa"
+  "Secure payment — Free delivery in France": "Sichere Zahlung — Versand in ganz Europa",
+  "My wishlist": "Meine Merkliste"
  },
  "STR": {
   "remove": "Entfernen",
@@ -188,7 +189,14 @@
   "fx_motif": "Motiv",
   "fx_motif_star": "Stern",
   "fx_motif_flower": "Blume",
-  "fx_motif_heart": "Herz"
+  "fx_motif_heart": "Herz",
+  "wishTitle": "Meine Merkliste",
+  "wishEmpty": "Ihre Merkliste ist leer. Tippen Sie auf das ♡ eines Produkts, um es hier zu speichern.",
+  "wishAdd": "In den Warenkorb",
+  "wishChoose": "Größe wählen",
+  "wishRemove": "Entfernen",
+  "wishAdded": "Zur Merkliste hinzugefügt",
+  "wishRemoved": "Von der Merkliste entfernt"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Uhren",

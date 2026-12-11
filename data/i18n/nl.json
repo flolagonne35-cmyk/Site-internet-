@@ -52,7 +52,8 @@
   "Women's watches": "Dameshorloges",
   "Men's watches": "Herenhorloges",
   "Bracelets": "Armbanden",
-  "Secure payment — Free delivery in France": "Veilig betalen — verzending naar heel Europa"
+  "Secure payment — Free delivery in France": "Veilig betalen — verzending naar heel Europa",
+  "My wishlist": "Mijn favorieten"
  },
  "STR": {
   "remove": "Verwijderen",
@@ -171,7 +172,14 @@
   "fx_motif": "Motief",
   "fx_motif_star": "Ster",
   "fx_motif_flower": "Bloem",
-  "fx_motif_heart": "Hart"
+  "fx_motif_heart": "Hart",
+  "wishTitle": "Mijn favorieten",
+  "wishEmpty": "Je favorietenlijst is leeg. Tik op het ♡ van een product om het hier te bewaren.",
+  "wishAdd": "In winkelmand",
+  "wishChoose": "Maat kiezen",
+  "wishRemove": "Verwijderen",
+  "wishAdded": "Toegevoegd aan favorieten",
+  "wishRemoved": "Verwijderd uit favorieten"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Horloges",

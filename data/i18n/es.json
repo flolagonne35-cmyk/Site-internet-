@@ -52,7 +52,8 @@
   "Women's watches": "Relojes de mujer",
   "Men's watches": "Relojes de hombre",
   "Bracelets": "Pulseras",
-  "Secure payment — Free delivery in France": "Pago seguro — envío a toda Europa"
+  "Secure payment — Free delivery in France": "Pago seguro — envío a toda Europa",
+  "My wishlist": "Mis favoritos"
  },
  "STR": {
   "remove": "Eliminar",
@@ -171,7 +172,14 @@
   "fx_motif": "Motivo",
   "fx_motif_star": "Estrella",
   "fx_motif_flower": "Flor",
-  "fx_motif_heart": "Corazón"
+  "fx_motif_heart": "Corazón",
+  "wishTitle": "Mis favoritos",
+  "wishEmpty": "Tu lista de favoritos está vacía. Toca el ♡ de un producto para guardarlo aquí.",
+  "wishAdd": "Añadir a la cesta",
+  "wishChoose": "Elegir talla",
+  "wishRemove": "Quitar",
+  "wishAdded": "Añadido a favoritos",
+  "wishRemoved": "Quitado de favoritos"
  },
  "TYPE_LABELS_PLURAL": {
   "montres": "Relojes",
