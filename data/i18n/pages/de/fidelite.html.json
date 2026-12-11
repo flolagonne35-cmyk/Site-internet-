@@ -88,5 +88,7 @@
  "Password changed — you are signed in.": "Passwort geändert — Sie sind angemeldet.",
  "New password (6 characters min.)": "Neues Passwort (mind. 6 Zeichen)",
  "Choose a new password": "Wählen Sie ein neues Passwort",
- "Save password": "Passwort speichern"
+ "Save password": "Passwort speichern",
+ "Your data is used only to manage your account.": "Ihre Daten werden nur zur Verwaltung Ihres Kontos verwendet.",
+ "Learn more": "Mehr erfahren"
 }

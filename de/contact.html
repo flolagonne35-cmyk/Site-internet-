@@ -13,7 +13,7 @@
   <meta name="description" content="Kontaktieren Sie das ROLF-Team per E-Mail oder Formular. Antwort innerhalb von 24 Std. Antworten auf häufige Fragen zu Lieferung, Rückgabe und Garantie." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612112049" />
+  <link rel="stylesheet" href="../css/style.css?v=202612112212" />
   <style>
 .contact-section { padding: 80px 0; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
@@ -64,6 +64,8 @@
     }
     .form-group textarea { resize: vertical; min-height: 130px; }
     .form-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
+    .form-note a { color: inherit; text-decoration: underline; }
+    .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     .faq-section { padding: 80px 0; background: var(--bg-light); }
     .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
@@ -112,7 +114,7 @@
 </div>
 
 <script src="../js/i18n-de.js"></script>
-<script src="../js/layout.js?v=202612112049"></script>
+<script src="../js/layout.js?v=202612112212"></script>
 
 <div class="page-hero">
   <div class="container">
@@ -155,21 +157,21 @@
         <form onsubmit="handleContact(event)">
           <div class="form-row">
             <div class="form-group">
-              <label>Vorname *</label>
-              <input type="text" placeholder="Marie" required />
+              <label for="cfFirst">Vorname *</label>
+              <input type="text" id="cfFirst" name="first_name" autocomplete="given-name" maxlength="100" placeholder="Marie" required />
             </div>
             <div class="form-group">
-              <label>Nachname *</label>
-              <input type="text" placeholder="Dupont" required />
+              <label for="cfLast">Nachname *</label>
+              <input type="text" id="cfLast" name="last_name" autocomplete="family-name" maxlength="100" placeholder="Dupont" required />
             </div>
           </div>
           <div class="form-group">
-            <label>E-Mail *</label>
-            <input type="email" placeholder="marie@example.com" required />
+            <label for="cfEmail">E-Mail *</label>
+            <input type="email" id="cfEmail" name="email" autocomplete="email" maxlength="200" placeholder="marie@example.com" required />
           </div>
           <div class="form-group">
-            <label>Betreff</label>
-            <select>
+            <label for="cfSubject">Betreff</label>
+            <select id="cfSubject" name="subject">
               <option>Frage zu einem Produkt</option>
               <option>Sendungsverfolgung</option>
               <option>Rücksendung / Kundendienst</option>
@@ -178,13 +180,14 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Nachricht *</label>
-            <textarea placeholder="Beschreiben Sie Ihr Anliegen…" required></textarea>
+            <label for="cfMessage">Nachricht *</label>
+            <textarea id="cfMessage" name="message" minlength="2" maxlength="5000" placeholder="Beschreiben Sie Ihr Anliegen…" required></textarea>
           </div>
+          <div class="cf-hp" aria-hidden="true"><input type="text" id="cfWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
           <button class="btn btn-dark" type="submit" style="width:100%;justify-content:center" id="contactSubmitBtn">
             Nachricht senden →
           </button>
-          <p class="form-note"><span data-icon="lock"></span> Ihre Daten sind geschützt und werden niemals weitergegeben.</p>
+          <p class="form-note"><span data-icon="lock"></span> Ihre Daten werden nur verwendet, um Ihnen zu antworten. <a href="mentions-legales.html#donnees-personnelles">Mehr erfahren</a></p>
         </form>
       </div>
 
@@ -231,6 +234,6 @@
 
 <script>rolfFooter()</script>
 
-<script src="../js/main.js?v=202612112049"></script>
+<script src="../js/main.js?v=202612112212"></script>
 </body>
 </html>

@@ -88,5 +88,7 @@
  "Password changed — you are signed in.": "Contraseña cambiada: ha iniciado sesión.",
  "New password (6 characters min.)": "Nueva contraseña (mín. 6 caracteres)",
  "Choose a new password": "Elija una nueva contraseña",
- "Save password": "Guardar la contraseña"
+ "Save password": "Guardar la contraseña",
+ "Your data is used only to manage your account.": "Tus datos solo se usan para gestionar tu cuenta.",
+ "Learn more": "Más información"
 }

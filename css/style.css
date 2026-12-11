@@ -784,6 +784,8 @@ input, textarea { font-family: inherit; }
 .auth-form .btn { width: 100%; justify-content: center; margin-top: 4px; }
 .auth-switch { font-size: 0.85rem; color: rgba(255,255,255,0.55); text-align: center; margin-top: 4px; }
 .auth-switch a { color: var(--gold-muted); cursor: pointer; }
+.auth-privacy { font-size: 0.75rem; color: rgba(255,255,255,0.45); text-align: center; margin: 0; }
+.auth-privacy a { color: inherit; text-decoration: underline; }
 .auth-msg { font-size: 0.82rem; padding: 10px 12px; border-radius: var(--radius-sm); display: none; }
 .auth-msg.error { background: rgba(220,80,80,0.15); color: #ff9b9b; }
 .auth-msg.success { background: rgba(140,180,120,0.15); color: #b9e2a4; }
@@ -1147,6 +1149,8 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .form-result.error { color: #b3261e; }
 /* Welcome code: newsletter + cart */
 .nl-code { margin-top: 16px; font-size: 0.92rem; }
+.nl-legal { font-size: 0.75rem; opacity: 0.7; margin: 12px auto 0; max-width: 520px; line-height: 1.5; }
+.nl-legal a { color: inherit; text-decoration: underline; }
 .nl-code-value { font-size: 1.05rem; letter-spacing: 0.06em; padding: 2px 8px; border: 1px dashed currentColor; border-radius: 4px; user-select: all; }
 .nl-code-note { font-size: 0.8rem; opacity: 0.75; margin-top: 6px; }
 .cart-promo { font-size: 0.85rem; margin: 6px 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

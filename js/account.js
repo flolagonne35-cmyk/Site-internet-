@@ -24,6 +24,18 @@ function rolfNeedClient() {
 /* ========== AUTH ========== */
 const ROLF_LANG = document.documentElement.lang === 'fr' || !document.documentElement.lang ? 'fr' : 'en'; // other languages: English messages
 
+// Messages of the account forms checked before sending (and the server's technical answers), 6 languages
+const ROLF_FORM_MSG = {
+  fr: { fill: 'Indiquez votre email et votre mot de passe.', email: "Cette adresse email n'est pas valide (exemple : marie@exemple.com).", name: 'Indiquez votre prénom.', generic: 'Une erreur est survenue. Réessayez dans un instant.', reviewLimit: "Vous avez déjà publié plusieurs avis aujourd'hui, merci ! Réessayez demain.", reviewLong: 'Votre avis est trop long (2 000 caractères maximum).' },
+  en: { fill: 'Enter your email and password.', email: 'This email address is not valid (example: marie@example.com).', name: 'Enter your first name.', generic: 'Something went wrong. Please try again in a moment.', reviewLimit: 'You have already posted several reviews today, thank you! Please try again tomorrow.', reviewLong: 'Your review is too long (2,000 characters maximum).' },
+  de: { fill: 'Bitte geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.', email: 'Diese E-Mail-Adresse ist ungültig (Beispiel: marie@beispiel.de).', name: 'Bitte geben Sie Ihren Vornamen ein.', generic: 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es gleich noch einmal.', reviewLimit: 'Sie haben heute bereits mehrere Bewertungen veröffentlicht, danke! Bitte versuchen Sie es morgen wieder.', reviewLong: 'Ihre Bewertung ist zu lang (maximal 2.000 Zeichen).' },
+  es: { fill: 'Indica tu correo y tu contraseña.', email: 'Esta dirección de correo no es válida (ejemplo: marie@ejemplo.com).', name: 'Indica tu nombre.', generic: 'Se ha producido un error. Inténtalo de nuevo en un momento.', reviewLimit: 'Ya has publicado varias opiniones hoy, ¡gracias! Inténtalo de nuevo mañana.', reviewLong: 'Tu opinión es demasiado larga (2000 caracteres como máximo).' },
+  it: { fill: 'Inserisci email e password.', email: 'Questo indirizzo email non è valido (esempio: marie@esempio.it).', name: 'Inserisci il tuo nome.', generic: 'Si è verificato un errore. Riprova tra un momento.', reviewLimit: 'Hai già pubblicato diverse recensioni oggi, grazie! Riprova domani.', reviewLong: 'La tua recensione è troppo lunga (massimo 2000 caratteri).' },
+  nl: { fill: 'Vul je e-mailadres en wachtwoord in.', email: 'Dit e-mailadres is ongeldig (voorbeeld: marie@voorbeeld.nl).', name: 'Vul je voornaam in.', generic: 'Er ging iets mis. Probeer het zo opnieuw.', reviewLimit: 'Je hebt vandaag al meerdere reviews geplaatst, bedankt! Probeer het morgen opnieuw.', reviewLong: 'Je review is te lang (maximaal 2000 tekens).' },
+};
+function rolfFormMsg(key) { return (ROLF_FORM_MSG[document.documentElement.lang] || ROLF_FORM_MSG.en)[key]; }
+const ROLF_EMAIL_RX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;   // same rule as the database
+
 function rolfAuthError(message) {
   const known = document.documentElement.lang === 'nl' ? {
     'User already registered': 'Er bestaat al een account met dit e-mailadres.',
@@ -68,10 +80,23 @@ function rolfAuthError(message) {
     'Token has expired or is invalid': 'Ce lien a expiré ou a déjà servi. Redemandez-en un avec « Mot de passe oublié ? ».',
     'Email link is invalid or has expired': 'Ce lien a expiré ou a déjà servi. Redemandez-en un avec « Mot de passe oublié ? ».',
   };
-  return known[message] || message;
+  const m = String(message || '').trim().replace(/\.$/, '');
+  if (known[m]) return known[m];
+  if (/^(Anonymous sign-ins are disabled|missing email or phone|Signup requires a valid password)/i.test(m)) return rolfFormMsg('fill');
+  if (/validate email|invalid format|email address .* is invalid/i.test(m)) return rolfFormMsg('email');
+  console.error('auth:', message);
+  return rolfFormMsg('generic');   // never show a technical English message to the customer
+}
+// Checked in the browser before anything is sent
+function rolfCheckAuthFields(email, password, name) {
+  if (name !== undefined && !String(name).trim()) throw new Error(rolfFormMsg('name'));
+  if (!email || !password) throw new Error(rolfFormMsg('fill'));
+  if (!ROLF_EMAIL_RX.test(email) || email.length > 200) throw new Error(rolfFormMsg('email'));
 }
 
 async function rolfSignUp(email, password, displayName) {
+  rolfCheckAuthFields(email, password, displayName);
+  if (password.length < 6) throw new Error(rolfAuthError('Password should be at least 6 characters'));
   rolfNeedClient();
   const { data, error } = await sbClient.auth.signUp({
     email, password,
@@ -82,6 +107,7 @@ async function rolfSignUp(email, password, displayName) {
 }
 
 async function rolfSignIn(email, password) {
+  rolfCheckAuthFields(email, password);
   rolfNeedClient();
   const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
   if (error) throw new Error(rolfAuthError(error.message));
@@ -189,5 +215,10 @@ async function rolfSubmitReview(productRef, rating, body) {
   const { error } = await sbClient.from('reviews').insert({
     product_ref: productRef, rating, body, user_id: session.user.id,
   });
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error('review:', error);
+    if (/plusieurs avis/.test(error.message || '')) throw new Error(rolfFormMsg('reviewLimit'));
+    if (String(body).length > 2000) throw new Error(rolfFormMsg('reviewLong'));
+    throw new Error(rolfFormMsg('generic'));
+  }
 }

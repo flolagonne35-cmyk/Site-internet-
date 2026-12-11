@@ -13,7 +13,7 @@
   <meta name="description" content="ROLF loyalty programme: 1 point per euro spent, 100 points = €5 off, and €10 for you and each friend you refer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612112049" />
+  <link rel="stylesheet" href="../css/style.css?v=202612112212" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -54,7 +54,7 @@
 
 <div class="announcement-bar"><span data-icon="truck"></span> Free delivery in France from €70 — <a href="collection.html">Discover the collections →</a></div>
 
-<script src="../js/layout.js?v=202612112049"></script>
+<script src="../js/layout.js?v=202612112212"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Home</a> / My Account</div>
 
@@ -86,12 +86,13 @@
       </form>
 
       <form class="auth-form" id="signupForm" onsubmit="return false" style="display:none">
-        <input type="text" class="nl-input" id="signupName" placeholder="First name" required />
+        <input type="text" class="nl-input" id="signupName" maxlength="100" autocomplete="given-name" placeholder="First name" required />
         <input type="email" class="nl-input" id="signupEmail" placeholder="Email" required />
         <input type="password" class="nl-input" id="signupPassword" placeholder="Password (6 characters min.)" required minlength="6" />
         <div class="auth-msg error" id="signupError"></div>
         <div class="auth-msg success" id="signupSuccess">Account created — check your inbox to confirm your email address, then sign in.</div>
         <button class="btn btn-gold" id="signupSubmit">Create my account</button>
+        <p class="auth-privacy">Your data is used only to manage your account. <a href="mentions-legales.html#donnees-personnelles">Learn more</a></p>
         <div class="auth-switch">Already have an account? <a onclick="rolfToggleAuthForm()">Sign in</a></div>
       </form>
     </div>
@@ -165,8 +166,8 @@
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612112049"></script>
-<script src="../js/main.js?v=202612112049"></script>
+<script src="../js/account.js?v=202612112212"></script>
+<script src="../js/main.js?v=202612112212"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');

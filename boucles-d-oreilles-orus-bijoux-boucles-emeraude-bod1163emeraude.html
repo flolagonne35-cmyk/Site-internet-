@@ -14,7 +14,7 @@
   <meta name="description" id="pageMetaDesc" content="Orus Boucles Emeraude (BOD1163EMERAUDE) — boucles d&#x27;oreilles Orus Bijoux à 179 €. Distributeur officiel, garantie 1 an, livraison offerte en France dès 70 €." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612112049" />
+  <link rel="stylesheet" href="css/style.css?v=202612112212" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -48,7 +48,7 @@
   <span data-icon="truck"></span> Livraison offerte en France dès 70 € — <a href="collection.html">Découvrir les collections →</a>
 </div>
 
-<script src="js/layout.js?v=202612112049"></script>
+<script src="js/layout.js?v=202612112212"></script>
 
 <div class="container back-row"><a href="collection.html" class="back-link" id="backLink">← Retour</a></div>
 
@@ -169,7 +169,7 @@
           <option value="2">★★☆☆☆ — Décevant</option>
           <option value="1">★☆☆☆☆ — Mauvais</option>
         </select>
-        <textarea id="reviewBody" placeholder="Votre avis (10 caractères min.)" rows="3" style="width:100%;padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);font-family:inherit;font-size:0.9rem;margin-bottom:10px;resize:vertical"></textarea>
+        <textarea id="reviewBody" maxlength="2000" placeholder="Votre avis (10 caractères min.)" rows="3" style="width:100%;padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);font-family:inherit;font-size:0.9rem;margin-bottom:10px;resize:vertical"></textarea>
         <div id="reviewError" style="display:none;background:#fde8e8;color:#b33;font-size:0.82rem;padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:10px"></div>
         <div id="reviewSuccess" style="display:none;background:#e8f6ee;color:#27ae60;font-size:0.82rem;padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:10px">Avis publié, merci !</div>
         <button class="btn btn-gold" id="reviewSubmit" style="width:100%;justify-content:center">Publier mon avis</button>
@@ -181,8 +181,8 @@
 <script>rolfFooter()</script>
 
 <script src="js/vendor/supabase-js-2.118.0.js"></script>
-<script src="js/account.js?v=202612112049"></script>
-<script src="js/main.js?v=202612112049"></script>
+<script src="js/account.js?v=202612112212"></script>
+<script src="js/main.js?v=202612112212"></script>
 <script>
   const PRODUCT_REF = "BOD1163EMERAUDE";
   const SITE_BASE_URL = 'https://maisonrolf.com/';

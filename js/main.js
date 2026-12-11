@@ -755,16 +755,41 @@ async function handleNewsletter(e) {
     + `<p class="nl-code-note">${escapeHtml(tr('nlCodeNote', 'Already added to your cart. Valid once, on items (excluding delivery).', 'Déjà ajouté à votre panier. Valable une fois, sur les articles (hors livraison).'))}</p>`;
 }
 
+// Under every newsletter form: what the address is used for, unsubscribing, link to the privacy section (GDPR)
+(function rolfNewsletterInfo() {
+  document.querySelectorAll('form.newsletter-form').forEach(form => {
+    if (form.parentElement.querySelector('.nl-legal')) return;
+    const p = document.createElement('p');
+    p.className = 'nl-legal';
+    p.innerHTML = escapeHtml(tr('nlLegal', 'Our news and offers by email. Unsubscribe at any time with the link in each email.', 'Nos nouveautés et offres par email. Désinscription à tout moment par le lien présent dans chaque email.'))
+      + ` <a href="${SITE_ROOT}${LANG === 'fr' ? '' : LANG + '/'}mentions-legales.html#donnees-personnelles">${escapeHtml(tr('nlLegalMore', 'Personal data', 'Données personnelles'))}</a>`;
+    form.insertAdjacentElement('afterend', p);
+  });
+})();
+
 async function handleContact(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('button[type="submit"]');
   const label = btn.innerHTML;
-  const [first, last, email] = form.querySelectorAll('input');
+  const [first, last, email] = form.querySelectorAll('input:not([name="website"])');
   const subject = form.querySelector('select');
   const message = form.querySelector('textarea');
   let note = form.querySelector('.form-result');
   if (!note) { note = document.createElement('p'); note.className = 'form-result'; btn.insertAdjacentElement('afterend', note); }
+  const fail = (text, field) => { note.className = 'form-result error'; note.textContent = text; field?.focus(); };
+  // Same rules as the database (supabase/messages.sql): a clear message instead of « try again »
+  if (!first.value.trim() || !last.value.trim()) return fail(tr('contactNames', 'Please enter your first and last name.', 'Indiquez votre prénom et votre nom.'), !first.value.trim() ? first : last);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim()) || email.value.trim().length > 200) return fail(tr('contactBadEmail', 'Incomplete email address: please check it (e.g. marie@example.com).', 'Adresse email incomplète : vérifiez-la (ex. marie@exemple.com).'), email);
+  if (message.value.trim().length < 2) return fail(tr('contactShort', 'Your message is too short.', 'Votre message est trop court.'), message);
+  if (message.value.trim().length > 5000) return fail(tr('contactLong', 'Your message is too long (5,000 characters maximum).', 'Votre message est trop long (5 000 caractères maximum).'), message);
+  // Invisible field only robots fill in: they are shown « sent », nothing is saved or emailed
+  if (form.querySelector('input[name="website"]')?.value) {
+    form.reset();
+    note.className = 'form-result ok';
+    note.textContent = tr('contactOk', '✓ Message sent. We reply within 24 business hours.', '✓ Message envoyé. Nous vous répondons sous 24 h ouvrées.');
+    return;
+  }
   btn.disabled = true;
   btn.textContent = tr('sending', 'Sending…', 'Envoi…');
   let status = 0;
