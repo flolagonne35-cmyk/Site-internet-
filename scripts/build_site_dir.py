@@ -15,6 +15,8 @@ DIRS = ['css', 'js', 'images', 'feeds', 'en', 'de', 'es', 'it', 'nl']
 FILES = ['data/products.json', 'CNAME', '_redirects', '_headers']
 ROOT_EXT = {'.html', '.png', '.svg', '.ico', '.txt', '.webmanifest', '.xml'}
 LIMIT = 20000          # Cloudflare free plan: files per version
+REDIRECT_LIMIT = 2000  # Cloudflare: static rules in _redirects
+LANG_DIRS = ['', 'en/', 'de/', 'es/', 'it/', 'nl/']
 
 
 def main():
@@ -31,10 +33,39 @@ def main():
     for f in ROOT.iterdir():
         if f.is_file() and f.suffix in ROOT_EXT and f.name not in ('README.md',):
             link(f, OUT / f.name)
+    write_redirects()
     n = sum(1 for p in OUT.rglob('*') if p.is_file())
     print(f'_site: {n} files (Cloudflare limit {LIMIT})')
     if n > LIMIT * 0.95:
         sys.exit(f'Too many files for Cloudflare: {n}')
+
+
+def write_redirects():
+    """_site/_redirects = the hand-written rules + « address without .html » → page, for every page that
+    is not a product page (maisonrolf.com/contact → /contact.html). Written as a new file: the root
+    _redirects is hard-linked, it must not be changed."""
+    import json
+    rules = (ROOT / '_redirects').read_text(encoding='utf-8').splitlines() if (ROOT / '_redirects').is_file() else []
+    taken = {r.split()[0] for r in rules if r.strip() and not r.startswith('#')}
+    products = json.loads((ROOT / 'data' / 'products.json').read_text(encoding='utf-8'))
+    product_slugs = {p[k] for p in products for k in p if k.startswith('slug') and p.get(k)}
+    auto = []
+    for d in LANG_DIRS:
+        for f in sorted((ROOT / d).glob('*.html') if d else ROOT.glob('*.html')):
+            name = f.stem
+            if name in product_slugs or name == 'index':
+                continue
+            for src in (f'/{d}{name}', f'/{d}{name}/'):
+                if src not in taken:
+                    auto.append(f'{src} /{d}{name}.html 301')
+                    taken.add(src)
+    allr = [r for r in rules if r.strip()] + ['# Addresses typed without .html (scripts/build_site_dir.py)'] + auto
+    if sum(1 for r in allr if r.strip() and not r.startswith('#')) > REDIRECT_LIMIT:
+        sys.exit(f'Too many redirect rules for Cloudflare: {len(allr)}')
+    out = OUT / '_redirects'
+    if out.exists():
+        out.unlink()
+    out.write_text('\n'.join(allr) + '\n', encoding='utf-8')
 
 
 def link(src, dst):
