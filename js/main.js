@@ -905,14 +905,15 @@ function rolfIsPackshot(src) {
 }
 
 // Photo order: in lists (mode 'card') the plain packshot comes first so every product
-// is shown whole; on the product page (mode 'page') the lifestyle photos come first.
+// is shown whole; on the product page too (the customer finds the photo he clicked),
+// then the lifestyle photos.
 // p.images, when set, only fixes the order of the lifestyle photos.
 function productImages(p, mode) {
   const files = Array.isArray(p.images) && p.images.length ? p.images : [...(p.extra_images || []), ...(p.img ? [p.img] : [])];
   const lifestyle = files.filter(f => f !== p.img).map(f => PRODUCT_IMG_BASE + encodeURIComponent(f));
   if (!p.img) return lifestyle.length ? lifestyle : [productImage(p)];
   const pack = PRODUCT_IMG_BASE + encodeURIComponent(p.img);
-  return mode === 'page' ? [...lifestyle, pack] : [pack, ...lifestyle];
+  return [pack, ...lifestyle];
 }
 
 function productImageFallback(p) {
