@@ -73,7 +73,9 @@ async function getCatalog(): Promise<Map<string, Product>> {
   const res = await fetch(`${SITE_URL}/data/products.json`, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`catalogue ${res.status}`);
   const list: Product[] = await res.json();
-  // Brands on pause (data/catalog_pause.json, written by the site build): not for sale
+  // Brands on pause (data/catalog_pause.json, written by the site build): not for sale.
+  // Note: GitHub only looks at the first 300 changed files to start the deploy of this function —
+  // after a very large commit, push a small change here so it is deployed.
   let paused = new Set<string>();
   try {
     const pr = await fetch(`${SITE_URL}/data/catalog_pause.json`, { headers: { "Cache-Control": "no-cache" } });
