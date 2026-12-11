@@ -17,6 +17,48 @@ const STRIPE_API = Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com";
 const DB_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
+// Fidélité (même barème que create-checkout et supabase/fidelite.sql) : 1 point par euro payé
+// pour les articles, points utilisés débités, parrain crédité de 200 points (= 10 €).
+const REFERRER_POINTS = 200;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+async function dbInsert(table: string, rows: unknown, onConflict: string) {
+  return await fetch(`${DB_URL}/rest/v1/${table}?on_conflict=${onConflict}`, {
+    method: "POST",
+    headers: {
+      apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, "Content-Type": "application/json",
+      Prefer: "resolution=ignore-duplicates,return=minimal",
+    },
+    body: JSON.stringify(rows),
+  });
+}
+
+// Renvoie false si la base n'a pas répondu (Stripe réessaiera ; les doublons sont ignorés).
+// deno-lint-ignore no-explicit-any
+export async function applyLoyalty(s: any): Promise<boolean> {
+  const buyer = String(s.client_reference_id ?? "");
+  if (!UUID.test(buyer) || !DB_URL || !DB_KEY) return true;     // commande sans compte : pas de points
+  const order = String(s.id);
+  const paidItemsCents = Math.max(0, Number(s.amount_subtotal ?? 0) - Number(s.total_details?.amount_discount ?? 0));
+  const rows: Record<string, unknown>[] = [];
+  const earned = Math.floor(paidItemsCents / 100);
+  if (earned > 0) rows.push({ user_id: buyer, points: earned, reason: "achat", order_id: order });
+  const used = Math.floor(Number(s.metadata?.points_used ?? 0));
+  if (used > 0 && used % 100 === 0) rows.push({ user_id: buyer, points: -used, reason: "utilisation", order_id: order });
+  const referrer = String(s.metadata?.referrer ?? "");
+  const referral = String(s.metadata?.referral ?? "");
+  if (UUID.test(referrer) && referrer !== buyer && /^PARRAIN-[A-Z0-9]{6}$/.test(referral)) {
+    const u = await dbInsert("referral_uses", [{ order_id: order, code: referral, referrer, buyer }], "order_id");
+    // 409 : ce filleul a déjà été parrainé par une autre commande → pas de deuxième récompense
+    if (!u.ok && u.status !== 409) { console.error("referral", u.status, await u.text()); return false; }
+    if (u.ok) rows.push({ user_id: referrer, points: REFERRER_POINTS, reason: "parrainage", order_id: order });
+  }
+  if (!rows.length) return true;
+  const r = await dbInsert("loyalty_transactions", rows, "user_id,reason,order_id");
+  if (!r.ok) { console.error("loyalty", r.status, await r.text()); return false; }
+  return true;
+}
+
 // Marques en métal précieux → métal et titre légal. Le reste (montres, acier, plaqué) n'entre pas au registre.
 const PRECIOUS: Record<string, { metal: string; titre: number }> = {
   "jackie-gold": { metal: "Or", titre: 585 },
@@ -65,7 +107,7 @@ function address(a?: Record<string, string> | null) {
   return [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
 }
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") return new Response("method", { status: 405 });
   // Taille maximum (un événement Stripe fait quelques Ko) : refusé avant toute lecture
   if (Number(req.headers.get("content-length") ?? "0") > 256 * 1024) return new Response("too large", { status: 413 });
@@ -90,6 +132,8 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ code_used_at: new Date().toISOString(), code_order: s.id }),
     }).catch((e) => console.error("promo", e));
   }
+
+  if (!(await applyLoyalty(s))) return new Response("db error", { status: 500 }); // Stripe réessaiera
 
   const res = await fetch(`${SITE_URL}/data/products.json`, { headers: { "Cache-Control": "no-cache" } });
   const catalog = new Map<string, Product>(((await res.json()) as Product[]).map((p) => [p.ref, p]));
@@ -143,4 +187,6 @@ Deno.serve(async (req) => {
     return new Response("db error", { status: 500 }); // Stripe réessaiera
   }
   return new Response(`ok ${rows.length}`, { status: 200 });
-});
+}
+
+if (!Deno.env.get("ROLF_TEST")) Deno.serve(handler);

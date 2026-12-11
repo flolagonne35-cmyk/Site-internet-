@@ -19,6 +19,7 @@ for (const f of ['schema.sql', 'messages.sql', 'registre.sql']) await db.exec(re
 if (!before) {
   if (!existsSync(path.join(SUPA, 'securite.sql'))) { console.error('supabase/securite.sql missing'); process.exit(1); }
   await db.exec(readFileSync(path.join(SUPA, 'securite.sql'), 'utf8'));
+  for (const f of ['fidelite.sql', 'fidelite.sql']) await db.exec(readFileSync(path.join(SUPA, f), 'utf8'));   // twice: re-runnable
 }
 
 // --- acting as somebody --------------------------------------------------------------
@@ -168,6 +169,31 @@ if (!hasGate) {
   check('Lire le journal de sécurité (visiteur)', r.ok && r.rows.length > 0, r.ok ? `${r.rows.length} lignes` : r.error);
   r = await tryQ("select public.registre_gate('x', true)");
   check('Appeler le contrôle du registre depuis le site (visiteur)', r.ok, r.ok ? 'accepté' : 'refusé');
+}
+
+// --- loyalty & referral (supabase/fidelite.sql) ---------------------------------------
+if (!before) {
+  await as('anon');
+  r = await tryQ('select public.my_referral_code()');
+  check('Obtenir un code parrain sans compte (visiteur)', r.ok, r.ok ? JSON.stringify(r.rows[0]) : 'refusé');
+  await as('authenticated', { user: users[0] });
+  const c1 = await tryQ('select public.my_referral_code() as c');
+  const c2 = await tryQ('select public.my_referral_code() as c');
+  check('Mon code parrain (client connecté, toujours le même)', !(c1.ok && c2.ok && /^PARRAIN-[A-Z0-9]{6}$/.test(c1.rows[0].c) && c1.rows[0].c === c2.rows[0].c),
+    c1.ok ? `${c1.rows[0].c} / ${c2.ok ? c2.rows[0].c : c2.error}` : c1.error);
+  await as('authenticated', { user: users[1] });
+  await tryQ('select public.my_referral_code()');
+  r = await tryQ('select code from public.referral_codes');
+  check('Lire les codes parrain des autres clients', r.ok && r.rows.length > 0, r.ok ? `${r.rows.length} codes lus` : r.error);
+  r = await tryQ("insert into public.referral_uses (order_id, code, referrer, buyer) values ('cs_faux', 'PARRAIN-AAAAAA', $1, $2)", [users[0], users[1]]);
+  check('Se déclarer parrainé sans commande', r.ok, r.ok ? 'accepté' : 'refusé');
+  r = await tryQ("insert into public.loyalty_transactions (user_id, points, reason, order_id) values ($1, 5000, 'achat', 'cs_faux')", [users[1]]);
+  check('S\'attribuer 5 000 points « achat »', r.ok, r.ok ? 'accepté' : 'refusé');
+  await as('admin');
+  await db.query("insert into public.loyalty_transactions (user_id, points, reason, order_id) values ($1, 120, 'achat', 'cs_1') on conflict do nothing", [users[2]]);
+  await db.query("insert into public.loyalty_transactions (user_id, points, reason, order_id) values ($1, 120, 'achat', 'cs_1') on conflict do nothing", [users[2]]);
+  const bal = (await db.query('select balance::int as b from public.loyalty_balances where user_id = $1', [users[2]])).rows[0]?.b;
+  check('Une même commande créditée deux fois (Stripe renvoie l\'événement)', bal !== 120, `solde ${bal} pts`);
 }
 
 // --- report ---------------------------------------------------------------------------

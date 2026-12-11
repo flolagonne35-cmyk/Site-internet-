@@ -1150,6 +1150,10 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .nl-code-note { font-size: 0.8rem; opacity: 0.75; margin-top: 6px; }
 .cart-promo { font-size: 0.85rem; margin: 6px 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cart-promo details { width: 100%; }
+.cart-points { font-size: 0.85rem; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cart-points label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.cart-points small { color: var(--text-muted, #777); }
+.cart-points-note { color: var(--text-muted, #777); font-size: 0.8rem; }
 .cart-promo summary { cursor: pointer; color: var(--text-grey, #555); text-decoration: underline; text-underline-offset: 2px; }
 .cart-promo-form { display: flex; gap: 6px; margin-top: 8px; }
 .cart-promo-form input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font: inherit; text-transform: uppercase; }

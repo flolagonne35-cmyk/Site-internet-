@@ -143,15 +143,78 @@ function rolfOpenWishlist() {
 document.getElementById('hdrWishBtn')?.addEventListener('click', rolfOpenWishlist);
 rolfWishBadge();
 
-/* Welcome code (newsletter): ROLF10-XXXXXX, 10 % off the items, checked again at payment */
-const PROMO_RX = /^ROLF10-[A-Z0-9]{6}$/;
+/* Welcome code (newsletter): ROLF10-XXXXXX, 10 % off the items; referral code PARRAIN-XXXXXX:
+   10 € off a signed-in customer's first order from 80 €. Both checked again at payment. */
+const PROMO_RX = /^(ROLF10|PARRAIN)-[A-Z0-9]{6}$/;
 const PROMO_RATE = 0.10;
+const REFERRAL_OFF = 10, REFERRAL_MIN = 80;
+// Loyalty: 100 points = 5 € (same rule as supabase/functions/create-checkout)
+const POINTS_STEP = 100, POINTS_STEP_EUR = 5;
+function rolfPromoDiscount(promo, total) {
+  if (!promo || !total) return 0;
+  if (promo.startsWith('PARRAIN-')) return total >= REFERRAL_MIN ? REFERRAL_OFF : 0;
+  return Math.round(total * PROMO_RATE * 100) / 100;
+}
+// Session of the signed-in customer (kept by the account library in this browser). The payment
+// function asks Supabase who it really is: a copied or forged token gives nothing.
+function rolfAuthToken() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!/^sb-.+-auth-token$/.test(k)) continue;
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      if (v && v.access_token && (!v.expires_at || v.expires_at * 1000 > Date.now())) return v.access_token;
+    }
+  } catch (e) {}
+  return '';
+}
+let rolfPoints = null;          // balance of the signed-in customer (null = unknown / not signed in)
+async function rolfLoadPoints() {
+  const tok = rolfAuthToken();
+  if (!tok) { rolfPoints = null; return; }
+  try {
+    const r = await fetch(ROLF_DB + 'loyalty_balances?select=balance', { headers: { apikey: ROLF_DB_KEY, Authorization: 'Bearer ' + tok } });
+    const rows = r.ok ? await r.json() : null;
+    rolfPoints = rows ? Math.floor(Number(rows[0]?.balance || 0)) : null;
+  } catch (e) { rolfPoints = null; }
+  updateCartUI();
+}
+function rolfUsePoints() { try { return localStorage.getItem('rolf_use_points') === '1'; } catch (e) { return false; } }
+function rolfSetUsePoints(on) { try { on ? localStorage.setItem('rolf_use_points', '1') : localStorage.removeItem('rolf_use_points'); } catch (e) {} updateCartUI(); }
+function rolfPointsSteps(total) {
+  if (!rolfPoints || rolfPoints < POINTS_STEP) return 0;
+  return Math.max(0, Math.min(Math.floor(rolfPoints / POINTS_STEP), Math.floor((total - 1) / POINTS_STEP_EUR)));
+}
+function rolfRenderPoints(ftr, total, promo) {
+  let box = document.getElementById('cartPoints');
+  const steps = rolfPointsSteps(total);
+  if (rolfPoints === null || rolfPoints < POINTS_STEP) { if (box) box.remove(); return 0; }
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'cartPoints';
+    box.className = 'cart-points';
+    const pr = document.getElementById('cartPromo');
+    ftr.insertBefore(box, pr ? pr.nextSibling : ftr.firstChild);
+  }
+  const on = rolfUsePoints() && !promo && steps > 0;
+  const eur = steps * POINTS_STEP_EUR;
+  const state = [rolfPoints, steps, on, promo].join('|');
+  if (box.dataset.state !== state) {
+    box.dataset.state = state;
+    box.innerHTML = promo
+      ? `<span class="cart-points-note">${escapeHtml(tr('pointsOne', 'Your points can be used instead of a discount code (one benefit per order).', 'Vos points sont utilisables à la place du code de réduction (un seul avantage par commande).'))}</span>`
+      : `<label><input type="checkbox"${on ? ' checked' : ''}${steps ? '' : ' disabled'} onchange="rolfSetUsePoints(this.checked)"> ${escapeHtml(tr('pointsUse', 'Use my points', 'Utiliser mes points'))} <small>(${rolfPoints} pts)</small></label>`
+        + (on ? `<span class="cart-promo-amount">−${formatPriceEUR(eur)}</span>` : '');
+  }
+  return on ? eur : 0;
+}
+if (rolfAuthToken()) document.addEventListener('DOMContentLoaded', rolfLoadPoints);
 function rolfGetPromo() { try { return localStorage.getItem('rolf_promo') || ''; } catch (e) { return ''; } }
 function rolfSetPromo(code) { try { code ? localStorage.setItem('rolf_promo', code) : localStorage.removeItem('rolf_promo'); } catch (e) {} }
 function rolfApplyPromo() {
   const input = document.getElementById('cartPromoInput');
   const code = (input?.value || '').trim().toUpperCase().replace(/\s+/g, '');
-  if (!PROMO_RX.test(code)) { rolfCartMsg(tr('promoBad', 'This code is not valid (format ROLF10-XXXXXX).', "Ce code n'est pas valide (format ROLF10-XXXXXX)."), true); return; }
+  if (!PROMO_RX.test(code)) { rolfCartMsg(tr('promoBad2', 'This code is not valid (format ROLF10-XXXXXX or PARRAIN-XXXXXX).', "Ce code n'est pas valide (format ROLF10-XXXXXX ou PARRAIN-XXXXXX)."), true); return; }
   rolfSetPromo(code);
   rolfCartMsg('');
   updateCartUI();
@@ -170,7 +233,7 @@ function rolfRenderPromo(ftr, promo, discount) {
   if (box.dataset.state === state) return;
   box.dataset.state = state;
   box.innerHTML = promo
-    ? `<span>${escapeHtml(tr('promoApplied', 'Code', 'Code'))} <strong>${escapeHtml(promo)}</strong> (−10 %)</span><span class="cart-promo-amount">−${formatPriceEUR(discount)}</span><button type="button" class="cart-promo-del" onclick="rolfRemovePromo()" aria-label="✕">✕</button>`
+    ? `<span>${escapeHtml(tr('promoApplied', 'Code', 'Code'))} <strong>${escapeHtml(promo)}</strong> (${promo.startsWith('PARRAIN-') ? escapeHtml(tr('promoReferral', 'referral, −€10 from €80, account required', 'parrainage, −10 € dès 80 €, compte client requis')) : '−10 %'})</span><span class="cart-promo-amount">−${formatPriceEUR(discount)}</span><button type="button" class="cart-promo-del" onclick="rolfRemovePromo()" aria-label="✕">✕</button>`
     : `<details><summary>${escapeHtml(tr('promoAsk', 'Have a discount code?', 'Vous avez un code de réduction ?'))}</summary><div class="cart-promo-form"><input id="cartPromoInput" placeholder="ROLF10-XXXXXX" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();rolfApplyPromo()}" /><button type="button" onclick="rolfApplyPromo()">${escapeHtml(tr('promoApply', 'Apply', 'Appliquer'))}</button></div></details>`;
 }
 
@@ -234,8 +297,9 @@ function updateCartUI() {
   const shipEl = document.getElementById('cartShipCost');
   if (shipEl) shipEl.textContent = SHIPPING[zone]?.quote ? tr('onQuote', 'On quote', 'Sur devis') : shipping === 0 ? tr('free', 'Free', 'Offerte') : formatPriceEUR(shipping);
   const promo = rolfGetPromo();
-  const discount = promo && cart.length ? Math.round(total * PROMO_RATE * 100) / 100 : 0;
+  let discount = cart.length ? rolfPromoDiscount(promo, total) : 0;
   if (ftrEl) rolfRenderPromo(ftrEl, promo, discount);
+  if (ftrEl && cart.length) discount += rolfRenderPoints(ftrEl, total, promo);
   const totalEl = document.getElementById('cartTotal');
   if (totalEl) totalEl.textContent = formatPriceEUR(total - discount + (cart.length ? shipping : 0));
 
@@ -448,8 +512,9 @@ async function rolfCheckout(btn) {
   try {
     const res = await fetch(CHECKOUT_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: cart.map(i => ({ ref: i.ref, size: i.size || '', qty: i.qty })), zone, lang: LANG, promo: rolfGetPromo() }),
+      headers: { 'Content-Type': 'application/json', ...(rolfAuthToken() ? { Authorization: 'Bearer ' + rolfAuthToken() } : {}) },
+      body: JSON.stringify({ items: cart.map(i => ({ ref: i.ref, size: i.size || '', qty: i.qty })), zone, lang: LANG, promo: rolfGetPromo(),
+        usePoints: !rolfGetPromo() && rolfUsePoints() && rolfPointsSteps(cart.reduce((s, i) => s + i.price * i.qty, 0)) > 0 }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.url) throw new Error(data.error || 'checkout');

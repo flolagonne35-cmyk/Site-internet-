@@ -28,6 +28,15 @@ function fail(ip: string) {
   fails.push({ ip, at: Date.now() });
   if (fails.length >= 20 && alertUntil < Date.now()) alertUntil = Date.now() + 3600_000;
 }
+// ---- fake accounts for loyalty & referral (tokens checked by « Supabase » /auth/v1/user)
+const ALICE = "11111111-1111-4111-8111-111111111111", BOB = "22222222-2222-4222-8222-222222222222", CAROL = "33333333-3333-4333-8333-333333333333";
+const TOKENS: Record<string, string> = { "tok-alice-xxxxxxxxxxxxxxxx": ALICE, "tok-bob-xxxxxxxxxxxxxxxxxx": BOB, "tok-carol-xxxxxxxxxxxxxxxx": CAROL };
+const BALANCE: Record<string, number> = { [ALICE]: 250, [BOB]: 0, [CAROL]: 40 };
+const PAST_ORDER = new Set([CAROL]);
+const CODES: Record<string, string> = { "PARRAIN-AAAAAA": ALICE };
+const stripeSessions: URLSearchParams[] = [];
+const stripeCoupons: URLSearchParams[] = [];
+const loyaltyWrites: { table: string; url: string; rows: unknown }[] = [];
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
@@ -40,9 +49,31 @@ globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) =>
     if (init?.method === "PATCH" || init?.method === "POST") dbWrites.push(JSON.parse(body));
     return new Response(JSON.stringify([{ id: 1, ref: "JKR20.026", client_nom: "Client Réel" }]));
   }
-  if (url.startsWith("http://site.test/data/products.json")) {
-    return new Response(JSON.stringify([{ ref: "ES-8006-01", name: "Earnshaw Longitude", brand: "Earnshaw", brand_slug: "earnshaw", type: "montres", price: 240, img: "x.jpg", availability: "in" }]));
+  if (url.startsWith("http://db.test/auth/v1/user")) {
+    const tok = String((init?.headers as Record<string, string>)?.Authorization ?? "").replace("Bearer ", "");
+    return TOKENS[tok] ? new Response(JSON.stringify({ id: TOKENS[tok], email: "client@example.test" })) : new Response("{}", { status: 401 });
   }
+  if (url.startsWith("http://db.test/rest/v1/loyalty_balances")) {
+    const id = /user_id=eq\.([0-9a-f-]+)/.exec(url)?.[1] ?? "";
+    return new Response(JSON.stringify(id in BALANCE ? [{ balance: BALANCE[id] }] : []));
+  }
+  if (url.startsWith("http://db.test/rest/v1/referral_codes")) {
+    const code = decodeURIComponent(/code=eq\.([^&]+)/.exec(url)?.[1] ?? "");
+    return new Response(JSON.stringify(CODES[code] ? [{ user_id: CODES[code] }] : []));
+  }
+  if (url.startsWith("http://db.test/rest/v1/loyalty_transactions") || url.startsWith("http://db.test/rest/v1/referral_uses")) {
+    if (init?.method === "POST") { loyaltyWrites.push({ table: url.split("/rest/v1/")[1].split("?")[0], url, rows: JSON.parse(body) }); return new Response("", { status: 201 }); }
+    const id = /(?:user_id|buyer)=eq\.([0-9a-f-]+)/.exec(url)?.[1] ?? "";
+    return new Response(JSON.stringify(url.includes("loyalty_transactions") && PAST_ORDER.has(id) ? [{ id: 1 }] : []));
+  }
+  if (url.startsWith("http://site.test/data/products.json")) {
+    return new Response(JSON.stringify([
+      { ref: "ES-8006-01", name: "Earnshaw Longitude", brand: "Earnshaw", brand_slug: "earnshaw", type: "montres", price: 240, img: "x.jpg", availability: "in" },
+      { ref: "SP-PETIT", name: "Petit prix", brand: "Spinnaker", brand_slug: "spinnaker", type: "montres", price: 50, img: "y.jpg", availability: "in" },
+    ]));
+  }
+  if (url.startsWith("http://stripe.test/v1/checkout/sessions")) { stripeSessions.push(new URLSearchParams(body)); return new Response(JSON.stringify({ url: "https://checkout.test/s" })); }
+  if (url.startsWith("http://stripe.test/v1/coupons") && init?.method === "POST") { stripeCoupons.push(new URLSearchParams(body)); return new Response(JSON.stringify({ id: "coupon_points_1" })); }
   if (url.startsWith("http://stripe.test/")) return new Response(JSON.stringify({ url: "https://checkout.test/s" }));
   if (url.startsWith("http://db.test/")) return new Response("[]");
   return realFetch(input as Request, init);
@@ -151,6 +182,60 @@ r = await checkout(req("POST", { "content-type": "application/json" }, "[1,2,3]"
 check("Envoyer un panier qui n'en est pas un", r.status === 200 || r.status >= 500, `statut ${r.status}`);
 r = await checkout(req("POST", { "content-type": "application/json" }, JSON.stringify({ items: [{ ref: "ES-8006-01", qty: 1 }] })));
 check("Un vrai panier part bien au paiement (doit marcher)", r.status !== 200, `statut ${r.status}`);
+
+// ======================= FIDÉLITÉ & PARRAINAGE =======================
+if (!BEFORE) {
+  const pay = (body: unknown, tok?: string) => checkout(req("POST", { "content-type": "application/json", ...(tok ? { authorization: `Bearer ${tok}` } : {}) }, JSON.stringify(body)));
+  const watch = [{ ref: "ES-8006-01", qty: 1 }];
+  const lastSession = () => stripeSessions[stripeSessions.length - 1];
+  r = await pay({ items: watch, usePoints: true }, "tok-faux-jeton-invente-xxxxxxxx");
+  check("Utiliser des points avec un faux jeton de connexion", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, usePoints: true });
+  check("Utiliser des points sans être connecté", r.status === 200, `statut ${r.status}`);
+  let nCoupons = stripeCoupons.length;
+  r = await pay({ items: watch, usePoints: true }, "tok-alice-xxxxxxxxxxxxxxxx");
+  const off = Number(stripeCoupons[nCoupons]?.get("amount_off") ?? 0);
+  check("Points : 250 pts donnent 10 € (2 × 100 pts), jamais plus que le solde", !(r.status === 200 && off === 1000), `statut ${r.status}, remise ${off / 100} €`);
+  check("La commande est rattachée au bon compte (points crédités au paiement)", lastSession()?.get("client_reference_id") !== ALICE, String(lastSession()?.get("client_reference_id")));
+  nCoupons = stripeCoupons.length;
+  r = await pay({ items: watch, usePoints: true }, "tok-carol-xxxxxxxxxxxxxxxx");
+  check("Points : 40 pts (moins de 100) ne donnent aucune remise", stripeCoupons.length > nCoupons, `${stripeCoupons.length - nCoupons} remise créée`);
+  r = await pay({ items: watch, usePoints: true, promo: "ROLF10-ABCDEF" }, "tok-alice-xxxxxxxxxxxxxxxx");
+  check("Cumuler points et code de bienvenue", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-AAAAAA" });
+  check("Code parrain sans compte client", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-AAAAAA" }, "tok-alice-xxxxxxxxxxxxxxxx");
+  check("Utiliser son propre code parrain", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-AAAAAA" }, "tok-carol-xxxxxxxxxxxxxxxx");
+  check("Code parrain alors qu'on a déjà commandé", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: [{ ref: "SP-PETIT", qty: 1 }], promo: "PARRAIN-AAAAAA" }, "tok-bob-xxxxxxxxxxxxxxxxxx");
+  check("Code parrain sous 80 € d'achat", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-ZZZZZZ" }, "tok-bob-xxxxxxxxxxxxxxxxxx");
+  check("Code parrain inventé", r.status === 200, `statut ${r.status}`);
+  r = await pay({ items: watch, promo: "PARRAIN-AAAAAA" }, "tok-bob-xxxxxxxxxxxxxxxxxx");
+  const ss = lastSession();
+  check("Vrai filleul, 1re commande de 240 € : -10 € et parrain noté (doit marcher)",
+    !(r.status === 200 && ss?.get("discounts[0][coupon]") === "ROLF-PARRAINAGE-10" && ss?.get("metadata[referrer]") === ALICE), `statut ${r.status}`);
+
+  // Webhook : crédit des points (fonction appelée après vérification de la signature Stripe)
+  const wh = await import(`file://${ROOT}supabase/functions/stripe-webhook/index.ts?l`);
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_1", client_reference_id: ALICE, amount_subtotal: 24000, total_details: { amount_discount: 1000 }, metadata: { points_used: "200" } });
+  const rows = loyaltyWrites.flatMap((w) => w.rows as { points: number; reason: string }[]);
+  const achat = rows.find((x) => x.reason === "achat")?.points, util = rows.find((x) => x.reason === "utilisation")?.points;
+  check("Webhook : 230 € payés = 230 pts, 200 pts utilisés débités", !(achat === 230 && util === -200), `achat ${achat}, utilisation ${util}`);
+  check("Webhook : écritures sans doublon (Stripe renvoie l'événement)", !loyaltyWrites.every((w) => w.url.includes("on_conflict=")), "on_conflict");
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_2", client_reference_id: ALICE, amount_subtotal: 24000, metadata: { referral: "PARRAIN-AAAAAA", referrer: ALICE } });
+  check("Webhook : se parrainer soi-même rapporte des points", loyaltyWrites.some((w) => (w.rows as { reason: string }[]).some((x) => x.reason === "parrainage")), "");
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_3", client_reference_id: "pas-un-uuid", amount_subtotal: 999900 });
+  check("Webhook : commande sans compte valide crédite des points", loyaltyWrites.length > 0, `${loyaltyWrites.length} écriture`);
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_4", client_reference_id: BOB, amount_subtotal: 24000, total_details: { amount_discount: 1000 }, metadata: { referral: "PARRAIN-AAAAAA", referrer: ALICE } });
+  const par = loyaltyWrites.flatMap((w) => w.rows as { user_id: string; points: number; reason: string }[]).find((x) => x.reason === "parrainage");
+  check("Webhook : le parrain reçoit 200 pts (= 10 €) (doit marcher)", !(par && par.user_id === ALICE && par.points === 200), JSON.stringify(par ?? null));
+}
 
 let bad = 0;
 for (const x of results) {

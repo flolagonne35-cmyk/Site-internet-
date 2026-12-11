@@ -20,6 +20,15 @@ const DB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 // Newsletter welcome code: ROLF10-XXXXXX, one per subscriber, 10 % off the items, single use.
 const WELCOME_COUPON = "ROLF-BIENVENUE-10";
 const WELCOME_CODE = /^ROLF10-[A-Z0-9]{6}$/;
+// Loyalty (keep in sync with supabase/fidelite.sql, stripe-webhook and the « Mon compte » page):
+// 1 point per euro paid for the items; 100 points = 5 € off, by steps of 100, at payment.
+export const POINTS_STEP = 100;
+export const POINTS_STEP_CENTS = 500;
+// Referral: PARRAIN-XXXXXX, 10 € off a signed-in customer's FIRST order of 80 € or more.
+const REFERRAL_CODE = /^PARRAIN-[A-Z0-9]{6}$/;
+const REFERRAL_COUPON = "ROLF-PARRAINAGE-10";
+export const REFERRAL_CENTS = 1000;
+export const REFERRAL_MIN_CENTS = 8000;
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://maisonrolf.com,https://www.maisonrolf.com,https://rolf.flolagonne35.workers.dev,https://flolagonne35-cmyk.github.io").split(",").map((s) => s.trim());
 
@@ -121,6 +130,36 @@ async function welcomeDiscount(code: string): Promise<{ id?: string; error?: "un
   return { id: promo.id };
 }
 
+// Database read with the server key (never sent to the browser)
+async function dbRows(path: string): Promise<Record<string, unknown>[] | null> {
+  if (!DB_URL || !DB_KEY) return null;
+  const r = await fetch(`${DB_URL}/rest/v1/${path}`, { headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}` } });
+  return r.ok ? await r.json() : null;
+}
+
+// The signed-in customer, checked by Supabase itself from the session token the page sends.
+// A forged or expired token gives nobody: the order is then a guest order (no points).
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+async function signedInUser(req: Request): Promise<{ id: string; email: string } | null> {
+  const auth = req.headers.get("authorization") ?? "";
+  const m = /^Bearer ([A-Za-z0-9._-]{20,4096})$/.exec(auth);
+  if (!m || !DB_URL || !DB_KEY) return null;
+  try {
+    const r = await fetch(`${DB_URL}/auth/v1/user`, { headers: { apikey: DB_KEY, Authorization: `Bearer ${m[1]}` } });
+    if (!r.ok) return null;
+    const u = await r.json();
+    return u && typeof u.id === "string" && UUID.test(u.id) ? { id: u.id, email: String(u.email ?? "") } : null;
+  } catch { return null; }
+}
+
+async function ensureCoupon(id: string, params: Record<string, unknown>): Promise<boolean> {
+  const c = await stripeCall(`coupons/${id}`);
+  if (c.ok) return true;
+  const made = await stripeCall("coupons", "POST", { id, ...params });
+  if (!made.ok && made.data?.error?.code !== "resource_already_exists") { console.error("coupon", JSON.stringify(made.data)); return false; }
+  return true;
+}
+
 const MAX_BODY = 10 * 1024;   // 10 Ko : un panier de 50 articles en fait moins de 4
 
 export async function handler(req: Request): Promise<Response> {
@@ -132,7 +171,7 @@ export async function handler(req: Request): Promise<Response> {
   if (Number(req.headers.get("content-length") ?? "0") > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json({ error: "Requête trop grande." }, 413, origin);
-  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string };
+  let body: { items?: { ref?: string; size?: string; qty?: number }[]; zone?: string; lang?: string; promo?: string; usePoints?: boolean };
   try { body = JSON.parse(raw); } catch { return json({ error: "Requête invalide." }, 400, origin); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Requête invalide." }, 400, origin);
 
@@ -201,16 +240,52 @@ export async function handler(req: Request): Promise<Response> {
     });
   }
 
-  // Welcome code (newsletter): checked before the payment page opens
+  // Signed-in customer (optional): earns points, can spend them, can use a referral code
+  const user = await signedInUser(req);
+  const extraMeta: Record<string, string> = {};
   const promoCode = String(body.promo ?? "").trim().toUpperCase();
-  let discounts: { promotion_code: string }[] | undefined;
-  if (promoCode) {
+  const usePoints = body.usePoints === true;
+  let discounts: ({ promotion_code: string } | { coupon: string })[] | undefined;
+  if (promoCode && usePoints) {
+    return json({ error: t("Un seul avantage par commande : code de réduction ou points fidélité.", "One benefit per order: a discount code or loyalty points.") }, 400, origin);
+  }
+  if (REFERRAL_CODE.test(promoCode)) {
+    if (!user) return json({ error: t("Connectez-vous à votre compte ROLF pour utiliser un code de parrainage.", "Sign in to your ROLF account to use a referral code.") }, 401, origin);
+    if (subtotalCents < REFERRAL_MIN_CENTS) return json({ error: t("Le code de parrainage est valable dès 80 € d'achat.", "The referral code applies from €80 of purchases.") }, 400, origin);
+    const owner = await dbRows(`referral_codes?code=eq.${encodeURIComponent(promoCode)}&select=user_id`);
+    const past = await dbRows(`loyalty_transactions?user_id=eq.${user.id}&reason=eq.achat&select=id&limit=1`);
+    const used = await dbRows(`referral_uses?buyer=eq.${user.id}&select=order_id&limit=1`);
+    if (!owner || !past || !used) return json({ error: t("Le code ne peut pas être vérifié pour l'instant. Réessayez dans un instant.", "The code can't be checked right now. Please try again shortly.") }, 502, origin);
+    if (!owner.length) return json({ error: t("Ce code de parrainage n'existe pas.", "This referral code doesn't exist.") }, 400, origin);
+    if (owner[0].user_id === user.id) return json({ error: t("Vous ne pouvez pas utiliser votre propre code de parrainage.", "You can't use your own referral code.") }, 400, origin);
+    if (past.length || used.length) return json({ error: t("Le parrainage est réservé à une première commande.", "Referral codes are for a first order only.") }, 409, origin);
+    if (!(await ensureCoupon(REFERRAL_COUPON, { amount_off: REFERRAL_CENTS, currency: "eur", duration: "once", name: "Parrainage -10 €" }))) {
+      return json({ error: t("Le code ne peut pas être vérifié pour l'instant. Réessayez dans un instant.", "The code can't be checked right now. Please try again shortly.") }, 502, origin);
+    }
+    discounts = [{ coupon: REFERRAL_COUPON }];
+    extraMeta.referral = promoCode;
+    extraMeta.referrer = String(owner[0].user_id);
+  } else if (promoCode) {
     if (!WELCOME_CODE.test(promoCode)) return json({ error: t("Ce code de réduction n'existe pas.", "This discount code doesn't exist.") }, 400, origin);
     const w = await welcomeDiscount(promoCode);
     if (w.error === "unknown") return json({ error: t("Ce code de réduction n'existe pas.", "This discount code doesn't exist.") }, 400, origin);
     if (w.error === "used") return json({ error: t("Ce code de réduction a déjà été utilisé.", "This discount code has already been used.") }, 409, origin);
     if (w.error) return json({ error: t("Le code de réduction ne peut pas être vérifié pour l'instant. Réessayez dans un instant.", "The discount code can't be checked right now. Please try again shortly.") }, 502, origin);
     discounts = [{ promotion_code: w.id! }];
+    extraMeta.promo = promoCode;
+  } else if (usePoints) {
+    if (!user) return json({ error: t("Connectez-vous à votre compte ROLF pour utiliser vos points.", "Sign in to your ROLF account to use your points.") }, 401, origin);
+    const bal = await dbRows(`loyalty_balances?user_id=eq.${user.id}&select=balance`);
+    if (!bal) return json({ error: t("Vos points ne peuvent pas être lus pour l'instant. Réessayez dans un instant.", "Your points can't be read right now. Please try again shortly.") }, 502, origin);
+    const balance = Math.floor(Number(bal[0]?.balance ?? 0));
+    // at least 1 € left to pay on the items
+    const steps = Math.max(0, Math.min(Math.floor(balance / POINTS_STEP), Math.floor((subtotalCents - 100) / POINTS_STEP_CENTS)));
+    if (steps > 0) {
+      const made = await stripeCall("coupons", "POST", { amount_off: steps * POINTS_STEP_CENTS, currency: "eur", duration: "once", max_redemptions: 1, name: `Points fidélité (${steps * POINTS_STEP} pts)` });
+      if (!made.ok) { console.error("points coupon", JSON.stringify(made.data)); return json({ error: t("Le paiement n'a pas pu démarrer. Réessayez dans un instant.", "Payment could not be started. Please try again shortly.") }, 502, origin); }
+      discounts = [{ coupon: made.data.id }];
+      extraMeta.points_used = String(steps * POINTS_STEP);
+    }
   }
 
   const freeFrom = zone.freeFromCents;
@@ -243,7 +318,9 @@ export async function handler(req: Request): Promise<Response> {
         ),
       },
     },
-    metadata: { zone: zoneKey, items: summary.join(", ").slice(0, 500), ...(discounts ? { promo: promoCode } : {}) },
+    // signed-in customer: points are credited to this account when the payment is confirmed
+    ...(user ? { client_reference_id: user.id, ...(user.email ? { customer_email: user.email } : {}) } : {}),
+    metadata: { zone: zoneKey, items: summary.join(", ").slice(0, 500), ...extraMeta },
     payment_intent_data: { description: `ROLF — ${summary.join(", ")}`.slice(0, 1000) },
   };
 

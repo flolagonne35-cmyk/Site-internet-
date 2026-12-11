@@ -89,6 +89,15 @@ async function rolfGetLoyaltyBalance(userId) {
   return data?.balance ?? 0;
 }
 
+/* ========== REFERRAL ========== */
+// The customer's own code PARRAIN-XXXXXX, created by the database the first time (supabase/fidelite.sql)
+async function rolfMyReferralCode() {
+  if (!sbClient) return '';
+  const { data, error } = await sbClient.rpc('my_referral_code');
+  if (error) { console.error('referral code:', error); return ''; }
+  return data || '';
+}
+
 /* ========== REVIEWS ========== */
 // null = reviews could not be read (the page then keeps the ones written in its HTML)
 async function rolfFetchReviews(productRef) {

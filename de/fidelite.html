@@ -10,10 +10,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../rolf-logo-192.png" />
   <link rel="apple-touch-icon" href="../rolf-logo-180.png" />
   <title>Mein Konto — Treue & Empfehlung | ROLF</title>
-  <meta name="description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <meta name="description" content="ROLF-Treueprogramm: 1 Punkt pro ausgegebenem Euro, 100 Punkte = 5 € Rabatt und 10 € für Sie und jede geworbene Person." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=202612111320" />
+  <link rel="stylesheet" href="../css/style.css?v=202612111449" />
   <style>
     .breadcrumb-row { padding-top: 20px; font-size: 0.8rem; color: var(--text-muted); }
     .breadcrumb-row a { color: var(--text-grey); }
@@ -39,13 +39,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ROLF" />
   <meta property="og:title" content="Mein Konto — Treue &amp; Empfehlung | ROLF" />
-  <meta property="og:description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <meta property="og:description" content="ROLF-Treueprogramm: 1 Punkt pro ausgegebenem Euro, 100 Punkte = 5 € Rabatt und 10 € für Sie und jede geworbene Person." />
   <meta property="og:url" content="https://maisonrolf.com/de/fidelite.html" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="fr_FR" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Mein Konto — Treue &amp; Empfehlung | ROLF" />
-  <meta name="twitter:description" content="ROLF-Treueprogramm: Punkte bei jedem Einkauf sammeln, die Stufen Bronze/Silber/Gold erreichen und Freunde werben – mit je 15 € Rabatt." />
+  <meta name="twitter:description" content="ROLF-Treueprogramm: 1 Punkt pro ausgegebenem Euro, 100 Punkte = 5 € Rabatt und 10 € für Sie und jede geworbene Person." />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maisonrolf.com/de/index.html"}, {"@type": "ListItem", "position": 2, "name": "My Account", "item": "https://maisonrolf.com/de/fidelite.html"}]}</script>
 </head>
 <body>
@@ -53,7 +53,7 @@
 <div class="announcement-bar"><span data-icon="truck"></span> Versand in ganz Europa — <a href="collection.html">Kollektionen entdecken →</a></div>
 
 <script src="../js/i18n-de.js"></script>
-<script src="../js/layout.js?v=202612111320"></script>
+<script src="../js/layout.js?v=202612111449"></script>
 
 <div class="container breadcrumb-row"><a href="index.html">Startseite</a> / Mein Konto</div>
 
@@ -89,7 +89,7 @@
       <div class="points-balance" id="accountBalance">0 pt</div>
       <div class="points-balance-lbl">Punktestand</div>
       <p style="margin-top:18px;color:rgba(255,255,255,0.55);font-size:0.88rem;max-width:480px;margin-left:auto;margin-right:auto">
-        1 Punkt pro ausgegebenem Euro. Punkte können ab 100 Pkt. in 100er-Schritten eingelöst werden (= 1 € Rabatt).
+        1 Punkt pro ausgegebenem Euro. Ab 100 Punkten werden Ihre Punkte an der Kasse abgezogen, in Schritten von 100 (= 5 € Rabatt).
       </p>
       <div class="account-topline">
         <button class="btn btn-outline-white" onclick="rolfHandleLogout()">Abmelden</button>
@@ -99,43 +99,22 @@
   </div>
 </section>
 
-<!-- TIERS -->
-<div class="container">
-  <p class="section-tag" style="text-align:center;margin-top:48px">Ihre Vorteile</p>
-  <h2 class="section-title reveal">Treuestufen</h2>
-  <div class="loyalty-tiers">
-    <div class="tier-card active reveal">
-      <h4 style="font-family:var(--font-serif);margin:10px 0">Bronze <span style="font-size:0.7rem;color:var(--accent)">— Ihre Stufe</span></h4>
-      <p style="font-size:0.85rem;color:var(--text-grey)">0 – 500 Pkt.<br>1 Pkt. pro ausgegebenem €</p>
-    </div>
-    <div class="tier-card reveal">
-      <h4 style="font-family:var(--font-serif);margin:10px 0">Silber</h4>
-      <p style="font-size:0.85rem;color:var(--text-grey)">500 – 1.500 Pkt.<br>1,25 Pkt. pro € + Zugang zu privaten Verkäufen 24 Std. früher</p>
-    </div>
-    <div class="tier-card reveal">
-      <h4 style="font-family:var(--font-serif);margin:10px 0">Gold</h4>
-      <p style="font-size:0.85rem;color:var(--text-grey)">ab 1.500 Pkt.<br>1,5 Pkt. pro € + Geburtstagsgeschenk</p>
-    </div>
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
 <div class="container">
   <div class="how-it-works">
     <div class="hiw-card reveal">
       <div class="hiw-icon"><span data-icon="cart"></span></div>
       <h4>1. Sie kaufen ein</h4>
-      <p>Jede abgeschlossene Bestellung schreibt Ihnen die Punkte automatisch innerhalb von 48 Std. gut.</p>
+      <p>Jede Bestellung, die Sie angemeldet bezahlen, schreibt Ihnen automatisch Punkte gut: 1 Punkt pro Euro.</p>
     </div>
     <div class="hiw-card reveal">
       <div class="hiw-icon"><span data-icon="sparkle"></span></div>
       <h4>2. Sie sammeln</h4>
-      <p>Bewertungen (+20 Pkt.), Geburtstage (+50 Pkt.) und Empfehlungen (+150 Pkt.) zählen ebenfalls.</p>
+      <p>Jede geworbene Person bringt Ihnen 200 Punkte (= 10 €), sobald ihre erste Bestellung bezahlt ist.</p>
     </div>
     <div class="hiw-card reveal">
       <div class="hiw-icon"><span data-icon="gift"></span></div>
       <h4>3. Sie lösen ein</h4>
-      <p>Wandeln Sie Ihre Punkte ab 100 Pkt. direkt an der Kasse in einen Rabatt um.</p>
+      <p>Ab 100 Punkten kreuzen Sie im Warenkorb „Meine Punkte verwenden“ an: 100 Punkte = 5 € Rabatt.</p>
     </div>
   </div>
 </div>
@@ -144,8 +123,8 @@
 <section class="cross-sell-section" id="parrainage">
   <div class="container">
     <p class="section-tag" style="text-align:center">Empfehlungsprogramm</p>
-    <h2 class="section-title reveal">15 € für Sie, 15 € für Ihre Freundin oder Ihren Freund</h2>
-    <p class="section-subtitle reveal">Teilen Sie Ihren Code: Sobald die empfohlene Person ihre erste Bestellung aufgibt (ab 30 €), erhalten Sie beide 15 € Rabatt.</p>
+    <h2 class="section-title reveal">10 € für Sie, 10 € für Ihre geworbene Person</h2>
+    <p class="section-subtitle reveal">Teilen Sie Ihren Code: Die geworbene Person erstellt ein ROLF-Konto und erhält 10 € Rabatt auf ihre erste Bestellung (ab 80 €). Sie erhalten 200 Punkte (= 10 €), sobald sie bezahlt ist.</p>
 
     <div id="referralLoggedOut" style="text-align:center;color:var(--text-muted);font-size:0.9rem">
       Melden Sie sich an, um Ihren persönlichen Empfehlungscode zu erhalten.
@@ -173,20 +152,14 @@
 <script>rolfFooter()</script>
 
 <script src="../js/vendor/supabase-js-2.118.0.js"></script>
-<script src="../js/account.js?v=202612111320"></script>
-<script src="../js/main.js?v=202612111320"></script>
+<script src="../js/account.js?v=202612111449"></script>
+<script src="../js/main.js?v=202612111449"></script>
 <script>
   function rolfToggleAuthForm() {
     const login = document.getElementById('loginForm');
     const signup = document.getElementById('signupForm');
     login.style.display = login.style.display === 'none' ? 'flex' : 'none';
     signup.style.display = signup.style.display === 'none' ? 'flex' : 'none';
-  }
-
-  function rolfReferralCode(displayName, userId) {
-    const namePart = (displayName || 'ROLF').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) || 'ROLF';
-    const idPart = userId.replace(/-/g, '').slice(0, 4).toUpperCase();
-    return `${namePart}-${idPart}`;
   }
 
   async function rolfShowLoggedIn(session) {
@@ -197,10 +170,10 @@
 
     const displayName = session.user.user_metadata?.display_name || 'ROLF-Kunde';
     document.getElementById('accountName').textContent = displayName;
-    document.getElementById('referralCode').textContent = rolfReferralCode(displayName, session.user.id);
+    rolfMyReferralCode().then(c => { if (c) document.getElementById('referralCode').textContent = c; });
 
     const balance = await rolfGetLoyaltyBalance(session.user.id);
-    document.getElementById('accountBalance').textContent = balance + ' Pkt.';
+    document.getElementById('accountBalance').textContent = balance + ' Pkt.' + (balance >= 100 ? ' · ' + (Math.floor(balance / 100) * 5) + ' €' : '');
   }
 
   function rolfShowLoggedOut() {
