@@ -19,7 +19,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
-PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html'}
+# Pages kept out of search engines. Legal notice and terms: required and reachable from every page's
+# footer, but not shown in Google results (they carry the owner's name and address).
+PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html',
+           'mentions-legales.html', 'cgv.html'}
 NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex, nofollow" />')
 
 

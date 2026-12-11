@@ -98,38 +98,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://maisonrolf.com/cgv.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maisonrolf.com/cgv.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/cgv.html" />
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://maisonrolf.com/en/cgv.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/cgv.html" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maisonrolf.com/cgv.html" />
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://maisonrolf.com/mentions-legales.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maisonrolf.com/mentions-legales.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/mentions-legales.html" />
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://maisonrolf.com/en/mentions-legales.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/mentions-legales.html" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maisonrolf.com/mentions-legales.html" />
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://maisonrolf.com/retours.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://maisonrolf.com/retours.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/retours.html" />

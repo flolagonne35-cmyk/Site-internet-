@@ -44,6 +44,9 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
       Emails transactionnels : Tous) → Supabase → Edge Functions → Secrets → BREVO_API_KEY.
 - [ ] Ménage avant lancement : commande test ROLF-261211-50B7E3 (loyalty_transactions), messages « Test » de
       contact_messages, adresses test-auto-… de newsletter.
+- [ ] 🔴 **Médiateur de la consommation** (obligatoire avant de vendre à des particuliers) : adhérer à un médiateur
+      de la liste officielle (economie.gouv.fr → CECMC), puis envoyer son nom et ses coordonnées pour l'article 10 des CGV.
+- [ ] 🟡 Mentions légales et CGV : faire relire par un professionnel (expert-comptable, CCI ou avocat).
 - [x] Supabase → URL Configuration : Site URL `https://maisonrolf.com`, Redirect URL `https://maisonrolf.com/**` (11 déc.)
 
 ## Le jour du lancement
