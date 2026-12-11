@@ -58,21 +58,23 @@ LBL = {
 BRANDS = [('brand-lee-cooper', 'Lee Cooper'), ('brand-trendy-kiss', 'Trendy Kiss'), ('brand-smarty', 'Smarty'),
           ('brand-earnshaw', 'Earnshaw'), ('brand-avi-8', 'AVI-8'), ('brand-jacques-du-manoir', 'Jacques du Manoir'),
           ('brand-spinnaker', 'Spinnaker'), ('brand-nubeo', 'Nubeo'), ('brand-jdm-military', 'JDM Military')]
+JEWEL_BRANDS = [('brand-jackie-gold', 'Jackie Gold'), ('brand-orus-bijoux', 'Orus Bijoux')]
 MENUS = {
     'montres': dict(
         top=dict(fr='Montres', en='Watches', de='Uhren', es='Relojes', it='Orologi', nl='Horloges'),
         all=dict(fr='Toutes les montres →', en='All watches →', de='Alle Uhren →', es='Todos los relojes →',
                  it='Tutti gli orologi →', nl='Alle horloges →'),
-        cols=[('who', ['montres-femme', 'montres-homme', 'montres-enfant']),
+        cols=[('brand', [k for k, _ in BRANDS]),
+              ('who', ['montres-femme', 'montres-homme', 'montres-enfant']),
               ('type', ['montres-automatiques', 'montres-connectees', 'montres-chrono', 'montres-squelette',
                         'montres-suisses', 'montres-limitees', 'montres-dorees', 'montres-cuir', 'montres-milanais']),
-              ('price', ['montres-femme-moins-100', 'montres-homme-moins-100', 'montres-moins-200']),
-              ('brand', [k for k, _ in BRANDS])]),
+              ('price', ['montres-femme-moins-100', 'montres-homme-moins-100', 'montres-moins-200'])]),
     'bijoux': dict(
         top=dict(fr='Bijoux', en='Jewellery', de='Schmuck', es='Joyas', it='Gioielli', nl='Sieraden'),
         all=dict(fr='Tous les bijoux →', en='All jewellery →', de='Alle Schmuckstücke →', es='Todas las joyas →',
                  it='Tutti i gioielli →', nl='Alle sieraden →'),
-        cols=[('type', ['bagues', 'colliers', 'pendentifs', 'bracelets', 'boucles', 'creoles', 'puces']),
+        cols=[('brand', [k for k, _ in JEWEL_BRANDS]),
+              ('type', ['bagues', 'colliers', 'pendentifs', 'bracelets', 'boucles', 'creoles', 'puces']),
               ('mat', ['bijoux-argent', 'bijoux-or', 'perles']),
               ('who', ['bijoux', 'cadeaux-femme-100'])]),
 }
@@ -99,7 +101,7 @@ def resolve(pages):
 
 
 def label(key, lang):
-    for k, name in BRANDS:
+    for k, name in BRANDS + JEWEL_BRANDS:
         if k == key:
             return name
     return LBL[key][lang]
