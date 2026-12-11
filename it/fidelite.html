@@ -197,7 +197,7 @@
     if (!orders || !orders.length) { box.hidden = true; empty.hidden = false; return; }
     const lang = document.documentElement.lang || 'fr';
     const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const rows = orders.map(o => '<tr><td>' + esc(new Date(o.date).toLocaleDateString(lang)) + '</td><td><strong>' + esc(o.order) + '</strong></td><td>'
+    const rows = orders.map(o => '<tr><td>' + esc(new Date(o.date).toLocaleDateString(lang)) + '</td><td><strong>' + (/^ROLF-\d{6}-[A-Z0-9]{6}$/.test(o.order) ? esc(o.order) : '—') + '</strong></td><td>'
       + (o.refunded ? '—' : '+' + esc(o.points) + ' pts') + '</td><td><span class="status-pill' + (o.refunded ? ' is-refunded' : '') + '">'
       + esc(o.refunded ? tr('orderRefunded', 'Refunded', 'Remboursée') : tr('orderPaid', 'Paid', 'Payée')) + '</span></td></tr>').join('');
     box.innerHTML = '<div style="overflow-x:auto"><table class="orders-table"><thead><tr><th>' + esc(tr('orderDate', 'Date', 'Date')) + '</th><th>'

@@ -43,12 +43,21 @@ async function dbInsert(table: string, rows: unknown, onConflict: string) {
   });
 }
 
+// Numéro de commande ROLF-AAMMJJ-XXXXXX (mis par create-checkout) : c'est lui que le client voit dans
+// « Mes commandes ». Toujours le même pour une session, donc les doublons restent ignorés.
+// Ancienne session sans numéro, ou valeur inattendue : identifiant Stripe de la session.
+// deno-lint-ignore no-explicit-any
+function orderKey(s: any): string {
+  const n = String(s.metadata?.order ?? "");
+  return /^ROLF-\d{6}-[A-Z0-9]{6}$/.test(n) ? n : String(s.id);
+}
+
 // Renvoie false si la base n'a pas répondu (Stripe réessaiera ; les doublons sont ignorés).
 // deno-lint-ignore no-explicit-any
 export async function applyLoyalty(s: any): Promise<boolean> {
   const buyer = String(s.client_reference_id ?? "");
   if (!UUID.test(buyer) || !DB_URL || !DB_KEY) return true;     // commande sans compte : pas de points
-  const order = String(s.id);
+  const order = orderKey(s);
   const paidItemsCents = Math.max(0, Number(s.amount_subtotal ?? 0) - Number(s.total_details?.amount_discount ?? 0));
   const rows: Record<string, unknown>[] = [];
   const earned = Math.floor(paidItemsCents / 100);
@@ -75,7 +84,7 @@ export async function applyLoyalty(s: any): Promise<boolean> {
 export async function reverseLoyalty(s: any): Promise<boolean> {
   const buyer = String(s.client_reference_id ?? "");
   if (!UUID.test(buyer) || !DB_URL || !DB_KEY) return true;
-  const order = String(s.id);
+  const order = orderKey(s);
   const rows: Record<string, unknown>[] = [];
   const earned = Math.floor(Math.max(0, Number(s.amount_subtotal ?? 0) - Number(s.total_details?.amount_discount ?? 0)) / 100);
   if (earned > 0) rows.push({ user_id: buyer, points: -earned, reason: "remboursement achat", order_id: order });

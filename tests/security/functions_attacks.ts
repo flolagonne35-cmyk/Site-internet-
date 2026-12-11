@@ -267,6 +267,14 @@ if (!BEFORE) {
   check("Remboursement : -230 pts gagnés, +200 pts utilisés rendus, -200 pts au parrain",
     !(rev.find((x) => x.reason === "remboursement achat")?.points === -230 && rev.find((x) => x.reason === "remboursement utilisation")?.points === 200
       && rev.find((x) => x.reason === "remboursement parrainage")?.points === -200 && loyaltyWrites.every((w) => w.url.includes("on_conflict="))), JSON.stringify(rev.map((x) => [x.reason, x.points])));
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_5", client_reference_id: ALICE, amount_subtotal: 31900, metadata: { order: "ROLF-261211-50B7E3" } });
+  const o5 = loyaltyWrites.flatMap((w) => w.rows as { order_id: string }[]).map((x) => x.order_id);
+  check("Mon compte : la commande est rangée sous son numéro ROLF-… (doit marcher)", !(o5.length && o5.every((x) => x === "ROLF-261211-50B7E3")), JSON.stringify(o5));
+  loyaltyWrites.length = 0;
+  await wh.applyLoyalty({ id: "cs_6", client_reference_id: ALICE, amount_subtotal: 31900, metadata: { order: "<img src=x onerror=alert(1)>" } });
+  const o6 = loyaltyWrites.flatMap((w) => w.rows as { order_id: string }[]).map((x) => x.order_id);
+  check("Webhook : un faux numéro de commande est enregistré tel quel", !(o6.length && o6.every((x) => x === "cs_6")), JSON.stringify(o6));
   check("Webhook : le parrain reçoit 200 pts (= 10 €) (doit marcher)", !(par && par.user_id === ALICE && par.points === 200), JSON.stringify(par ?? null));
 }
 
