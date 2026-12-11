@@ -1188,6 +1188,9 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .filter-group.collapsed { margin-bottom: 14px; }
 .filter-group .filter-acc-n { margin-left: auto; font-size: 0.68rem; font-weight: 700; letter-spacing: 0; background: var(--accent); color: var(--white); border-radius: 100px; padding: 2px 7px; }
 .filter-option { line-height: 1.3; }
+.filters-sidebar-hdr .filters-fold { font-size: 0.75rem; color: var(--text-muted, #777); font-weight: 600; }
+.filters-sidebar-hdr .filters-fold[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .product-gallery-main:not(.zoomed) { cursor: grab; } .product-gallery-main:not(.zoomed):active { cursor: grabbing; } }
 .filter-option .filter-count { align-self: center; min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }
 .filter-option.is-empty { opacity: 0.4; }
 

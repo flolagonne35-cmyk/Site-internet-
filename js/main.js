@@ -1379,9 +1379,31 @@ function rolfFilterAccordion() {
     g.classList.toggle('collapsed', !open);
     h.setAttribute('aria-expanded', String(!!open));
     const toggle = () => { const c = g.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!c)); };
-    h.addEventListener('click', toggle);
-    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    h.addEventListener('click', () => { toggle(); rolfFoldBtnState(); });
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); rolfFoldBtnState(); } });
   });
+  // « Tout fermer »: closes every open filter section (the ticked boxes stay ticked)
+  const hdr = document.querySelector('.filters-sidebar .filters-sidebar-hdr');
+  if (hdr && !hdr.querySelector('.filters-fold')) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'filters-fold';
+    b.textContent = tr('foldAll', 'Close all', 'Tout fermer');
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.filters-sidebar .filter-group .filter-acc').forEach(h => {
+        h.closest('.filter-group').classList.add('collapsed'); h.setAttribute('aria-expanded', 'false');
+      });
+      rolfFoldBtnState();
+      const s = document.querySelector('.filters-sidebar'); if (s) s.scrollTop = 0;
+    });
+    const reset = hdr.querySelector('button');
+    hdr.insertBefore(b, reset ? reset.nextSibling : null);
+  }
+  rolfFoldBtnState();
+}
+
+function rolfFoldBtnState() {
+  const b = document.querySelector('.filters-sidebar .filters-fold');
+  if (b) b.hidden = !document.querySelector('.filters-sidebar .filter-group:not(.collapsed) .filter-acc');
 }
 
 function applyCatalogFilters(opts) {
@@ -2120,7 +2142,25 @@ function rolfInitProductGallery(p) {
       const oy = Math.min(100, Math.max(0, drag.oy - (e.touches[0].clientY - drag.y) / r.height * k));
       box.querySelector('img').style.transformOrigin = `${ox}% ${oy}%`;
     }, { passive: false });
-    box.addEventListener('dblclick', e => rolfToggleZoom(box, e.clientX, e.clientY));
+    // Computer: drag the photo with the mouse (or swipe sideways on a trackpad) to see the next one
+    let mx = null;
+    box.addEventListener('dragstart', e => e.preventDefault());
+    box.addEventListener('mousedown', e => { if (e.button === 0 && !box.classList.contains('zoomed')) mx = { x: e.clientX, y: e.clientY }; });
+    window.addEventListener('mouseup', e => {
+      if (!mx) return;
+      const dx = e.clientX - mx.x, dy = e.clientY - mx.y;
+      mx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { box.dataset.dragged = '1'; rolfGalleryStep(dx < 0 ? 1 : -1); setTimeout(() => delete box.dataset.dragged, 400); }
+    });
+    let wx = 0, wLock = 0;
+    box.addEventListener('wheel', e => {
+      if (box.classList.contains('zoomed') || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (Date.now() < wLock) return;
+      wx += e.deltaX;
+      if (Math.abs(wx) > 60) { rolfGalleryStep(wx > 0 ? 1 : -1); wx = 0; wLock = Date.now() + 500; }
+    }, { passive: false });
+    box.addEventListener('dblclick', e => { if (!box.dataset.dragged) rolfToggleZoom(box, e.clientX, e.clientY); });
     box.addEventListener('mousemove', e => { if (box.classList.contains('zoomed')) rolfZoomAt(box, e.clientX, e.clientY); });
     box.insertAdjacentHTML('beforeend', `<span class="zoom-hint">${matchMedia('(hover: hover)').matches ? tr('zoomClick', 'Double-click to zoom', 'Double-cliquez pour zoomer') : tr('zoom', 'Double tap to zoom', 'Double-tap pour zoomer')}</span>`);
   }
