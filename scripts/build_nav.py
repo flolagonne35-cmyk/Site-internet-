@@ -41,6 +41,7 @@ LBL = {
     'montres-limitees': dict(fr='Éditions limitées', en='Limited editions', de='Limitierte Editionen', es='Ediciones limitadas', it='Edizioni limitate', nl='Gelimiteerde edities'),
     'montres-femme-moins-100': dict(fr='Femme à moins de 100 €', en='Women under €100', de='Damen unter 100 €', es='Mujer por menos de 100 €', it='Donna sotto 100 €', nl='Dames onder € 100'),
     'montres-homme-moins-100': dict(fr='Homme à moins de 100 €', en='Men under €100', de='Herren unter 100 €', es='Hombre por menos de 100 €', it='Uomo sotto 100 €', nl='Heren onder € 100'),
+    'montres-moins-200': dict(fr='Moins de 200 €', en='Under €200', de='Unter 200 €', es='Menos de 200 €', it='Sotto 200 €', nl='Onder € 200'),
     'bagues': dict(fr='Bagues', en='Rings', de='Ringe', es='Anillos', it='Anelli', nl='Ringen'),
     'colliers': dict(fr='Colliers', en='Necklaces', de='Halsketten', es='Collares', it='Collane', nl='Kettingen'),
     'pendentifs': dict(fr='Pendentifs', en='Pendants', de='Anhänger', es='Colgantes', it='Pendenti', nl='Hangers'),
@@ -64,8 +65,8 @@ MENUS = {
                  it='Tutti gli orologi →', nl='Alle horloges →'),
         cols=[('who', ['montres-femme', 'montres-homme', 'montres-enfant']),
               ('type', ['montres-automatiques', 'montres-connectees', 'montres-chrono', 'montres-squelette',
-                        'montres-suisses', 'montres-dorees', 'montres-cuir', 'montres-milanais']),
-              ('price', ['montres-femme-moins-100', 'montres-homme-moins-100']),
+                        'montres-suisses', 'montres-limitees', 'montres-dorees', 'montres-cuir', 'montres-milanais']),
+              ('price', ['montres-femme-moins-100', 'montres-homme-moins-100', 'montres-moins-200']),
               ('brand', [k for k, _ in BRANDS])]),
     'bijoux': dict(
         top=dict(fr='Bijoux', en='Jewellery', de='Schmuck', es='Joyas', it='Gioielli', nl='Sieraden'),

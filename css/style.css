@@ -1291,3 +1291,7 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .cat-cta { max-height: 0; margin-top: 0; overflow: hidden; transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease, margin-top 0.3s ease; }
 .cat-card:hover .cat-cta { max-height: 24px; margin-top: 10px; }
 @media (max-width: 900px) { .cat-overlay { padding: 14px 16px; } }
+
+/* Pages catégorie : 2-3 phrases de présentation en haut, sous le titre */
+.page-hero .cat-intro { max-width: 760px; margin: 12px auto 0; font-size: 0.92rem; line-height: 1.65; color: var(--text-grey); }
+@media (max-width: 700px) { .page-hero .cat-intro { font-size: 0.85rem; margin-top: 8px; } }

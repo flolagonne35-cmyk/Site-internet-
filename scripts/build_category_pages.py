@@ -108,6 +108,14 @@ CATS = [
          de=('herrenuhren-unter-100-euro', 'Herrenuhren unter 100 €', 'Markenuhren für Herren für weniger als 100 Euro.',
              'Eine zuverlässige, elegante Herrenuhr zum kleinen Preis: Diese Markenmodelle kosten weniger als 100 € – mit derselben 2-Jahres-Garantie.')),
 
+    dict(key='montres-moins-200', group='watches', f={'type': ['montres'], 'max': 199.99},
+         fr=('montres-moins-de-200-euros', 'Montres à moins de 200 €', 'Des montres de marque pour homme, femme et enfant à moins de 200 euros.',
+             "Automatiques, connectées, d'aviateur ou habillées : ces montres de marque coûtent moins de 200 €, avec la garantie fabricant de 2 ans et la livraison offerte en France dès 80 €."),
+         en=('watches-under-200', 'Watches under €200', "Branded men's, women's and kids' watches for less than €200.",
+             "Automatic, smart, pilot or dress watches: these branded models cost less than €200, with the manufacturer's 2-year warranty."),
+         de=('uhren-unter-200-euro', 'Uhren unter 200 €', 'Markenuhren für Damen, Herren und Kinder für weniger als 200 Euro.',
+             'Automatik-, Smart-, Flieger- oder elegante Uhren: Diese Markenmodelle kosten weniger als 200 € – mit 2 Jahren Herstellergarantie.')),
+
     dict(key='bijoux', group='jewellery', f={'type': JEWEL},
          fr=('bijoux', 'Bijoux', "Bagues, boucles d'oreilles, bracelets et colliers en or 14 carats et en argent 925.",
              "Nos bijoux sont en or massif 14 carats (585/1000) chez Jackie Gold et en argent 925 chez Orus Bijoux, souvent ornés de pierres naturelles : topazes, saphirs, perles d'eau douce, tourmalines ou onyx."),
@@ -655,7 +663,7 @@ def build_page(cat, lang, items, pages):
     # hero
     s = re.sub(r'(<div class="page-hero">\s*<div class="container">\s*)<div class="breadcrumb">.*?</div>\s*<h1>.*?</h1>\s*<p>.*?</p>',
                lambda m: m.group(1) + f'<div class="breadcrumb"><a href="index.html">{esc(L["home"])}</a> / <a href="collection.html">{esc(L["coll"])}</a> / {esc(h1)}</div>\n'
-                                      f'    <h1>{esc(h1)}</h1>\n    <p>{esc(lead)}</p>', s, count=1, flags=re.S)
+                                      f'    <h1>{esc(h1)}</h1>\n    <p>{esc(lead)}</p>' + (f'\n    <p class="cat-intro">{esc(body)}</p>' if body else ''), s, count=1, flags=re.S)
     # static products + count
     grid = ''.join(card(p, lang) for p in items[:PAGE_SIZE])
     s = s.replace('<div class="collection-grid" id="productsGrid"></div>', f'<div class="collection-grid" id="productsGrid">{grid}</div>', 1)
@@ -668,7 +676,8 @@ def build_page(cat, lang, items, pages):
     links =''.join(f'<p class="cat-links-group"><strong>{esc(L["groups"][g])}</strong> {" · ".join(v)}</p>'
                     for g, v in groups.items())
     # The brand story stays in its banner at the top of brand pages (renderBrandStory), not repeated here
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in (body, facts) if x)
+    # the 2-3 sentences of the category are at the top (hero); here only the facts
+    paras = f'<p>{esc(facts)}</p>' if facts else ''
     seo = (f'\n<section class="cat-seo container">\n  <h2>{esc(h1)}</h2>\n  {paras}\n'
            f'  <nav class="cat-links" aria-label="{esc(L["more"])}"><h3>{esc(L["more"])}</h3>{links}</nav>\n</section>\n')
     s = s.replace('\n<section class="newsletter-section"', seo + '\n<section class="newsletter-section"', 1)
