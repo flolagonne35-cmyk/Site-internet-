@@ -54,6 +54,30 @@ def brand_of(tab):
     return None
 
 
+# Words written in capitals that must stay so (brands, acronyms, roman numerals); any other word in
+# capitals inside a product name is a Sheet habit (« Earnshaw CITY OF London », « Lee Cooper JAKE »).
+KEEP_CAPS = {'JDM', 'AVI', 'GPS', 'NASA', 'GMT', 'UTC', 'USB', 'LED', 'NFC', 'RAF', 'USAF', 'WWII', 'WW2', 'US', 'UK', 'USA',
+             'ATM', 'DLC', 'PVD', 'NATO', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII', 'HMS', 'RN', 'MKII', 'MK', 'PVC'}
+SMALL = {'of', 'the', 'and', 'de', 'du', 'des', 'la', 'le', 'et', 'van', 'von', 'by'}
+
+
+def fix_caps(name):
+    """« Earnshaw CITY OF London » → « Earnshaw City of London »; mixed or proper words are left alone."""
+    if not name:
+        return name
+    out = []
+    for i, w in enumerate(str(name).split(' ')):
+        core = re.sub(r"[^A-Za-z']", '', w)
+        if len(core) >= 2 and core.isupper() and not re.search(r'\d', w) and core.replace("'", '') not in KEEP_CAPS:
+            low = w.lower()
+            w = low if (i > 0 and low in SMALL) else re.sub(r"[a-z]", lambda m: m.group(0).upper(), low, count=1)
+            if core.upper().startswith('MC') and len(core) > 2:
+                w = 'Mc' + w[2:3].upper() + w[3:]
+        w = re.sub(r'^(\d+)(ST|ND|RD|TH)$', lambda m: m.group(1) + m.group(2).lower(), w)   # « 110TH » → « 110th »
+        out.append(w)
+    return ' '.join(out)
+
+
 def title(s):
     s = (s or '').strip()
     if s.isupper() or s.islower():
