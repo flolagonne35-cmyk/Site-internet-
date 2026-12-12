@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched, is_private_url  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
 import warranty  # noqa: E402
-from seo_fit import fit_desc  # noqa: E402
+from seo_fit import fit_desc, fit_title  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -553,7 +553,7 @@ SHARED_NAMES = set()
 
 def seo_title(title, p, lang):
     """Unique, short page title: the brand is not repeated when the name already has it,
-    variants get their reference, and « | ROLF » is dropped when the title is too long."""
+    variants get their reference, and the title is shortened to fit Google (60 characters, seo_fit.py)."""
     name = pname(p, lang)
     head, sep, tail = title.partition(' — ')
     brand = p['brand']
@@ -562,9 +562,9 @@ def seo_title(title, p, lang):
     if (lang, name) in SHARED_NAMES:
         head = f"{head} {p['ref']}"
     t = f'{head}{sep}{tail}'
-    if len(t) > 70:
-        t = t[:-len(' | ROLF')] if t.endswith(' | ROLF') else t
-    return t
+    bare = t[:-len(' | ROLF')] if t.endswith(' | ROLF') else t
+    # Google cuts titles after ~60 characters: drop « | ROLF », then the label, rather than be cut
+    return fit_title([t, bare, f'{head} | ROLF', head])
 
 
 def _specs():
