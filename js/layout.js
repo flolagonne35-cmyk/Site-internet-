@@ -18,7 +18,8 @@
     return found.length ? found : ['fr', 'en'];
   };
   var alt = function () { return langUrl(lang === 'fr' ? 'en' : 'fr'); };
-  s.insertAdjacentHTML('beforebegin', T.top.split('{ALT}').join(alt()));
+  // Published pages already carry the header in their HTML (scripts/static_layout.py): not twice
+  if (!d.getElementById('header')) s.insertAdjacentHTML('beforebegin', T.top.split('{ALT}').join(alt()));
   // Language menu: the header button lists every language the page exists in
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-alt]');

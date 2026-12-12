@@ -567,6 +567,20 @@ def seo_title(title, p, lang):
     return t
 
 
+def _specs():
+    """{lang: {ref: [[label, value]]}} computed by the site's own code; {} if node is missing (the page
+    script still draws the table)."""
+    import subprocess
+    try:
+        out = subprocess.run(['node', str(ROOT / 'scripts' / 'product_specs.js'), 'fr', 'en', 'de', 'es', 'it', 'nl'],
+                             cwd=ROOT, capture_output=True, text=True, check=True, timeout=300).stdout
+        return json.loads(out)
+    except Exception as e:      # noqa: BLE001
+        print('product specs: not written in the HTML:', e)
+        return {}
+
+
+SPECS = _specs()
 PRODUCT_TEXTS = json.loads((ROOT / 'data' / 'product_texts.json').read_text(encoding='utf-8'))
 
 
@@ -621,6 +635,11 @@ def page(template, p, lang, langs, products=()):
         s = s.replace('<p class="product-detail-desc" id="productDesc">',
                       f'<div class="rolf-avis"><p class="rolf-avis-title">{esc(PRODUCT_TEXTS["heading"][lang])}</p><p>{esc(avis)}</p></div>\n        '
                       '<p class="product-detail-desc" id="productDesc">', 1)
+    # Specifications table written in the HTML (same rows as the page script, scripts/product_specs.js)
+    rows = SPECS.get(lang, {}).get(p['ref'])
+    if rows:
+        s = s.replace('<dl class="specs-table" id="productSpecs"></dl>',
+                      '<dl class="specs-table" id="productSpecs">' + ''.join(f'<dt>{esc(str(k))}</dt><dd>{esc(str(v))}</dd>' for k, v in rows) + '</dl>', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     s = warranty.product_page(s, p, lang)   # 5 years for some brands (scripts/warranty.py)

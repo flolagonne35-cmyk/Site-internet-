@@ -46,11 +46,40 @@ def main():
     for f in ROOT.iterdir():
         if f.is_file() and f.suffix in ROOT_EXT and f.name not in ('README.md',):
             link(f, OUT / f.name)
+    write_static_layout()
     write_redirects()
     n = sum(1 for p in OUT.rglob('*') if p.is_file())
     print(f'_site: {n} files (Cloudflare limit {LIMIT})')
     if n > LIMIT * 0.95:
         sys.exit(f'Too many files for Cloudflare: {n}')
+
+
+def write_static_layout():
+    """Header and footer written in every published page (scripts/static_layout.py), for Google.
+    The files of _site are hard links to the repository: a changed page is written as a new file."""
+    import re
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import static_layout
+    n = 0
+    for d in LANG_DIRS:
+        lang = d.rstrip('/') or 'fr'
+        for f in sorted((OUT / d).glob('*.html') if d else OUT.glob('*.html')):
+            s = f.read_text(encoding='utf-8')
+            new = static_layout.apply(s, lang, f.name)
+            if new != s:
+                f.unlink()
+                f.write_text(new, encoding='utf-8')
+                n += 1
+    # Rule: every published page that uses the shared layout has its header once, and no footer left to the script
+    bad = []
+    for d in LANG_DIRS:
+        for f in (OUT / d).glob('*.html') if d else OUT.glob('*.html'):
+            s = f.read_text(encoding='utf-8')
+            if re.search(r'<script src="(?:\.\./)?js/layout\.js[^"]*"></script>', s) and (s.count('id="header"') != 1 or '<script>rolfFooter' in s):
+                bad.append(f.relative_to(OUT).as_posix())
+    if bad:
+        raise SystemExit(f'build_site_dir: header/footer not written once in {len(bad)} page(s), e.g. {bad[:3]}')
+    print(f'_site: header and footer written in {n} pages')
 
 
 def write_redirects():

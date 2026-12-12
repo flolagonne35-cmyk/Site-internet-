@@ -133,6 +133,18 @@ check('Export de l\'Apps Script « JANVIER 2027 EDITION LIMITEE », en stock en 
 check('Lee Cooper normal « NOUVEAUTÉ JANVIER », pas en stock en décembre : caché par le stock (doit rester caché)', True,
       lambda: not shown_now('NOUVEAUTE JANVIER', _d(2026, 12, 12), 'out', 'Lee Cooper Jake') if R else False)
 
+print('=== Sorties à l\'heure près (data/release_dates.json) ===')
+from datetime import datetime as _dt
+from zoneinfo import ZoneInfo as _Z
+_paris = _Z('Europe/Paris')
+def _held(when, now):
+    return bool(R and hasattr(R, 'held') and R.held({'ref': 'AV-4163-02'}, {'AV-4163': when}, now))
+check('Capcom « EN ATTENTE » (pas encore de date) : en vente quand même', True, lambda: _held('EN ATTENTE', _dt(2026, 12, 12, 17, tzinfo=_paris)))
+check('Sortie le 18/12 à 17h : en vente le 18/12 à 16h59', True, lambda: _held('2026-12-18 17:00', _dt(2026, 12, 18, 16, 59, tzinfo=_paris)))
+check('Sortie le 18/12 à 17h : en vente à 17h00 pile (doit passer)', False, lambda: _held('2026-12-18 17:00', _dt(2026, 12, 18, 17, 0, tzinfo=_paris)))
+check('Une autre référence n\'est pas bloquée par la liste (doit passer)', False,
+      lambda: bool(R and hasattr(R, 'held') and R.held({'ref': 'AV-4159-01'}, {'AV-4163': 'EN ATTENTE'})))
+
 print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
 try:
     spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')

@@ -58,12 +58,45 @@ def is_limited(p):
             or str((p.get('specs') or {}).get('edition', '')).lower() == 'limited')
 
 
+HOLD_FILE = 'data/release_dates.json'
+
+
+def load_holds(root=None):
+    """{start of ref: "EN ATTENTE" | "YYYY-MM-DD HH:MM" (Paris)} from data/release_dates.json."""
+    import json
+    from pathlib import Path
+    f = (Path(root) if root else Path(__file__).resolve().parent.parent) / HOLD_FILE
+    try:
+        return json.loads(f.read_text(encoding='utf-8')).get('refs') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def held(p, holds, now=None):
+    """True while a product of data/release_dates.json must stay hidden (no date yet, or before its hour)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ref = str(p.get('ref', '')).upper()
+    for start, when in holds.items():
+        if not start.startswith('_') and ref.startswith(start.upper()):
+            w = str(when).strip()
+            m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$', w)
+            if not m:
+                return True                      # « EN ATTENTE » or anything unreadable: stay hidden
+            y, mo, d, h, mi = (int(x) if x else 0 for x in m.groups())
+            at = datetime(y, mo, d, h, mi, tzinfo=ZoneInfo('Europe/Paris'))
+            now = now or datetime.now(ZoneInfo('Europe/Paris'))
+            return now < at
+    return False
+
+
 def apply_release_gate(products, today=None):
     """Hides limited editions announced for a later month (in stock or not), and other products announced
     for a later month that are not in stock yet. Returns how many wait."""
     n = 0
+    holds = load_holds()
     for p in products:
-        if is_unreleased(p, today) and (is_limited(p) or (p.get('availability') or 'in') != 'in'):
+        if held(p, holds) or (is_unreleased(p, today) and (is_limited(p) or (p.get('availability') or 'in') != 'in')):
             p['availability'] = 'out'
             p['restock'] = None
             n += 1
