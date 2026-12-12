@@ -142,16 +142,19 @@ def menus(pages, lang):
                 seen.add(c[lang][0])
                 links.append(f'<a href="{esc(c[lang][0])}.html">{esc(label(k, lang))}</a>')
             if len(links) >= MIN_LINKS:
-                cols.append((COL[col][lang], links))
+                cols.append((COL[col][lang], links, col))
         all_ = f'<a href="{href_top}" class="nav-dropdown-all">{esc(m["all"][lang])}</a>'
         desk = (f'<!--nav-{name}--><div class="nav-item nav-mega-item"> <a href="{href_top}">{esc(m["top"][lang])} '
                 f'<span class="nav-caret" data-icon="chevron"></span></a> <div class="nav-dropdown nav-mega"> '
-                + ''.join(f'<div class="mega-col"><p class="mega-title">{esc(t)}</p>{" ".join(ls)}</div> ' for t, ls in cols)
+                + ''.join(f'<div class="mega-col"><p class="mega-title">{esc(t)}</p>{" ".join(ls)}</div> ' for t, ls, _ in cols)
                 + f'{all_} </div> </div><!--/nav-{name}-->')
         mob = (f'<!--mnav-{name}--><div class="mobile-nav-group"> <button type="button" class="mobile-nav-trigger" '
                f'onclick="rolfToggleNavGroup(this)">{esc(m["top"][lang])} <span class="mobile-nav-caret" data-icon="chevron"></span>'
                f'</button> <div class="mobile-nav-sub"> '
-               + ''.join(f'<p class="mobile-nav-title">{esc(t)}</p> {" ".join(ls)} ' for t, ls in cols)
+               # phone menu kept short: brands first, then « for whom »; the other columns stay in the
+               # computer menu and in the filters of the category pages
+               + ''.join(f'<p class="mobile-nav-title">{esc(t)}</p> {" ".join(ls)} '
+                         for t, ls, _ in sorted((c for c in cols if c[2] in ('brand', 'who')), key=lambda c: c[2] != 'brand'))
                + f'{all_} </div> </div><!--/mnav-{name}-->')
         out[name] = (desk, mob)
     return out
