@@ -262,6 +262,8 @@ def main(source):
     waiting = apply_release_gate(products)   # limited editions announced for a later month
     if waiting:
         print(f'{waiting} limited editions wait for their release month.')
+    from desc_clean import clean_products   # never a cut supplier text (« …inoxydable… ») on the site
+    clean_products(products)
     PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     old = json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else {}
     report = {

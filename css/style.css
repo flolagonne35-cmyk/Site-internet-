@@ -1511,3 +1511,8 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 /* Contrast (WCAG AA): breadcrumb and payment badges */
 .breadcrumb { color: rgba(18,53,47,0.78); }
 .pay-icon { color: #c4d1ce; }
+
+/* « L'avis ROLF » on product pages: our own text, above the supplier's description */
+.rolf-avis { border-left: 3px solid var(--gold-muted, #c9a177); background: rgba(201,161,119,0.08); padding: 12px 16px; margin: 4px 0 14px; border-radius: 0 6px 6px 0; }
+.rolf-avis-title { font-family: var(--font-serif); font-weight: 700; color: var(--accent); font-size: 0.95rem; margin-bottom: 4px; }
+.rolf-avis p:last-child { font-size: 0.9rem; line-height: 1.6; color: var(--text-dark); }

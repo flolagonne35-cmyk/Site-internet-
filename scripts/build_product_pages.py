@@ -566,6 +566,9 @@ def seo_title(title, p, lang):
     return t
 
 
+PRODUCT_TEXTS = json.loads((ROOT / 'data' / 'product_texts.json').read_text(encoding='utf-8'))
+
+
 def page(template, p, lang, langs, products=()):
     url = url_of(p, lang)
     title, desc = title_desc(p, lang)
@@ -610,6 +613,12 @@ def page(template, p, lang, langs, products=()):
     if d:
         s = s.replace('<p class="product-detail-desc" id="productDesc"></p>',
                       f'<p class="product-detail-desc" id="productDesc">{esc(d)}</p>', 1)
+    # « L'avis ROLF »: our own text for the model (data/product_texts.json), above the supplier's description
+    avis = PRODUCT_TEXTS['models'].get(p['name'], {}).get(lang)
+    if avis:
+        s = s.replace('<p class="product-detail-desc" id="productDesc">',
+                      f'<div class="rolf-avis"><p class="rolf-avis-title">{esc(PRODUCT_TEXTS["heading"][lang])}</p><p>{esc(avis)}</p></div>\n        '
+                      '<p class="product-detail-desc" id="productDesc">', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     s = warranty.product_page(s, p, lang)   # 5 years for some brands (scripts/warranty.py)

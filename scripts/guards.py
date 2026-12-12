@@ -79,6 +79,10 @@ def check_catalog(new, old, allow_prices=()):
         if a > 0 and abs(b - a) / a > MAX_PRICE_CHANGE:
             errors.append(f"Règle 2 : prix de « {p.get('name', ref)} » ({ref}) : {a:g} € → {b:g} € "
                           f"(plus de {round(100 * MAX_PRICE_CHANGE)} % de variation).")
+    cut = [p.get('ref') for p in new if on_sale(p)
+           and any((p.get(k) or '').rstrip().endswith(('…', '...')) for k in ('desc', 'desc_en', 'desc_de', 'desc_es', 'desc_it', 'desc_nl'))]
+    if cut:
+        errors.append(f'Règle 2 : {len(cut)} description(s) coupée(s) (« … » à la fin), par exemple {cut[:5]}.')
     return errors
 
 

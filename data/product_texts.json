@@ -1,0 +1,517 @@
+{
+ "_comment": "Textes « L'avis ROLF » par modèle (nom exact du produit), écrits pour ROLF le 12/12/2026 et validés par Florian. Affichés sur toutes les couleurs du modèle, au-dessus de la description technique (scripts/build_product_pages.py).",
+ "heading": {
+  "fr": "L'avis ROLF",
+  "en": "ROLF's verdict",
+  "de": "ROLF meint",
+  "es": "La opinión de ROLF",
+  "it": "Il parere di ROLF",
+  "nl": "Het oordeel van ROLF"
+ },
+ "models": {
+  "Nubeo Continium Automatic": {
+   "fr": "Un boîtier carré de 43,5 mm, un cadran à cœur ouvert qui laisse voir le balancier battre, un mouvement automatique japonais : la Continium est la pièce la plus architecturale de Nubeo. Son épaisseur de 21 mm assume un vrai look « objet », à réserver aux poignets qui aiment les montres qui se voient. Étanche à 50 m.",
+   "en": "A 43.5 mm square case, an open-heart dial that shows the balance wheel beating, a Japanese automatic movement: the Continium is Nubeo's most architectural piece. Its 21 mm thickness fully embraces a statement look, for wrists that like watches to be noticed. Water resistant to 50 m.",
+   "de": "Ein quadratisches 43,5-mm-Gehäuse, ein Open-Heart-Zifferblatt, durch das man die Unruh schlagen sieht, ein japanisches Automatikwerk: Die Continium ist das architektonischste Stück von Nubeo. Mit 21 mm Höhe setzt sie bewusst ein Statement – für Handgelenke, die auffallen dürfen. Wasserdicht bis 50 m.",
+   "es": "Una caja cuadrada de 43,5 mm, una esfera de corazón abierto que deja ver latir el volante y un movimiento automático japonés: el Continium es la pieza más arquitectónica de Nubeo. Sus 21 mm de grosor asumen un auténtico look de objeto, para muñecas a las que les gustan los relojes que se ven. Resistente al agua hasta 50 m.",
+   "it": "Una cassa quadrata da 43,5 mm, un quadrante a cuore aperto che lascia vedere il bilanciere battere, un movimento automatico giapponese: il Continium è il pezzo più architettonico di Nubeo. I suoi 21 mm di spessore rivendicano un vero look da oggetto, per i polsi che amano gli orologi che si notano. Impermeabile fino a 50 m.",
+   "nl": "Een vierkante kast van 43,5 mm, een open-heart-wijzerplaat waardoor je de onrust ziet tikken, een Japans automatisch uurwerk: de Continium is het meest architecturale stuk van Nubeo. Met 21 mm dikte kiest hij bewust voor een opvallende look, voor polsen die graag gezien worden. Waterdicht tot 50 m."
+  },
+  "Nubeo Magellan Automatic STAR TREK WARP Speed Limited Edition": {
+   "fr": "Une édition Star Trek, sur la base de la Magellan, la montre tonneau emblématique de Nubeo. Boîtier de 48 mm, mouvement automatique japonais avec petite seconde, bracelet en silicone : une pièce de collection pour les fans, produite en série limitée. Étanche à 50 m.",
+   "en": "A Star Trek edition built on the Magellan, Nubeo's signature tonneau watch. 48 mm case, Japanese automatic movement with small seconds, silicone strap: a collector's piece for fans, produced as a limited series. Water resistant to 50 m.",
+   "de": "Eine Star-Trek-Edition auf Basis der Magellan, der typischen Tonneau-Uhr von Nubeo. 48-mm-Gehäuse, japanisches Automatikwerk mit kleiner Sekunde, Silikonarmband: ein Sammlerstück für Fans, in limitierter Serie gefertigt. Wasserdicht bis 50 m.",
+   "es": "Una edición Star Trek basada en el Magellan, el emblemático reloj tonneau de Nubeo. Caja de 48 mm, movimiento automático japonés con pequeño segundero y correa de silicona: una pieza de colección para fans, fabricada en serie limitada. Resistente al agua hasta 50 m.",
+   "it": "Un'edizione Star Trek basata sul Magellan, l'iconico orologio tonneau di Nubeo. Cassa da 48 mm, movimento automatico giapponese con piccoli secondi, cinturino in silicone: un pezzo da collezione per i fan, prodotto in serie limitata. Impermeabile fino a 50 m.",
+   "nl": "Een Star Trek-editie op basis van de Magellan, het iconische tonneauhorloge van Nubeo. Kast van 48 mm, Japans automatisch uurwerk met kleine secondewijzer, siliconen band: een verzamelstuk voor fans, in gelimiteerde oplage. Waterdicht tot 50 m."
+  },
+  "Spinnaker Piccard Automatic Popeye Forearm FURY Limited Edition": {
+   "fr": "La Piccard est la plongeuse la plus extrême de Spinnaker : étanche à 550 m, verre saphir bombé, boîtier de 45 mm. Cette édition limitée rend hommage à Popeye, le marin le plus célèbre du dessin animé. Mouvement automatique japonais avec date, bracelet acier : une vraie montre de plongée, avec un clin d'œil en plus.",
+   "en": "The Piccard is Spinnaker's most extreme diver: water resistant to 550 m, domed sapphire crystal, 45 mm case. This limited edition pays tribute to Popeye, the most famous sailor in cartoons. Japanese automatic movement with date, steel bracelet: a real diving watch, with a wink.",
+   "de": "Die Piccard ist die extremste Taucheruhr von Spinnaker: wasserdicht bis 550 m, gewölbtes Saphirglas, 45-mm-Gehäuse. Diese limitierte Edition ist eine Hommage an Popeye, den berühmtesten Seemann der Zeichentrickwelt. Japanisches Automatikwerk mit Datum, Edelstahlarmband: eine echte Taucheruhr mit Augenzwinkern.",
+   "es": "El Piccard es el reloj de buceo más extremo de Spinnaker: resistente al agua hasta 550 m, cristal de zafiro abombado y caja de 45 mm. Esta edición limitada rinde homenaje a Popeye, el marinero más famoso de los dibujos animados. Movimiento automático japonés con fecha y brazalete de acero: un verdadero reloj de buceo, con un guiño.",
+   "it": "Il Piccard è il subacqueo più estremo di Spinnaker: impermeabile fino a 550 m, vetro zaffiro bombato, cassa da 45 mm. Questa edizione limitata rende omaggio a Braccio di Ferro, il marinaio più famoso dei cartoni animati. Movimento automatico giapponese con data, bracciale in acciaio: un vero orologio da immersione, con una strizzata d'occhio.",
+   "nl": "De Piccard is het meest extreme duikhorloge van Spinnaker: waterdicht tot 550 m, bol saffierglas, kast van 45 mm. Deze gelimiteerde editie is een eerbetoon aan Popeye, de bekendste zeeman uit de tekenfilms. Japans automatisch uurwerk met datum, stalen band: een echt duikhorloge, met een knipoog."
+  },
+  "Nubeo Magellan 24H Automatic": {
+   "fr": "Son nom « 24H » annonce un affichage sur 24 heures, inspiré des instruments de navigation : une façon originale de lire l'heure. Le boîtier tonneau de 49 mm et les couleurs franches en font une montre spectaculaire. Mouvement automatique japonais, étanche à 50 m.",
+   "en": "Its \"24H\" name announces a 24-hour display inspired by navigation instruments: an original way to read the time. The 49 mm tonneau case and bold colours make it a striking watch. Japanese automatic movement, water resistant to 50 m.",
+   "de": "Der Name „24H“ kündigt eine 24-Stunden-Anzeige an, inspiriert von Navigationsinstrumenten: eine originelle Art, die Zeit abzulesen. Das 49-mm-Tonneau-Gehäuse und kräftige Farben machen sie zu einer spektakulären Uhr. Japanisches Automatikwerk, wasserdicht bis 50 m.",
+   "es": "Su nombre «24H» anuncia una indicación de 24 horas inspirada en los instrumentos de navegación: una forma original de leer la hora. La caja tonneau de 49 mm y los colores intensos lo convierten en un reloj espectacular. Movimiento automático japonés, resistente al agua hasta 50 m.",
+   "it": "Il nome «24H» annuncia un'indicazione sulle 24 ore ispirata agli strumenti di navigazione: un modo originale di leggere l'ora. La cassa tonneau da 49 mm e i colori decisi lo rendono un orologio spettacolare. Movimento automatico giapponese, impermeabile fino a 50 m.",
+   "nl": "De naam „24H” verwijst naar een 24-uursweergave, geïnspireerd op navigatie-instrumenten: een originele manier om de tijd af te lezen. De tonneaukast van 49 mm en de felle kleuren maken er een opvallend horloge van. Japans automatisch uurwerk, waterdicht tot 50 m."
+  },
+  "Spinnaker Piccard Automatic": {
+   "fr": "La version « classique » de la Piccard : boîtier de 45 mm, étanchéité de 550 m, verre saphir très bombé et mouvement automatique japonais. C'est la plus robuste des Spinnaker, pensée pour la plongée, avec un look vintage assumé.",
+   "en": "The \"classic\" version of the Piccard: 45 mm case, 550 m water resistance, strongly domed sapphire crystal and Japanese automatic movement. The toughest Spinnaker, built for diving, with an unapologetic vintage look.",
+   "de": "Die „klassische“ Version der Piccard: 45-mm-Gehäuse, 550 m Wasserdichtigkeit, stark gewölbtes Saphirglas und japanisches Automatikwerk. Die robusteste Spinnaker, gebaut zum Tauchen, mit bewusstem Vintage-Look.",
+   "es": "La versión «clásica» del Piccard: caja de 45 mm, 550 m de hermeticidad, cristal de zafiro muy abombado y movimiento automático japonés. Es el Spinnaker más robusto, pensado para el buceo, con un look vintage asumido.",
+   "it": "La versione «classica» del Piccard: cassa da 45 mm, impermeabilità di 550 m, vetro zaffiro molto bombato e movimento automatico giapponese. È lo Spinnaker più robusto, pensato per le immersioni, con un look vintage dichiarato.",
+   "nl": "De „klassieke” versie van de Piccard: kast van 45 mm, waterdicht tot 550 m, sterk bol saffierglas en Japans automatisch uurwerk. De robuustste Spinnaker, gemaakt om te duiken, met een uitgesproken vintagelook."
+  },
+  "Nubeo Davinci Automatic Meteorite Limited Edition": {
+   "fr": "Comme son nom le suggère, la Davinci rend hommage à Léonard de Vinci. Elle associe un boîtier tonneau de 44 × 47 mm à un cadran à cœur ouvert sur un mouvement automatique japonais. Une édition limitée au design spatial, typique de Nubeo. Étanche à 50 m.",
+   "en": "As its name suggests, the Davinci pays tribute to Leonardo da Vinci. It pairs a 44 × 47 mm tonneau case with an open-heart dial over a Japanese automatic movement. A limited edition with a space-inspired design, typical of Nubeo. Water resistant to 50 m.",
+   "de": "Wie der Name andeutet, ist die Davinci eine Hommage an Leonardo da Vinci. Sie verbindet ein 44 × 47 mm großes Tonneau-Gehäuse mit einem Open-Heart-Zifferblatt über einem japanischen Automatikwerk. Eine limitierte Edition im Weltraum-Design, typisch Nubeo. Wasserdicht bis 50 m.",
+   "es": "Como su nombre sugiere, el Davinci rinde homenaje a Leonardo da Vinci. Combina una caja tonneau de 44 × 47 mm con una esfera de corazón abierto sobre un movimiento automático japonés. Una edición limitada de diseño espacial, típica de Nubeo. Resistente al agua hasta 50 m.",
+   "it": "Come suggerisce il nome, il Davinci rende omaggio a Leonardo da Vinci. Abbina una cassa tonneau da 44 × 47 mm a un quadrante a cuore aperto su un movimento automatico giapponese. Un'edizione limitata dal design spaziale, tipica di Nubeo. Impermeabile fino a 50 m.",
+   "nl": "Zoals de naam doet vermoeden, is de Davinci een eerbetoon aan Leonardo da Vinci. Hij combineert een tonneaukast van 44 × 47 mm met een open-heart-wijzerplaat boven een Japans automatisch uurwerk. Een gelimiteerde editie met ruimtevaartdesign, typisch Nubeo. Waterdicht tot 50 m."
+  },
+  "Spinnaker Dumas GMT Automatic INK DIAL Limited Edition": {
+   "fr": "Une montre de plongée et de voyage à la fois : mouvement automatique japonais GMT (deuxième fuseau horaire), étanchéité de 300 m, boîtier de 43 mm. Le cadran « Ink » joue sur une teinte profonde, comme de l'encre. Produite en série limitée.",
+   "en": "A diving watch and a travel watch in one: Japanese automatic GMT movement (second time zone), 300 m water resistance, 43 mm case. The \"Ink\" dial plays on a deep, ink-like shade. Produced as a limited series.",
+   "de": "Taucheruhr und Reiseuhr zugleich: japanisches GMT-Automatikwerk (zweite Zeitzone), 300 m Wasserdichtigkeit, 43-mm-Gehäuse. Das „Ink“-Zifferblatt spielt mit einem tiefen, tintenartigen Farbton. In limitierter Serie gefertigt.",
+   "es": "Un reloj de buceo y de viaje a la vez: movimiento automático japonés GMT (segunda zona horaria), 300 m de hermeticidad y caja de 43 mm. La esfera «Ink» juega con un tono profundo, como la tinta. Fabricado en serie limitada.",
+   "it": "Un orologio da immersione e da viaggio insieme: movimento automatico giapponese GMT (secondo fuso orario), impermeabilità di 300 m, cassa da 43 mm. Il quadrante «Ink» gioca su una tonalità profonda, come l'inchiostro. Prodotto in serie limitata.",
+   "nl": "Duikhorloge en reishorloge in één: Japans automatisch GMT-uurwerk (tweede tijdzone), waterdicht tot 300 m, kast van 43 mm. De „Ink”-wijzerplaat speelt met een diepe, inktachtige tint. In gelimiteerde oplage."
+  },
+  "Nubeo Magellan Chronograph Retrograde": {
+   "fr": "Un chronographe à affichage rétrograde : l'aiguille avance sur un arc de cercle puis revient d'un coup à zéro, une complication rare à ce prix. Mouvement méca-quartz japonais (la précision du quartz, la sensation mécanique du chronographe), boîtier tonneau de 49 mm, étanche à 50 m.",
+   "en": "A retrograde chronograph: the hand moves along an arc, then snaps back to zero, a complication rarely seen at this price. Japanese meca-quartz movement (quartz accuracy with the mechanical feel of a chronograph), 49 mm tonneau case, water resistant to 50 m.",
+   "de": "Ein retrograder Chronograph: Der Zeiger läuft einen Bogen entlang und springt dann auf null zurück – eine in dieser Preisklasse seltene Komplikation. Japanisches Meca-Quarz-Werk (Quarzpräzision mit mechanischem Chronographen-Gefühl), 49-mm-Tonneau-Gehäuse, wasserdicht bis 50 m.",
+   "es": "Un cronógrafo retrógrado: la aguja avanza por un arco y vuelve de golpe a cero, una complicación poco habitual a este precio. Movimiento japonés meca-quartz (la precisión del cuarzo con la sensación mecánica del cronógrafo), caja tonneau de 49 mm, resistente al agua hasta 50 m.",
+   "it": "Un cronografo retrogrado: la lancetta avanza su un arco e poi torna di colpo a zero, una complicazione rara a questo prezzo. Movimento giapponese meca-quartz (la precisione del quarzo con la sensazione meccanica del cronografo), cassa tonneau da 49 mm, impermeabile fino a 50 m.",
+   "nl": "Een retrograde chronograaf: de wijzer loopt over een boog en springt dan in één keer terug naar nul, een complicatie die je in deze prijsklasse zelden ziet. Japans meca-quartz-uurwerk (de precisie van quartz met het mechanische gevoel van een chronograaf), tonneaukast van 49 mm, waterdicht tot 50 m."
+  },
+  "AVI-8 Spitfire N3200 Imperial WAR Museums 24 HOUR Automatic Limited Edition": {
+   "fr": "Réalisée avec l'Imperial War Museums britannique, cette Spitfire rend hommage au N3200, un Spitfire historique. Mouvement automatique japonais avec affichage 24 heures (GMT), verre saphir, boîtier de 42 mm, bracelet en cuir véritable. Une pièce de collection pour les passionnés d'aviation. Étanche à 50 m.",
+   "en": "Created with Britain's Imperial War Museums, this Spitfire pays tribute to N3200, a historic Spitfire. Japanese automatic movement with 24-hour (GMT) display, sapphire crystal, 42 mm case, genuine leather strap. A collector's piece for aviation enthusiasts. Water resistant to 50 m.",
+   "de": "Gemeinsam mit den britischen Imperial War Museums entstanden, ehrt diese Spitfire die N3200, eine historische Spitfire. Japanisches Automatikwerk mit 24-Stunden-Anzeige (GMT), Saphirglas, 42-mm-Gehäuse, Echtlederarmband. Ein Sammlerstück für Luftfahrtfans. Wasserdicht bis 50 m.",
+   "es": "Creado con los Imperial War Museums británicos, este Spitfire rinde homenaje al N3200, un Spitfire histórico. Movimiento automático japonés con indicación de 24 horas (GMT), cristal de zafiro, caja de 42 mm y correa de piel auténtica. Una pieza de colección para los apasionados de la aviación. Resistente al agua hasta 50 m.",
+   "it": "Realizzato con gli Imperial War Museums britannici, questo Spitfire rende omaggio all'N3200, uno Spitfire storico. Movimento automatico giapponese con indicazione 24 ore (GMT), vetro zaffiro, cassa da 42 mm, cinturino in vera pelle. Un pezzo da collezione per gli appassionati di aviazione. Impermeabile fino a 50 m.",
+   "nl": "Gemaakt met de Britse Imperial War Museums, is deze Spitfire een eerbetoon aan de N3200, een historische Spitfire. Japans automatisch uurwerk met 24-uursweergave (GMT), saffierglas, kast van 42 mm, band van echt leer. Een verzamelstuk voor luchtvaartliefhebbers. Waterdicht tot 50 m."
+  },
+  "Spinnaker Fleuss 40 Automatic": {
+   "fr": "La Fleuss dans son format le plus polyvalent : 40 mm, qui se porte aussi bien au bureau qu'en week-end. Lunette contrastée, mouvement automatique japonais, boîtier et bracelet en acier. Une excellente première automatique au style « diver » vintage.",
+   "en": "The Fleuss in its most versatile size: 40 mm, equally at home at the office and at the weekend. Contrasting bezel, Japanese automatic movement, steel case and bracelet. An excellent first automatic with a vintage diver style.",
+   "de": "Die Fleuss in ihrer vielseitigsten Größe: 40 mm, im Büro ebenso passend wie am Wochenende. Kontrastierende Lünette, japanisches Automatikwerk, Gehäuse und Armband aus Edelstahl. Eine ausgezeichnete erste Automatikuhr im Vintage-Taucherstil.",
+   "es": "El Fleuss en su formato más versátil: 40 mm, que se lleva tanto en la oficina como el fin de semana. Bisel en contraste, movimiento automático japonés, caja y brazalete de acero. Un excelente primer automático de estilo diver vintage.",
+   "it": "Il Fleuss nel suo formato più versatile: 40 mm, che si porta sia in ufficio sia nel weekend. Lunetta a contrasto, movimento automatico giapponese, cassa e bracciale in acciaio. Un ottimo primo automatico in stile diver vintage.",
+   "nl": "De Fleuss in zijn meest veelzijdige formaat: 40 mm, net zo goed op kantoor als in het weekend. Contrasterende lunette, Japans automatisch uurwerk, kast en band van staal. Een uitstekend eerste automatisch horloge in vintage duikstijl."
+  },
+  "AVI-8 Flyboy Capcom 1942 Automatic Power-up Limited Edition": {
+   "fr": "Une collaboration avec Capcom autour de « 1942 », le jeu d'arcade culte : le cadran reprend des motifs en pixels. Mouvement automatique japonais avec jour et date, verre saphir, boîtier de 41 mm, bracelet en cuir véritable. Parfaite pour les fans de rétro-gaming. Étanche à 50 m.",
+   "en": "A collaboration with Capcom around \"1942\", the cult arcade game: the dial features pixel patterns. Japanese automatic movement with day and date, sapphire crystal, 41 mm case, genuine leather strap. Perfect for retro-gaming fans. Water resistant to 50 m.",
+   "de": "Eine Kollaboration mit Capcom rund um „1942“, das Kult-Arcadespiel: Das Zifferblatt zeigt Pixelmotive. Japanisches Automatikwerk mit Wochentag und Datum, Saphirglas, 41-mm-Gehäuse, Echtlederarmband. Perfekt für Retro-Gaming-Fans. Wasserdicht bis 50 m.",
+   "es": "Una colaboración con Capcom en torno a «1942», el mítico juego arcade: la esfera recupera motivos pixelados. Movimiento automático japonés con día y fecha, cristal de zafiro, caja de 41 mm y correa de piel auténtica. Perfecto para los fans del retro-gaming. Resistente al agua hasta 50 m.",
+   "it": "Una collaborazione con Capcom attorno a «1942», il celebre videogioco arcade: il quadrante riprende motivi pixelati. Movimento automatico giapponese con giorno e data, vetro zaffiro, cassa da 41 mm, cinturino in vera pelle. Perfetto per i fan del retro-gaming. Impermeabile fino a 50 m.",
+   "nl": "Een samenwerking met Capcom rond „1942”, het cultarcadespel: de wijzerplaat toont pixelmotieven. Japans automatisch uurwerk met dag en datum, saffierglas, kast van 41 mm, band van echt leer. Perfect voor retro-gamingfans. Waterdicht tot 50 m."
+  },
+  "AVI-8 Spitfire Smith Automatic St. Patrick's DAY Limited Edition": {
+   "fr": "Une édition limitée festive, en vert « Paddy Green » pour la Saint-Patrick. Mouvement automatique japonais GMT, verre saphir, boîtier acier noir de 42 mm et bracelet en cuir véritable vert. Étanche à 50 m.",
+   "en": "A festive limited edition in \"Paddy Green\" for St Patrick's Day. Japanese automatic GMT movement, sapphire crystal, 42 mm black steel case and green genuine leather strap. Water resistant to 50 m.",
+   "de": "Eine festliche limitierte Edition in „Paddy Green“ zum St. Patrick's Day. Japanisches GMT-Automatikwerk, Saphirglas, schwarzes 42-mm-Edelstahlgehäuse und grünes Echtlederarmband. Wasserdicht bis 50 m.",
+   "es": "Una edición limitada festiva en verde «Paddy Green» para San Patricio. Movimiento automático japonés GMT, cristal de zafiro, caja de acero negro de 42 mm y correa de piel auténtica verde. Resistente al agua hasta 50 m.",
+   "it": "Un'edizione limitata festosa in verde «Paddy Green» per San Patrizio. Movimento automatico giapponese GMT, vetro zaffiro, cassa in acciaio nero da 42 mm e cinturino in vera pelle verde. Impermeabile fino a 50 m.",
+   "nl": "Een feestelijke gelimiteerde editie in „Paddy Green” voor St. Patrick's Day. Japans automatisch GMT-uurwerk, saffierglas, zwarte stalen kast van 42 mm en groene band van echt leer. Waterdicht tot 50 m."
+  },
+  "Spinnaker HULL California Automatic Spongebob Squarepants Doodlebob Limited Edition": {
+   "fr": "Le boîtier coussin de la Hull, une forme typique des montres de plongée des années 70, revisité avec Bob l'éponge. Mouvement automatique japonais avec date, verre saphir, 42 mm, étanche à 100 m. Livrée avec un bracelet acier et un second bracelet en silicone blanc.",
+   "en": "The Hull's cushion case, a shape typical of 1970s diving watches, revisited with SpongeBob. Japanese automatic movement with date, sapphire crystal, 42 mm, water resistant to 100 m. Supplied with a steel bracelet and a second, white silicone strap.",
+   "de": "Das Kissengehäuse der Hull – eine typische Form der Taucheruhren der 70er-Jahre – neu interpretiert mit SpongeBob. Japanisches Automatikwerk mit Datum, Saphirglas, 42 mm, wasserdicht bis 100 m. Geliefert mit Edelstahlarmband und zusätzlichem weißem Silikonarmband.",
+   "es": "La caja cojín del Hull, una forma típica de los relojes de buceo de los años 70, reinterpretada con Bob Esponja. Movimiento automático japonés con fecha, cristal de zafiro, 42 mm, resistente al agua hasta 100 m. Se entrega con brazalete de acero y una segunda correa de silicona blanca.",
+   "it": "La cassa a cuscino dell'Hull, forma tipica degli orologi subacquei degli anni '70, rivisitata con SpongeBob. Movimento automatico giapponese con data, vetro zaffiro, 42 mm, impermeabile fino a 100 m. Fornito con bracciale in acciaio e un secondo cinturino in silicone bianco.",
+   "nl": "De kussenvormige kast van de Hull, typisch voor duikhorloges uit de jaren 70, opnieuw bekeken met SpongeBob. Japans automatisch uurwerk met datum, saffierglas, 42 mm, waterdicht tot 100 m. Geleverd met een stalen band en een extra witte siliconen band."
+  },
+  "Nubeo Console Automatic IBEX Limited Edition": {
+   "fr": "Un boîtier rectangulaire bleu de 42,5 mm et un cadran transparent qui dévoile tout le mouvement automatique japonais : la Console est la Nubeo la plus originale de notre sélection. Série limitée, étanche à 50 m.",
+   "en": "A 42.5 mm blue rectangular case and a transparent dial revealing the whole Japanese automatic movement: the Console is the most original Nubeo in our selection. Limited series, water resistant to 50 m.",
+   "de": "Ein blaues, rechteckiges 42,5-mm-Gehäuse und ein transparentes Zifferblatt, das das ganze japanische Automatikwerk zeigt: Die Console ist die originellste Nubeo unserer Auswahl. Limitierte Serie, wasserdicht bis 50 m.",
+   "es": "Una caja rectangular azul de 42,5 mm y una esfera transparente que deja ver todo el movimiento automático japonés: el Console es el Nubeo más original de nuestra selección. Serie limitada, resistente al agua hasta 50 m.",
+   "it": "Una cassa rettangolare blu da 42,5 mm e un quadrante trasparente che svela tutto il movimento automatico giapponese: il Console è il Nubeo più originale della nostra selezione. Serie limitata, impermeabile fino a 50 m.",
+   "nl": "Een blauwe rechthoekige kast van 42,5 mm en een transparante wijzerplaat die het hele Japanse automatische uurwerk laat zien: de Console is de origineelste Nubeo van onze selectie. Gelimiteerde oplage, waterdicht tot 50 m."
+  },
+  "Spinnaker Fleuss Automatic Spongebob Squarepants Shell Mates Limited Edition": {
+   "fr": "Une Fleuss de 43 mm aux couleurs pop, avec un clin d'œil à Gary, l'escargot de Bob l'éponge. Mouvement automatique japonais avec petite seconde, verre saphir, étanche à 150 m. Une plongeuse sérieuse qui ne se prend pas au sérieux.",
+   "en": "A 43 mm Fleuss in pop colours, with a nod to Gary, SpongeBob's snail. Japanese automatic movement with small seconds, sapphire crystal, water resistant to 150 m. A serious diver that doesn't take itself too seriously.",
+   "de": "Eine 43-mm-Fleuss in Pop-Farben, mit einem Augenzwinkern an Gary, SpongeBobs Schnecke. Japanisches Automatikwerk mit kleiner Sekunde, Saphirglas, wasserdicht bis 150 m. Eine ernsthafte Taucheruhr, die sich selbst nicht zu ernst nimmt.",
+   "es": "Un Fleuss de 43 mm en colores pop, con un guiño a Gary, el caracol de Bob Esponja. Movimiento automático japonés con pequeño segundero, cristal de zafiro, resistente al agua hasta 150 m. Un reloj de buceo serio que no se toma demasiado en serio.",
+   "it": "Un Fleuss da 43 mm dai colori pop, con un omaggio a Gary, la lumaca di SpongeBob. Movimento automatico giapponese con piccoli secondi, vetro zaffiro, impermeabile fino a 150 m. Un subacqueo serio che non si prende troppo sul serio.",
+   "nl": "Een Fleuss van 43 mm in popkleuren, met een knipoog naar Gary, de slak van SpongeBob. Japans automatisch uurwerk met kleine secondewijzer, saffierglas, waterdicht tot 150 m. Een serieus duikhorloge dat zichzelf niet te serieus neemt."
+  },
+  "Spinnaker Fleuss Automatic DREW Brophy Surfers Journey Limited Edition": {
+   "fr": "Une édition limitée imaginée avec Drew Brophy, artiste de l'univers du surf : cadran multicolore, lunette bleue et orange. Mouvement automatique japonais avec date, verre saphir, 43 mm, étanche à 150 m.",
+   "en": "A limited edition created with Drew Brophy, an artist from the surf world: multicoloured dial, blue and orange bezel. Japanese automatic movement with date, sapphire crystal, 43 mm, water resistant to 150 m.",
+   "de": "Eine limitierte Edition, gestaltet mit Drew Brophy, einem Künstler aus der Surfwelt: mehrfarbiges Zifferblatt, blau-orange Lünette. Japanisches Automatikwerk mit Datum, Saphirglas, 43 mm, wasserdicht bis 150 m.",
+   "es": "Una edición limitada creada con Drew Brophy, artista del mundo del surf: esfera multicolor y bisel azul y naranja. Movimiento automático japonés con fecha, cristal de zafiro, 43 mm, resistente al agua hasta 150 m.",
+   "it": "Un'edizione limitata ideata con Drew Brophy, artista del mondo del surf: quadrante multicolore, lunetta blu e arancione. Movimento automatico giapponese con data, vetro zaffiro, 43 mm, impermeabile fino a 150 m.",
+   "nl": "Een gelimiteerde editie bedacht met Drew Brophy, kunstenaar uit de surfwereld: veelkleurige wijzerplaat, blauw-oranje lunette. Japans automatisch uurwerk met datum, saffierglas, 43 mm, waterdicht tot 150 m."
+  },
+  "Nubeo Elysium Automatic NASA Limited Edition": {
+   "fr": "Une édition limitée NASA, sur un boîtier tonneau de 45 mm. Mouvement automatique japonais avec date, étanche à 50 m. Pour les amateurs d'espace qui veulent une montre au caractère affirmé.",
+   "en": "A NASA limited edition on a 45 mm tonneau case. Japanese automatic movement with date, water resistant to 50 m. For space lovers who want a watch with real character.",
+   "de": "Eine limitierte NASA-Edition mit 45-mm-Tonneau-Gehäuse. Japanisches Automatikwerk mit Datum, wasserdicht bis 50 m. Für Weltraumfans, die eine Uhr mit Charakter suchen.",
+   "es": "Una edición limitada NASA con caja tonneau de 45 mm. Movimiento automático japonés con fecha, resistente al agua hasta 50 m. Para los amantes del espacio que buscan un reloj con carácter.",
+   "it": "Un'edizione limitata NASA con cassa tonneau da 45 mm. Movimento automatico giapponese con data, impermeabile fino a 50 m. Per gli appassionati di spazio che vogliono un orologio dal carattere deciso.",
+   "nl": "Een gelimiteerde NASA-editie met een tonneaukast van 45 mm. Japans automatisch uurwerk met datum, waterdicht tot 50 m. Voor ruimtevaartliefhebbers die een horloge met karakter willen."
+  },
+  "Earnshaw Scientists Faraday Double Barrel": {
+   "fr": "Rendant hommage au physicien Michael Faraday, cette Earnshaw utilise un mouvement automatique à double barillet, comme l'indique son nom. Boîtier noir de 44 mm, cadran noir et or rose, bracelet en cuir véritable. Étanche à 50 m.",
+   "en": "Paying tribute to the physicist Michael Faraday, this Earnshaw uses a double-barrel automatic movement, as its name says. 44 mm black case, black and rose-gold dial, genuine leather strap. Water resistant to 50 m.",
+   "de": "Als Hommage an den Physiker Michael Faraday verwendet diese Earnshaw ein Automatikwerk mit Doppelfederhaus, wie der Name sagt. Schwarzes 44-mm-Gehäuse, Zifferblatt in Schwarz und Roségold, Echtlederarmband. Wasserdicht bis 50 m.",
+   "es": "Como homenaje al físico Michael Faraday, este Earnshaw utiliza un movimiento automático de doble barrilete, como indica su nombre. Caja negra de 44 mm, esfera negra y oro rosa, correa de piel auténtica. Resistente al agua hasta 50 m.",
+   "it": "In omaggio al fisico Michael Faraday, questo Earnshaw utilizza un movimento automatico a doppio bariletto, come dice il nome. Cassa nera da 44 mm, quadrante nero e oro rosa, cinturino in vera pelle. Impermeabile fino a 50 m.",
+   "nl": "Als eerbetoon aan natuurkundige Michael Faraday gebruikt deze Earnshaw een automatisch uurwerk met dubbele veerhuis, zoals de naam zegt. Zwarte kast van 44 mm, wijzerplaat in zwart en roségoud, band van echt leer. Waterdicht tot 50 m."
+  },
+  "Spinnaker Bradner Automatic": {
+   "fr": "La Bradner reprend les codes des plongeuses classiques : lunette graduée, 42 mm, étanchéité de 180 m. Mouvement automatique japonais avec date. Une plongeuse polyvalente, aussi à l'aise en mer qu'en ville.",
+   "en": "The Bradner takes the codes of classic divers: graduated bezel, 42 mm, 180 m water resistance. Japanese automatic movement with date. A versatile diver, as comfortable at sea as in town.",
+   "de": "Die Bradner greift die Codes klassischer Taucheruhren auf: graduierte Lünette, 42 mm, 180 m Wasserdichtigkeit. Japanisches Automatikwerk mit Datum. Eine vielseitige Taucheruhr, auf See ebenso zu Hause wie in der Stadt.",
+   "es": "El Bradner recoge los códigos de los relojes de buceo clásicos: bisel graduado, 42 mm y 180 m de hermeticidad. Movimiento automático japonés con fecha. Un reloj de buceo versátil, tan cómodo en el mar como en la ciudad.",
+   "it": "Il Bradner riprende i codici dei subacquei classici: lunetta graduata, 42 mm, impermeabilità di 180 m. Movimento automatico giapponese con data. Un subacqueo versatile, a suo agio in mare come in città.",
+   "nl": "De Bradner neemt de codes van klassieke duikhorloges over: lunette met schaalverdeling, 42 mm, waterdicht tot 180 m. Japans automatisch uurwerk met datum. Een veelzijdig duikhorloge, op zee net zo thuis als in de stad."
+  },
+  "Spinnaker Bradner": {
+   "fr": "La Bradner dans sa version la plus sobre, sur bracelet acier ou cuir : 42 mm, étanche à 180 m, mouvement automatique japonais avec date. Sobre et robuste, c'est la Spinnaker idéale pour une première montre de plongée.",
+   "en": "The Bradner in its most understated version, on a steel bracelet or leather strap: 42 mm, water resistant to 180 m, Japanese automatic movement with date. Simple and robust, it is the ideal Spinnaker for a first diving watch.",
+   "de": "Die Bradner in ihrer schlichtesten Version, am Edelstahl- oder Lederarmband: 42 mm, wasserdicht bis 180 m, japanisches Automatikwerk mit Datum. Schlicht und robust – die ideale Spinnaker als erste Taucheruhr.",
+   "es": "El Bradner en su versión más sobria, con brazalete de acero o correa de piel: 42 mm, resistente al agua hasta 180 m, movimiento automático japonés con fecha. Sencillo y robusto, es el Spinnaker ideal como primer reloj de buceo.",
+   "it": "Il Bradner nella sua versione più sobria, con bracciale in acciaio o cinturino in pelle: 42 mm, impermeabile fino a 180 m, movimento automatico giapponese con data. Semplice e robusto, è lo Spinnaker ideale come primo orologio da immersione.",
+   "nl": "De Bradner in zijn meest sobere versie, aan een stalen of leren band: 42 mm, waterdicht tot 180 m, Japans automatisch uurwerk met datum. Eenvoudig en robuust: de ideale Spinnaker als eerste duikhorloge."
+  },
+  "Trendy Kiss Adèle": {
+   "fr": "Un boîtier rond de 26 mm orné d'une pierre et un cadran en nacre aux reflets changeants : Adèle est une montre-bijou délicate, à porter seule ou avec des bracelets. En argenté ou doré rose, sur bracelet métal assorti.",
+   "en": "A 26 mm round case set with a stone and a mother-of-pearl dial with shifting reflections: Adèle is a delicate jewellery watch, to wear alone or with bracelets. In silver or rose gold tone, on a matching metal bracelet.",
+   "de": "Ein rundes 26-mm-Gehäuse mit Stein und ein Perlmuttzifferblatt mit wechselnden Reflexen: Adèle ist eine zarte Schmuckuhr, allein oder mit Armbändern zu tragen. In Silber oder Roségold, am passenden Metallarmband.",
+   "es": "Una caja redonda de 26 mm adornada con una piedra y una esfera de nácar con reflejos cambiantes: Adèle es un delicado reloj joya, para llevar solo o con pulseras. En plateado u oro rosa, con brazalete metálico a juego.",
+   "it": "Una cassa rotonda da 26 mm ornata da una pietra e un quadrante in madreperla dai riflessi cangianti: Adèle è un delicato orologio gioiello, da portare da solo o con altri bracciali. Argentato o oro rosa, con bracciale in metallo abbinato.",
+   "nl": "Een ronde kast van 26 mm met een steen en een parelmoeren wijzerplaat met wisselende reflecties: Adèle is een fijn sieradenhorloge, alleen of met armbanden te dragen. In zilver of roségoud, aan een bijpassende metalen band."
+  },
+  "Trendy Kiss Agathe": {
+   "fr": "Le charme des montres rectangulaires d'inspiration vintage, dans un format fin de 21,5 × 26,3 mm. Deux aiguilles, une lecture épurée : Agathe s'accorde aussi bien avec un pull qu'avec une tenue habillée.",
+   "en": "The charm of vintage-inspired rectangular watches, in a slim 21.5 × 26.3 mm format. Two hands and a clean read: Agathe goes as well with a jumper as with a dressy outfit.",
+   "de": "Der Charme rechteckiger Uhren im Vintage-Stil, im schlanken Format von 21,5 × 26,3 mm. Zwei Zeiger, klare Ablesbarkeit: Agathe passt zum Pullover ebenso wie zum eleganten Outfit.",
+   "es": "El encanto de los relojes rectangulares de inspiración vintage, en un formato fino de 21,5 × 26,3 mm. Dos agujas y una lectura depurada: Agathe combina tanto con un jersey como con un look arreglado.",
+   "it": "Il fascino degli orologi rettangolari di ispirazione vintage, in un formato sottile da 21,5 × 26,3 mm. Due lancette, una lettura essenziale: Agathe si abbina sia a un maglione sia a un look elegante.",
+   "nl": "De charme van rechthoekige horloges in vintagestijl, in een slank formaat van 21,5 × 26,3 mm. Twee wijzers en een strakke afleesbaarheid: Agathe past bij een trui net zo goed als bij een nette outfit."
+  },
+  "Trendy Kiss Angèle": {
+   "fr": "Petite montre ronde de 23,5 mm au boîtier empierré qui accroche la lumière, cadran blanc mat très lisible : Angèle apporte une touche de brillance discrète au quotidien. En argenté ou doré rose.",
+   "en": "A small 23.5 mm round watch with a stone-set case that catches the light and a very legible matte white dial: Angèle adds a discreet touch of sparkle to every day. In silver or rose gold tone.",
+   "de": "Eine kleine runde 23,5-mm-Uhr mit funkelndem, steinbesetztem Gehäuse und sehr gut ablesbarem mattweißem Zifferblatt: Angèle bringt dezenten Glanz in den Alltag. In Silber oder Roségold.",
+   "es": "Un pequeño reloj redondo de 23,5 mm con caja engastada que atrapa la luz y esfera blanca mate muy legible: Angèle aporta un toque de brillo discreto al día a día. En plateado u oro rosa.",
+   "it": "Un piccolo orologio rotondo da 23,5 mm con cassa tempestata che cattura la luce e quadrante bianco opaco molto leggibile: Angèle aggiunge un tocco di brillantezza discreta alla quotidianità. Argentato o oro rosa.",
+   "nl": "Een klein rond horloge van 23,5 mm met een kast vol steentjes die het licht vangt en een goed leesbare matwitte wijzerplaat: Angèle brengt een vleugje discrete glans in het dagelijks leven. In zilver of roségoud."
+  },
+  "Trendy Kiss Anita": {
+   "fr": "Un boîtier doré de 32 mm, un cadran argenté soleillé et un bracelet en cuir véritable bleu verni : Anita joue le contraste des couleurs avec élégance.",
+   "en": "A 32 mm gold-tone case, a silver sunray dial and a blue patent genuine leather strap: Anita plays on colour contrast with elegance.",
+   "de": "Ein goldfarbenes 32-mm-Gehäuse, ein silbernes Sonnenschliff-Zifferblatt und ein blaues Lackarmband aus Echtleder: Anita spielt elegant mit Farbkontrasten.",
+   "es": "Una caja dorada de 32 mm, una esfera plateada rayos de sol y una correa de piel auténtica azul charolada: Anita juega con el contraste de colores con elegancia.",
+   "it": "Una cassa dorata da 32 mm, un quadrante argentato soleil e un cinturino in vera pelle blu verniciata: Anita gioca con eleganza sul contrasto di colori.",
+   "nl": "Een goudkleurige kast van 32 mm, een zilveren zonnestraalwijzerplaat en een blauwe gelakte band van echt leer: Anita speelt elegant met kleurcontrast."
+  },
+  "Trendy Kiss Apolline": {
+   "fr": "Un boîtier carré de 25 mm et un bracelet en cuir verni brillant : Apolline a l'allure des montres rétro chic. Son cadran soleillé argenté s'associe à plusieurs couleurs de bracelet.",
+   "en": "A 25 mm square case and a glossy patent leather strap: Apolline has the look of chic retro watches. Its silver sunray dial pairs with several strap colours.",
+   "de": "Ein quadratisches 25-mm-Gehäuse und ein glänzendes Lackleder-Armband: Apolline hat den Look schicker Retro-Uhren. Ihr silbernes Sonnenschliff-Zifferblatt passt zu mehreren Armbandfarben.",
+   "es": "Una caja cuadrada de 25 mm y una correa de charol brillante: Apolline tiene el aire de los relojes retro chic. Su esfera plateada rayos de sol combina con varios colores de correa.",
+   "it": "Una cassa quadrata da 25 mm e un cinturino in vernice lucida: Apolline ha il fascino degli orologi rétro chic. Il quadrante argentato soleil si abbina a diversi colori di cinturino.",
+   "nl": "Een vierkante kast van 25 mm en een glanzende lakleren band: Apolline heeft de uitstraling van chique retrohorloges. De zilveren zonnestraalwijzerplaat past bij verschillende bandkleuren."
+  },
+  "Trendy Kiss Ariete": {
+   "fr": "Un boîtier rond doré rose de 32,2 mm serti de strass, un cadran gris soleillé et un bracelet en acier inoxydable : Ariete est la plus glamour de la collection.",
+   "en": "A 32.2 mm rose gold-tone round case set with rhinestones, a grey sunray dial and a stainless steel bracelet: Ariete is the most glamorous of the collection.",
+   "de": "Ein rundes, roségoldfarbenes 32,2-mm-Gehäuse mit Strass, ein graues Sonnenschliff-Zifferblatt und ein Edelstahlarmband: Ariete ist die glamouröseste der Kollektion.",
+   "es": "Una caja redonda en oro rosa de 32,2 mm con strass, una esfera gris rayos de sol y un brazalete de acero inoxidable: Ariete es el más glamuroso de la colección.",
+   "it": "Una cassa rotonda oro rosa da 32,2 mm con strass, un quadrante grigio soleil e un bracciale in acciaio inossidabile: Ariete è il più glamour della collezione.",
+   "nl": "Een ronde roségoudkleurige kast van 32,2 mm met strass, een grijze zonnestraalwijzerplaat en een band van roestvrij staal: Ariete is de meest glamoureuze van de collectie."
+  },
+  "Trendy Kiss Astrid": {
+   "fr": "Une montre-bracelet : le bracelet semi-rigide doré rose, orné d'un motif cœur et d'une pierre, se porte comme un jonc. Petit boîtier de 22 mm, cadran blanc mat. Une jolie idée de cadeau.",
+   "en": "A bangle watch: the rose gold-tone semi-rigid bracelet, decorated with a heart motif and a stone, is worn like a bangle. Small 22 mm case, matte white dial. A lovely gift idea.",
+   "de": "Eine Armreifuhr: Das halbstarre, roségoldfarbene Armband mit Herzmotiv und Stein wird wie ein Armreif getragen. Kleines 22-mm-Gehäuse, mattweißes Zifferblatt. Eine schöne Geschenkidee.",
+   "es": "Un reloj brazalete: la pulsera semirrígida en oro rosa, con un motivo de corazón y una piedra, se lleva como un brazalete. Pequeña caja de 22 mm y esfera blanca mate. Una bonita idea de regalo.",
+   "it": "Un orologio bracciale: il bracciale semirigido oro rosa, decorato con un cuore e una pietra, si porta come un bangle. Piccola cassa da 22 mm, quadrante bianco opaco. Una bella idea regalo.",
+   "nl": "Een armbandhorloge: de halfstijve roségoudkleurige band met hartmotief en steen draag je als een bangle. Kleine kast van 22 mm, matwitte wijzerplaat. Een mooi cadeau-idee."
+  },
+  "Trendy Kiss Barbara": {
+   "fr": "Un boîtier rond de 28,8 mm empierré, un cadran soleillé argent et un bracelet en acier : Barbara est une montre habillée, facile à porter du matin au soir. En argenté ou doré rose.",
+   "en": "A 28.8 mm stone-set round case, a silver sunray dial and a steel bracelet: Barbara is a dressy watch, easy to wear from morning to night. In silver or rose gold tone.",
+   "de": "Ein rundes, steinbesetztes 28,8-mm-Gehäuse, ein silbernes Sonnenschliff-Zifferblatt und ein Edelstahlarmband: Barbara ist eine elegante Uhr, die man von morgens bis abends trägt. In Silber oder Roségold.",
+   "es": "Una caja redonda engastada de 28,8 mm, una esfera plateada rayos de sol y un brazalete de acero: Barbara es un reloj de vestir, fácil de llevar de la mañana a la noche. En plateado u oro rosa.",
+   "it": "Una cassa rotonda tempestata da 28,8 mm, un quadrante argentato soleil e un bracciale in acciaio: Barbara è un orologio elegante, facile da portare dalla mattina alla sera. Argentato o oro rosa.",
+   "nl": "Een ronde kast van 28,8 mm met steentjes, een zilveren zonnestraalwijzerplaat en een stalen band: Barbara is een chic horloge dat je van 's ochtends tot 's avonds draagt. In zilver of roségoud."
+  },
+  "Trendy Kiss Charlie": {
+   "fr": "Un boîtier ovale de 19 × 25 mm, des chiffres arabes et le logo TK en relief sur le cadran : Charlie a un style rétro plein de charme. Plusieurs versions, sur bracelet milanais ou en cuir.",
+   "en": "A 19 × 25 mm oval case, Arabic numerals and the TK logo in relief on the dial: Charlie has charming retro style. Several versions, on a Milanese mesh or leather strap.",
+   "de": "Ein ovales Gehäuse von 19 × 25 mm, arabische Ziffern und das TK-Logo im Relief: Charlie hat charmanten Retro-Stil. Mehrere Versionen, am Milanaise- oder Lederarmband.",
+   "es": "Una caja ovalada de 19 × 25 mm, números arábigos y el logo TK en relieve en la esfera: Charlie tiene un estilo retro lleno de encanto. Varias versiones, con malla milanesa o correa de piel.",
+   "it": "Una cassa ovale da 19 × 25 mm, numeri arabi e il logo TK in rilievo sul quadrante: Charlie ha uno stile rétro pieno di fascino. Diverse versioni, con maglia milanese o cinturino in pelle.",
+   "nl": "Een ovale kast van 19 × 25 mm, Arabische cijfers en het TK-logo in reliëf op de wijzerplaat: Charlie heeft een charmante retrostijl. Verschillende versies, aan een milanese of leren band."
+  },
+  "Trendy Kiss Charlotte": {
+   "fr": "Un boîtier rond de 26 mm, trois aiguilles et des index bâtons en relief, sur un bracelet en mailles milanaises souple et léger : Charlotte est une montre classique et raffinée pour tous les jours.",
+   "en": "A 26 mm round case, three hands and raised baton indexes, on a soft, light Milanese mesh bracelet: Charlotte is a classic, refined everyday watch.",
+   "de": "Ein rundes 26-mm-Gehäuse, drei Zeiger und erhabene Strichindizes an einem weichen, leichten Milanaise-Armband: Charlotte ist eine klassische, raffinierte Uhr für jeden Tag.",
+   "es": "Una caja redonda de 26 mm, tres agujas e índices de bastón en relieve, sobre una malla milanesa suave y ligera: Charlotte es un reloj clásico y refinado para todos los días.",
+   "it": "Una cassa rotonda da 26 mm, tre lancette e indici a bastone in rilievo, su una maglia milanese morbida e leggera: Charlotte è un orologio classico e raffinato per tutti i giorni.",
+   "nl": "Een ronde kast van 26 mm, drie wijzers en verhoogde staafindexen, aan een soepele, lichte milanese band: Charlotte is een klassiek en verfijnd horloge voor elke dag."
+  },
+  "Trendy Kiss Clotilde": {
+   "fr": "Petite montre ronde de 23 mm sur un bracelet en métal aux maillons empierrés : Clotilde se porte comme un bijou. Trois aiguilles, avec un cadran nacré ou soleillé selon la version.",
+   "en": "A small 23 mm round watch on a metal bracelet with stone-set links: Clotilde is worn like a piece of jewellery. Three hands, with a mother-of-pearl or sunray dial depending on the version.",
+   "de": "Eine kleine runde 23-mm-Uhr an einem Metallarmband mit steinbesetzten Gliedern: Clotilde trägt sich wie ein Schmuckstück. Drei Zeiger, je nach Version mit Perlmutt- oder Sonnenschliff-Zifferblatt.",
+   "es": "Un pequeño reloj redondo de 23 mm con brazalete metálico de eslabones engastados: Clotilde se lleva como una joya. Tres agujas, con esfera de nácar o rayos de sol según la versión.",
+   "it": "Un piccolo orologio rotondo da 23 mm su un bracciale in metallo con maglie tempestate: Clotilde si porta come un gioiello. Tre lancette, con quadrante in madreperla o soleil a seconda della versione.",
+   "nl": "Een klein rond horloge van 23 mm aan een metalen band met schakels vol steentjes: Clotilde draag je als een sieraad. Drie wijzers, met parelmoeren of zonnestraalwijzerplaat afhankelijk van de versie."
+  },
+  "Trendy Kiss Constance": {
+   "fr": "Un boîtier rond doré rose de 23 mm, un cadran blanc et un bracelet en cuir blanc : une montre douce et lumineuse, idéale pour l'été.",
+   "en": "A 23 mm rose gold-tone round case, a white dial and a white leather strap: a soft, luminous watch, ideal for summer.",
+   "de": "Ein rundes, roségoldfarbenes 23-mm-Gehäuse, ein weißes Zifferblatt und ein weißes Lederarmband: eine sanfte, strahlende Uhr, ideal für den Sommer.",
+   "es": "Una caja redonda en oro rosa de 23 mm, una esfera blanca y una correa de piel blanca: un reloj suave y luminoso, ideal para el verano.",
+   "it": "Una cassa rotonda oro rosa da 23 mm, un quadrante bianco e un cinturino in pelle bianca: un orologio delicato e luminoso, ideale per l'estate.",
+   "nl": "Een ronde roségoudkleurige kast van 23 mm, een witte wijzerplaat en een witte leren band: een zacht en stralend horloge, ideaal voor de zomer."
+  },
+  "Trendy Kiss Céleste": {
+   "fr": "Un boîtier en forme d'ogive de 19,2 × 23 mm, empierré, sur un bracelet semi-rigide en partie serti : Céleste est une vraie montre-bijou, aussi précieuse qu'un bracelet.",
+   "en": "A 19.2 × 23 mm ogive-shaped, stone-set case on a partly set semi-rigid bracelet: Céleste is a true jewellery watch, as precious as a bracelet.",
+   "de": "Ein spitzbogenförmiges, steinbesetztes Gehäuse von 19,2 × 23 mm an einem teilweise besetzten, halbstarren Armband: Céleste ist eine echte Schmuckuhr, so kostbar wie ein Armband.",
+   "es": "Una caja en forma de ojiva de 19,2 × 23 mm, engastada, sobre un brazalete semirrígido parcialmente engastado: Céleste es un auténtico reloj joya, tan precioso como una pulsera.",
+   "it": "Una cassa a forma di ogiva da 19,2 × 23 mm, tempestata, su un bracciale semirigido in parte incastonato: Céleste è un vero orologio gioiello, prezioso come un bracciale.",
+   "nl": "Een ogiefvormige kast van 19,2 × 23 mm met steentjes, aan een halfstijve band die deels bezet is: Céleste is een echt sieradenhorloge, zo kostbaar als een armband."
+  },
+  "Trendy Kiss Elisabeth": {
+   "fr": "Un boîtier rond de 25,8 mm, un cadran soleillé argent et un bracelet métal assorti : Elisabeth est l'élégance simple, à porter tous les jours. En argenté ou doré rose.",
+   "en": "A 25.8 mm round case, a silver sunray dial and a matching metal bracelet: Elisabeth is simple elegance, for every day. In silver or rose gold tone.",
+   "de": "Ein rundes 25,8-mm-Gehäuse, ein silbernes Sonnenschliff-Zifferblatt und ein passendes Metallarmband: Elisabeth steht für schlichte Eleganz im Alltag. In Silber oder Roségold.",
+   "es": "Una caja redonda de 25,8 mm, una esfera plateada rayos de sol y un brazalete metálico a juego: Elisabeth es la elegancia sencilla para cada día. En plateado u oro rosa.",
+   "it": "Una cassa rotonda da 25,8 mm, un quadrante argentato soleil e un bracciale in metallo abbinato: Elisabeth è l'eleganza semplice, per tutti i giorni. Argentato o oro rosa.",
+   "nl": "Een ronde kast van 25,8 mm, een zilveren zonnestraalwijzerplaat en een bijpassende metalen band: Elisabeth is eenvoudige elegantie voor elke dag. In zilver of roségoud."
+  },
+  "Trendy Kiss Erin": {
+   "fr": "Un boîtier rond de 26,5 mm et un cadran blanc mat très lisible : Erin est la montre essentielle par excellence. À choisir sur bracelet métal ou en cuir, selon le style.",
+   "en": "A 26.5 mm round case and a very legible matte white dial: Erin is the essential watch par excellence. Choose it on a metal bracelet or a leather strap, depending on your style.",
+   "de": "Ein rundes 26,5-mm-Gehäuse und ein sehr gut ablesbares mattweißes Zifferblatt: Erin ist die Basis-Uhr schlechthin. Je nach Stil am Metall- oder Lederarmband.",
+   "es": "Una caja redonda de 26,5 mm y una esfera blanca mate muy legible: Erin es el reloj esencial por excelencia. Con brazalete metálico o correa de piel, según el estilo.",
+   "it": "Una cassa rotonda da 26,5 mm e un quadrante bianco opaco molto leggibile: Erin è l'orologio essenziale per eccellenza. Con bracciale in metallo o cinturino in pelle, secondo lo stile.",
+   "nl": "Een ronde kast van 26,5 mm en een goed leesbare matwitte wijzerplaat: Erin is hét basishorloge. Aan een metalen of leren band, afhankelijk van je stijl."
+  },
+  "Trendy Kiss Estelle": {
+   "fr": "Un boîtier rond de 30 mm, un cadran blanc mat et un bracelet en cuir noir : Estelle est une montre sobre et intemporelle, en argenté ou doré.",
+   "en": "A 30 mm round case, a matte white dial and a black leather strap: Estelle is a simple, timeless watch, in silver or gold tone.",
+   "de": "Ein rundes 30-mm-Gehäuse, ein mattweißes Zifferblatt und ein schwarzes Lederarmband: Estelle ist schlicht und zeitlos, in Silber oder Gold.",
+   "es": "Una caja redonda de 30 mm, una esfera blanca mate y una correa de piel negra: Estelle es un reloj sobrio y atemporal, en plateado o dorado.",
+   "it": "Una cassa rotonda da 30 mm, un quadrante bianco opaco e un cinturino in pelle nera: Estelle è un orologio sobrio e senza tempo, argentato o dorato.",
+   "nl": "Een ronde kast van 30 mm, een matwitte wijzerplaat en een zwarte leren band: Estelle is sober en tijdloos, in zilver of goud."
+  },
+  "Trendy Kiss Georgia": {
+   "fr": "Une fleur en relief orne le cadran de ce boîtier rond de 30 mm : Georgia apporte une touche romantique, sur bracelet en cuir. Plusieurs coloris.",
+   "en": "A raised flower decorates the dial of this 30 mm round case: Georgia adds a romantic touch, on a leather strap. Several colours.",
+   "de": "Eine erhabene Blume ziert das Zifferblatt dieses runden 30-mm-Gehäuses: Georgia bringt eine romantische Note, am Lederarmband. Mehrere Farben.",
+   "es": "Una flor en relieve adorna la esfera de esta caja redonda de 30 mm: Georgia aporta un toque romántico, con correa de piel. Varios colores.",
+   "it": "Un fiore in rilievo decora il quadrante di questa cassa rotonda da 30 mm: Georgia aggiunge un tocco romantico, con cinturino in pelle. Diversi colori.",
+   "nl": "Een bloem in reliëf siert de wijzerplaat van deze ronde kast van 30 mm: Georgia brengt een romantische touch, aan een leren band. Verschillende kleuren."
+  },
+  "Trendy Kiss Héméra": {
+   "fr": "Un boîtier rond de 32 mm : Héméra se décline en plusieurs styles, du cadran en pierres naturelles aux versions plus classiques avec chiffres. Sur bracelet en cuir ou milanais : une montre facile à vivre, avec du caractère.",
+   "en": "A 32 mm round case: Héméra comes in several styles, from a natural-stone dial to more classic versions with numerals. On a leather strap or Milanese mesh: an easy-going watch with character.",
+   "de": "Ein rundes 32-mm-Gehäuse: Héméra gibt es in mehreren Stilen, vom Zifferblatt aus Natursteinen bis zu klassischeren Versionen mit Ziffern. Am Leder- oder Milanaise-Armband: eine unkomplizierte Uhr mit Charakter.",
+   "es": "Una caja redonda de 32 mm: Héméra se declina en varios estilos, desde la esfera de piedras naturales hasta versiones más clásicas con números. Con correa de piel o malla milanesa: un reloj fácil de llevar y con carácter.",
+   "it": "Una cassa rotonda da 32 mm: Héméra si declina in diversi stili, dal quadrante in pietre naturali alle versioni più classiche con numeri. Con cinturino in pelle o maglia milanese: un orologio facile da portare, con carattere.",
+   "nl": "Een ronde kast van 32 mm: Héméra bestaat in verschillende stijlen, van een wijzerplaat met natuursteen tot klassiekere versies met cijfers. Aan een leren of milanese band: een makkelijk horloge met karakter."
+  },
+  "Trendy Kiss Irène": {
+   "fr": "Un boîtier rond de 30,3 mm et un bracelet effet satin : Irène a une allure douce et féminine. Plusieurs harmonies de couleurs.",
+   "en": "A 30.3 mm round case and a satin-effect strap: Irène has a soft, feminine look. Several colour combinations.",
+   "de": "Ein rundes 30,3-mm-Gehäuse und ein Armband in Satinoptik: Irène wirkt sanft und feminin. Mehrere Farbkombinationen.",
+   "es": "Una caja redonda de 30,3 mm y una correa efecto satén: Irène tiene un aire suave y femenino. Varias combinaciones de colores.",
+   "it": "Una cassa rotonda da 30,3 mm e un cinturino effetto raso: Irène ha un'aria delicata e femminile. Diverse combinazioni di colori.",
+   "nl": "Een ronde kast van 30,3 mm en een band met satijneffect: Irène oogt zacht en vrouwelijk. Verschillende kleurcombinaties."
+  },
+  "Trendy Kiss Jeanne": {
+   "fr": "Un boîtier rond doré rose de 28,5 mm orné d'une pierre, un cadran soleillé et un bracelet en acier inoxydable : Jeanne allie éclat et simplicité.",
+   "en": "A 28.5 mm rose gold-tone round case set with a stone, a sunray dial and a stainless steel bracelet: Jeanne combines sparkle and simplicity.",
+   "de": "Ein rundes, roségoldfarbenes 28,5-mm-Gehäuse mit Stein, ein Sonnenschliff-Zifferblatt und ein Edelstahlarmband: Jeanne verbindet Glanz und Schlichtheit.",
+   "es": "Una caja redonda en oro rosa de 28,5 mm adornada con una piedra, una esfera rayos de sol y un brazalete de acero inoxidable: Jeanne une brillo y sencillez.",
+   "it": "Una cassa rotonda oro rosa da 28,5 mm ornata da una pietra, un quadrante soleil e un bracciale in acciaio inossidabile: Jeanne unisce brillantezza e semplicità.",
+   "nl": "Een ronde roségoudkleurige kast van 28,5 mm met een steen, een zonnestraalwijzerplaat en een band van roestvrij staal: Jeanne combineert glans en eenvoud."
+  },
+  "Trendy Kiss Judith": {
+   "fr": "Un petit boîtier ovale doré rose de 20 mm, un cadran soleillé noir et un bracelet en métal : Judith est discrète et chic, pour les poignets fins.",
+   "en": "A small 20 mm rose gold-tone oval case, a black sunray dial and a metal bracelet: Judith is discreet and chic, for slim wrists.",
+   "de": "Ein kleines ovales, roségoldfarbenes 20-mm-Gehäuse, ein schwarzes Sonnenschliff-Zifferblatt und ein Metallarmband: Judith ist dezent und schick, für schmale Handgelenke.",
+   "es": "Una pequeña caja ovalada en oro rosa de 20 mm, una esfera negra rayos de sol y un brazalete metálico: Judith es discreta y chic, para muñecas finas.",
+   "it": "Una piccola cassa ovale oro rosa da 20 mm, un quadrante nero soleil e un bracciale in metallo: Judith è discreta e chic, per polsi sottili.",
+   "nl": "Een kleine ovale roségoudkleurige kast van 20 mm, een zwarte zonnestraalwijzerplaat en een metalen band: Judith is discreet en chic, voor smalle polsen."
+  },
+  "Trendy Kiss Julia": {
+   "fr": "Un boîtier carré de 20,2 × 22,3 mm et deux aiguilles : Julia a un style rétro très tendance. Sur bracelet milanais ou en cuir, selon la version.",
+   "en": "A 20.2 × 22.3 mm square case and two hands: Julia has a very on-trend retro style. On a Milanese mesh or leather strap, depending on the version.",
+   "de": "Ein quadratisches Gehäuse von 20,2 × 22,3 mm und zwei Zeiger: Julia hat einen sehr angesagten Retro-Stil. Je nach Version am Milanaise- oder Lederarmband.",
+   "es": "Una caja cuadrada de 20,2 × 22,3 mm y dos agujas: Julia tiene un estilo retro muy de tendencia. Con malla milanesa o correa de piel, según la versión.",
+   "it": "Una cassa quadrata da 20,2 × 22,3 mm e due lancette: Julia ha uno stile rétro molto di tendenza. Con maglia milanese o cinturino in pelle, a seconda della versione.",
+   "nl": "Een vierkante kast van 20,2 × 22,3 mm en twee wijzers: Julia heeft een zeer trendy retrostijl. Aan een milanese of leren band, afhankelijk van de versie."
+  },
+  "Trendy Kiss Juliette": {
+   "fr": "Un boîtier rond de 24 mm, un cadran soleillé argenté et un bracelet semi-rigide qui se porte comme un jonc : Juliette est une montre-bijou légère et lumineuse.",
+   "en": "A 24 mm round case, a silver sunray dial and a semi-rigid bracelet worn like a bangle: Juliette is a light, luminous jewellery watch.",
+   "de": "Ein rundes 24-mm-Gehäuse, ein silbernes Sonnenschliff-Zifferblatt und ein halbstarres Armband, das wie ein Armreif getragen wird: Juliette ist eine leichte, strahlende Schmuckuhr.",
+   "es": "Una caja redonda de 24 mm, una esfera plateada rayos de sol y un brazalete semirrígido que se lleva como una esclava: Juliette es un reloj joya ligero y luminoso.",
+   "it": "Una cassa rotonda da 24 mm, un quadrante argentato soleil e un bracciale semirigido che si porta come un bangle: Juliette è un orologio gioiello leggero e luminoso.",
+   "nl": "Een ronde kast van 24 mm, een zilveren zonnestraalwijzerplaat en een halfstijve band die je als een bangle draagt: Juliette is een licht en stralend sieradenhorloge."
+  },
+  "Trendy Kiss Justine": {
+   "fr": "Un cadran soleillé entouré d'un anneau de strass, un boîtier rond de 26,3 mm et un bracelet en cuir verni : Justine fait briller le poignet avec élégance.",
+   "en": "A sunray dial framed by a ring of rhinestones, a 26.3 mm round case and a patent leather strap: Justine makes the wrist shine with elegance.",
+   "de": "Ein Sonnenschliff-Zifferblatt mit Strassring, ein rundes 26,3-mm-Gehäuse und ein Lackleder-Armband: Justine lässt das Handgelenk elegant glänzen.",
+   "es": "Una esfera rayos de sol rodeada de un anillo de strass, una caja redonda de 26,3 mm y una correa de charol: Justine hace brillar la muñeca con elegancia.",
+   "it": "Un quadrante soleil circondato da un anello di strass, una cassa rotonda da 26,3 mm e un cinturino in vernice: Justine fa brillare il polso con eleganza.",
+   "nl": "Een zonnestraalwijzerplaat omringd door een ring van strass, een ronde kast van 26,3 mm en een lakleren band: Justine laat de pols elegant schitteren."
+  },
+  "Trendy Kiss Kirsten": {
+   "fr": "Tout en doré rose, du boîtier rond de 26 mm au bracelet milanais : Kirsten est une montre monochrome raffinée. Étanche à 10 m : à protéger des éclaboussures.",
+   "en": "All in rose gold tone, from the 26 mm round case to the Milanese mesh bracelet: Kirsten is a refined monochrome watch. Water resistant to 10 m: keep it away from splashes.",
+   "de": "Ganz in Roségold, vom runden 26-mm-Gehäuse bis zum Milanaise-Armband: Kirsten ist eine raffinierte monochrome Uhr. Wasserdicht bis 10 m: vor Spritzwasser schützen.",
+   "es": "Todo en oro rosa, de la caja redonda de 26 mm al brazalete de malla milanesa: Kirsten es un reloj monocromo refinado. Resistente al agua hasta 10 m: protéjalo de las salpicaduras.",
+   "it": "Tutto in oro rosa, dalla cassa rotonda da 26 mm al bracciale in maglia milanese: Kirsten è un raffinato orologio monocromatico. Impermeabile fino a 10 m: da proteggere dagli schizzi.",
+   "nl": "Helemaal in roségoud, van de ronde kast van 26 mm tot de milanese band: Kirsten is een verfijnd monochroom horloge. Waterdicht tot 10 m: bescherm het tegen spatwater."
+  },
+  "Trendy Kiss Lina": {
+   "fr": "Un boîtier rond de 30,5 mm et un cadran lisible : Lina est une montre de tous les jours, déclinée sur bracelet en cuir ou effet satin.",
+   "en": "A 30.5 mm round case and a legible dial: Lina is an everyday watch, available on a leather or satin-effect strap.",
+   "de": "Ein rundes 30,5-mm-Gehäuse und ein gut ablesbares Zifferblatt: Lina ist eine Alltagsuhr, am Leder- oder Satinarmband erhältlich.",
+   "es": "Una caja redonda de 30,5 mm y una esfera legible: Lina es un reloj de diario, con correa de piel o efecto satén.",
+   "it": "Una cassa rotonda da 30,5 mm e un quadrante leggibile: Lina è un orologio per tutti i giorni, con cinturino in pelle o effetto raso.",
+   "nl": "Een ronde kast van 30,5 mm en een goed leesbare wijzerplaat: Lina is een horloge voor elke dag, aan een leren band of een band met satijneffect."
+  },
+  "Trendy Kiss Lise": {
+   "fr": "Un cadran guilloché, ce motif gravé que l'on retrouve en horlogerie fine, dans un boîtier rond de 32 mm : Lise a un charme classique. Sur bracelet en cuir ou milanais.",
+   "en": "A guilloché dial, the engraved pattern found in fine watchmaking, in a 32 mm round case: Lise has classic charm. On a leather strap or Milanese mesh.",
+   "de": "Ein guillochiertes Zifferblatt – das gravierte Muster der feinen Uhrmacherei – in einem runden 32-mm-Gehäuse: Lise hat klassischen Charme. Am Leder- oder Milanaise-Armband.",
+   "es": "Una esfera guilloché, el motivo grabado propio de la alta relojería, en una caja redonda de 32 mm: Lise tiene un encanto clásico. Con correa de piel o malla milanesa.",
+   "it": "Un quadrante guilloché, il motivo inciso tipico dell'alta orologeria, in una cassa rotonda da 32 mm: Lise ha un fascino classico. Con cinturino in pelle o maglia milanese.",
+   "nl": "Een guillochéwijzerplaat, het gegraveerde motief uit de fijne horlogemakerij, in een ronde kast van 32 mm: Lise heeft klassieke charme. Aan een leren of milanese band."
+  },
+  "Trendy Kiss Lou": {
+   "fr": "Un boîtier oblong de 24,2 × 29,5 mm, deux aiguilles et des index en applique, sur bracelet milanais ou en cuir : Lou est l'une des montres les plus élégantes de la marque.",
+   "en": "A 24.2 × 29.5 mm oblong case, two hands and applied indexes, on a Milanese mesh or leather strap: Lou is one of the brand's most elegant watches.",
+   "de": "Ein längliches Gehäuse von 24,2 × 29,5 mm, zwei Zeiger und applizierte Indizes, am Milanaise- oder Lederarmband: Lou gehört zu den elegantesten Uhren der Marke.",
+   "es": "Una caja alargada de 24,2 × 29,5 mm, dos agujas e índices aplicados, con malla milanesa o correa de piel: Lou es uno de los relojes más elegantes de la marca.",
+   "it": "Una cassa allungata da 24,2 × 29,5 mm, due lancette e indici applicati, con maglia milanese o cinturino in pelle: Lou è uno degli orologi più eleganti del marchio.",
+   "nl": "Een langwerpige kast van 24,2 × 29,5 mm, twee wijzers en opgezette indexen, aan een milanese of leren band: Lou is een van de elegantste horloges van het merk."
+  },
+  "Trendy Kiss Louise": {
+   "fr": "Un boîtier rond argenté de 32 mm, un cadran soleillé noir à motif ton sur ton et un bracelet en cuir noir : Louise est sobre et graphique.",
+   "en": "A 32 mm silver-tone round case, a black sunray dial with a tone-on-tone pattern and a black leather strap: Louise is understated and graphic.",
+   "de": "Ein rundes, silberfarbenes 32-mm-Gehäuse, ein schwarzes Sonnenschliff-Zifferblatt mit Ton-in-Ton-Muster und ein schwarzes Lederarmband: Louise ist schlicht und grafisch.",
+   "es": "Una caja redonda plateada de 32 mm, una esfera negra rayos de sol con motivo tono sobre tono y una correa de piel negra: Louise es sobria y gráfica.",
+   "it": "Una cassa rotonda argentata da 32 mm, un quadrante nero soleil con motivo tono su tono e un cinturino in pelle nera: Louise è sobria e grafica.",
+   "nl": "Een ronde zilverkleurige kast van 32 mm, een zwarte zonnestraalwijzerplaat met toon-op-toonmotief en een zwarte leren band: Louise is sober en grafisch."
+  },
+  "Trendy Kiss Lucie": {
+   "fr": "Un boîtier rond de 23,3 mm et un long bracelet en cuir verni : Lucie a un style bohème très original.",
+   "en": "A 23.3 mm round case and a long patent leather strap: Lucie has a very original boho style.",
+   "de": "Ein rundes 23,3-mm-Gehäuse und ein langes Lackleder-Armband: Lucie hat einen sehr originellen Boho-Stil.",
+   "es": "Una caja redonda de 23,3 mm y una larga correa de charol: Lucie tiene un estilo bohemio muy original.",
+   "it": "Una cassa rotonda da 23,3 mm e un lungo cinturino in vernice: Lucie ha uno stile boho molto originale.",
+   "nl": "Een ronde kast van 23,3 mm en een lange lakleren band: Lucie heeft een heel originele bohostijl."
+  },
+  "Trendy Kiss Lydie": {
+   "fr": "Un boîtier carré de 22 × 24 mm, trois aiguilles et des index bâtons en relief, sur bracelet milanais : Lydie revisite la montre carrée avec finesse.",
+   "en": "A 22 × 24 mm square case, three hands and raised baton indexes, on a Milanese mesh bracelet: Lydie revisits the square watch with finesse.",
+   "de": "Ein quadratisches Gehäuse von 22 × 24 mm, drei Zeiger und erhabene Strichindizes am Milanaise-Armband: Lydie interpretiert die quadratische Uhr mit Feingefühl neu.",
+   "es": "Una caja cuadrada de 22 × 24 mm, tres agujas e índices de bastón en relieve, con malla milanesa: Lydie reinterpreta el reloj cuadrado con delicadeza.",
+   "it": "Una cassa quadrata da 22 × 24 mm, tre lancette e indici a bastone in rilievo, con maglia milanese: Lydie reinterpreta l'orologio quadrato con finezza.",
+   "nl": "Een vierkante kast van 22 × 24 mm, drie wijzers en verhoogde staafindexen, aan een milanese band: Lydie geeft het vierkante horloge een verfijnde twist."
+  },
+  "Trendy Kiss Margot": {
+   "fr": "Un boîtier carré de 25,6 × 29,6 mm, un cadran gris et un bracelet en acier inoxydable : Margot a une allure moderne et affirmée.",
+   "en": "A 25.6 × 29.6 mm square case, a grey dial and a stainless steel bracelet: Margot has a modern, confident look.",
+   "de": "Ein quadratisches Gehäuse von 25,6 × 29,6 mm, ein graues Zifferblatt und ein Edelstahlarmband: Margot wirkt modern und selbstbewusst.",
+   "es": "Una caja cuadrada de 25,6 × 29,6 mm, una esfera gris y un brazalete de acero inoxidable: Margot tiene un aire moderno y decidido.",
+   "it": "Una cassa quadrata da 25,6 × 29,6 mm, un quadrante grigio e un bracciale in acciaio inossidabile: Margot ha un'aria moderna e decisa.",
+   "nl": "Een vierkante kast van 25,6 × 29,6 mm, een grijze wijzerplaat en een band van roestvrij staal: Margot oogt modern en zelfverzekerd."
+  },
+  "Trendy Kiss Marguerite": {
+   "fr": "Un boîtier en forme de baignoire, une lunette empierrée et un cadran deux tons : Marguerite (24,4 × 32,8 mm) évoque les montres Art déco.",
+   "en": "A tank-shaped case, a stone-set bezel and a two-tone dial: Marguerite (24.4 × 32.8 mm) evokes Art Deco watches.",
+   "de": "Ein Gehäuse in Tank-Form, eine steinbesetzte Lünette und ein zweifarbiges Zifferblatt: Marguerite (24,4 × 32,8 mm) erinnert an Art-déco-Uhren.",
+   "es": "Una caja en forma de bañera, un bisel engastado y una esfera bicolor: Marguerite (24,4 × 32,8 mm) evoca los relojes art déco.",
+   "it": "Una cassa a forma di vasca, una lunetta tempestata e un quadrante bicolore: Marguerite (24,4 × 32,8 mm) evoca gli orologi Art Déco.",
+   "nl": "Een tankvormige kast, een lunette met steentjes en een tweekleurige wijzerplaat: Marguerite (24,4 × 32,8 mm) doet denken aan art-deco-horloges."
+  },
+  "Trendy Kiss Mia": {
+   "fr": "Un cadran en nacre blanche avec de petites pierres en guise de repères d'heure, dans un boîtier rond de 28,25 mm : Mia est délicate et lumineuse, sur bracelet en cuir.",
+   "en": "A white mother-of-pearl dial with small stones as hour markers, in a 28.25 mm round case: Mia is delicate and luminous, on a leather strap.",
+   "de": "Ein weißes Perlmuttzifferblatt mit kleinen Steinen als Stundenmarkierungen in einem runden 28,25-mm-Gehäuse: Mia ist zart und strahlend, am Lederarmband.",
+   "es": "Una esfera de nácar blanco con pequeñas piedras como índices horarios, en una caja redonda de 28,25 mm: Mia es delicada y luminosa, con correa de piel.",
+   "it": "Un quadrante in madreperla bianca con piccole pietre come indici delle ore, in una cassa rotonda da 28,25 mm: Mia è delicata e luminosa, con cinturino in pelle.",
+   "nl": "Een witte parelmoeren wijzerplaat met kleine steentjes als uurmarkeringen, in een ronde kast van 28,25 mm: Mia is fijn en stralend, aan een leren band."
+  },
+  "Trendy Kiss Odile": {
+   "fr": "Un boîtier ovale de 20 × 25 mm et un bracelet semi-rigide sur câble acier : Odile se glisse au poignet comme un bracelet jonc. En argenté ou doré.",
+   "en": "A 20 × 25 mm oval case and a semi-rigid bracelet on a steel cable: Odile slips onto the wrist like a bangle. In silver or gold tone.",
+   "de": "Ein ovales Gehäuse von 20 × 25 mm und ein halbstarres Armband an einem Stahlseil: Odile gleitet wie ein Armreif ans Handgelenk. In Silber oder Gold.",
+   "es": "Una caja ovalada de 20 × 25 mm y un brazalete semirrígido sobre cable de acero: Odile se desliza en la muñeca como una esclava. En plateado o dorado.",
+   "it": "Una cassa ovale da 20 × 25 mm e un bracciale semirigido su cavo in acciaio: Odile scivola al polso come un bangle. Argentato o dorato.",
+   "nl": "Een ovale kast van 20 × 25 mm en een halfstijve band aan een staalkabel: Odile glijdt als een bangle om de pols. In zilver of goud."
+  },
+  "Trendy Kiss Pauline": {
+   "fr": "Un boîtier rond de 32 mm, trois aiguilles et un bracelet chaîne en métal : Pauline mélange montre et bijou, pour un look chic et actuel.",
+   "en": "A 32 mm round case, three hands and a metal chain bracelet: Pauline blends watch and jewellery for a chic, contemporary look.",
+   "de": "Ein rundes 32-mm-Gehäuse, drei Zeiger und ein Kettenarmband aus Metall: Pauline verbindet Uhr und Schmuck zu einem schicken, modernen Look.",
+   "es": "Una caja redonda de 32 mm, tres agujas y un brazalete de cadena metálica: Pauline mezcla reloj y joya para un look chic y actual.",
+   "it": "Una cassa rotonda da 32 mm, tre lancette e un bracciale a catena in metallo: Pauline unisce orologio e gioiello per un look chic e attuale.",
+   "nl": "Een ronde kast van 32 mm, drie wijzers en een metalen schakelband: Pauline combineert horloge en sieraad tot een chique, eigentijdse look."
+  },
+  "Trendy Kiss Recife": {
+   "fr": "Un boîtier en métal de 29 mm, un cadran blanc et un bracelet en cuir noir : Recife est la montre simple et efficace, au petit prix.",
+   "en": "A 29 mm metal case, a white dial and a black leather strap: Recife is the simple, reliable watch at a small price.",
+   "de": "Ein 29-mm-Metallgehäuse, ein weißes Zifferblatt und ein schwarzes Lederarmband: Recife ist die einfache, zuverlässige Uhr zum kleinen Preis.",
+   "es": "Una caja metálica de 29 mm, una esfera blanca y una correa de piel negra: Recife es el reloj sencillo y eficaz a un pequeño precio.",
+   "it": "Una cassa in metallo da 29 mm, un quadrante bianco e un cinturino in pelle nera: Recife è l'orologio semplice ed efficace a piccolo prezzo.",
+   "nl": "Een metalen kast van 29 mm, een witte wijzerplaat en een zwarte leren band: Recife is het eenvoudige, betrouwbare horloge voor een kleine prijs."
+  },
+  "Trendy Kiss Reine": {
+   "fr": "Un boîtier rond argenté de 23 mm et un bracelet semi-rigide sur câble acier : Reine est une montre-bijou fine et moderne.",
+   "en": "A 23 mm silver-tone round case and a semi-rigid bracelet on a steel cable: Reine is a slim, modern jewellery watch.",
+   "de": "Ein rundes, silberfarbenes 23-mm-Gehäuse und ein halbstarres Armband an einem Stahlseil: Reine ist eine feine, moderne Schmuckuhr.",
+   "es": "Una caja redonda plateada de 23 mm y un brazalete semirrígido sobre cable de acero: Reine es un reloj joya fino y moderno.",
+   "it": "Una cassa rotonda argentata da 23 mm e un bracciale semirigido su cavo in acciaio: Reine è un orologio gioiello sottile e moderno.",
+   "nl": "Een ronde zilverkleurige kast van 23 mm en een halfstijve band aan een staalkabel: Reine is een fijn en modern sieradenhorloge."
+  },
+  "Trendy Kiss Romy": {
+   "fr": "Un boîtier rond doré rose de 27 mm, un cadran soleillé noir et un bracelet en cuir noir : Romy joue le contraste avec chic.",
+   "en": "A 27 mm rose gold-tone round case, a black sunray dial and a black leather strap: Romy plays on contrast with chic.",
+   "de": "Ein rundes, roségoldfarbenes 27-mm-Gehäuse, ein schwarzes Sonnenschliff-Zifferblatt und ein schwarzes Lederarmband: Romy spielt schick mit Kontrasten.",
+   "es": "Una caja redonda en oro rosa de 27 mm, una esfera negra rayos de sol y una correa de piel negra: Romy juega con el contraste con estilo.",
+   "it": "Una cassa rotonda oro rosa da 27 mm, un quadrante nero soleil e un cinturino in pelle nera: Romy gioca sul contrasto con stile.",
+   "nl": "Een ronde roségoudkleurige kast van 27 mm, een zwarte zonnestraalwijzerplaat en een zwarte leren band: Romy speelt chic met contrast."
+  },
+  "Trendy Kiss Stella": {
+   "fr": "Un cadran orné d'une fleur en perles et un bracelet en satin : Stella (30 mm) est la plus poétique de la collection. Plusieurs coloris.",
+   "en": "A dial decorated with a pearl flower and a satin strap: Stella (30 mm) is the most poetic of the collection. Several colours.",
+   "de": "Ein Zifferblatt mit einer Perlenblume und ein Satinarmband: Stella (30 mm) ist die poetischste der Kollektion. Mehrere Farben.",
+   "es": "Una esfera adornada con una flor de perlas y una correa de satén: Stella (30 mm) es la más poética de la colección. Varios colores.",
+   "it": "Un quadrante decorato da un fiore di perle e un cinturino in raso: Stella (30 mm) è il più poetico della collezione. Diversi colori.",
+   "nl": "Een wijzerplaat met een bloem van parels en een satijnen band: Stella (30 mm) is de meest poëtische van de collectie. Verschillende kleuren."
+  },
+  "Trendy Kiss Suzanne": {
+   "fr": "Un boîtier rond doré rose de 23,2 mm, un cadran blanc et un bracelet semi-rigide : Suzanne est une montre-bijou douce et raffinée.",
+   "en": "A 23.2 mm rose gold-tone round case, a white dial and a semi-rigid bracelet: Suzanne is a soft, refined jewellery watch.",
+   "de": "Ein rundes, roségoldfarbenes 23,2-mm-Gehäuse, ein weißes Zifferblatt und ein halbstarres Armband: Suzanne ist eine sanfte, raffinierte Schmuckuhr.",
+   "es": "Una caja redonda en oro rosa de 23,2 mm, una esfera blanca y un brazalete semirrígido: Suzanne es un reloj joya suave y refinado.",
+   "it": "Una cassa rotonda oro rosa da 23,2 mm, un quadrante bianco e un bracciale semirigido: Suzanne è un orologio gioiello delicato e raffinato.",
+   "nl": "Een ronde roségoudkleurige kast van 23,2 mm, een witte wijzerplaat en een halfstijve band: Suzanne is een zacht en verfijnd sieradenhorloge."
+  },
+  "Trendy Kiss Théa": {
+   "fr": "Un boîtier rond argenté de 32 mm, un cadran soleillé et un bracelet en acier inoxydable : Théa est une montre élégante et robuste pour le quotidien.",
+   "en": "A 32 mm silver-tone round case, a sunray dial and a stainless steel bracelet: Théa is an elegant, sturdy everyday watch.",
+   "de": "Ein rundes, silberfarbenes 32-mm-Gehäuse, ein Sonnenschliff-Zifferblatt und ein Edelstahlarmband: Théa ist eine elegante, robuste Alltagsuhr.",
+   "es": "Una caja redonda plateada de 32 mm, una esfera rayos de sol y un brazalete de acero inoxidable: Théa es un reloj elegante y robusto para el día a día.",
+   "it": "Una cassa rotonda argentata da 32 mm, un quadrante soleil e un bracciale in acciaio inossidabile: Théa è un orologio elegante e robusto per tutti i giorni.",
+   "nl": "Een ronde zilverkleurige kast van 32 mm, een zonnestraalwijzerplaat en een band van roestvrij staal: Théa is een elegant en stevig horloge voor elke dag."
+  },
+  "Trendy Kiss Élisée": {
+   "fr": "Un boîtier ovale de 20,5 × 25,15 mm, de petites pierres en repères d'heure, le logo TK et un chiffre romain VI sur le cadran, sur bracelet semi-rigide : Élisée est la plus précieuse des petites Trendy Kiss.",
+   "en": "A 20.5 × 25.15 mm oval case, small stones as hour markers, the TK logo and a Roman numeral VI on the dial, on a semi-rigid bracelet: Élisée is the most precious of the small Trendy Kiss watches.",
+   "de": "Ein ovales Gehäuse von 20,5 × 25,15 mm, kleine Steine als Stundenmarkierungen, das TK-Logo und eine römische VI auf dem Zifferblatt, am halbstarren Armband: Élisée ist die kostbarste der kleinen Trendy-Kiss-Uhren.",
+   "es": "Una caja ovalada de 20,5 × 25,15 mm, pequeñas piedras como índices horarios, el logo TK y un número romano VI en la esfera, con brazalete semirrígido: Élisée es el más precioso de los pequeños Trendy Kiss.",
+   "it": "Una cassa ovale da 20,5 × 25,15 mm, piccole pietre come indici delle ore, il logo TK e un numero romano VI sul quadrante, con bracciale semirigido: Élisée è il più prezioso dei piccoli Trendy Kiss.",
+   "nl": "Een ovale kast van 20,5 × 25,15 mm, kleine steentjes als uurmarkeringen, het TK-logo en een Romeinse VI op de wijzerplaat, aan een halfstijve band: Élisée is de kostbaarste van de kleine Trendy Kiss-horloges."
+  }
+ }
+}
