@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 BEFORE = '--before' in sys.argv
-SCRIPTS = ('scripts/sync_sheet.py', 'scripts/sheet_products.py', 'scripts/sync_stock.py')
+SCRIPTS = ('scripts/sync_sheet.py', 'scripts/sheet_products.py', 'scripts/sync_stock.py', 'scripts/release.py')
 results = []
 
 
