@@ -97,8 +97,8 @@ try:
     R = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(R)
 except (FileNotFoundError, OSError):
     R = None
-def shown_now(comment, today, stock='preorder'):
-    p = {'ref': 'AV-X', 'availability': stock}
+def shown_now(comment, today, stock='preorder', name='AVI-8 Hawker Hunter'):
+    p = {'ref': 'AV-X', 'availability': stock, 'name': name}
     if R:
         rel = R.parse_release(comment, today)
         if rel:
@@ -118,7 +118,14 @@ for comment, today, must_hide in [
         check(f'Édition limitée affichée avant sa sortie : {label}', True, lambda c=comment, d=today: not shown_now(c, d) if R else False)
     else:
         check(f'Montre sortie ou sans date, visible (doit passer) : {label}', False, lambda c=comment, d=today: not shown_now(c, d))
-check('Annoncée pour août mais DÉJÀ EN STOCK en mai : publiée (doit passer)', False, lambda: not shown_now('AOUT', may, 'in'))
+check('Modèle normal annoncé pour août mais DÉJÀ EN STOCK en mai : publié (doit passer)', False, lambda: not shown_now('AOUT', may, 'in'))
+LTD = 'Spinnaker Dumas GMT Automatic INK DIAL Limited Edition'
+check('Édition limitée annoncée pour novembre, EN STOCK en août : affichée avant sa sortie', True,
+      lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 8, 10), 'in', LTD) if R else False)
+check('Édition limitée en stock, à partir du 1er novembre : en vente (doit passer)', False,
+      lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 11, 1), 'in', LTD))
+check('Lee Cooper normal « NOUVEAUTÉ JANVIER », pas en stock en décembre : caché par le stock (doit rester caché)', True,
+      lambda: not shown_now('NOUVEAUTE JANVIER', _d(2026, 12, 12), 'out', 'Lee Cooper Jake') if R else False)
 
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')

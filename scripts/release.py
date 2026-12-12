@@ -4,10 +4,13 @@ The Sheet's « Commentaires » column says e.g. « NOUVEAUTÉ DÉCEMBRE 2026 ÉD
 « août ». The Apps Script export (docs/apps-script-rolf.gs) sends only that month (column SORTIE,
 never the rest of the comment); scripts/sync_sheet.py stores it as product["release"] = "2026-12".
 
-apply_release_gate() is the last step of sync_sheet.py and sync_stock.py. Stock comes first: a
-limited edition already IN STOCK is sold at once, whatever its announced month. One that is not in
-stock yet (it would be shown as a pre-order) stays hidden until its release month: "out" (hidden
-everywhere, payment refused); from the first day of that month the normal stock rules apply again.
+apply_release_gate() is the last step of sync_sheet.py and sync_stock.py. Florian's rule (12/12/2026):
+  * a LIMITED EDITION announced for a later month must not be on ROLF before that month, even when
+    it is already in stock (the brand forbids it): "out" (hidden everywhere, payment refused);
+  * a normal model with a later month: the date does not matter, stock decides as usual (not in stock
+    → hidden by the stock rules anyway; in stock → sold).
+From the first day of the month the normal stock rules apply again. « Limited » = the product name
+says « Limited Edition » / « Édition limitée », or its specs say edition: limited.
 """
 import re
 import unicodedata
@@ -43,11 +46,18 @@ def is_unreleased(p, today=None):
     return bool(rel) and rel > f'{today.year:04d}-{today.month:02d}'
 
 
+def is_limited(p):
+    name = _norm(p.get('name')) + ' ' + _norm(p.get('name_en'))
+    return ('LIMITED EDITION' in name or 'EDITION LIMITEE' in name
+            or str((p.get('specs') or {}).get('edition', '')).lower() == 'limited')
+
+
 def apply_release_gate(products, today=None):
-    """Hides products announced for a later month that are not in stock yet. Returns how many wait."""
+    """Hides limited editions announced for a later month (in stock or not), and other products announced
+    for a later month that are not in stock yet. Returns how many wait."""
     n = 0
     for p in products:
-        if is_unreleased(p, today) and (p.get('availability') or 'in') != 'in':
+        if is_unreleased(p, today) and (is_limited(p) or (p.get('availability') or 'in') != 'in'):
             p['availability'] = 'out'
             p['restock'] = None
             n += 1
