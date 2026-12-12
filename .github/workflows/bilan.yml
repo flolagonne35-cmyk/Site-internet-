@@ -1,5 +1,5 @@
 # La « secrétaire » : chaque matin vers 8h (heure de France), le bilan de la veille arrive par e-mail
-# à la boutique (contact@maisonrolf.com) : commandes d'hier, chiffre d'affaires du mois, remboursements et
+# à la boutique (contact@maisonrolf.com) et, écrit par la secrétaire IA, sur le Telegram de Florian : commandes d'hier, chiffre d'affaires du mois, remboursements et
 # contestations de paiement (en tête si urgent), rappel URSSAF du 1er au 10. Même fonction que le récap
 # mensuel (supabase/functions/recap, mode « jour ») ; clé REGISTRE_PASSWORD ; la réponse ne contient aucune donnée.
 # GitHub ne connaît que l'heure UTC : le travail est lancé à 5h53 et 6h53 UTC, et ne part que quand il est 7h à Paris.
@@ -29,4 +29,9 @@ jobs:
             'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/recap' \
             -H "x-recap-key: $KEY" -H 'Content-Type: application/json' --data '{"jour":"hier"}')
           echo "HTTP $code"; cat out.json; echo
+          # the same brief, written by the AI secretary on Telegram (asleep until its keys are in Supabase)
+          curl -s "https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/secretaire?setup=1" > /dev/null || true
+          tg=$(curl -sS -o tg.json -w '%{http_code}' -X POST 'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/secretaire' \
+            -H "x-recap-key: $KEY" -H 'Content-Type: application/json' --data '{"brief":"hier"}')
+          echo "Telegram HTTP $tg"; cat tg.json; echo
           [ "$code" = "200" ]

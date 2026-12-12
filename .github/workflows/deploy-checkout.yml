@@ -93,6 +93,12 @@ jobs:
         # its key is the REGISTRE_PASSWORD secret already stored in Supabase (empty → every call refused)
         if: steps.check.outputs.ready == 'true'
         run: supabase functions deploy recap --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy the AI secretary (secretaire — Telegram)
+        # asleep until TELEGRAM_BOT_TOKEN and ANTHROPIC_API_KEY are set in Supabase; then registers its Telegram address
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          supabase functions deploy secretaire --project-ref "$PROJECT_REF" --no-verify-jwt
+          curl -s "https://$PROJECT_REF.supabase.co/functions/v1/secretaire?setup=1" || true
       - name: Deploy contact form mail (contact-notify)
         if: steps.check.outputs.ready == 'true'
         run: supabase functions deploy contact-notify --project-ref "$PROJECT_REF" --no-verify-jwt

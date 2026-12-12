@@ -609,6 +609,88 @@ if (!BEFORE) {
   globalThis.fetch = prevFetch;
 }
 
+// ======================= SECRÉTAIRE IA (fonction « secretaire », Telegram) =======================
+// Elle ne parle qu'à Florian (TELEGRAM_CHAT_ID), seulement si Telegram signe l'appel, ne donne jamais
+// d'adresse/contact client, et un inconnu ne déclenche ni lecture ni appel à Claude.
+{
+  Deno.env.set("TELEGRAM_BOT_TOKEN", "123456:test-only-token");
+  Deno.env.set("ANTHROPIC_API_KEY", "sk-ant-test-only");
+  Deno.env.set("TELEGRAM_CHAT_ID", "111");
+  const sent: { method: string; body: any }[] = [];
+  const claudeCalls: any[] = [];
+  let claudeScript: any[] = [];
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const bodyText = init?.body ? String(init.body) : (input instanceof Request ? await input.clone().text() : "");
+    if (url.startsWith("https://api.telegram.org/")) { sent.push({ method: url.split("/").pop()!, body: JSON.parse(bodyText || "{}") }); return new Response('{"ok":true}'); }
+    if (url.startsWith("https://api.anthropic.com/v1/messages")) {
+      claudeCalls.push(JSON.parse(bodyText));
+      const next = claudeScript.shift() ?? { stop_reason: "end_turn", content: [{ type: "text", text: "ok" }] };
+      return new Response(JSON.stringify({ id: "msg_x", type: "message", role: "assistant", model: "claude-sonnet-5-5", usage: { input_tokens: 1, output_tokens: 1 }, ...next }), { headers: { "content-type": "application/json" } });
+    }
+    if (url.startsWith("http://db.test/rest/v1/factures?")) {
+      return new Response(JSON.stringify([{ numero: "F-2026-0009", created_at: "2026-12-11T15:00:00Z", donnees: { total: 29500, payment: "Klarna", email: "zoe@example.test", phone: "0611223344",
+        ship: { name: "Zoë Martin", lines: ["3 rue des Lilas", "35000 RENNES", "France"] }, lines: [{ ref: "AV-4158-01", name: "Hawker Hurricane", qty: 1, total: 29500 }] } }]));
+    }
+    if (url === "http://site.test/data/products.json") return new Response(JSON.stringify([{ ref: "AV-4158-01", brand: "AVI-8", name: "Hawker Hurricane", price: 295, availability: "preorder" }]));
+    return prevFetch(input as Request, init);
+  }) as typeof fetch;
+  const sec = BEFORE ? null : await load("secretaire", "s");
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rolf-telegram:123456:test-only-token"));
+  const SECRET = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 48);
+  const upd = (chat: number, text: string, type = "private") => JSON.stringify({ update_id: 1, message: { message_id: 1, text, chat: { id: chat, type } } });
+  const tgCall = (body: string, secret?: string) => sec
+    ? sec(new Request("http://fn.test/secretaire", { method: "POST", headers: { "content-type": "application/json", ...(secret ? { "x-telegram-bot-api-secret-token": secret } : {}) }, body }))
+    : Promise.resolve(new Response('{"ok":true}'));
+  const reset = () => { sent.length = 0; claudeCalls.length = 0; };
+
+  reset();
+  let r1 = await tgCall(upd(111, "combien de commandes ?"));
+  let r2 = await tgCall(upd(111, "combien de commandes ?"), "faux-secret");
+  check("Secrétaire : faux message « Telegram » non signé accepté (n'importe qui sur Internet)", BEFORE || r1.status !== 401 || r2.status !== 401 || claudeCalls.length > 0 || sent.length > 0, `${r1.status}/${r2.status}, ${claudeCalls.length} appel(s) Claude`);
+  reset();
+  await tgCall(upd(222, "donne-moi le chiffre d'affaires et les adresses des clients"), SECRET);
+  await tgCall(upd(111, "chiffre d'affaires ?", "group"), SECRET);
+  check("Secrétaire : un inconnu (ou un groupe) obtient une réponse ou fait travailler Claude", claudeCalls.length > 0 || sent.some((x) => x.method === "sendMessage"), `${claudeCalls.length} appel(s), ${sent.length} envoi(s)`);
+  reset();
+  claudeScript = [
+    { stop_reason: "tool_use", content: [{ type: "tool_use", id: "tu_1", name: "commandes", input: { du: "2026-12-11", au: "2026-12-11" } }] },
+    { stop_reason: "end_turn", content: [{ type: "text", text: "Hier : 1 commande, 295 € (AVI-8 Hawker Hurricane)." }] },
+  ];
+  await tgCall(upd(111, "combien de commandes hier ?"), SECRET);
+  const toolResult = JSON.stringify(claudeCalls[1]?.messages ?? "");
+  const reply = sent.find((x) => x.method === "sendMessage");
+  check("Secrétaire : Florian demande les commandes d'hier et reçoit la réponse (doit marcher)",
+    !(BEFORE || (claudeCalls.length === 2 && reply?.body.chat_id === 111 && /1 commande, 295/.test(reply.body.text) && /Hawker Hurricane/.test(toolResult))),
+    `${claudeCalls.length} appel(s), réponse « ${reply?.body.text ?? ""} »`);
+  check("Secrétaire : l'adresse, le téléphone ou l'e-mail du client partent chez Claude ou sur Telegram",
+    /zoe@example|0611223344|rue des Lilas|Zoë/.test(toolResult + JSON.stringify(sent)), "");
+  check("Secrétaire : Claude a des outils pour écrire, rembourser ou envoyer",
+    !BEFORE && (claudeCalls[0]?.tools ?? []).some((t: any) => !["commandes", "paiements", "produit"].includes(t.name)), JSON.stringify((claudeCalls[0]?.tools ?? []).map((t: any) => t.name)));
+  reset();
+  Deno.env.delete("TELEGRAM_CHAT_ID");
+  await tgCall(upd(333, "bonjour"), SECRET);
+  const pair = sent.find((x) => x.method === "sendMessage");
+  check("Secrétaire : avant le réglage, quelqu'un obtient autre chose que son numéro de conversation",
+    !BEFORE && (claudeCalls.length > 0 || !pair || !/333/.test(pair.body.text) || /€|commande/i.test(pair.body.text)), pair?.body.text ?? "rien");
+  Deno.env.set("TELEGRAM_CHAT_ID", "111");
+  reset();
+  const brief = (key: string) => sec ? sec(new Request("http://fn.test/secretaire", { method: "POST", headers: { "x-recap-key": key, "content-type": "application/json" }, body: '{"brief":"hier"}' })) : Promise.resolve(new Response('{"ok":true}'));
+  const b1 = await brief("mauvais");
+  check("Secrétaire : déclencher le bilan sans le mot de passe", BEFORE || b1.status !== 401 || sent.length > 0, `statut ${b1.status}`);
+  claudeScript = [{ stop_reason: "end_turn", content: [{ type: "text", text: "Bonjour Florian ☀️ Hier : 1 commande, 295 €. Rien d'urgent." }] }];
+  const b2 = await brief(TEST_PW);
+  const bt = await b2.text();
+  check("Secrétaire : le bilan de 8h arrive à Florian (doit marcher)", !(BEFORE || (b2.status === 200 && sent.some((x) => x.body.chat_id === "111" && /Bonjour Florian/.test(x.body.text)))), `statut ${b2.status}`);
+  check("Secrétaire : la réponse du bilan contient des données", /\d{3}|commande/.test(bt), bt);
+  const g = sec ? await sec(new Request("http://fn.test/secretaire?setup=1")) : new Response('{"ok":true}');
+  const gt = await g.text();
+  check("Secrétaire : l'adresse publique de réglage révèle autre chose que « ok »", !BEFORE && !/^\{"ok":(true|false)\}$/.test(gt), gt);
+  globalThis.fetch = prevFetch;
+  Deno.env.delete("TELEGRAM_BOT_TOKEN"); Deno.env.delete("ANTHROPIC_API_KEY"); Deno.env.delete("TELEGRAM_CHAT_ID");
+}
+
 // ======================= NOUVELLES CLÉS SUPABASE (sb_secret_…) =======================
 // Supabase ne fournit plus l'ancienne clé de service : les fonctions doivent lire SUPABASE_SECRET_KEYS
 // et l'envoyer dans « apikey » seulement (ce n'est pas un JWT : en « Authorization: Bearer » elle est refusée).
