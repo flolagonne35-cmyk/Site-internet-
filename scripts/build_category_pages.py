@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
 import warranty  # noqa: E402
+from seo_fit import fit_desc, fit_title  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -733,8 +734,8 @@ def build_page(cat, lang, items, pages):
     n = len(items)
     prices = [p['price'] for p in items]
     vals = dict(h1=h1, n=n, min=L['price'](min(prices)), max=L['price'](max(prices)), brands=brand_list(items, lang))
-    title = L['title'].format(**vals)
-    desc = L['desc'].format(**vals)
+    title = fit_title([L['title'].format(**vals), f'{h1} | ROLF', h1])     # ≤ 60 characters for Google
+    desc = fit_desc(L['desc'].format(**vals))                                 # ≤ 155, never cut mid-sentence
     facts = L['facts'].format(**vals, war=warranty.for_items(L['war'][kind(items)], items, lang))
     me = url(cat, lang)
     s = TEMPLATE[lang].read_text(encoding='utf-8')

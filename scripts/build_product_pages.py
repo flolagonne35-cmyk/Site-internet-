@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched, is_private_url  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
 import warranty  # noqa: E402
+from seo_fit import fit_desc  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -572,6 +573,7 @@ PRODUCT_TEXTS = json.loads((ROOT / 'data' / 'product_texts.json').read_text(enco
 def page(template, p, lang, langs, products=()):
     url = url_of(p, lang)
     title, desc = title_desc(p, lang)
+    desc = fit_desc(desc)   # ≤ 155 characters for Google, never cut mid-sentence (scripts/seo_fit.py)
     title = seo_title(title, p, lang)
     s = template
     s = s.replace("new URLSearchParams(location.search).get('ref') || 'ES-8326-01'", json.dumps(p['ref']))

@@ -154,6 +154,29 @@ def check_orphans(root):
     return errors
 
 
+def check_meta(root):
+    """Titles over 60 characters and descriptions over 155 are cut by Google (« … »)."""
+    import html as _html
+    pages = [p for p in root.glob('*.html')] + [p for p in root.glob('*/*.html') if p.parts[-2] in ('en', 'de', 'es', 'it', 'nl')]
+    long_t, long_d = [], []
+    for f in pages:
+        head = f.read_text(encoding='utf-8', errors='ignore')[:8000]
+        if re.search(r'<meta name="robots" content="noindex', head):
+            continue
+        t = re.search(r'<title>(.*?)</title>', head, re.S)
+        d = re.search(r'<meta name="description"[^>]*content="([^"]*)"', head)
+        if t and len(_html.unescape(t.group(1).strip())) > 60:
+            long_t.append(f.relative_to(root).as_posix())
+        if d and len(_html.unescape(d.group(1))) > 155:
+            long_d.append(f.relative_to(root).as_posix())
+    errors = []
+    if long_t:
+        errors.append(f'Règle 5 : {len(long_t)} titre(s) de plus de 60 caractères (coupés par Google), par exemple {long_t[:3]}.')
+    if long_d:
+        errors.append(f'Règle 5 : {len(long_d)} description(s) de plus de 155 caractères (coupées par Google), par exemple {long_d[:3]}.')
+    return errors
+
+
 def check_robots(root):
     import re as _re
     idx = (root / 'index.html').read_text(encoding='utf-8')
@@ -189,7 +212,7 @@ def main(argv):
         ok = f'Règles 1-2 OK : {sum(1 for p in new if on_sale(p))} produits en vente, prix cohérents.'
     elif argv[0] == 'robots':
         root = Path(argv[argv.index('--root') + 1]) if '--root' in argv else ROOT
-        errors = check_robots(root.resolve())
+        errors = check_robots(root.resolve()) + check_meta(root.resolve())
         ok = 'Règle 5 OK : Google peut lire les pages du site (ou le site n’est pas encore lancé).'
     else:
         root = Path(argv[argv.index('--root') + 1]) if '--root' in argv else ROOT
