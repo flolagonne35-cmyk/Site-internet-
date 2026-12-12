@@ -12,6 +12,7 @@
 //   ORDER_MAIL_TO            facultatif : autres destinataires du mail de commande, séparés par des virgules
 //   SUPABASE_URL / SUPABASE_SECRET_KEYS (ou l'ancienne SUPABASE_SERVICE_ROLE_KEY)   fournis automatiquement par Supabase
 
+import { customerMail, deliveryText, line1, orderSheet, SITE, warrantyOf, type Address, type Line, type Order, type Product as MailProduct } from "./mail.ts";
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://maisonrolf.com").replace(/\/$/, "");
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const WEBHOOK_SECRET = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
@@ -106,7 +107,7 @@ const PRECIOUS: Record<string, { metal: string; titre: number }> = {
   "orus-bijoux": { metal: "Argent", titre: 925 },
 };
 
-type Product = { ref: string; name: string; brand: string; brand_slug: string; specs?: Record<string, string> };
+type Product = MailProduct & { name_en?: string; specs?: Record<string, string> };
 
 const enc = new TextEncoder();
 
@@ -148,141 +149,144 @@ function address(a?: Record<string, string> | null) {
   return [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
 }
 
-// ---------------------------------------------------------------- e-mail « nouvelle commande »
-// À chaque paiement, un mail complet part vers contact@maisonrolf.com (et vers les adresses du secret
-// ORDER_MAIL_TO, séparées par des virgules, si Florian en ajoute) : n° de commande, client, adresse,
-// téléphone, articles (référence, taille, quantité, prix), livraison, total. Aucune donnée de carte.
-// Un seul mail par paiement : le PaymentIntent Stripe est marqué (metadata rolf_mail) après l'envoi.
-// Un mail qui ne part pas ne bloque jamais la commande (points, registre).
+// ---------------------------------------------------------------- e-mails de commande
+// À chaque paiement, 2 e-mails aux couleurs ROLF (modèles dans mail.ts) :
+//   • le bon de commande vers contact@maisonrolf.com (+ adresses valides du secret ORDER_MAIL_TO),
+//     à transférer tel quel à l'expéditeur ; « Répondre » écrit au client ;
+//   • la confirmation au client (« Merci pour votre commande »), en français ou en anglais.
+// Chaque e-mail ne part qu'une fois par paiement : le PaymentIntent Stripe est marqué après l'envoi
+// (metadata rolf_mail pour la boutique, rolf_mail_client pour le client). Un e-mail qui ne part pas
+// ne bloque jamais la commande (points, registre) et repartira si Stripe renvoie l'événement.
 const BREVO_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const BREVO_URL = (Deno.env.get("BREVO_API_BASE") ?? "https://api.brevo.com").replace(/\/$/, "") + "/v3/smtp/email";
 const SHOP_INBOX = "contact@maisonrolf.com";
 const MAIL_RX = /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]+$/;
-const escH = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
-const line1 = (v: unknown, max = 200) => String(v ?? "").replace(/[\r\n\t\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
-const eur = (cents: number) => (Math.round(cents) / 100).toFixed(2).replace(".", ",") + " €";
 
 export function orderRecipients(): string[] {
   const extra = (Deno.env.get("ORDER_MAIL_TO") ?? "").split(",").map((x) => x.trim()).filter((x) => MAIL_RX.test(x));
   return [...new Set([SHOP_INBOX, ...extra])].slice(0, 5);
 }
 
-const PAY_LABEL: Record<string, string> = {
-  card: "Carte bancaire", klarna: "Klarna", link: "Link (Stripe)", amazon_pay: "Amazon Pay", paypal: "PayPal",
-  bancontact: "Bancontact", eps: "EPS", mb_way: "MB WAY", satispay: "Satispay", revolut_pay: "Revolut Pay",
-  sepa_debit: "Prélèvement SEPA", apple_pay: "Apple Pay", google_pay: "Google Pay",
+const PAY_LABEL: Record<string, [string, string]> = {
+  card: ["Carte bancaire", "Card"], klarna: ["Klarna", "Klarna"], link: ["Link (Stripe)", "Link (Stripe)"],
+  amazon_pay: ["Amazon Pay", "Amazon Pay"], paypal: ["PayPal", "PayPal"], bancontact: ["Bancontact", "Bancontact"],
+  eps: ["EPS", "EPS"], mb_way: ["MB WAY", "MB WAY"], satispay: ["Satispay", "Satispay"], revolut_pay: ["Revolut Pay", "Revolut Pay"],
+  sepa_debit: ["Prélèvement SEPA", "SEPA Direct Debit"], apple_pay: ["Apple Pay", "Apple Pay"], google_pay: ["Google Pay", "Google Pay"],
 };
 
+// Commande Stripe → données des 2 e-mails (tout passe par line1 ; mail.ts échappe à l'affichage)
 // deno-lint-ignore no-explicit-any
-export function orderMail(s: any, items: any[], payType = ""): Record<string, unknown> {
+export function buildOrder(s: any, items: any[], catalog: Map<string, Product>, payType: string, lang: "fr" | "en", rate: any = null): Order {
   const ship = s.shipping_details ?? s.collected_information?.shipping_details ?? null;
   const cust = s.customer_details ?? {};
-  const order = orderKey(s);
   const name = line1(ship?.name ?? cust.name, 120) || "Client";
-  const email = line1(cust.email, 200);
-  const phone = line1(cust.phone, 40);
   const shipAddr = ship?.address ?? cust.address ?? null;
-  // Facturation : l'adresse saisie au paiement si elle est complète, sinon celle de livraison
-  const billAddr = cust.address?.line1 ? cust.address : shipAddr;
-  const billName = line1(cust.name ?? ship?.name, 120) || name;
-  const date = new Date((s.created ?? Date.now() / 1000) * 1000).toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
-  const lines = (items ?? []).slice(0, 100).map((li) => {
+  const billAddr = cust.address?.line1 ? cust.address : shipAddr;   // facturation : saisie au paiement, sinon livraison
+  const addr = (n: string, a: Record<string, string> | null): Address => ({
+    name: n,
+    lines: [line1(a?.line1, 120), line1(a?.line2, 120), [line1(a?.postal_code, 20), line1(a?.city, 80).toUpperCase()].filter(Boolean).join(" "),
+      line1(a?.country, 10) === "FR" ? "France" : line1(a?.country, 10)].filter(Boolean),
+  });
+  const created = new Date((s.created ?? Date.now() / 1000) * 1000);
+  const lines: Line[] = (items ?? []).slice(0, 100).map((li) => {
     const meta = li.price?.product?.metadata ?? {};
+    const ref = line1(meta.ref, 40);
+    const p = catalog.get(ref);
     const qty = Number(li.quantity) || 1, total = Number(li.amount_total) || 0;
+    const slug = p ? (lang === "fr" ? p.slug : p.slug_en) : "";
     return {
-      name: line1(li.description ?? li.price?.product?.name, 200),
-      ref: line1(meta.ref, 40), size: line1(meta.size, 20),
-      qty, total, unit: Math.round(total / qty),
+      name: line1(p ? (lang === "fr" ? p.name : p.name_en ?? p.name) : (li.description ?? li.price?.product?.name), 200),
+      ref, size: line1(meta.size, 20), qty, total, unit: Math.round(total / qty),
+      img: p?.img && /^[\w.\-]+$/.test(p.img) ? `${SITE}/images/products/${p.img}` : "",
+      url: slug && /^[\w\-]+$/.test(slug) ? `${SITE}/${lang === "fr" ? "" : "en/"}${slug}.html` : "",
+      warranty: warrantyOf(p, lang),
     };
   });
-  const products = lines.reduce((t, l) => t + l.total, 0);
-  const shipping = Number(s.total_details?.amount_shipping ?? s.shipping_cost?.amount_total ?? 0);
-  const discount = Number(s.total_details?.amount_discount ?? 0);
-  const total = Number(s.amount_total ?? 0);
-  const zone = line1(s.metadata?.zone, 20);
-  const pay = PAY_LABEL[payType] ?? (payType ? line1(payType, 30) : "Carte bancaire / Stripe");
-  const dash = `https://dashboard.stripe.com/${s.livemode ? "" : "test/"}payments/${encodeURIComponent(String(s.payment_intent ?? ""))}`;
-  const addrLines = (n: string, a: Record<string, string> | null) => [n, line1(a?.line1, 120), line1(a?.line2, 120),
-    [line1(a?.postal_code, 20), line1(a?.city, 80).toUpperCase()].filter(Boolean).join(" "), line1(a?.country, 10), phone].filter(Boolean);
-
-  // ---- texte brut (messageries sans HTML)
-  const txtItems = lines.map((l) => `${l.ref || "—"} | ${l.name}${l.size ? ` (taille ${l.size})` : ""} | ${eur(l.unit)} | ${l.qty} | ${eur(l.total)}`).join("\n");
-  const text = `ROLF — Nouvelle commande
-
-Commande : ${order} passée le ${date}
-Paiement : ${pay}
-
-Référence | Produit | Prix unitaire | Quantité | Prix total
-${txtItems || "—"}
-
-Produits : ${eur(products)}
-Réductions : ${discount ? "-" + eur(discount) : eur(0)}
-Livraison${zone ? ` (${zone})` : ""} : ${eur(shipping)}
-TVA : non applicable, art. 293 B du CGI
-Total payé : ${eur(total)}
-
-Adresse de livraison :
-${addrLines(name, shipAddr).join("\n")}
-
-Adresse de facturation :
-${addrLines(billName, billAddr).join("\n")}
-
-E-mail du client : ${email || "—"}
-Paiement dans Stripe : ${dash}
-— Répondez à ce mail pour écrire au client.`;
-
-  // ---- HTML, mis en page comme un bon de commande (à transférer tel quel)
-  const td = "padding:8px;border:1px solid #ddd;font-size:13px;vertical-align:top";
-  const th = "padding:8px;border:1px solid #ddd;font-size:13px;background:#f5f3ef;text-align:left";
-  const tr = (k: string, v: string, bold = false) => `<tr><td style="${td};text-align:right;border-right:none">${bold ? `<strong>${k}</strong>` : k}</td><td style="${td};width:110px;white-space:nowrap">${bold ? `<strong>${v}</strong>` : v}</td></tr>`;
-  const addrBox = (title: string, ls: string[]) => `<td style="width:50%;vertical-align:top;padding:0 6px"><p style="font-weight:bold;margin:0 0 6px">${title}</p><div style="border:1px solid #ddd;padding:10px;font-size:13px;line-height:1.5">${ls.map((x, i) => i === 0 ? `<strong>${escH(x)}</strong>` : escH(x)).join("<br>")}</div></td>`;
-  const htmlItems = lines.map((l) => `<tr><td style="${td}">${escH(l.ref || "—")}</td><td style="${td}">${escH(l.name)}${l.size ? `<br><span style="color:#777">Taille ${escH(l.size)}</span>` : ""}</td><td style="${td};white-space:nowrap">${escH(eur(l.unit))}</td><td style="${td};text-align:center">${l.qty}</td><td style="${td};white-space:nowrap">${escH(eur(l.total))}</td></tr>`).join("");
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;max-width:640px;margin:0 auto">
-<div style="text-align:center;padding:16px 0"><img src="https://maisonrolf.com/rolf-logo-192.png" width="64" height="64" alt="ROLF" style="border:0"><div style="font-size:20px;font-weight:bold;color:#12352f;margin-top:6px">ROLF — Nouvelle commande</div></div>
-<p style="font-weight:bold;font-size:15px;margin:16px 0 8px">Détails de la commande</p>
-<div style="border:1px solid #ddd;padding:12px;font-size:14px;line-height:1.7"><strong>Commande :</strong> ${escH(order)} passée le ${escH(date)}<br><strong>Paiement :</strong> ${escH(pay)}</div>
-<table style="border-collapse:collapse;width:100%;margin:16px 0 0"><tr><th style="${th}">Référence</th><th style="${th}">Produit</th><th style="${th}">Prix unitaire</th><th style="${th}">Quantité</th><th style="${th}">Prix total</th></tr>${htmlItems}</table>
-<table style="border-collapse:collapse;width:100%">${tr("Produits", escH(eur(products)))}${tr("Réductions", escH(discount ? "-" + eur(discount) : eur(0)))}${tr(`Livraison${zone ? ` (${escH(zone)})` : ""}`, escH(eur(shipping)))}${tr("TVA", "non applicable, art. 293 B du CGI")}${tr("Total payé", escH(eur(total)), true)}</table>
-<table style="width:100%;border-collapse:collapse;margin-top:20px"><tr>${addrBox("Adresse de livraison", addrLines(name, shipAddr))}${addrBox("Adresse de facturation", addrLines(billName, billAddr))}</tr></table>
-<p style="font-size:13px;margin-top:16px">E-mail du client : ${escH(email || "—")}</p>
-<p style="font-size:13px"><a href="${escH(dash)}" style="color:#12352f">Voir le paiement dans Stripe</a> · Répondez à ce mail pour écrire au client.</p></div>`;
-
-  const mail: Record<string, unknown> = {
-    sender: { name: "Site ROLF", email: SHOP_INBOX },
-    to: orderRecipients().map((e) => ({ email: e })),
-    subject: `Nouvelle commande ${order} — ${eur(total)} — ${name}`.slice(0, 180),
-    textContent: text,
-    htmlContent: html,
+  const est = rate?.delivery_estimate;
+  const dmin = Number(est?.minimum?.value), dmax = Number(est?.maximum?.value);
+  return {
+    number: line1(s.metadata?.order, 40) || orderKey(s),
+    date: created.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "short" }),
+    lang,
+    payment: PAY_LABEL[payType]?.[lang === "fr" ? 0 : 1] ?? (payType ? line1(payType, 30) : (lang === "fr" ? "Carte bancaire" : "Card")),
+    lines,
+    products: lines.reduce((t, l) => t + l.total, 0),
+    discount: Number(s.total_details?.amount_discount ?? 0),
+    shipping: Number(s.total_details?.amount_shipping ?? s.shipping_cost?.amount_total ?? 0),
+    shippingLabel: line1(rate?.display_name, 120),
+    total: Number(s.amount_total ?? 0),
+    ship: addr(name, shipAddr),
+    bill: addr(line1(cust.name ?? ship?.name, 120) || name, billAddr),
+    email: line1(cust.email, 200),
+    phone: line1(cust.phone, 40),
+    delivery: est?.minimum?.unit === "business_day" ? deliveryText(created, dmin, dmax, lang) : "",
+    stripeUrl: `https://dashboard.stripe.com/${s.livemode ? "" : "test/"}payments/${encodeURIComponent(String(s.payment_intent ?? ""))}`,
   };
-  if (MAIL_RX.test(email)) mail.replyTo = { email, name };
-  return mail;
 }
 
+async function brevo(mail: Record<string, unknown>): Promise<boolean> {
+  const r = await fetch(BREVO_URL, {
+    method: "POST",
+    headers: { "api-key": BREVO_KEY, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(mail),
+  });
+  if (!r.ok) console.error("order mail", r.status, await r.text());
+  return r.ok;
+}
+
+async function mark(pi: string, key: string) {
+  await fetch(`${STRIPE_API}/v1/payment_intents/${pi}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: `metadata[${key}]=` + encodeURIComponent(new Date().toISOString()),
+  }).catch((e) => console.error("order mail mark", e));
+}
+
+// Envoie le bon de commande (boutique) et la confirmation (client). Ne lève jamais d'erreur.
+// Résultat : « shop:<état> client:<état> », état = sent | already | error | none
 // deno-lint-ignore no-explicit-any
-export async function sendOrderMail(s: any, items: any[]): Promise<string> {
+export async function sendOrderMail(s: any, items: any[], catalog: Map<string, Product> = new Map()): Promise<string> {
   if (!BREVO_KEY || !STRIPE_KEY) return "mail not configured";
   const pi = String(s.payment_intent ?? "");
   if (!/^pi_[A-Za-z0-9]+$/.test(pi)) return "no payment intent";
+  let shop = "error", client = "error";
   try {
     const intent = await stripe(`payment_intents/${pi}?expand[]=latest_charge`);
-    if (intent?.metadata?.rolf_mail) return "already sent";
     const payType = String(intent?.latest_charge?.payment_method_details?.type ?? intent?.payment_method_types?.[0] ?? "");
-    const r = await fetch(BREVO_URL, {
-      method: "POST",
-      headers: { "api-key": BREVO_KEY, "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(orderMail(s, items, payType)),
-    });
-    if (!r.ok) { console.error("order mail", r.status, await r.text()); return "mail error"; }
-    await fetch(`${STRIPE_API}/v1/payment_intents/${pi}`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
-      body: "metadata[rolf_mail]=" + encodeURIComponent(new Date().toISOString()),
-    }).catch((e) => console.error("order mail mark", e));
-    return "sent";
+    const rateId = String(s.shipping_cost?.shipping_rate ?? "");
+    const rate = /^shr_[A-Za-z0-9]+$/.test(rateId) ? await stripe(`shipping_rates/${rateId}`).catch(() => null) : null;
+
+    if (intent?.metadata?.rolf_mail) shop = "already";
+    else {
+      const o = buildOrder(s, items, catalog, payType, "fr", rate);
+      const sheet = orderSheet(o);
+      const mail: Record<string, unknown> = {
+        sender: { name: "Site ROLF", email: SHOP_INBOX },
+        to: orderRecipients().map((e) => ({ email: e })),
+        subject: line1(sheet.subject, 180), textContent: sheet.text, htmlContent: sheet.html,
+      };
+      if (MAIL_RX.test(o.email)) mail.replyTo = { email: o.email, name: o.ship.name };
+      if (await brevo(mail)) { await mark(pi, "rolf_mail"); shop = "sent"; }
+    }
+
+    const lang: "fr" | "en" = String(s.locale ?? "fr").startsWith("fr") ? "fr" : "en";
+    const o = buildOrder(s, items, catalog, payType, lang, rate);
+    if (intent?.metadata?.rolf_mail_client) client = "already";
+    else if (!MAIL_RX.test(o.email)) client = "none";
+    else {
+      const cm = customerMail(o);
+      const mail = {
+        sender: { name: "ROLF", email: SHOP_INBOX },
+        to: [{ email: o.email, name: o.ship.name }],
+        replyTo: { email: SHOP_INBOX, name: "ROLF" },
+        subject: line1(cm.subject, 180), textContent: cm.text, htmlContent: cm.html,
+      };
+      if (await brevo(mail)) { await mark(pi, "rolf_mail_client"); client = "sent"; }
+    }
   } catch (e) {
     console.error("order mail", e);
-    return "mail error";
   }
+  return `shop:${shop} client:${client}`;
 }
 
 export async function handler(req: Request): Promise<Response> {
@@ -325,7 +329,7 @@ export async function handler(req: Request): Promise<Response> {
   const catalog = new Map<string, Product>(((await res.json()) as Product[]).map((p) => [p.ref, p]));
   const items = await stripe(`checkout/sessions/${s.id}/line_items?limit=100&expand[]=data.price.product`);
   // Mail « nouvelle commande » (jamais bloquant ; une seule fois par paiement)
-  console.log("order mail:", await sendOrderMail(s, items.data ?? []));
+  console.log("order mail:", await sendOrderMail(s, items.data ?? [], catalog));
 
   const ship = s.shipping_details ?? s.collected_information?.shipping_details ?? null;
   const cust = s.customer_details ?? {};

@@ -359,14 +359,14 @@ if (!BEFORE) {
   globalThis.fetch = prevFetch;
 }
 
-// ======================= MAIL « NOUVELLE COMMANDE » (webhook Stripe) =======================
-// Un paiement = un mail complet vers contact@maisonrolf.com, une seule fois, jamais vers une adresse
-// venue du client, avec le contenu client affiché comme du texte.
+// ======================= E-MAILS DE COMMANDE (webhook Stripe) =======================
+// Un paiement = un bon de commande vers contact@maisonrolf.com et une confirmation vers le client,
+// chacun une seule fois, jamais vers une adresse inventée, avec le contenu client affiché comme du texte.
 {
   Deno.env.set("BREVO_API_KEY", "xkeysib-test-only");
   Deno.env.set("BREVO_API_BASE", "http://brevo.test");
   const sent: Record<string, any>[] = [];
-  const marks: Record<string, string> = {};
+  const marks: Record<string, Record<string, string>> = {};
   let brevoDown = false;
   const prevFetch = globalThis.fetch;
   globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
@@ -375,47 +375,69 @@ if (!BEFORE) {
       if (brevoDown) return new Response("{}", { status: 500 });
       sent.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify({ messageId: "m" }), { status: 201 });
     }
+    if (/^http:\/\/stripe\.test\/v1\/shipping_rates\/shr_T1$/.test(url)) {
+      return new Response(JSON.stringify({ id: "shr_T1", display_name: "Livraison France", delivery_estimate: { minimum: { unit: "business_day", value: 2 }, maximum: { unit: "business_day", value: 4 } } }));
+    }
     const pm = /^http:\/\/stripe\.test\/v1\/payment_intents\/(pi_[A-Za-z0-9]+)(\?.*)?$/.exec(url);
     if (pm) {
-      if (init?.method === "POST") { marks[pm[1]] = "x"; return new Response("{}"); }
-      return new Response(JSON.stringify({ id: pm[1], metadata: marks[pm[1]] ? { rolf_mail: marks[pm[1]] } : {}, latest_charge: { payment_method_details: { type: "klarna" } } }));
+      if (init?.method === "POST") {
+        const k = /^metadata\[(\w+)\]=/.exec(String(init.body))?.[1] ?? "?";
+        (marks[pm[1]] ??= {})[k] = "x"; return new Response("{}");
+      }
+      return new Response(JSON.stringify({ id: pm[1], metadata: marks[pm[1]] ?? {}, latest_charge: { payment_method_details: { type: "klarna" } } }));
     }
     return prevFetch(input as Request, init);
   }) as typeof fetch;
   const wh2 = await import(`file://${ROOT}supabase/functions/stripe-webhook/index.ts?mail`);
-  const sess = (pi: string, name = "Marie Dupont") => ({
-    id: "cs_mail_" + pi, payment_intent: pi, livemode: true, created: 1797066000, amount_total: 5590,
+  const sess = (pi: string, name = "Marie Dupont", email = "marie@example.test", locale = "fr") => ({
+    id: "cs_mail_" + pi, payment_intent: pi, livemode: true, created: 1797066000, amount_total: 5590, locale,
+    shipping_cost: { shipping_rate: "shr_T1", amount_total: 690 },
     total_details: { amount_shipping: 690, amount_discount: 0 }, metadata: { order: "ROLF-261212-ABC123", zone: "FR" },
-    customer_details: { email: "marie@example.test", phone: "+33 6 12 34 56 78", name },
+    customer_details: { email, phone: "+33 6 12 34 56 78", name },
     shipping_details: { name, address: { line1: "3 rue des Lilas", postal_code: "35000", city: "Rennes", country: "FR" } },
   });
   const items = [{ description: "Lee Cooper Jake", quantity: 1, amount_total: 4900, price: { product: { metadata: { ref: "LC08088.351", size: "" } } } }];
+  const catalog = new Map([["LC08088.351", { ref: "LC08088.351", name: "Lee Cooper Jake", name_en: "Lee Cooper Jake", brand: "Lee Cooper", brand_slug: "lee-cooper", type: "montres", img: "LC08088.351.jpg", slug: "montre-lee-cooper-jake", slug_en: "watch-lee-cooper-jake" }]]);
   const has = typeof wh2.sendOrderMail === "function";
-  let res = has ? await wh2.sendOrderMail(sess("pi_A1"), items) : "absent";
-  const m = sent[0];
-  check("Commande : un paiement envoie le mail complet à contact@maisonrolf.com (doit marcher)",
-    !(res === "sent" && sent.length === 1 && JSON.stringify(m?.to) === JSON.stringify([{ email: "contact@maisonrolf.com" }])
+  const SHOP = JSON.stringify([{ email: "contact@maisonrolf.com" }]);
+  let res = has ? await wh2.sendOrderMail(sess("pi_A1"), items, catalog) : "absent";
+  const m = sent.find((x) => JSON.stringify(x.to) === SHOP);
+  const c = sent.find((x) => x.to?.[0]?.email === "marie@example.test");
+  check("Commande : un paiement envoie le bon de commande à contact@maisonrolf.com (doit marcher)",
+    !(res === "shop:sent client:sent" && sent.length === 2 && m
       && /LC08088\.351/.test(m?.textContent) && /3 rue des Lilas/.test(m?.textContent) && /\+33 6 12 34 56 78/.test(m?.textContent)
       && /55,90 €/.test(m?.textContent) && /ROLF-261212-ABC123/.test(m?.subject)), `${res}, ${sent.length} mail(s)`);
-  check("Commande : bon de commande lisible pour l'expéditeur (prix unitaire, paiement, 2 adresses) (doit marcher)",
-    !(/Prix unitaire/.test(m?.htmlContent) && /Paiement : Klarna/.test(m?.textContent) && /Adresse de livraison/.test(m?.htmlContent)
-      && /Adresse de facturation/.test(m?.htmlContent) && /RENNES/.test(m?.textContent)), "contenu du mail");
-  check("Commande : « Répondre » écrit au client (doit marcher)", m?.replyTo?.email !== "marie@example.test", JSON.stringify(m?.replyTo ?? null));
-  res = has ? await wh2.sendOrderMail(sess("pi_A1"), items) : "absent";
-  check("Commande : Stripe renvoie l'événement → le mail part deux fois", sent.length > 1, `${sent.length} mail(s), « ${res} »`);
+  check("Commande : bon de commande lisible pour l'expéditeur (À expédier, prix unitaire, paiement, 2 adresses, photo) (doit marcher)",
+    !(/À EXPÉDIER/.test(m?.htmlContent) && /Prix unitaire/.test(m?.textContent) && /Paiement : Klarna/.test(m?.textContent)
+      && /Adresse de livraison/.test(m?.htmlContent) && /Adresse de facturation/.test(m?.htmlContent) && /RENNES/.test(m?.textContent)
+      && /maisonrolf\.com\/images\/products\/LC08088\.351\.jpg/.test(m?.htmlContent)), "contenu du bon");
+  check("Commande : « Répondre » au bon de commande écrit au client (doit marcher)", m?.replyTo?.email !== "marie@example.test", JSON.stringify(m?.replyTo ?? null));
+  check("Commande : le client reçoit sa confirmation (merci, article, livraison estimée, garantie) (doit marcher)",
+    !(c && /est confirmée/.test(c.subject) && /Merci pour votre commande, Marie/.test(c.htmlContent) && /Lee Cooper Jake/.test(c.htmlContent)
+      && /Livraison estimée/.test(c.htmlContent) && /Garantie 2 ans/.test(c.htmlContent) && !/dashboard\.stripe/.test(c.htmlContent)
+      && c.replyTo?.email === "contact@maisonrolf.com"), c ? c.subject : "pas de mail client");
   sent.length = 0;
-  if (has) await wh2.sendOrderMail(sess("pi_B2", "Pirate <script>alert(1)</script>\r\nBcc: victime@example.test"), items);
+  res = has ? await wh2.sendOrderMail(sess("pi_A1"), items, catalog) : "absent";
+  check("Commande : Stripe renvoie l'événement → les mails partent deux fois", sent.length > 0, `${sent.length} mail(s), « ${res} »`);
+  sent.length = 0;
+  if (has) await wh2.sendOrderMail(sess("pi_E5", "John Smith", "john@example.test", "en"), items, catalog);
+  const en = sent.find((x) => x.to?.[0]?.email === "john@example.test");
+  const enShop = sent.find((x) => JSON.stringify(x.to) === SHOP);
+  check("Commande : un client anglophone reçoit sa confirmation en anglais, la boutique en français (doit marcher)",
+    !(en && /is confirmed/.test(en.subject) && /Thank you/i.test(en.htmlContent) && enShop && /Bon de commande/.test(enShop.htmlContent)), en?.subject ?? "pas de mail");
+  sent.length = 0;
+  if (has) await wh2.sendOrderMail(sess("pi_B2", "Pirate <script>alert(1)</script>\r\nBcc: victime@example.test", "pirate@example.test\r\nBcc: x@y.z"), items, catalog);
   const x = sent[0];
-  check("Commande : un nom client piégé ajoute un destinataire ou du code dans le mail",
-    !x || /[\r\n]/.test(String(x.subject)) || JSON.stringify(x.to) !== JSON.stringify([{ email: "contact@maisonrolf.com" }]) || "bcc" in x || /<script/i.test(String(x.htmlContent)),
-    x ? "nom affiché comme texte" : "pas de mail");
+  check("Commande : un nom ou e-mail client piégé ajoute un destinataire ou du code dans un mail",
+    sent.length !== 1 || /[\r\n]/.test(String(x.subject)) || JSON.stringify(x.to) !== SHOP || "bcc" in x || "replyTo" in x || sent.some((y) => /<script/i.test(String(y.htmlContent))),
+    `${sent.length} mail(s), nom affiché comme texte`);
   sent.length = 0; brevoDown = true;
   let thrown = false;
-  try { res = has ? await wh2.sendOrderMail(sess("pi_C3"), items) : "absent"; } catch { thrown = true; }
+  try { res = has ? await wh2.sendOrderMail(sess("pi_C3"), items, catalog) : "absent"; } catch { thrown = true; }
   brevoDown = false;
   check("Commande : Brevo en panne fait planter le traitement de la commande", thrown, res);
-  if (has) await wh2.sendOrderMail(sess("pi_C3"), items);
-  check("Commande : après une panne Brevo, le mail est perdu pour de bon (doit repartir)", sent.length !== 1, `${sent.length} mail(s) au 2e essai`);
+  if (has) await wh2.sendOrderMail(sess("pi_C3"), items, catalog);
+  check("Commande : après une panne Brevo, les mails sont perdus pour de bon (doivent repartir)", sent.length !== 2, `${sent.length} mail(s) au 2e essai`);
   Deno.env.set("ORDER_MAIL_TO", "collegue@example.test, pas-un-mail, x@y.z\nBcc: a@b.c");
   const to = has ? wh2.orderRecipients() : [];
   check("Commande : une adresse mal formée dans ORDER_MAIL_TO devient un destinataire",
