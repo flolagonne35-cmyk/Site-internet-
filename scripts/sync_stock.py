@@ -29,6 +29,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from release import apply_release_gate  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 JACKIE = ROOT / 'data' / 'stock' / 'jackie.json'
 ORUS = ROOT / 'data' / 'stock' / 'orus.json'
@@ -157,6 +159,7 @@ def main(csv_path):
             p.pop('size_stock', None)
         summary[p['brand']][state] += 1
 
+    apply_release_gate(products)   # limited editions announced for a later month stay hidden (scripts/release.py)
     after = json.dumps(products, ensure_ascii=False, separators=(',', ':'))
     # Safety net: a broken or truncated stock file must not empty the shop. If this run would hide
     # more than half of the products visible now, nothing is written (yesterday's stock stays).

@@ -90,6 +90,35 @@ with tempfile.TemporaryDirectory() as d:
     (root / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
     check('Après le lancement, robots.txt bloque tout le site', True, lambda: G.check_robots(root))
 
+print('=== Éditions limitées : pas avant leur mois de sortie (scripts/release.py) ===')
+from datetime import date as _d
+try:
+    spec2 = importlib.util.spec_from_file_location('release', ROOT / 'scripts' / 'release.py')
+    R = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(R)
+except (FileNotFoundError, OSError):
+    R = None
+def shown_now(comment, today):
+    p = {'ref': 'AV-X', 'availability': 'preorder'}
+    if R:
+        rel = R.parse_release(comment, today)
+        if rel:
+            p['release'] = rel
+        R.apply_release_gate([p], today)
+    return p['availability'] != 'out'
+may = _d(2026, 5, 10)
+for comment, today, must_hide in [
+        ('NOUVEAUTÉ DÉCEMBRE 2026 ÉDITION LIMITÉE', may, True),
+        ('AOUT', may, True),
+        ('AOUT', _d(2026, 8, 1), False),
+        ('NOUVEAUTE SEPTEMBRE 2026', _d(2026, 12, 12), False),
+        ('JANVIER', _d(2026, 12, 12), True),
+        ('', may, False)]:
+    label = f'« {comment or "(pas de commentaire)"} » le {today:%d/%m/%Y}'
+    if must_hide:
+        check(f'Édition limitée affichée avant sa sortie : {label}', True, lambda c=comment, d=today: not shown_now(c, d) if R else False)
+    else:
+        check(f'Montre sortie ou sans date, visible (doit passer) : {label}', False, lambda c=comment, d=today: not shown_now(c, d))
+
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')
 sys.exit(1 if bad else 0)

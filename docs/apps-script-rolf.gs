@@ -14,7 +14,8 @@
  *
  * Renvoie, pour chaque onglet, les colonnes publiques (référence, EAN, prix public, collection,
  * description, dimensions, tailles…) pour que ROLF ajoute tout seul les nouvelles références.
- * JAMAIS le prix d'achat (PA), les commentaires, les quantités ni les photos.
+ * JAMAIS le prix d'achat (PA), les commentaires, les quantités ni les photos. Seule exception : la colonne
+ * SORTIE, qui ne contient que le mois de sortie lu dans les commentaires (ex. « DECEMBRE 2026 »).
  */
  // L'identifiant du Sheet ne doit JAMAIS être recopié dans le dépôt GitHub : seulement ici, dans Google.
 var SHEET_ID = '';
@@ -32,6 +33,10 @@ function doGet() {
     if (h < 0) return;
     const heads = v[h].map(function (name) { return HIDDEN.test(norm_(name)) ? '' : String(name).trim(); });
     const ri = v[h].map(norm_).indexOf('REFERENCE');
+    // Mois de sortie des éditions limitées : seulement « MOIS [ANNÉE] » lu dans la colonne Commentaires,
+    // jamais le reste du commentaire (colonne SORTIE, lue par scripts/sync_sheet.py)
+    const ci = v[h].map(norm_).findIndex(function (n) { return /^COMMENTAIRES?$/.test(n); });
+    heads.push('SORTIE');
     const rows = [];
     for (let r = h + 1; r < v.length; r++) {
       const row = v[r];
@@ -39,12 +44,24 @@ function doGet() {
       let shift = null;
       [0, 1, -1].some(function (s) { if (isRef_(row[ri + s])) { shift = s; return true; } return false; });
       if (shift === null) continue;
-      rows.push(heads.map(function (name, i) { return name ? String(row[i + shift] || '').trim() : ''; }));
+      const out = heads.slice(0, -1).map(function (name, i) { return name ? String(row[i + shift] || '').trim() : ''; });
+      out.push(ci >= 0 ? releaseMonth_(row[ci + shift]) : '');
+      rows.push(out);
     }
     tabs[sh.getName()] = { headers: heads, rows: rows };
   });
   return ContentService.createTextOutput(JSON.stringify({ updated: new Date().toISOString(), tabs: tabs }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function releaseMonth_(s) {
+  const t = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const M = '(JANVIER|FEVRIER|MARS|AVRIL|MAI|JUIN|JUILLET|AOUT|SEPTEMBRE|OCTOBRE|NOVEMBRE|DECEMBRE)';
+  // seulement un mois de parution : « NOUVEAUTE … », « EDITION LIMITEE », « SORTIE … », « PARUTION … »,
+  // ou un mois seul (« août ») — jamais une date de réassort (« réappro en mars »)
+  const about = /NOUVEAUT|LIMITE|SORTIE|PARUTION/.test(t) || new RegExp('^\\W*' + M + '(\\s+20\\d\\d)?\\W*$').test(t);
+  const m = about && t.match(new RegExp('\\b' + M + '\\b(\\s+20\\d\\d)?'));
+  return m ? (m[1] + (m[2] || '')).trim() : '';
 }
 
 function norm_(s) {

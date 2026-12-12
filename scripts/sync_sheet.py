@@ -33,6 +33,7 @@ from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sheet_products import add_new  # noqa: E402
+from release import parse_release, apply_release_gate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
@@ -93,7 +94,7 @@ def read_sheet(path):
     wb = load_workbook(path, read_only=True, data_only=True)
     refs = {}
     for ws in wb.worksheets:
-        ref_col = pp_col = ean_col = None
+        ref_col = pp_col = ean_col = com_col = None
         for row in ws.iter_rows(values_only=True):
             if ref_col is None:
                 heads = [norm(v) for v in row]
@@ -101,6 +102,7 @@ def read_sheet(path):
                     ref_col = heads.index('REFERENCE')
                     pp_col = next((i for i, h in enumerate(heads) if h == 'PP'), None)
                     ean_col = next((i for i, h in enumerate(heads) if h == 'EAN'), None)
+                    com_col = next((i for i, h in enumerate(heads) if h in ('COMMENTAIRES', 'COMMENTAIRE')), None)
                 continue
             # the reference, or the same row shifted by one column
             for shift in (0, 1, -1):
@@ -119,7 +121,9 @@ def read_sheet(path):
             if pp_col is not None:
                 j = pp_col + shift
                 pp = to_price(row[j]) if 0 <= j < len(row) else None
-            refs.setdefault(ref, {'tab': ws.title, 'pp': pp, 'ean': ean})
+            j = (com_col + shift) if com_col is not None else None
+            sortie = str(row[j] or '') if j is not None and 0 <= j < len(row) else ''
+            refs.setdefault(ref, {'tab': ws.title, 'pp': pp, 'ean': ean, 'sortie': sortie})
     return refs
 
 
@@ -152,7 +156,8 @@ def read_export(path):
                     continue
                 fields = {h: cell(i) or '' for i, h in enumerate(heads) if h}
                 if ref not in refs:
-                    refs[ref] = {'tab': tab, 'pp': to_price(cell(pi)), 'ean': ean, 'row': fields, 'sizes': []}
+                    refs[ref] = {'tab': tab, 'pp': to_price(cell(pi)), 'ean': ean, 'row': fields, 'sizes': [],
+                                 'sortie': fields.get('SORTIE', '')}   # release month only (never the comment)
                 elif not refs[ref].get('pp'):
                     refs[ref]['pp'] = to_price(cell(pi))
                 size = fields.get('TAILLE', '').strip()
@@ -217,6 +222,11 @@ def main(source):
         if row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
             p['price'] = row['pp']
             repriced += 1
+        rel = parse_release(row.get('sortie'))
+        if rel:
+            p['release'] = rel
+        else:
+            p.pop('release', None)
 
     # Safety net: never retire more than half of the active catalogue in one run (bad export,
     # renamed tabs…). A deliberate big change can be forced with ROLF_ALLOW_BIG_CHANGE=1.
@@ -229,6 +239,9 @@ def main(source):
     # New refs of the Sheet become ROLF products (online once they have a photo and stock)
     added, to_check, not_added = add_new(sheet, products, CLEARANCE_TABS)
 
+    waiting = apply_release_gate(products)   # limited editions announced for a later month
+    if waiting:
+        print(f'{waiting} limited editions wait for their release month.')
     PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     old = json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else {}
     report = {
