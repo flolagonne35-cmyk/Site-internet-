@@ -179,6 +179,8 @@ def build(ref, row, sizes, tables):
         if not model and bslug == 'lee-cooper' and len(parts) > 1 and norm(parts[1]) not in skip:
             model = title(parts[1])
             rest = [x for x in rest if x != parts[1]]
+        if model and norm(model).startswith(norm(bname)):   # collection « Smarty Kids »: not « Smarty Smarty Kids »
+            model = model[len(bname):].strip()
         p['name'] = f'{bname} {model}'.strip() if model else f'{bname} {ref}'
         p['name_en'] = p['name']
         p['desc'] = ', '.join(rest)
