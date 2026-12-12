@@ -164,6 +164,19 @@ async function rolfGetLoyaltyBalance(userId) {
 }
 
 /* ========== ORDERS ========== */
+// Links to the customer's own invoices (PDF), by order number. Empty map if none or unreadable.
+async function rolfGetMyInvoices() {
+  const out = new Map();
+  if (!sbClient) return out;
+  const { data, error } = await sbClient.rpc('mes_factures');
+  if (error) { console.error('invoices:', error); return out; }
+  for (const r of data || []) {
+    if (/^F-\d{4}-\d{4,6}$/.test(r.numero) && /^[0-9a-f-]{36}$/.test(r.jeton) && !out.has(r.commande))
+      out.set(r.commande, SUPABASE_URL + '/functions/v1/facture?n=' + encodeURIComponent(r.numero) + '&t=' + encodeURIComponent(r.jeton));
+  }
+  return out;
+}
+
 // The customer's paid orders, read from their own loyalty history (RLS: only their rows).
 // One line per order number: date, points earned, refunded or not. null = could not be read.
 async function rolfGetMyOrders() {

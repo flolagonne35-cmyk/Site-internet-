@@ -24,6 +24,8 @@ export type Order = {
   ship: Address; bill: Address; email: string; phone: string;
   delivery: string;            // « entre le mardi 15 et le jeudi 17 décembre », vide si inconnu
   stripeUrl: string;
+  invoice?: string;            // n° de facture F-AAAA-NNNN (vide si la base n'a pas répondu)
+  invoiceUrl?: string;         // lien de téléchargement de la facture PDF (e-mail client)
 };
 
 const T = {
@@ -36,7 +38,7 @@ const T = {
     shipTo: "Livraison à", delivery: "Livraison estimée",
     trust: ["Distributeur officiel", "Garantie fabricant", "Retours sous 30 jours", "Paiement sécurisé"],
     help: "Une question sur votre commande ? Répondez simplement à cet e-mail ou écrivez-nous à",
-    account: "Suivre mes commandes", legal: "Conditions générales de vente",
+    account: "Suivre mes commandes", invoice: "Télécharger ma facture (PDF)", legal: "Conditions générales de vente",
     free: "Offerte",
   },
   en: {
@@ -48,7 +50,7 @@ const T = {
     shipTo: "Delivering to", delivery: "Estimated delivery",
     trust: ["Official retailer", "Manufacturer warranty", "30-day returns", "Secure payment"],
     help: "A question about your order? Simply reply to this email or write to us at",
-    account: "Track my orders", legal: "Terms and conditions of sale",
+    account: "Track my orders", invoice: "Download my invoice (PDF)", legal: "Terms and conditions of sale",
     free: "Free",
   },
 };
@@ -136,13 +138,14 @@ export function customerMail(o: Order): { subject: string; html: string; text: s
 ${o.delivery ? `<td style="padding:16px;font-size:14px;line-height:1.55;vertical-align:top"><div style="font-family:${SERIF};font-size:15px;color:${GREEN};margin-bottom:6px">${t.delivery}</div>${esc(o.delivery)}</td>` : ""}
 </tr></table></td></tr>`
     + `<tr><td style="padding:14px 18px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};border-bottom:1px solid ${LINE}"><tr>${trust}</tr></table></td></tr>`
-    + `<tr><td style="padding:18px 24px 6px;text-align:center"><a href="${SITE}/${o.lang === "fr" ? "" : "en/"}fidelite.html#ordersSection" style="display:inline-block;background:${GREEN};color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 26px;border-radius:6px">${t.account}</a></td></tr>`
+    + `<tr><td style="padding:18px 24px 6px;text-align:center"><a href="${SITE}/${o.lang === "fr" ? "" : "en/"}fidelite.html#ordersSection" style="display:inline-block;background:${GREEN};color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 26px;border-radius:6px">${t.account}</a>${o.invoiceUrl ? `<div style="margin-top:12px"><a href="${esc(o.invoiceUrl)}" style="color:${GREEN};font-size:13px;font-weight:bold">${t.invoice}</a>${o.invoice ? ` <span style="font-size:12px;color:${GREY}">· ${esc(o.invoice)}</span>` : ""}</div>` : ""}</td></tr>`
     + `<tr><td style="padding:14px 24px 26px;text-align:center;font-size:13px;color:${GREY};line-height:1.6">${t.help} <a href="mailto:contact@maisonrolf.com" style="color:${GREEN}">contact@maisonrolf.com</a><br><a href="${SITE}/${o.lang === "fr" ? "" : "en/"}cgv.html" style="color:${GREY}">${t.legal}</a></td></tr>`;
   const text = [t.hello(first), t.intro, "", `${t.order} ${o.number} — ${t.placed} ${o.date} — ${t.payment} : ${o.payment}`, "",
     ...o.lines.map((l) => `- ${l.qty} × ${l.name} (${t.ref} ${l.ref}${l.size ? `, ${t.size} ${l.size}` : ""}) : ${eur(l.total)}`), "",
     `${t.products} : ${eur(o.products)}`, ...(o.discount ? [`${t.discount} : -${eur(o.discount)}`] : []),
     `${t.shipping} : ${o.shipping ? eur(o.shipping) : t.free}`, `${t.total} : ${eur(o.total)}`, t.vat, "",
     `${t.shipTo} :`, o.ship.name, ...o.ship.lines, ...(o.delivery ? ["", `${t.delivery} : ${o.delivery}`] : []), "",
+    ...(o.invoiceUrl ? [`${t.invoice}${o.invoice ? ` (${o.invoice})` : ""} : ${o.invoiceUrl}`, ""] : []),
     `${t.help} contact@maisonrolf.com`, SITE].join("\n");
   const subject = o.lang === "fr" ? `Votre commande ROLF ${o.number} est confirmée` : `Your ROLF order ${o.number} is confirmed`;
   return { subject, html: shell(t.intro, inner), text };
@@ -158,12 +161,12 @@ export function orderSheet(o: Order): { subject: string; html: string; text: str
 <td style="width:50%;vertical-align:top;font-size:13px;line-height:1.55;padding-right:8px"><div style="font-family:${SERIF};font-size:14px;color:${GREEN};margin-bottom:4px">Adresse de livraison</div>${addrHtml(o.ship)}${o.phone ? `<br>${esc(o.phone)}` : ""}</td>
 <td style="width:50%;vertical-align:top;font-size:13px;line-height:1.55;padding-left:8px"><div style="font-family:${SERIF};font-size:14px;color:${GREEN};margin-bottom:4px">Adresse de facturation</div>${addrHtml(o.bill)}${o.phone ? `<br>${esc(o.phone)}` : ""}</td>
 </tr></table></td></tr>`;
-  const inner = header("Bon de commande", `Commande <strong style="color:${GOLD}">${esc(o.number)}</strong>`)
+  const inner = header("Bon de commande", `Commande <strong style="color:${GOLD}">${esc(o.number)}</strong>${o.invoice ? ` · Facture <strong style="color:${GOLD}">${esc(o.invoice)}</strong>` : ""}`)
     + infoBar(o, t) + shipBox
     + `<tr><td style="padding:8px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${itemRows(o, t, false)}</table></td></tr>`
     + totals(o, t) + bill
     + `<tr><td style="padding:14px 24px 22px;font-size:12px;color:${GREY};line-height:1.6;border-top:1px solid ${LINE}">E-mail du client : ${esc(o.email || "—")}<br><a href="${esc(o.stripeUrl)}" style="color:${GREY}">Voir le paiement dans Stripe</a> (réservé à la boutique) · Répondre à cet e-mail écrit au client.</td></tr>`;
-  const text = [`ROLF — Bon de commande ${o.number}`, `Passée le ${o.date} — Paiement : ${o.payment}`, "",
+  const text = [`ROLF — Bon de commande ${o.number}`, `Passée le ${o.date} — Paiement : ${o.payment}${o.invoice ? ` — Facture ${o.invoice}` : ""}`, "",
     "À EXPÉDIER :", o.ship.name, ...o.ship.lines, ...(o.phone ? [`Tél. ${o.phone}`] : []), "",
     "Référence | Produit | Taille | Prix unitaire | Quantité | Prix total",
     ...o.lines.map((l) => `${l.ref || "—"} | ${l.name} | ${l.size || "—"} | ${eur(l.unit)} | ${l.qty} | ${eur(l.total)}`), "",

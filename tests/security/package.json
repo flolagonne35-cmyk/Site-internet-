@@ -2,9 +2,12 @@
   "private": true,
   "description": "ROLF security tests: local copies only (never the live site)",
   "type": "module",
-  "scripts": { "test": "node run_all.mjs" },
+  "scripts": {
+    "test": "node run_all.mjs"
+  },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.0",
+    "pdf-lib": "1.17.1",
     "wrangler": "4.168.0"
   }
 }

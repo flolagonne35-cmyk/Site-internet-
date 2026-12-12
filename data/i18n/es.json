@@ -101,6 +101,7 @@
   "orderDate": "Fecha",
   "orderNo": "N.º de pedido",
   "orderPoints": "Puntos ganados",
+  "orderInvoice": "Factura",
   "orderStatus": "Estado",
   "orderPaid": "Pagado",
   "orderRefunded": "Reembolsado",

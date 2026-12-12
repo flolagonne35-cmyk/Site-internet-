@@ -101,6 +101,7 @@
   "orderDate": "Datum",
   "orderNo": "Bestelnummer",
   "orderPoints": "Verdiende punten",
+  "orderInvoice": "Factuur",
   "orderStatus": "Status",
   "orderPaid": "Betaald",
   "orderRefunded": "Terugbetaald",
