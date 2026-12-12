@@ -1,0 +1,6 @@
+{
+ "_aide": "Sorties à l'heure près (éditions limitées). Pour chaque référence (ou début de référence) : « EN ATTENTE » = cachée tant qu'on n'a pas la date ; ou la date et l'heure de Paris de mise en ligne, ex. « 2026-12-18 17:00 ». Avant ce moment : cachée partout, paiement refusé. Prioritaire sur le mois de la colonne Commentaires. Une fois sortie, on peut enlever la ligne.",
+ "refs": {
+  "AV-4163": "EN ATTENTE"
+ }
+}
