@@ -1266,6 +1266,8 @@ a.cart-item-name { display: block; color: var(--text-dark); }
 .cat-seo { padding-top: 48px; padding-bottom: 48px; max-width: 900px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
 .cat-seo h2 { font-family: var(--font-serif); color: var(--text); font-size: 1.4rem; margin-bottom: 12px; }
 .cat-seo p { margin-bottom: 12px; }
+.cat-seo > h3 { font-family: var(--font-serif); color: var(--text); font-size: 1.1rem; font-weight: 600; margin: 22px 0 8px; }
+.cat-seo .cat-faq strong { color: var(--text); }
 .cat-links { margin-top: 28px; border-top: 1px solid var(--border, #e5e5e5); padding-top: 20px; }
 .cat-links h3 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 10px; }
 .cat-links-group { margin-bottom: 8px; }

@@ -10,7 +10,7 @@ Chaque page : un texte « Le choix ROLF » + 3 questions fréquentes (FAQ, aussi
 
 **Le choix ROLF**
 AVI-8 s'adresse à ceux qui aiment l'aviation et les belles histoires. La marque britannique dessine chaque modèle autour d'un avion ou d'un épisode marquant : la Hawker Hunter et la Hawker Hurricane pour les classiques, la Flyboy pour un style plus rétro, la Spitfire pour les passionnés de la Seconde Guerre mondiale.
-Chez ROLF, nous avons retenu des chronographes à quartz, robustes et faciles à vivre au quotidien, et des automatiques pour ceux qui veulent une vraie mécanique au poignet. Toutes nos AVI-8 sont étanches à 50 m, avec des boîtiers de 41 à 43,5 mm qui se portent bien sur la plupart des poignets d'homme. Plusieurs pièces sont des éditions limitées, comme les séries Imperial War Museums ou les anniversaires Hawker Hunter et Lafayette : quand elles sont épuisées, elles ne reviennent pas.
+Chez ROLF, nous avons retenu des chronographes à quartz, robustes et faciles à vivre au quotidien, et des automatiques pour ceux qui veulent une vraie mécanique au poignet. Toutes nos AVI-8 sont étanches à 50 m, avec des boîtiers de 41 à 45 mm qui se portent bien sur la plupart des poignets d'homme. Plusieurs pièces sont des éditions limitées, comme les séries Imperial War Museums ou les anniversaires Hawker Hunter et Lafayette : quand elles sont épuisées, elles ne reviennent pas.
 
 **Questions fréquentes**
 - *AVI-8 est-elle une bonne marque ?* Oui : c'est une marque britannique reconnue pour ses montres d'inspiration aviation, avec un très bon rapport entre finitions et prix. ROLF en est distributeur officiel.
@@ -23,7 +23,7 @@ Chez ROLF, nous avons retenu des chronographes à quartz, robustes et faciles à
 
 **Le choix ROLF**
 Earnshaw porte le nom de Thomas Earnshaw, l'horloger anglais qui a perfectionné les chronomètres de marine au XVIIIe siècle. Cet héritage se retrouve dans des montres pour homme au caractère affirmé, souvent nommées d'après un explorateur, un lieu ou un navire.
-Notre sélection Earnshaw est presque entièrement automatique, avec beaucoup de cadrans squelettes : on voit le mouvement travailler à travers le cadran, ce qui en fait de très beaux cadeaux. Les collections Longitude, Engineer Paxton, City of London Moorgate ou Fowler couvrent des tailles de 36 à 44 mm, en acier, étanches de 30 à 50 m. C'est la marque idéale pour s'offrir une première automatique au look horloger, sans viser le très haut de gamme.
+Notre sélection Earnshaw est presque entièrement automatique, avec beaucoup de cadrans squelettes : on voit le mouvement travailler à travers le cadran, ce qui en fait de très beaux cadeaux. Les collections Longitude, Engineer Paxton, City of London Moorgate ou Fowler couvrent des tailles de 36 à 45 mm, en acier, étanches de 30 à 50 m. C'est la marque idéale pour s'offrir une première automatique au look horloger, sans viser le très haut de gamme.
 
 **Questions fréquentes**
 - *Qu'est-ce qu'une montre squelette ?* Une montre dont le cadran est ajouré pour laisser voir les rouages du mouvement.
@@ -35,8 +35,8 @@ Notre sélection Earnshaw est presque entièrement automatique, avec beaucoup de
 ## Nubeo
 
 **Le choix ROLF**
-Nubeo tire son inspiration de deux mondes encore mal connus : les profondeurs de l'océan et l'espace. Cela donne des montres pour homme spectaculaires, avec des boîtiers généreux, souvent de 43,5 à 49 mm, et des designs très travaillés.
-C'est la marque la plus « statement » de notre sélection : collections Magellan (dont des versions 24 heures et chronographe rétrograde), Continium, ou éditions limitées comme la Davinci Meteorite et l'Elysium NASA. La grande majorité sont automatiques et toutes sont étanches à 50 m. À conseiller à ceux qui aiment les montres qui se remarquent et qui ont un poignet plutôt large.
+Nubeo tire son inspiration de deux mondes encore mal connus : les profondeurs de l'océan et l'espace. Cela donne des montres pour homme spectaculaires, avec des boîtiers généreux, le plus souvent de 43,5 à 49 mm, et des designs très travaillés.
+C'est la marque la plus audacieuse de notre sélection : collections Magellan (dont des versions 24 heures et chronographe rétrograde), Continium, ou éditions limitées comme la Davinci Meteorite et l'Elysium NASA. La grande majorité sont automatiques et toutes sont étanches à 50 m. À conseiller à ceux qui aiment les montres qui se remarquent et qui ont un poignet plutôt large.
 
 **Questions fréquentes**
 - *Les Nubeo sont-elles grandes ?* Oui, la plupart dépassent 43 mm. Vérifiez le diamètre indiqué sur chaque fiche.
@@ -48,8 +48,8 @@ C'est la marque la plus « statement » de notre sélection : collections Magell
 ## Lee Cooper
 
 **Le choix ROLF**
-Lee Cooper est née à Londres en 1908, dans l'univers du denim, avant de se faire une place dans la mode et la musique. Ses montres gardent ce style décontracté et accessible.
-C'est notre marque la plus large, avec des modèles pour homme et pour femme : de quoi trouver une montre du quotidien, une première montre ou un cadeau sans se ruiner. Côté homme, les boîtiers vont surtout de 41 à 44 mm ; côté femme, des modèles plus fins et élégants. Elles sont étanches à 3 ou 5 ATM, c'est-à-dire résistantes aux éclaboussures, et pour 5 ATM à une baignade en surface.
+La marque Lee Cooper est née à Londres en 1908, dans l'univers du denim, avant de se faire une place dans la mode et la musique. Ses montres gardent ce style décontracté et accessible.
+C'est notre marque la plus large, avec des modèles pour homme et pour femme : de quoi trouver une montre du quotidien, une première montre ou un cadeau sans se ruiner. Côté homme, les boîtiers font le plus souvent de 40 à 44 mm ; côté femme, les modèles sont plus fins et élégants. Toutes résistent aux éclaboussures, et les modèles étanches à 5 ATM supportent aussi une baignade en surface.
 
 **Questions fréquentes**
 - *Lee Cooper, une bonne idée cadeau ?* Oui : beaucoup de modèles à petit prix, dans des styles classiques ou modernes, pour homme comme pour femme.
@@ -61,12 +61,12 @@ C'est notre marque la plus large, avec des modèles pour homme et pour femme : d
 ## Trendy Kiss
 
 **Le choix ROLF**
-Trendy Kiss a été créée en 2006 à Besançon, berceau de l'horlogerie française. La marque dessine des montres pour femme, tendances ou classiques, renouvelées chaque saison.
-Nous avons sélectionné ses collections les plus portables : Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Des boîtiers fins et délicats, de 24 à 32 mm, faciles à associer à une tenue de tous les jours comme à une soirée. C'est la marque parfaite pour un cadeau féminin à petit prix. Elles sont étanches à 30 m, soit 3 ATM : elles résistent aux éclaboussures, mais on les retire pour nager.
+Trendy Kiss a été créée en 2006 à Besançon, berceau de l'horlogerie française. La marque dessine des montres pour femme, tendances ou classiques, avec deux nouvelles collections par an.
+Nous avons sélectionné ses collections les plus portables : Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Des boîtiers fins et délicats, d'environ 20 à 32 mm, faciles à associer à une tenue de tous les jours comme à une soirée. C'est la marque parfaite pour un cadeau féminin à petit prix. Elles sont presque toutes étanches à 30 m (3 ATM) : elles résistent aux éclaboussures, mais on les retire pour nager.
 
 **Questions fréquentes**
 - *Trendy Kiss est-elle une marque française ?* Oui, elle a été fondée à Besançon en 2006.
-- *Quelle taille choisir ?* Pour un poignet fin, 24 à 28 mm ; pour un look plus visible, 30 à 32 mm.
+- *Quelle taille choisir ?* Pour un poignet fin, 20 à 28 mm ; pour un look plus visible, 30 à 32 mm.
 - *Quelle est la garantie ?* 2 ans de garantie fabricant, retours sous 30 jours.
 
 ---
@@ -101,7 +101,7 @@ La grande majorité de nos modèles sont étanches à 100 m. Nous avons retenu l
 
 **Le choix ROLF**
 Jacques du Manoir est une maison horlogère suisse, basée à Wallbach, qui dessine surtout des montres pour femme : élégantes, intemporelles, inspirées de l'art de vivre de la Riviera.
-Toute notre sélection est Swiss Made, à quartz suisse, en acier. Les collections phares : Inspiration et Inspiration Prime pour les modèles raffinés et sertis, Emily et Emily II pour leurs boîtiers rectangulaires très chic, Horizon Ladies pour un style plus sport-élégant. Les tailles vont de très fines, comme 22 × 19 mm, à 36 mm. Avec 5 ans de garantie, c'est un excellent choix pour un cadeau qui dure.
+Notre sélection est Swiss Made, en acier, presque entièrement à quartz suisse. Les collections phares : Inspiration et Inspiration Prime pour les modèles raffinés (certains sertis), Emily et Emily II pour leurs boîtiers rectangulaires très chic, Horizon Ladies pour un style plus sport-élégant. Les tailles vont de très fines, comme 22 × 19 mm, à 36 mm pour les modèles femme, et jusqu'à 43 mm pour les quelques modèles homme (PRO Scuba). Avec 5 ans de garantie, c'est un excellent choix pour un cadeau qui dure.
 
 **Questions fréquentes**
 - *Jacques du Manoir est-elle une marque suisse ?* Oui, la maison est basée à Wallbach, en Suisse, et ses montres sont Swiss Made.
@@ -117,6 +117,6 @@ Spinnaker rend hommage au monde de la voile et de la plongée. Ses montres pour 
 Notre sélection est presque entièrement automatique. Collections Fleuss, Bradner, Hull et Piccard, plus quelques éditions limitées comme la Dumas GMT Ink Dial ou la Piccard Popeye. L'étanchéité va de 100 m à 550 m selon le modèle, pour des boîtiers de 40 à 45 mm. Le bon choix pour une plongeuse automatique au style vintage, à un prix raisonnable.
 
 **Questions fréquentes**
-- *Peut-on plonger avec une Spinnaker ?* Les modèles étanches à 150 m et plus sont conçus pour la plongée loisir. L'étanchéité est indiquée sur chaque fiche.
+- *Peut-on se baigner avec une Spinnaker ?* Oui : toutes nos Spinnaker sont étanches à 100 m minimum, et jusqu'à 550 m pour certaines. L'étanchéité exacte est indiquée sur chaque fiche.
 - *Faut-il entretenir une montre automatique ?* Une révision tous les 4 à 5 ans est conseillée pour garder sa précision.
 - *Quelle est la garantie ?* 2 ans de garantie fabricant, retours sous 30 jours.
