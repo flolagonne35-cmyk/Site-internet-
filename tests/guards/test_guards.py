@@ -145,6 +145,31 @@ check('Sortie le 18/12 à 17h : en vente à 17h00 pile (doit passer)', False, la
 check('Une autre référence n\'est pas bloquée par la liste (doit passer)', False,
       lambda: bool(R and hasattr(R, 'held') and R.held({'ref': 'AV-4159-01'}, {'AV-4163': 'EN ATTENTE'})))
 
+print('=== Sorties à la minute : rien de visible avant (scripts/release_stage.py + worker/gate.js) ===')
+try:
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import release_stage as RS
+except Exception:
+    RS = None
+_utc = _Z('UTC')
+def _visible_before(when, now, stock='in'):
+    """True if a Capcom in stock can be seen at `now`: not hidden when the site is built, and not
+    hidden by the server either."""
+    p = {'ref': 'AV-4163-01', 'availability': stock, 'name': 'AVI-8 Capcom', 'release': '2026-12', 'release_limited': True}
+    holds = {'AV-4163': when}
+    R.apply_release_gate([p], _d(2026, 12, 12), holds)
+    if p['availability'] == 'out':
+        return False
+    if RS is None:
+        return True
+    return not any('AV-4163-01' in refs for refs in RS.pending([p], holds, now).values())
+_t = _dt(2026, 12, 18, 16, 59, tzinfo=_paris)
+check('Capcom « EN ATTENTE », en stock : visible', True, lambda: not _visible_before('EN ATTENTE', _t))
+check('Capcom sortie le 18/12 à 17h, en stock : visible à 16h59', True, lambda: not _visible_before('2026-12-18 17:00', _t))
+check('Capcom sortie le 18/12 à 17h : visible à 17h00 (doit passer)', False,
+      lambda: not _visible_before('2026-12-18 17:00', _dt(2026, 12, 18, 17, 0, tzinfo=_paris)))
+check('Date illisible « 2026-13-45 » : visible (doit rester cachée)', True, lambda: not _visible_before('2026-13-45 10:00', _t))
+
 print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
 try:
     spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')

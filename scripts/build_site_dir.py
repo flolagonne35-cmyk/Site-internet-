@@ -5,6 +5,7 @@ Only what visitors need goes online: pages, styles, scripts, photos, feeds, the 
 (data/products.json). Never the robots' scripts, the Supabase functions, the docs, the stock
 files or the reports.
 """
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -36,7 +37,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
+    variant = os.environ.get('ROLF_STAGE') == 'variant'   # scripts/release_stage.py: the site before a minute
     for d in DIRS:
+        if variant and d in ('css', 'js', 'images', 'fonts'):
+            continue
         if (ROOT / d).is_dir():
             shutil.copytree(ROOT / d, OUT / d, copy_function=link)
     for f in FILES:
@@ -52,6 +56,11 @@ def main():
     print(f'_site: {n} files (Cloudflare limit {LIMIT})')
     if n > LIMIT * 0.95:
         sys.exit(f'Too many files for Cloudflare: {n}')
+    if not variant:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import release_stage
+        w = release_stage.build(OUT)
+        print(f'_site: {w} product(s) waiting for their minute (published configuration: wrangler.gen.jsonc)')
 
 
 def write_static_layout():

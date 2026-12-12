@@ -28,6 +28,15 @@ def main(send_all):
     urls = [loc for block in re.findall(r'<url>.*?</url>', sm, re.S)
             for loc in re.findall(r'<loc>([^<]+)</loc>', block)
             if send_all or f'<lastmod>{today}</lastmod>' in block]
+    # products waiting for their release minute (scripts/release_stage.py): their pages are « not found » until then
+    import json, sys
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import release, release_stage
+    products = json.loads((ROOT / 'data' / 'products.json').read_text(encoding='utf-8'))
+    by_ref = {p['ref']: p for p in products}
+    waiting = {x for refs in release_stage.pending(products, release.load_holds()).values()
+               for r in refs for x in release_stage.page_paths(by_ref[r])}
+    urls = [u for u in urls if re.sub(r'^https?://[^/]+', '', u) not in waiting]
     if not urls:
         print('No page changed today.')
         return

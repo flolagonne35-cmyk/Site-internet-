@@ -72,31 +72,49 @@ def load_holds(root=None):
         return {}
 
 
-def held(p, holds, now=None):
-    """True while a product of data/release_dates.json must stay hidden (no date yet, or before its hour)."""
+def hold_for(p, holds):
+    """The entry of data/release_dates.json for this product: None (not listed), "wait" (« EN ATTENTE » or
+    unreadable: hidden) or the release moment (aware datetime, Paris)."""
     from datetime import datetime
     from zoneinfo import ZoneInfo
     ref = str(p.get('ref', '')).upper()
     for start, when in holds.items():
         if not start.startswith('_') and ref.startswith(start.upper()):
-            w = str(when).strip()
-            m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$', w)
+            m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$', str(when).strip())
             if not m:
-                return True                      # « EN ATTENTE » or anything unreadable: stay hidden
+                return 'wait'
             y, mo, d, h, mi = (int(x) if x else 0 for x in m.groups())
-            at = datetime(y, mo, d, h, mi, tzinfo=ZoneInfo('Europe/Paris'))
-            now = now or datetime.now(ZoneInfo('Europe/Paris'))
-            return now < at
-    return False
+            try:
+                return datetime(y, mo, d, h, mi, tzinfo=ZoneInfo('Europe/Paris'))
+            except ValueError:
+                return 'wait'
+    return None
 
 
-def apply_release_gate(products, today=None):
-    """Hides limited editions announced for a later month (in stock or not), and other products announced
-    for a later month that are not in stock yet. Returns how many wait."""
+def held(p, holds, now=None):
+    """True while a product of data/release_dates.json must not be seen (no date yet, or before its minute)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    h = hold_for(p, holds)
+    if h is None:
+        return False
+    if h == 'wait':
+        return True
+    return (now or datetime.now(ZoneInfo('Europe/Paris'))) < h
+
+
+def apply_release_gate(products, today=None, holds=None):
+    """Hides limited editions announced for a later month (in stock or not), other products announced for a
+    later month that are not in stock yet, and the « EN ATTENTE » products of data/release_dates.json.
+    A product with a release MINUTE in data/release_dates.json is built normally: until that minute the
+    server hides it (scripts/release_stage.py + worker/gate.js), and its minute wins over the month of the
+    Sheet. Returns how many wait."""
     n = 0
-    holds = load_holds()
+    holds = load_holds() if holds is None else holds
     for p in products:
-        if held(p, holds) or (is_unreleased(p, today) and (is_limited(p) or (p.get('availability') or 'in') != 'in')):
+        h = hold_for(p, holds)
+        if h == 'wait' or (h is None and is_unreleased(p, today)
+                           and (is_limited(p) or (p.get('availability') or 'in') != 'in')):
             p['availability'] = 'out'
             p['restock'] = None
             n += 1

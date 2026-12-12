@@ -12,6 +12,7 @@ const suites = [
   ['Fonctions serveur (registre, paiement)', deno, ['run', '-A', 'functions_attacks.ts']],
   ['Paiement : 2000 paniers (copie locale, faux Stripe)', deno, ['run', '-A', 'checkout_carts.ts']],
   ['Site public (simulateur Cloudflare)', 'node', ['site_attacks.mjs']],
+  ['Sorties à la minute près (simulateur Cloudflare)', 'node', ['release_attacks.mjs']],
   ['Navigateur (code caché dans les données)', 'node', ['browser_attacks.mjs']],
 ];
 let failed = 0;

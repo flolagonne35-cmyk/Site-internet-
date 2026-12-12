@@ -27,7 +27,7 @@ if (before) {
   execFileSync('python3', [path.join(ROOT, 'scripts', 'build_site_dir.py')], { stdio: 'inherit' });
   siteDir = path.join(ROOT, '_site');
   server = spawn(path.join(HERE, 'node_modules', '.bin', 'wrangler'),
-    ['dev', '--port', String(PORT), '--ip', '127.0.0.1', '--config', path.join(ROOT, 'wrangler.jsonc')],
+    ['dev', '--port', String(PORT), '--ip', '127.0.0.1', '--config', path.join(ROOT, 'wrangler.gen.jsonc')],
     { cwd: ROOT, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
 }
 const stop = () => { try { server.kill('SIGTERM'); } catch {} };
