@@ -875,6 +875,15 @@ function rolfHidePausedLinks(root) {
     span.textContent = a.textContent;
     a.replaceWith(span);
   });
+  // A block of category tiles left with a single tile (e.g. « Or by category »: only Watches) looks
+  // broken: hide the block and its title while the pause lasts
+  document.querySelectorAll('.type-photos-grid').forEach(grid => {
+    const left = [...grid.querySelectorAll('a.feature')].filter(a => a.style.display !== 'none');
+    if (left.length > 1) return;
+    grid.style.display = 'none';
+    const title = grid.previousElementSibling;
+    if (title && title.classList.contains('type-sublabel')) title.style.display = 'none';
+  });
   const tab = document.querySelector('.tab-btn[data-filter="bijoux"]');
   if (tab && ![...document.querySelectorAll('.product-card[data-cat]')].some(c => c.dataset.cat.split(' ').includes('bijoux'))) tab.style.display = 'none';
 }
