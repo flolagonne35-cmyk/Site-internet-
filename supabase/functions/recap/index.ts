@@ -58,15 +58,28 @@ export function monthOf(asked: unknown, now = new Date()): string | null {
   return `${y}-${String(m).padStart(2, "0")}`;
 }
 
+/** Midnight in Paris of that day, as a UTC instant. */
+function parisMidnight(yy: number, mm: number, dd: number): Date {
+  const guess = new Date(Date.UTC(yy, mm - 1, dd, 0, 0));
+  const off = new Date(guess.toLocaleString("en-US", { timeZone: "Europe/Paris" })).getTime() - new Date(guess.toLocaleString("en-US", { timeZone: "UTC" })).getTime();
+  return new Date(guess.getTime() - off);
+}
+
 /** Month limits as UTC instants (midnight Paris). */
 function bounds(month: string): [Date, Date] {
   const [y, m] = month.split("-").map(Number);
-  const paris = (yy: number, mm: number) => {
-    const guess = new Date(Date.UTC(yy, mm - 1, 1, 0, 0));
-    const off = new Date(guess.toLocaleString("en-US", { timeZone: "Europe/Paris" })).getTime() - new Date(guess.toLocaleString("en-US", { timeZone: "UTC" })).getTime();
-    return new Date(guess.getTime() - off);
-  };
-  return [paris(y, m), m === 12 ? paris(y + 1, 1) : paris(y, m + 1)];
+  return [parisMidnight(y, m, 1), m === 12 ? parisMidnight(y + 1, 1, 1) : parisMidnight(y, m + 1, 1)];
+}
+
+/** « hier » (Paris) or the day asked (« 2026-12-11 »). */
+export function dayOf(asked: unknown, now = new Date()): string | null {
+  const s = String(asked ?? "");
+  if (/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s)) return s;
+  if (s !== "hier") return null;
+  const today = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const [y, m, d] = today.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d) - 86400000);
+  return t.toISOString().slice(0, 10);
 }
 
 type Row = { numero: string; annee: number; rang: number; created_at: string; donnees: Record<string, any> };
@@ -161,6 +174,58 @@ ${numbering}
 </div>`;
 }
 
+async function openDisputes(): Promise<number | null> {
+  const key = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
+  if (!key) return null;
+  const base = (Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com").replace(/\/$/, "");
+  const r = await fetch(`${base}/v1/disputes?limit=100`, { headers: { Authorization: `Bearer ${key}` } });
+  if (!r.ok) return null;
+  const j = await r.json();
+  return (j.data ?? []).filter((x: any) => /needs_response|warning_needs_response/.test(String(x.status))).length;
+}
+
+export async function buildDay(day: string) {
+  const [y, m, d] = day.split("-").map(Number);
+  const next = new Date(Date.UTC(y, m - 1, d + 1));
+  const from = parisMidnight(y, m, d), end = parisMidnight(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate());
+  const rows: Row[] = await db(`factures?select=numero,annee,rang,created_at,donnees&created_at=gte.${from.toISOString()}&created_at=lt.${end.toISOString()}&order=rang.asc`);
+  const monthRows: Row[] = await db(`factures?select=numero,annee,rang,created_at,donnees&created_at=gte.${parisMidnight(y, m, 1).toISOString()}&created_at=lt.${end.toISOString()}`);
+  const brand = await brandsOf();
+  const orders = rows.map((r) => {
+    const dd = r.donnees ?? {};
+    const items = (Array.isArray(dd.lines) ? dd.lines : []).map((l: any) => `${brand[String(l.ref)] ? brand[String(l.ref)] + " " : ""}${String(l.name ?? l.ref ?? "").slice(0, 80)}${Number(l.qty) > 1 ? " ×" + Number(l.qty) : ""}`);
+    return { numero: r.numero, total: Number(dd.total) || 0, pay: String(dd.payment || "?"), items };
+  });
+  return {
+    day, orders,
+    total: orders.reduce((t, o) => t + o.total, 0),
+    month: monthRows.reduce((t, r) => t + (Number(r.donnees?.total) || 0), 0),
+    refunds: await refunds(from, end),
+    disputes: await openDisputes(),
+  };
+}
+
+export function dayMail(r: Awaited<ReturnType<typeof buildDay>>, today = new Date()): { subject: string; html: string } {
+  const [y, m, d] = r.day.split("-").map(Number);
+  const label = `${d} ${MONTHS[m - 1]}`;
+  const n = r.orders.length;
+  const urgent = (r.disputes ?? 0) > 0 || (r.refunds?.cents ?? 0) > 0;
+  const subject = `${urgent ? "⚠️ " : ""}Bilan ROLF du ${label} : ${n ? `${n} commande${n > 1 ? "s" : ""}, ${eur(r.total)}` : "pas de commande"}`;
+  const list = r.orders.map((o) => `<li>${esc(o.numero)} — ${eur(o.total)} (${esc(o.pay)}) : ${o.items.map(esc).join(" ; ")}</li>`).join("");
+  const dom = Number(new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", day: "2-digit" }).format(today));
+  const prev = MONTHS[(m + 10) % 12];
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;max-width:620px">
+<h2 style="font-family:Georgia,serif;color:#144036">Bonjour Florian ☀️</h2>
+${(r.disputes ?? 0) > 0 ? `<p style="color:#b00020"><b>Urgent : ${r.disputes} contestation(s) de paiement à traiter dans Stripe.</b></p>` : ""}
+${(r.refunds?.cents ?? 0) > 0 ? `<p style="color:#b00020"><b>Remboursement(s) le ${label} : − ${eur(r.refunds!.cents)} (${r.refunds!.n}).</b></p>` : ""}
+<p style="font-size:16px">${label} : <b>${n ? `${n} commande${n > 1 ? "s" : ""}, ${eur(r.total)}` : "pas de commande"}</b>.<br>Depuis le 1er ${MONTHS[m - 1]} : <b>${eur(r.month)}</b>.</p>
+${n ? `<ul style="font-size:14px">${list}</ul>` : ""}
+${r.disputes === null || r.refunds === null ? `<p style="font-size:13px;color:#666">Stripe n'a pas répondu : remboursements et contestations non vérifiés.</p>` : (urgent ? "" : `<p style="font-size:13px;color:#666">Rien d'urgent.</p>`)}
+${dom <= 10 ? `<p style="font-size:14px">Rappel : déclarez le chiffre d'affaires de ${prev} sur autoentrepreneur.urssaf.fr (récap reçu le 1er).</p>` : ""}
+</div>`;
+  return { subject, html };
+}
+
 export async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") return new Response('{"ok":false}', { status: 405, headers: SAFE });
   const pw = Deno.env.get("REGISTRE_PASSWORD") ?? "";
@@ -170,12 +235,29 @@ export async function handler(req: Request): Promise<Response> {
   }
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* corps vide : mois précédent */ }
-  const month = monthOf(body?.mois);
   const brevo = Deno.env.get("BREVO_API_KEY") ?? "";
+  const base = (Deno.env.get("BREVO_API_BASE") ?? "https://api.brevo.com").replace(/\/$/, "");
+  if (body?.jour !== undefined) {   // bilan du matin
+    const day = dayOf(body.jour);
+    if (!day || !DB_URL || !serverKey() || !brevo) return new Response('{"ok":false}', { status: 400, headers: SAFE });
+    try {
+      const mail = dayMail(await buildDay(day));
+      const send = await fetch(`${base}/v3/smtp/email`, {
+        method: "POST",
+        headers: { "api-key": brevo, "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ sender: { name: "ROLF", email: SHOP_INBOX }, to: [{ email: SHOP_INBOX }], subject: mail.subject, htmlContent: mail.html }),
+      });
+      if (!send.ok) { console.error("bilan brevo", send.status); return new Response('{"ok":false}', { status: 502, headers: SAFE }); }
+      return new Response('{"ok":true,"envoye":true}', { status: 200, headers: SAFE });
+    } catch (e) {
+      console.error("bilan", (e as Error).message);
+      return new Response('{"ok":false}', { status: 503, headers: SAFE });
+    }
+  }
+  const month = monthOf(body?.mois);
   if (!month || !DB_URL || !serverKey() || !brevo) return new Response('{"ok":false}', { status: 400, headers: SAFE });
   try {
     const r = await buildRecap(month);
-    const base = (Deno.env.get("BREVO_API_BASE") ?? "https://api.brevo.com").replace(/\/$/, "");
     const send = await fetch(`${base}/v3/smtp/email`, {
       method: "POST",
       headers: { "api-key": brevo, "Content-Type": "application/json", accept: "application/json" },

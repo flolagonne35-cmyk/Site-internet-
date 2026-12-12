@@ -1,0 +1,32 @@
+# La « secrétaire » : chaque matin vers 8h (heure de France), le bilan de la veille arrive par e-mail
+# à la boutique (contact@maisonrolf.com) : commandes d'hier, chiffre d'affaires du mois, remboursements et
+# contestations de paiement (en tête si urgent), rappel URSSAF du 1er au 10. Même fonction que le récap
+# mensuel (supabase/functions/recap, mode « jour ») ; clé REGISTRE_PASSWORD ; la réponse ne contient aucune donnée.
+# GitHub ne connaît que l'heure UTC : le travail est lancé à 5h53 et 6h53 UTC, et ne part que quand il est 7h à Paris.
+name: Morning brief
+
+on:
+  schedule:
+    - cron: '53 5,6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  brief:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Ask the recap function for yesterday's brief
+        env:
+          KEY: ${{ secrets.REGISTRE_PASSWORD }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$MANUAL" != "true" ] && [ "$(TZ=Europe/Paris date +%H)" != "07" ]; then echo "Pas encore 7h à Paris : rien à faire."; exit 0; fi
+          if [ -z "$KEY" ]; then echo "REGISTRE_PASSWORD missing: nothing sent."; exit 1; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST \
+            'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/recap' \
+            -H "x-recap-key: $KEY" -H 'Content-Type: application/json' --data '{"jour":"hier"}')
+          echo "HTTP $code"; cat out.json; echo
+          [ "$code" = "200" ]
