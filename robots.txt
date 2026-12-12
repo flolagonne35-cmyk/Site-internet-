@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /registre.html
+Disallow: /commande-confirmee.html
+
+Sitemap: https://maisonrolf.com/sitemap.xml
