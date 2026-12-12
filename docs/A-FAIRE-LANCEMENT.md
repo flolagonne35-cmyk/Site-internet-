@@ -83,4 +83,4 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
 ## Médiateur de la consommation ✅ (12 déc. 2026)
 - CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice), adhésion 3 ans payée le 12/12/2026 (48 €). Échéance : décembre 2029.
 - Ajouté aux CGV art. 10 (6 langues) avec le lien www.cm2c.net.
-- À compléter : adresse postale de CM2C, dès réception de la convention.
+- Mention officielle CM2C (49 rue de Ponthieu 75008 Paris, 01 89 47 00 14, litiges@cm2c.net, cm2c.net/declarer-un-litige.php) dans les CGV, 6 langues. Convention, attestation et factures : espace privé cm2c.net.
