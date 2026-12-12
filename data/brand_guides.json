@@ -1,0 +1,1129 @@
+{
+ "_comment": "Textes « Le choix ROLF » + FAQ des pages marques (écrits pour ROLF, validés par Florian le 12/12/2026). Ajoutés en bas de la page marque par scripts/build_category_pages.py, avec les données FAQPage pour Google.",
+ "headings": {
+  "fr": [
+   "Le choix ROLF",
+   "Questions fréquentes"
+  ],
+  "en": [
+   "The ROLF selection",
+   "Frequently asked questions"
+  ],
+  "de": [
+   "Die ROLF-Auswahl",
+   "Häufige Fragen"
+  ],
+  "es": [
+   "La selección ROLF",
+   "Preguntas frecuentes"
+  ],
+  "it": [
+   "La selezione ROLF",
+   "Domande frequenti"
+  ],
+  "nl": [
+   "De ROLF-selectie",
+   "Veelgestelde vragen"
+  ]
+ },
+ "brands": {
+  "avi-8": {
+   "fr": {
+    "p": [
+     "AVI-8 s'adresse à ceux qui aiment l'aviation et les belles histoires. La marque britannique dessine chaque modèle autour d'un avion ou d'un épisode marquant : la Hawker Hunter et la Hawker Hurricane pour les classiques, la Flyboy pour un style plus rétro, la Spitfire pour les passionnés de la Seconde Guerre mondiale.",
+     "Chez ROLF, nous avons retenu des chronographes à quartz, robustes et faciles à vivre au quotidien, et des automatiques pour ceux qui veulent une vraie mécanique au poignet. Toutes nos AVI-8 sont étanches à 50 m, avec des boîtiers de 41 à 45 mm qui se portent bien sur la plupart des poignets d'homme. Plusieurs pièces sont des éditions limitées, comme les séries Imperial War Museums ou les anniversaires Hawker Hunter et Lafayette : quand elles sont épuisées, elles ne reviennent pas."
+    ],
+    "faq": [
+     [
+      "AVI-8 est-elle une bonne marque ?",
+      "Oui : c'est une marque britannique reconnue pour ses montres d'inspiration aviation, avec un très bon rapport entre finitions et prix. ROLF en est distributeur officiel."
+     ],
+     [
+      "Quelle AVI-8 choisir pour une première montre ?",
+      "Une Hawker Hunter chronographe : polyvalente, lisible et étanche à 50 m."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours, livraison offerte en France dès 70 €."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "AVI-8 is made for those who love aviation and a good story. The British brand designs each model around an aircraft or a defining moment: the Hawker Hunter and Hawker Hurricane for the classics, the Flyboy for a more retro look, the Spitfire for Second World War enthusiasts.",
+     "At ROLF, we have chosen quartz chronographs, rugged and easy to live with every day, and automatics for those who want real mechanics on the wrist. All our AVI-8 watches are water resistant to 50 m, with 41 to 45 mm cases that sit well on most men's wrists. Several pieces are limited editions, such as the Imperial War Museums series or the Hawker Hunter and Lafayette anniversary models: once they are sold out, they do not come back."
+    ],
+    "faq": [
+     [
+      "Is AVI-8 a good brand?",
+      "Yes: it is a British brand known for its aviation-inspired watches, with excellent finishing for the price. ROLF is an official retailer."
+     ],
+     [
+      "Which AVI-8 should I choose as a first watch?",
+      "A Hawker Hunter chronograph: versatile, legible and water resistant to 50 m."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "AVI-8 ist für alle, die die Luftfahrt und gute Geschichten lieben. Die britische Marke gestaltet jedes Modell rund um ein Flugzeug oder einen besonderen Moment: Hawker Hunter und Hawker Hurricane für die Klassiker, Flyboy für einen eher Retro-Look, Spitfire für Liebhaber der Geschichte des Zweiten Weltkriegs.",
+     "Bei ROLF haben wir robuste, alltagstaugliche Quarz-Chronographen ausgewählt – und Automatikuhren für alle, die echte Mechanik am Handgelenk möchten. Alle unsere AVI-8 sind bis 50 m wasserdicht, mit Gehäusen von 41 bis 45 mm, die an den meisten Herrenhandgelenken gut sitzen. Mehrere Stücke sind limitierte Editionen, etwa die Imperial-War-Museums-Serie oder die Jubiläumsmodelle Hawker Hunter und Lafayette: Sind sie ausverkauft, kommen sie nicht wieder."
+    ],
+    "faq": [
+     [
+      "Ist AVI-8 eine gute Marke?",
+      "Ja: eine britische Marke, bekannt für ihre von der Luftfahrt inspirierten Uhren, mit sehr guter Verarbeitung zum fairen Preis. ROLF ist offizieller Händler."
+     ],
+     [
+      "Welche AVI-8 als erste Uhr?",
+      "Ein Hawker-Hunter-Chronograph: vielseitig, gut ablesbar und bis 50 m wasserdicht."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "AVI-8 es para quienes aman la aviación y las buenas historias. La marca británica diseña cada modelo en torno a un avión o un momento destacado: los Hawker Hunter y Hawker Hurricane para los clásicos, el Flyboy para un estilo más retro y el Spitfire para los apasionados de la Segunda Guerra Mundial.",
+     "En ROLF hemos elegido cronógrafos de cuarzo, robustos y cómodos para el día a día, y automáticos para quienes quieren auténtica mecánica en la muñeca. Todos nuestros AVI-8 son resistentes al agua hasta 50 m, con cajas de 41 a 45 mm que sientan bien en la mayoría de las muñecas masculinas. Varias piezas son ediciones limitadas, como las series Imperial War Museums o los aniversarios Hawker Hunter y Lafayette: cuando se agotan, no vuelven."
+    ],
+    "faq": [
+     [
+      "¿AVI-8 es una buena marca?",
+      "Sí: es una marca británica reconocida por sus relojes inspirados en la aviación, con acabados excelentes para su precio. ROLF es distribuidor oficial."
+     ],
+     [
+      "¿Qué AVI-8 elegir como primer reloj?",
+      "Un cronógrafo Hawker Hunter: versátil, legible y resistente al agua hasta 50 m."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "AVI-8 è pensato per chi ama l'aviazione e le belle storie. Il marchio britannico disegna ogni modello attorno a un aereo o a un momento memorabile: Hawker Hunter e Hawker Hurricane per i classici, Flyboy per uno stile più rétro, Spitfire per gli appassionati della Seconda guerra mondiale.",
+     "Da ROLF abbiamo scelto cronografi al quarzo, robusti e comodi ogni giorno, e automatici per chi vuole una vera meccanica al polso. Tutti i nostri AVI-8 sono impermeabili fino a 50 m, con casse da 41 a 45 mm che stanno bene sulla maggior parte dei polsi maschili. Diversi pezzi sono edizioni limitate, come le serie Imperial War Museums o gli anniversari Hawker Hunter e Lafayette: una volta esauriti, non tornano."
+    ],
+    "faq": [
+     [
+      "AVI-8 è un buon marchio?",
+      "Sì: è un marchio britannico noto per i suoi orologi ispirati all'aviazione, con finiture eccellenti per il prezzo. ROLF è rivenditore ufficiale."
+     ],
+     [
+      "Quale AVI-8 scegliere come primo orologio?",
+      "Un cronografo Hawker Hunter: versatile, leggibile e impermeabile fino a 50 m."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "AVI-8 is voor wie houdt van luchtvaart en mooie verhalen. Het Britse merk ontwerpt elk model rond een vliegtuig of een bijzonder moment: de Hawker Hunter en Hawker Hurricane voor de klassiekers, de Flyboy voor een meer retro stijl, de Spitfire voor liefhebbers van de Tweede Wereldoorlog.",
+     "Bij ROLF kozen we robuuste quartz-chronografen die je elke dag makkelijk draagt, en automatische horloges voor wie echte mechaniek om de pols wil. Al onze AVI-8-horloges zijn waterdicht tot 50 m, met kasten van 41 tot 45 mm die goed passen bij de meeste herenpolsen. Verschillende stukken zijn gelimiteerde edities, zoals de Imperial War Museums-reeks of de jubileummodellen Hawker Hunter en Lafayette: als ze uitverkocht zijn, komen ze niet terug."
+    ],
+    "faq": [
+     [
+      "Is AVI-8 een goed merk?",
+      "Ja: een Brits merk dat bekendstaat om zijn op de luchtvaart geïnspireerde horloges, met een uitstekende afwerking voor de prijs. ROLF is officiële dealer."
+     ],
+     [
+      "Welke AVI-8 kies ik als eerste horloge?",
+      "Een Hawker Hunter-chronograaf: veelzijdig, goed leesbaar en waterdicht tot 50 m."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "earnshaw": {
+   "fr": {
+    "p": [
+     "Earnshaw porte le nom de Thomas Earnshaw, l'horloger anglais qui a perfectionné les chronomètres de marine au XVIIIe siècle. Cet héritage se retrouve dans des montres pour homme au caractère affirmé, souvent nommées d'après un explorateur, un lieu ou un navire.",
+     "Notre sélection Earnshaw est presque entièrement automatique, avec beaucoup de cadrans squelettes : on voit le mouvement travailler à travers le cadran, ce qui en fait de très beaux cadeaux. Les collections Longitude, Engineer Paxton, City of London Moorgate ou Fowler couvrent des tailles de 36 à 45 mm, en acier, étanches de 30 à 50 m. C'est la marque idéale pour s'offrir une première automatique au look horloger, sans viser le très haut de gamme."
+    ],
+    "faq": [
+     [
+      "Qu'est-ce qu'une montre squelette ?",
+      "Une montre dont le cadran est ajouré pour laisser voir les rouages du mouvement."
+     ],
+     [
+      "Une montre automatique a-t-elle besoin d'une pile ?",
+      "Non : elle se remonte avec les mouvements du poignet. Si vous ne la portez pas pendant quelques jours, il suffit de la remonter."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Earnshaw is named after Thomas Earnshaw, the English watchmaker who perfected the marine chronometer in the 18th century. That heritage lives on in men's watches with real character, often named after an explorer, a place or a ship.",
+     "Our Earnshaw selection is almost entirely automatic, with many skeleton dials: you can watch the movement at work through the dial, which makes them beautiful gifts. The Longitude, Engineer Paxton, City of London Moorgate and Fowler collections cover sizes from 36 to 45 mm, in steel, water resistant to 30 to 50 m. It is the ideal brand for a first automatic with a true watchmaking look, without going high-end."
+    ],
+    "faq": [
+     [
+      "What is a skeleton watch?",
+      "A watch with an openwork dial that reveals the gears of the movement."
+     ],
+     [
+      "Does an automatic watch need a battery?",
+      "No: it winds itself with the movement of your wrist. If you have not worn it for a few days, simply wind it."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Earnshaw trägt den Namen von Thomas Earnshaw, dem englischen Uhrmacher, der im 18. Jahrhundert den Marinechronometer perfektionierte. Dieses Erbe lebt in Herrenuhren mit ausgeprägtem Charakter weiter, oft benannt nach einem Entdecker, einem Ort oder einem Schiff.",
+     "Unsere Earnshaw-Auswahl ist fast ausschließlich automatisch, mit vielen Skelett-Zifferblättern: Man sieht das Uhrwerk durch das Zifferblatt arbeiten – das macht sie zu wunderschönen Geschenken. Die Kollektionen Longitude, Engineer Paxton, City of London Moorgate und Fowler decken Größen von 36 bis 45 mm ab, aus Edelstahl, wasserdicht bis 30 bis 50 m. Die ideale Marke für eine erste Automatikuhr mit echtem Uhrmacher-Look, ohne gleich ins Luxussegment zu gehen."
+    ],
+    "faq": [
+     [
+      "Was ist eine Skelettuhr?",
+      "Eine Uhr mit durchbrochenem Zifferblatt, durch das man die Räder des Uhrwerks sieht."
+     ],
+     [
+      "Braucht eine Automatikuhr eine Batterie?",
+      "Nein: Sie zieht sich durch die Bewegung des Handgelenks auf. Wenn Sie sie einige Tage nicht getragen haben, ziehen Sie sie einfach auf."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Earnshaw lleva el nombre de Thomas Earnshaw, el relojero inglés que perfeccionó el cronómetro marino en el siglo XVIII. Ese legado vive en relojes de hombre con carácter, a menudo con el nombre de un explorador, un lugar o un barco.",
+     "Nuestra selección Earnshaw es casi totalmente automática, con muchas esferas esqueleto: se ve el movimiento trabajar a través de la esfera, lo que los convierte en regalos preciosos. Las colecciones Longitude, Engineer Paxton, City of London Moorgate y Fowler van de 36 a 45 mm, en acero, resistentes al agua de 30 a 50 m. Es la marca ideal para un primer automático con auténtico aspecto relojero, sin llegar a la alta gama."
+    ],
+    "faq": [
+     [
+      "¿Qué es un reloj esqueleto?",
+      "Un reloj con la esfera calada que deja ver los engranajes del movimiento."
+     ],
+     [
+      "¿Un reloj automático necesita pila?",
+      "No: se carga con el movimiento de la muñeca. Si no lo ha llevado durante unos días, basta con darle cuerda."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Earnshaw prende il nome da Thomas Earnshaw, l'orologiaio inglese che nel XVIII secolo perfezionò il cronometro marino. Quell'eredità vive in orologi da uomo dal carattere deciso, spesso dedicati a un esploratore, a un luogo o a una nave.",
+     "La nostra selezione Earnshaw è quasi interamente automatica, con molti quadranti scheletrati: si vede il movimento lavorare attraverso il quadrante, il che li rende regali bellissimi. Le collezioni Longitude, Engineer Paxton, City of London Moorgate e Fowler vanno da 36 a 45 mm, in acciaio, impermeabili da 30 a 50 m. È il marchio ideale per un primo automatico dal vero look orologiero, senza puntare all'alta gamma."
+    ],
+    "faq": [
+     [
+      "Che cos'è un orologio scheletrato?",
+      "Un orologio con il quadrante traforato che lascia vedere gli ingranaggi del movimento."
+     ],
+     [
+      "Un orologio automatico ha bisogno della pila?",
+      "No: si carica con i movimenti del polso. Se non lo indossate per qualche giorno, basta ricaricarlo."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Earnshaw is vernoemd naar Thomas Earnshaw, de Engelse uurwerkmaker die in de 18e eeuw de scheepschronometer perfectioneerde. Dat erfgoed leeft voort in herenhorloges met karakter, vaak vernoemd naar een ontdekkingsreiziger, een plaats of een schip.",
+     "Onze Earnshaw-selectie is bijna volledig automatisch, met veel skeletwijzerplaten: je ziet het uurwerk werken door de wijzerplaat heen, wat ze tot prachtige cadeaus maakt. De collecties Longitude, Engineer Paxton, City of London Moorgate en Fowler gaan van 36 tot 45 mm, in staal, waterdicht tot 30 à 50 m. Het ideale merk voor een eerste automatisch horloge met een echte horlogemakerslook, zonder meteen naar het topsegment te gaan."
+    ],
+    "faq": [
+     [
+      "Wat is een skeletonhorloge?",
+      "Een horloge met een opengewerkte wijzerplaat waardoor je de radertjes van het uurwerk ziet."
+     ],
+     [
+      "Heeft een automatisch horloge een batterij nodig?",
+      "Nee: het windt zichzelf op door de beweging van je pols. Heb je het een paar dagen niet gedragen, dan wind je het gewoon op."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "nubeo": {
+   "fr": {
+    "p": [
+     "Nubeo tire son inspiration de deux mondes encore mal connus : les profondeurs de l'océan et l'espace. Cela donne des montres pour homme spectaculaires, avec des boîtiers généreux, le plus souvent de 43,5 à 49 mm, et des designs très travaillés.",
+     "C'est la marque la plus audacieuse de notre sélection : collections Magellan (dont des versions 24 heures et chronographe rétrograde), Continium, ou éditions limitées comme la Davinci Meteorite et l'Elysium NASA. La grande majorité sont automatiques et toutes sont étanches à 50 m. À conseiller à ceux qui aiment les montres qui se remarquent et qui ont un poignet plutôt large."
+    ],
+    "faq": [
+     [
+      "Les Nubeo sont-elles grandes ?",
+      "Oui, la plupart dépassent 43 mm. Vérifiez le diamètre indiqué sur chaque fiche."
+     ],
+     [
+      "Qu'est-ce qu'une édition limitée ?",
+      "Une série produite en nombre réduit, souvent numérotée : une fois épuisée, elle n'est plus fabriquée."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Nubeo draws its inspiration from two worlds still largely unknown: the ocean depths and outer space. The result is striking men's watches, with generous cases, most often 43.5 to 49 mm, and highly detailed designs.",
+     "It is the boldest brand in our selection: the Magellan collection (including 24-hour and retrograde chronograph versions), Continium, and limited editions such as the Davinci Meteorite and the Elysium NASA. The vast majority are automatic and all are water resistant to 50 m. Recommended for those who like watches that get noticed and have a fairly large wrist."
+    ],
+    "faq": [
+     [
+      "Are Nubeo watches large?",
+      "Yes, most are over 43 mm. Check the diameter shown on each product page."
+     ],
+     [
+      "What is a limited edition?",
+      "A series produced in small numbers, often numbered: once sold out, it is no longer made."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Nubeo lässt sich von zwei noch weitgehend unbekannten Welten inspirieren: den Tiefen des Ozeans und dem Weltall. Das Ergebnis sind spektakuläre Herrenuhren mit großzügigen Gehäusen, meist 43,5 bis 49 mm, und sehr aufwendigem Design.",
+     "Die mutigste Marke unserer Auswahl: die Kollektion Magellan (auch als 24-Stunden- und Retrograd-Chronograph), Continium sowie limitierte Editionen wie die Davinci Meteorite und die Elysium NASA. Die große Mehrheit ist automatisch, alle sind bis 50 m wasserdicht. Zu empfehlen für alle, die auffällige Uhren mögen und ein eher breites Handgelenk haben."
+    ],
+    "faq": [
+     [
+      "Sind Nubeo-Uhren groß?",
+      "Ja, die meisten sind größer als 43 mm. Prüfen Sie den Durchmesser auf jeder Produktseite."
+     ],
+     [
+      "Was ist eine limitierte Edition?",
+      "Eine in kleiner Stückzahl gefertigte, oft nummerierte Serie: Ist sie ausverkauft, wird sie nicht mehr hergestellt."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Nubeo se inspira en dos mundos aún poco conocidos: las profundidades del océano y el espacio. El resultado son relojes de hombre espectaculares, con cajas generosas, casi siempre de 43,5 a 49 mm, y diseños muy elaborados.",
+     "Es la marca más atrevida de nuestra selección: la colección Magellan (con versiones de 24 horas y cronógrafo retrógrado), Continium y ediciones limitadas como el Davinci Meteorite y el Elysium NASA. La gran mayoría son automáticos y todos son resistentes al agua hasta 50 m. Recomendados para quien busca un reloj que no pase desapercibido y tiene la muñeca más bien ancha."
+    ],
+    "faq": [
+     [
+      "¿Los Nubeo son grandes?",
+      "Sí, la mayoría superan los 43 mm. Consulte el diámetro indicado en cada ficha."
+     ],
+     [
+      "¿Qué es una edición limitada?",
+      "Una serie producida en pocas unidades, a menudo numerada: una vez agotada, ya no se fabrica."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Nubeo trae ispirazione da due mondi ancora poco conosciuti: le profondità dell'oceano e lo spazio. Ne nascono orologi da uomo spettacolari, con casse generose, per lo più da 43,5 a 49 mm, e design molto elaborati.",
+     "È il marchio più audace della nostra selezione: la collezione Magellan (anche nelle versioni 24 ore e cronografo retrogrado), Continium ed edizioni limitate come il Davinci Meteorite e l'Elysium NASA. La grande maggioranza è automatica e tutti sono impermeabili fino a 50 m. Consigliati a chi ama gli orologi che si fanno notare e ha un polso piuttosto largo."
+    ],
+    "faq": [
+     [
+      "I Nubeo sono grandi?",
+      "Sì, la maggior parte supera i 43 mm. Verificate il diametro indicato su ogni scheda."
+     ],
+     [
+      "Che cos'è un'edizione limitata?",
+      "Una serie prodotta in pochi esemplari, spesso numerata: una volta esaurita, non viene più fabbricata."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Nubeo haalt zijn inspiratie uit twee werelden die nog grotendeels onbekend zijn: de diepten van de oceaan en de ruimte. Het resultaat zijn opvallende herenhorloges met royale kasten, meestal van 43,5 tot 49 mm, en een zeer verfijnd design.",
+     "Het meest gedurfde merk van onze selectie: de Magellan-collectie (ook als 24-uurs- en retrograde chronograaf), Continium en gelimiteerde edities zoals de Davinci Meteorite en de Elysium NASA. De overgrote meerderheid is automatisch en alle zijn waterdicht tot 50 m. Aanrader voor wie van opvallende horloges houdt en een vrij brede pols heeft."
+    ],
+    "faq": [
+     [
+      "Zijn Nubeo-horloges groot?",
+      "Ja, de meeste zijn groter dan 43 mm. Controleer de diameter op elke productpagina."
+     ],
+     [
+      "Wat is een gelimiteerde editie?",
+      "Een reeks die in kleine oplage wordt gemaakt, vaak genummerd: is ze uitverkocht, dan wordt ze niet meer gemaakt."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "lee-cooper": {
+   "fr": {
+    "p": [
+     "La marque Lee Cooper est née à Londres en 1908, dans l'univers du denim, avant de se faire une place dans la mode et la musique. Ses montres gardent ce style décontracté et accessible.",
+     "C'est notre marque la plus large, avec des modèles pour homme et pour femme : de quoi trouver une montre du quotidien, une première montre ou un cadeau sans se ruiner. Côté homme, les boîtiers font le plus souvent de 40 à 44 mm ; côté femme, les modèles sont plus fins et élégants. Toutes résistent aux éclaboussures, et les modèles étanches à 5 ATM supportent aussi une baignade en surface."
+    ],
+    "faq": [
+     [
+      "Lee Cooper, une bonne idée cadeau ?",
+      "Oui : beaucoup de modèles à petit prix, dans des styles classiques ou modernes, pour homme comme pour femme."
+     ],
+     [
+      "Puis-je me baigner avec ?",
+      "Avec 5 ATM, oui en surface (pas de plongée). Avec 3 ATM, évitez l'eau au-delà des éclaboussures."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Lee Cooper was born in London in 1908, in the world of denim, before making its mark in fashion and music. Its watches keep that relaxed, accessible style.",
+     "It is the widest brand in our selection, with models for men and women: everything you need to find an everyday watch, a first watch or a gift without breaking the bank. For men, cases are mostly 40 to 44 mm; for women, the models are slimmer and more elegant. All resist splashes, and the 5 ATM models can also handle a swim at the surface."
+    ],
+    "faq": [
+     [
+      "Is Lee Cooper a good gift idea?",
+      "Yes: lots of affordable models, in classic or modern styles, for men and women alike."
+     ],
+     [
+      "Can I swim with it?",
+      "With 5 ATM, yes at the surface (no diving). With 3 ATM, avoid water beyond splashes."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Lee Cooper wurde 1908 in London in der Welt des Denims gegründet und machte sich später in Mode und Musik einen Namen. Die Uhren bewahren diesen lässigen, zugänglichen Stil.",
+     "Die größte Marke unserer Auswahl, mit Modellen für Herren und Damen: ideal für eine Alltagsuhr, eine erste Uhr oder ein Geschenk, ohne viel auszugeben. Bei den Herrenmodellen messen die Gehäuse meist 40 bis 44 mm, die Damenmodelle sind feiner und eleganter. Alle sind spritzwassergeschützt, und die Modelle mit 5 ATM vertragen auch ein Bad an der Oberfläche."
+    ],
+    "faq": [
+     [
+      "Ist Lee Cooper eine gute Geschenkidee?",
+      "Ja: viele günstige Modelle in klassischem oder modernem Stil, für Herren wie für Damen."
+     ],
+     [
+      "Kann ich damit baden?",
+      "Mit 5 ATM ja, an der Oberfläche (nicht tauchen). Mit 3 ATM nur Spritzwasser."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Lee Cooper nació en Londres en 1908, en el mundo del denim, antes de hacerse un hueco en la moda y la música. Sus relojes conservan ese estilo desenfadado y accesible.",
+     "Es la marca más amplia de nuestra selección, con modelos para hombre y para mujer: perfecta para encontrar un reloj diario, un primer reloj o un regalo sin gastar mucho. En hombre, las cajas suelen medir de 40 a 44 mm; en mujer, los modelos son más finos y elegantes. Todos resisten salpicaduras, y los modelos de 5 ATM también permiten bañarse en superficie."
+    ],
+    "faq": [
+     [
+      "¿Lee Cooper es una buena idea de regalo?",
+      "Sí: muchos modelos a buen precio, de estilo clásico o moderno, para hombre y para mujer."
+     ],
+     [
+      "¿Puedo bañarme con él?",
+      "Con 5 ATM, sí en superficie (no para bucear). Con 3 ATM, solo salpicaduras."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Lee Cooper è nata a Londra nel 1908, nel mondo del denim, prima di affermarsi nella moda e nella musica. I suoi orologi mantengono quello stile disinvolto e accessibile.",
+     "È il marchio più ampio della nostra selezione, con modelli da uomo e da donna: perfetto per trovare un orologio di tutti i giorni, un primo orologio o un regalo senza spendere troppo. Per l'uomo le casse misurano per lo più da 40 a 44 mm; per la donna i modelli sono più sottili ed eleganti. Tutti resistono agli schizzi, e i modelli da 5 ATM permettono anche un bagno in superficie."
+    ],
+    "faq": [
+     [
+      "Lee Cooper è una buona idea regalo?",
+      "Sì: tanti modelli a prezzi accessibili, in stile classico o moderno, per lui e per lei."
+     ],
+     [
+      "Posso fare il bagno con l'orologio?",
+      "Con 5 ATM sì, in superficie (niente immersioni). Con 3 ATM, solo schizzi."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Lee Cooper werd in 1908 in Londen opgericht, in de wereld van denim, en maakte later naam in mode en muziek. De horloges behouden die ontspannen, toegankelijke stijl.",
+     "Het breedste merk van onze selectie, met modellen voor heren en dames: ideaal voor een horloge voor elke dag, een eerste horloge of een cadeau zonder veel uit te geven. Bij de heren zijn de kasten meestal 40 tot 44 mm; de damesmodellen zijn fijner en eleganter. Alle zijn spatwaterdicht, en de modellen met 5 ATM kunnen ook mee het water in aan de oppervlakte."
+    ],
+    "faq": [
+     [
+      "Is Lee Cooper een goed cadeau-idee?",
+      "Ja: veel betaalbare modellen, klassiek of modern, voor heren en dames."
+     ],
+     [
+      "Kan ik ermee zwemmen?",
+      "Met 5 ATM wel aan de oppervlakte (niet duiken). Met 3 ATM alleen spatwater."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "trendy-kiss": {
+   "fr": {
+    "p": [
+     "Trendy Kiss a été créée en 2006 à Besançon, berceau de l'horlogerie française. La marque dessine des montres pour femme, tendances ou classiques, avec deux nouvelles collections par an.",
+     "Nous avons sélectionné ses collections les plus portables : Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Des boîtiers fins et délicats, d'environ 20 à 32 mm, faciles à associer à une tenue de tous les jours comme à une soirée. C'est la marque parfaite pour un cadeau féminin à petit prix. Elles sont presque toutes étanches à 30 m (3 ATM) : elles résistent aux éclaboussures, mais on les retire pour nager."
+    ],
+    "faq": [
+     [
+      "Trendy Kiss est-elle une marque française ?",
+      "Oui, elle a été fondée à Besançon en 2006."
+     ],
+     [
+      "Quelle taille choisir ?",
+      "Pour un poignet fin, 20 à 28 mm ; pour un look plus visible, 30 à 32 mm."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Trendy Kiss was founded in 2006 in Besançon, the cradle of French watchmaking. The brand designs women's watches, trendy or classic, with two new collections a year.",
+     "We have chosen its most wearable collections: Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Slim, delicate cases of about 20 to 32 mm, easy to pair with an everyday outfit as well as an evening look. It is the perfect brand for an affordable gift for her. Almost all are water resistant to 30 m (3 ATM): they resist splashes, but should be removed for swimming."
+    ],
+    "faq": [
+     [
+      "Is Trendy Kiss a French brand?",
+      "Yes, it was founded in Besançon in 2006."
+     ],
+     [
+      "Which size should I choose?",
+      "For a slim wrist, 20 to 28 mm; for a more visible look, 30 to 32 mm."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Trendy Kiss wurde 2006 in Besançon gegründet, der Wiege der französischen Uhrmacherei. Die Marke entwirft trendige oder klassische Damenuhren, mit zwei neuen Kollektionen pro Jahr.",
+     "Wir haben ihre tragbarsten Kollektionen ausgewählt: Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Feine, zierliche Gehäuse von etwa 20 bis 32 mm, die zum Alltagsoutfit ebenso passen wie zum Abendlook. Die perfekte Marke für ein günstiges Geschenk für sie. Fast alle sind bis 30 m wasserdicht (3 ATM): spritzwassergeschützt, aber zum Schwimmen ablegen."
+    ],
+    "faq": [
+     [
+      "Ist Trendy Kiss eine französische Marke?",
+      "Ja, sie wurde 2006 in Besançon gegründet."
+     ],
+     [
+      "Welche Größe wählen?",
+      "Für ein schmales Handgelenk 20 bis 28 mm, für einen auffälligeren Look 30 bis 32 mm."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Trendy Kiss se fundó en 2006 en Besanzón, cuna de la relojería francesa. La marca diseña relojes de mujer, de tendencia o clásicos, con dos nuevas colecciones al año.",
+     "Hemos elegido sus colecciones más ponibles: Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Cajas finas y delicadas, de unos 20 a 32 mm, fáciles de combinar tanto con un look diario como de noche. Es la marca perfecta para un regalo femenino a buen precio. Casi todos son resistentes al agua hasta 30 m (3 ATM): aguantan salpicaduras, pero hay que quitárselos para nadar."
+    ],
+    "faq": [
+     [
+      "¿Trendy Kiss es una marca francesa?",
+      "Sí, se fundó en Besanzón en 2006."
+     ],
+     [
+      "¿Qué tamaño elegir?",
+      "Para una muñeca fina, de 20 a 28 mm; para un look más visible, de 30 a 32 mm."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Trendy Kiss è nata nel 2006 a Besançon, culla dell'orologeria francese. Il marchio disegna orologi da donna, di tendenza o classici, con due nuove collezioni all'anno.",
+     "Abbiamo scelto le sue collezioni più portabili: Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Casse sottili e delicate, da circa 20 a 32 mm, facili da abbinare sia al look di tutti i giorni sia a quello da sera. È il marchio perfetto per un regalo femminile a piccolo prezzo. Quasi tutti sono impermeabili fino a 30 m (3 ATM): resistono agli schizzi, ma vanno tolti per nuotare."
+    ],
+    "faq": [
+     [
+      "Trendy Kiss è un marchio francese?",
+      "Sì, è stato fondato a Besançon nel 2006."
+     ],
+     [
+      "Quale misura scegliere?",
+      "Per un polso sottile, da 20 a 28 mm; per un look più visibile, da 30 a 32 mm."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Trendy Kiss werd in 2006 opgericht in Besançon, de bakermat van de Franse horlogemakerij. Het merk ontwerpt trendy of klassieke dameshorloges, met twee nieuwe collecties per jaar.",
+     "We kozen de best draagbare collecties: Héméra, Lou, Erin, Agathe, Charlotte, Lydie… Fijne, sierlijke kasten van ongeveer 20 tot 32 mm, makkelijk te combineren met een dagelijkse outfit én een avondlook. Het perfecte merk voor een betaalbaar cadeau voor haar. Bijna alle zijn waterdicht tot 30 m (3 ATM): spatwaterdicht, maar afdoen om te zwemmen."
+    ],
+    "faq": [
+     [
+      "Is Trendy Kiss een Frans merk?",
+      "Ja, het werd in 2006 opgericht in Besançon."
+     ],
+     [
+      "Welke maat kies ik?",
+      "Voor een smalle pols 20 tot 28 mm; voor een opvallender look 30 tot 32 mm."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "smarty": {
+   "fr": {
+    "p": [
+     "Smarty, ce sont des montres connectées au design soigné, pour toute la famille : modèles unisexes, femme, homme et enfant.",
+     "Elles se relient au téléphone en Bluetooth et presque toutes sont compatibles Android et iPhone. La plupart permettent même de prendre ses appels depuis le poignet. Les collections Super Amoled et Amoled Diamond offrent des écrans lumineux et bien contrastés, Overtake et Challenge sont pensées pour le sport, Fashion Square Slim mise sur l'élégance et Smarty Kids est dédiée aux enfants. La plupart sont certifiées IP68 : elles résistent à la pluie, à la transpiration et au lavage des mains."
+    ],
+    "faq": [
+     [
+      "Une montre Smarty est-elle compatible avec mon téléphone ?",
+      "Presque tous nos modèles fonctionnent avec Android et iPhone, en Bluetooth."
+     ],
+     [
+      "Que veut dire IP68 ?",
+      "Une protection contre la poussière et l'eau du quotidien (pluie, lavage des mains). Pour la natation, vérifiez la fiche du modèle."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Smarty makes well-designed smartwatches for the whole family: unisex, women's, men's and kids' models.",
+     "They connect to your phone via Bluetooth and almost all are compatible with Android and iPhone. Most even let you take calls from your wrist. The Super Amoled and Amoled Diamond collections offer bright, high-contrast screens, Overtake and Challenge are designed for sport, Fashion Square Slim focuses on elegance and Smarty Kids is made for children. Most are IP68 certified: they resist rain, sweat and hand washing."
+    ],
+    "faq": [
+     [
+      "Is a Smarty watch compatible with my phone?",
+      "Almost all our models work with Android and iPhone via Bluetooth."
+     ],
+     [
+      "What does IP68 mean?",
+      "Protection against dust and everyday water (rain, hand washing). For swimming, check the model's product page."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Smarty steht für Smartwatches mit gepflegtem Design für die ganze Familie: Unisex-, Damen-, Herren- und Kindermodelle.",
+     "Sie verbinden sich per Bluetooth mit dem Smartphone und sind fast alle mit Android und iPhone kompatibel. Die meisten ermöglichen sogar Anrufe direkt am Handgelenk. Die Kollektionen Super Amoled und Amoled Diamond bieten helle, kontrastreiche Displays, Overtake und Challenge sind für den Sport gemacht, Fashion Square Slim setzt auf Eleganz und Smarty Kids ist für Kinder. Die meisten sind nach IP68 zertifiziert: geschützt gegen Regen, Schweiß und Händewaschen."
+    ],
+    "faq": [
+     [
+      "Ist eine Smarty-Uhr mit meinem Smartphone kompatibel?",
+      "Fast alle unsere Modelle funktionieren per Bluetooth mit Android und iPhone."
+     ],
+     [
+      "Was bedeutet IP68?",
+      "Schutz gegen Staub und Wasser im Alltag (Regen, Händewaschen). Zum Schwimmen prüfen Sie die Produktseite des Modells."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Smarty son relojes inteligentes con un diseño cuidado, para toda la familia: modelos unisex, de mujer, de hombre y para niños.",
+     "Se conectan al teléfono por Bluetooth y casi todos son compatibles con Android y iPhone. La mayoría incluso permiten atender llamadas desde la muñeca. Las colecciones Super Amoled y Amoled Diamond ofrecen pantallas luminosas y con buen contraste, Overtake y Challenge están pensadas para el deporte, Fashion Square Slim apuesta por la elegancia y Smarty Kids está dedicada a los niños. La mayoría tienen certificación IP68: resisten la lluvia, el sudor y el lavado de manos."
+    ],
+    "faq": [
+     [
+      "¿Un reloj Smarty es compatible con mi teléfono?",
+      "Casi todos nuestros modelos funcionan con Android y iPhone por Bluetooth."
+     ],
+     [
+      "¿Qué significa IP68?",
+      "Protección contra el polvo y el agua del día a día (lluvia, lavado de manos). Para nadar, consulte la ficha del modelo."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Smarty propone smartwatch dal design curato per tutta la famiglia: modelli unisex, da donna, da uomo e per bambini.",
+     "Si collegano al telefono via Bluetooth e quasi tutti sono compatibili con Android e iPhone. La maggior parte permette persino di rispondere alle chiamate dal polso. Le collezioni Super Amoled e Amoled Diamond offrono schermi luminosi e ben contrastati, Overtake e Challenge sono pensate per lo sport, Fashion Square Slim punta sull'eleganza e Smarty Kids è dedicata ai bambini. La maggior parte è certificata IP68: resistono a pioggia, sudore e lavaggio delle mani."
+    ],
+    "faq": [
+     [
+      "Uno smartwatch Smarty è compatibile con il mio telefono?",
+      "Quasi tutti i nostri modelli funzionano con Android e iPhone via Bluetooth."
+     ],
+     [
+      "Che cosa significa IP68?",
+      "Protezione da polvere e acqua di tutti i giorni (pioggia, lavaggio delle mani). Per il nuoto, verificate la scheda del modello."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Smarty maakt smartwatches met een verzorgd design voor het hele gezin: unisex-, dames-, heren- en kindermodellen.",
+     "Ze verbinden via Bluetooth met je telefoon en bijna alle zijn compatibel met Android en iPhone. Met de meeste kun je zelfs gesprekken aannemen vanaf je pols. De collecties Super Amoled en Amoled Diamond hebben heldere schermen met veel contrast, Overtake en Challenge zijn gemaakt voor sport, Fashion Square Slim kiest voor elegantie en Smarty Kids is er voor kinderen. De meeste zijn IP68-gecertificeerd: bestand tegen regen, zweet en handen wassen."
+    ],
+    "faq": [
+     [
+      "Is een Smarty-horloge compatibel met mijn telefoon?",
+      "Bijna al onze modellen werken via Bluetooth met Android en iPhone."
+     ],
+     [
+      "Wat betekent IP68?",
+      "Bescherming tegen stof en water in het dagelijks leven (regen, handen wassen). Voor zwemmen: bekijk de productpagina van het model."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "jdm-military": {
+   "fr": {
+    "p": [
+     "JDM Military, c'est la précision suisse au service de l'aventure : des montres Swiss Made robustes, lisibles et pensées pour suivre le rythme, du bureau à la montagne.",
+     "La grande majorité de nos modèles sont étanches à 100 m. Nous avons retenu les chronographes Challenger Chrono, des modèles GMT pour les voyageurs (deuxième fuseau horaire), et les collections Oscar, Kilo et Alpha. Pour femme, l'Interlaken Ladies propose le même esprit dans un format plus fin. Atout rare à ce niveau de prix : la garantie est de 5 ans."
+    ],
+    "faq": [
+     [
+      "Que veut dire Swiss Made ?",
+      "Que la montre est conçue et assemblée en Suisse, selon les règles de l'horlogerie suisse."
+     ],
+     [
+      "Qu'est-ce qu'une montre GMT ?",
+      "Une montre qui affiche un deuxième fuseau horaire, idéale en voyage."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "5 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "JDM Military brings Swiss precision to adventure: rugged, legible Swiss Made watches designed to keep up, from the office to the mountains.",
+     "The vast majority of our models are water resistant to 100 m. We have chosen the Challenger Chrono chronographs, GMT models for travellers (second time zone), and the Oscar, Kilo and Alpha collections. For women, the Interlaken Ladies offers the same spirit in a slimmer format. A rare advantage at this price: a 5-year warranty."
+    ],
+    "faq": [
+     [
+      "What does Swiss Made mean?",
+      "That the watch is designed and assembled in Switzerland, under Swiss watchmaking rules."
+     ],
+     [
+      "What is a GMT watch?",
+      "A watch that shows a second time zone, ideal for travelling."
+     ],
+     [
+      "What is the warranty?",
+      "5-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "JDM Military verbindet Schweizer Präzision mit Abenteuerlust: robuste, gut ablesbare Swiss-Made-Uhren, die mithalten – vom Büro bis in die Berge.",
+     "Die große Mehrheit unserer Modelle ist bis 100 m wasserdicht. Wir haben die Chronographen Challenger Chrono, GMT-Modelle für Reisende (zweite Zeitzone) sowie die Kollektionen Oscar, Kilo und Alpha ausgewählt. Für Damen bietet die Interlaken Ladies denselben Geist in feinerem Format. Ein seltener Vorteil in dieser Preisklasse: 5 Jahre Garantie."
+    ],
+    "faq": [
+     [
+      "Was bedeutet Swiss Made?",
+      "Dass die Uhr nach den Regeln der Schweizer Uhrmacherei in der Schweiz entwickelt und montiert wird."
+     ],
+     [
+      "Was ist eine GMT-Uhr?",
+      "Eine Uhr, die eine zweite Zeitzone anzeigt – ideal auf Reisen."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "5 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "JDM Military pone la precisión suiza al servicio de la aventura: relojes Swiss Made robustos, legibles y pensados para seguir el ritmo, de la oficina a la montaña.",
+     "La gran mayoría de nuestros modelos son resistentes al agua hasta 100 m. Hemos elegido los cronógrafos Challenger Chrono, modelos GMT para viajeros (segunda zona horaria) y las colecciones Oscar, Kilo y Alpha. Para mujer, el Interlaken Ladies ofrece el mismo espíritu en un formato más fino. Una ventaja poco habitual en este precio: 5 años de garantía."
+    ],
+    "faq": [
+     [
+      "¿Qué significa Swiss Made?",
+      "Que el reloj se diseña y se ensambla en Suiza, según las normas de la relojería suiza."
+     ],
+     [
+      "¿Qué es un reloj GMT?",
+      "Un reloj que muestra una segunda zona horaria, ideal para viajar."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "5 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "JDM Military mette la precisione svizzera al servizio dell'avventura: orologi Swiss Made robusti, leggibili e pensati per stare al passo, dall'ufficio alla montagna.",
+     "La grande maggioranza dei nostri modelli è impermeabile fino a 100 m. Abbiamo scelto i cronografi Challenger Chrono, modelli GMT per chi viaggia (secondo fuso orario) e le collezioni Oscar, Kilo e Alpha. Per la donna, l'Interlaken Ladies offre lo stesso spirito in un formato più sottile. Un vantaggio raro in questa fascia di prezzo: 5 anni di garanzia."
+    ],
+    "faq": [
+     [
+      "Che cosa significa Swiss Made?",
+      "Che l'orologio è progettato e assemblato in Svizzera, secondo le regole dell'orologeria svizzera."
+     ],
+     [
+      "Che cos'è un orologio GMT?",
+      "Un orologio che indica un secondo fuso orario, ideale in viaggio."
+     ],
+     [
+      "Qual è la garanzia?",
+      "5 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "JDM Military zet Zwitserse precisie in voor avontuur: robuuste, goed leesbare Swiss Made-horloges die het tempo bijhouden, van kantoor tot in de bergen.",
+     "De overgrote meerderheid van onze modellen is waterdicht tot 100 m. We kozen de Challenger Chrono-chronografen, GMT-modellen voor reizigers (tweede tijdzone) en de collecties Oscar, Kilo en Alpha. Voor dames biedt de Interlaken Ladies dezelfde geest in een fijner formaat. Een zeldzaam voordeel in deze prijsklasse: 5 jaar garantie."
+    ],
+    "faq": [
+     [
+      "Wat betekent Swiss Made?",
+      "Dat het horloge in Zwitserland is ontworpen en geassembleerd, volgens de regels van de Zwitserse horlogemakerij."
+     ],
+     [
+      "Wat is een GMT-horloge?",
+      "Een horloge dat een tweede tijdzone aangeeft, ideaal op reis."
+     ],
+     [
+      "Wat is de garantie?",
+      "5 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "jacques-du-manoir": {
+   "fr": {
+    "p": [
+     "Jacques du Manoir est une maison horlogère suisse, basée à Wallbach, qui dessine surtout des montres pour femme : élégantes, intemporelles, inspirées de l'art de vivre de la Riviera.",
+     "Notre sélection est Swiss Made, en acier, presque entièrement à quartz suisse. Les collections phares : Inspiration et Inspiration Prime pour les modèles raffinés (certains sertis), Emily et Emily II pour leurs boîtiers rectangulaires très chic, Horizon Ladies pour un style plus sport-élégant. Les tailles vont de très fines, comme 22 × 19 mm, à 36 mm pour les modèles femme, et jusqu'à 43 mm pour les quelques modèles homme (PRO Scuba). Avec 5 ans de garantie, c'est un excellent choix pour un cadeau qui dure."
+    ],
+    "faq": [
+     [
+      "Jacques du Manoir est-elle une marque suisse ?",
+      "Oui, la maison est basée à Wallbach, en Suisse, et ses montres sont Swiss Made."
+     ],
+     [
+      "Quelle collection pour un cadeau ?",
+      "Emily pour un style épuré et rectangulaire, Inspiration pour un modèle plus précieux."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "5 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Jacques du Manoir is a Swiss watchmaking house based in Wallbach that mainly designs women's watches: elegant, timeless and inspired by the Riviera lifestyle.",
+     "Our selection is Swiss Made, in steel, almost entirely with Swiss quartz movements. The key collections: Inspiration and Inspiration Prime for refined models (some stone-set), Emily and Emily II for their very chic rectangular cases, Horizon Ladies for a sporty-elegant style. Sizes range from very slim, such as 22 × 19 mm, to 36 mm for women's models, and up to 43 mm for the few men's models (PRO Scuba). With a 5-year warranty, it is an excellent choice for a gift that lasts."
+    ],
+    "faq": [
+     [
+      "Is Jacques du Manoir a Swiss brand?",
+      "Yes, the house is based in Wallbach, Switzerland, and its watches are Swiss Made."
+     ],
+     [
+      "Which collection for a gift?",
+      "Emily for a clean, rectangular style, Inspiration for a more precious piece."
+     ],
+     [
+      "What is the warranty?",
+      "5-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Jacques du Manoir ist ein Schweizer Uhrenhaus mit Sitz in Wallbach, das vor allem Damenuhren entwirft: elegant, zeitlos und inspiriert vom Lebensgefühl der Riviera.",
+     "Unsere Auswahl ist Swiss Made, aus Edelstahl und fast ausschließlich mit Schweizer Quarzwerk. Die wichtigsten Kollektionen: Inspiration und Inspiration Prime für raffinierte Modelle (einige mit Steinbesatz), Emily und Emily II für ihre sehr eleganten rechteckigen Gehäuse, Horizon Ladies für einen sportlich-eleganten Stil. Die Größen reichen von sehr zierlich, etwa 22 × 19 mm, bis 36 mm bei den Damenmodellen und bis 43 mm bei den wenigen Herrenmodellen (PRO Scuba). Mit 5 Jahren Garantie eine ausgezeichnete Wahl für ein Geschenk, das bleibt."
+    ],
+    "faq": [
+     [
+      "Ist Jacques du Manoir eine Schweizer Marke?",
+      "Ja, das Haus hat seinen Sitz in Wallbach in der Schweiz, und seine Uhren sind Swiss Made."
+     ],
+     [
+      "Welche Kollektion als Geschenk?",
+      "Emily für einen klaren, rechteckigen Stil, Inspiration für ein edleres Stück."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "5 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Jacques du Manoir es una casa relojera suiza con sede en Wallbach que diseña sobre todo relojes de mujer: elegantes, atemporales e inspirados en el estilo de vida de la Riviera.",
+     "Nuestra selección es Swiss Made, en acero, casi toda con movimiento de cuarzo suizo. Las colecciones principales: Inspiration e Inspiration Prime para modelos refinados (algunos engastados), Emily y Emily II por sus cajas rectangulares muy chic, Horizon Ladies para un estilo sport-elegante. Los tamaños van de muy finos, como 22 × 19 mm, a 36 mm en los modelos de mujer, y hasta 43 mm en los pocos modelos de hombre (PRO Scuba). Con 5 años de garantía, es una excelente elección para un regalo que dura."
+    ],
+    "faq": [
+     [
+      "¿Jacques du Manoir es una marca suiza?",
+      "Sí, la casa tiene su sede en Wallbach, Suiza, y sus relojes son Swiss Made."
+     ],
+     [
+      "¿Qué colección para regalar?",
+      "Emily para un estilo depurado y rectangular, Inspiration para una pieza más preciosa."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "5 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Jacques du Manoir è una maison orologiera svizzera con sede a Wallbach che disegna soprattutto orologi da donna: eleganti, senza tempo e ispirati allo stile di vita della Riviera.",
+     "La nostra selezione è Swiss Made, in acciaio, quasi interamente con movimento al quarzo svizzero. Le collezioni di punta: Inspiration e Inspiration Prime per i modelli raffinati (alcuni incastonati), Emily ed Emily II per le loro casse rettangolari molto chic, Horizon Ladies per uno stile sportivo-elegante. Le misure vanno da molto sottili, come 22 × 19 mm, a 36 mm per i modelli da donna, e fino a 43 mm per i pochi modelli da uomo (PRO Scuba). Con 5 anni di garanzia, è una scelta eccellente per un regalo che dura."
+    ],
+    "faq": [
+     [
+      "Jacques du Manoir è un marchio svizzero?",
+      "Sì, la maison ha sede a Wallbach, in Svizzera, e i suoi orologi sono Swiss Made."
+     ],
+     [
+      "Quale collezione per un regalo?",
+      "Emily per uno stile essenziale e rettangolare, Inspiration per un pezzo più prezioso."
+     ],
+     [
+      "Qual è la garanzia?",
+      "5 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Jacques du Manoir is een Zwitsers horlogehuis uit Wallbach dat vooral dameshorloges ontwerpt: elegant, tijdloos en geïnspireerd op de levensstijl van de Rivièra.",
+     "Onze selectie is Swiss Made, in staal en bijna volledig met Zwitsers quartz uurwerk. De belangrijkste collecties: Inspiration en Inspiration Prime voor verfijnde modellen (sommige met stenen), Emily en Emily II voor hun zeer chique rechthoekige kasten, Horizon Ladies voor een sportief-elegante stijl. De maten gaan van heel fijn, zoals 22 × 19 mm, tot 36 mm voor de damesmodellen, en tot 43 mm voor de enkele herenmodellen (PRO Scuba). Met 5 jaar garantie een uitstekende keuze voor een cadeau dat blijft."
+    ],
+    "faq": [
+     [
+      "Is Jacques du Manoir een Zwitsers merk?",
+      "Ja, het huis is gevestigd in Wallbach, Zwitserland, en de horloges zijn Swiss Made."
+     ],
+     [
+      "Welke collectie als cadeau?",
+      "Emily voor een strakke, rechthoekige stijl, Inspiration voor een kostbaarder stuk."
+     ],
+     [
+      "Wat is de garantie?",
+      "5 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  },
+  "spinnaker": {
+   "fr": {
+    "p": [
+     "Spinnaker rend hommage au monde de la voile et de la plongée. Ses montres pour homme ont un vrai caractère « outil » : souvent une lunette tournante, et pour certaines, une étanchéité de plongée.",
+     "Notre sélection est presque entièrement automatique. Collections Fleuss, Bradner, Hull et Piccard, plus quelques éditions limitées comme la Dumas GMT Ink Dial ou la Piccard Popeye. L'étanchéité va de 100 m à 550 m selon le modèle, pour des boîtiers de 40 à 45 mm. Le bon choix pour une plongeuse automatique au style vintage, à un prix raisonnable."
+    ],
+    "faq": [
+     [
+      "Peut-on se baigner avec une Spinnaker ?",
+      "Oui : toutes nos Spinnaker sont étanches à 100 m minimum, et jusqu'à 550 m pour certaines. L'étanchéité exacte est indiquée sur chaque fiche."
+     ],
+     [
+      "Faut-il entretenir une montre automatique ?",
+      "Une révision tous les 4 à 5 ans est conseillée pour garder sa précision."
+     ],
+     [
+      "Quelle est la garantie ?",
+      "2 ans de garantie fabricant, retours sous 30 jours."
+     ]
+    ]
+   },
+   "en": {
+    "p": [
+     "Spinnaker pays tribute to the world of sailing and diving. Its men's watches have a true tool-watch character: often a rotating bezel and, for some, diver-level water resistance.",
+     "Our selection is almost entirely automatic: the Fleuss, Bradner, Hull and Piccard collections, plus a few limited editions such as the Dumas GMT Ink Dial and the Piccard Popeye. Water resistance ranges from 100 m to 550 m depending on the model, with 40 to 45 mm cases. The right choice for a vintage-style automatic diver at a reasonable price."
+    ],
+    "faq": [
+     [
+      "Can I swim with a Spinnaker?",
+      "Yes: all our Spinnaker watches are water resistant to at least 100 m, and up to 550 m for some. The exact rating is shown on each product page."
+     ],
+     [
+      "Does an automatic watch need servicing?",
+      "A service every 4 to 5 years is recommended to keep it accurate."
+     ],
+     [
+      "What is the warranty?",
+      "2-year manufacturer's warranty and 30-day returns."
+     ]
+    ]
+   },
+   "de": {
+    "p": [
+     "Spinnaker ist eine Hommage an die Welt des Segelns und Tauchens. Die Herrenuhren haben echten Tool-Watch-Charakter: oft eine drehbare Lünette und bei manchen Taucheruhr-Wasserdichtigkeit.",
+     "Unsere Auswahl ist fast ausschließlich automatisch: die Kollektionen Fleuss, Bradner, Hull und Piccard sowie einige limitierte Editionen wie die Dumas GMT Ink Dial und die Piccard Popeye. Die Wasserdichtigkeit reicht je nach Modell von 100 m bis 550 m, bei Gehäusen von 40 bis 45 mm. Die richtige Wahl für eine automatische Taucheruhr im Vintage-Stil zu einem vernünftigen Preis."
+    ],
+    "faq": [
+     [
+      "Kann ich mit einer Spinnaker schwimmen?",
+      "Ja: Alle unsere Spinnaker sind mindestens bis 100 m wasserdicht, einige bis 550 m. Den genauen Wert finden Sie auf jeder Produktseite."
+     ],
+     [
+      "Muss eine Automatikuhr gewartet werden?",
+      "Eine Revision alle 4 bis 5 Jahre wird empfohlen, damit sie genau bleibt."
+     ],
+     [
+      "Welche Garantie gibt es?",
+      "2 Jahre Herstellergarantie und 30 Tage Rückgabe."
+     ]
+    ]
+   },
+   "es": {
+    "p": [
+     "Spinnaker rinde homenaje al mundo de la vela y el buceo. Sus relojes de hombre tienen un auténtico carácter de herramienta: a menudo un bisel giratorio y, en algunos, una hermeticidad de buceo.",
+     "Nuestra selección es casi totalmente automática: las colecciones Fleuss, Bradner, Hull y Piccard, además de algunas ediciones limitadas como el Dumas GMT Ink Dial y el Piccard Popeye. La resistencia al agua va de 100 m a 550 m según el modelo, con cajas de 40 a 45 mm. La elección acertada para un reloj de buceo automático de estilo vintage a un precio razonable."
+    ],
+    "faq": [
+     [
+      "¿Puedo bañarme con un Spinnaker?",
+      "Sí: todos nuestros Spinnaker son resistentes al agua hasta 100 m como mínimo, y hasta 550 m algunos. La cifra exacta figura en cada ficha."
+     ],
+     [
+      "¿Hay que revisar un reloj automático?",
+      "Se aconseja una revisión cada 4 o 5 años para mantener su precisión."
+     ],
+     [
+      "¿Qué garantía tiene?",
+      "2 años de garantía del fabricante y devoluciones en 30 días."
+     ]
+    ]
+   },
+   "it": {
+    "p": [
+     "Spinnaker rende omaggio al mondo della vela e delle immersioni. I suoi orologi da uomo hanno un vero carattere da strumento: spesso una lunetta girevole e, per alcuni, un'impermeabilità da subacqueo.",
+     "La nostra selezione è quasi interamente automatica: le collezioni Fleuss, Bradner, Hull e Piccard, oltre ad alcune edizioni limitate come il Dumas GMT Ink Dial e il Piccard Popeye. L'impermeabilità va da 100 m a 550 m a seconda del modello, con casse da 40 a 45 mm. La scelta giusta per un subacqueo automatico in stile vintage a un prezzo ragionevole."
+    ],
+    "faq": [
+     [
+      "Posso fare il bagno con uno Spinnaker?",
+      "Sì: tutti i nostri Spinnaker sono impermeabili almeno fino a 100 m, alcuni fino a 550 m. Il valore esatto è indicato su ogni scheda."
+     ],
+     [
+      "Un orologio automatico va revisionato?",
+      "Si consiglia una revisione ogni 4-5 anni per mantenerne la precisione."
+     ],
+     [
+      "Qual è la garanzia?",
+      "2 anni di garanzia del produttore e resi entro 30 giorni."
+     ]
+    ]
+   },
+   "nl": {
+    "p": [
+     "Spinnaker is een eerbetoon aan de wereld van zeilen en duiken. De herenhorloges hebben een echt tool-watch-karakter: vaak een draaibare lunette en bij sommige een waterdichtheid op duikniveau.",
+     "Onze selectie is bijna volledig automatisch: de collecties Fleuss, Bradner, Hull en Piccard, plus enkele gelimiteerde edities zoals de Dumas GMT Ink Dial en de Piccard Popeye. De waterdichtheid gaat van 100 m tot 550 m, afhankelijk van het model, met kasten van 40 tot 45 mm. De juiste keuze voor een automatisch duikhorloge in vintagestijl voor een redelijke prijs."
+    ],
+    "faq": [
+     [
+      "Kan ik zwemmen met een Spinnaker?",
+      "Ja: al onze Spinnaker-horloges zijn waterdicht tot minstens 100 m, sommige tot 550 m. De exacte waarde staat op elke productpagina."
+     ],
+     [
+      "Moet een automatisch horloge onderhouden worden?",
+      "Een revisie om de 4 à 5 jaar wordt aangeraden om het nauwkeurig te houden."
+     ],
+     [
+      "Wat is de garantie?",
+      "2 jaar fabrieksgarantie en 30 dagen retour."
+     ]
+    ]
+   }
+  }
+ }
+}

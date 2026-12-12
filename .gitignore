@@ -2,3 +2,5 @@ node_modules/
 __pycache__/
 _site/
 .wrangler/
+wrangler.gen.jsonc
+worker/gate.gen.json

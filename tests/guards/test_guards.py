@@ -97,12 +97,14 @@ try:
     R = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(R)
 except (FileNotFoundError, OSError):
     R = None
-def shown_now(comment, today, stock='preorder'):
-    p = {'ref': 'AV-X', 'availability': stock}
+def shown_now(comment, today, stock='preorder', name='AVI-8 Hawker Hunter'):
+    p = {'ref': 'AV-X', 'availability': stock, 'name': name}
     if R:
         rel = R.parse_release(comment, today)
         if rel:
             p['release'] = rel
+        if hasattr(R, 'limited_comment') and R.limited_comment(comment):
+            p['release_limited'] = True
         R.apply_release_gate([p], today)
     return p['availability'] != 'out'
 may = _d(2026, 5, 10)
@@ -118,7 +120,84 @@ for comment, today, must_hide in [
         check(f'Édition limitée affichée avant sa sortie : {label}', True, lambda c=comment, d=today: not shown_now(c, d) if R else False)
     else:
         check(f'Montre sortie ou sans date, visible (doit passer) : {label}', False, lambda c=comment, d=today: not shown_now(c, d))
-check('Annoncée pour août mais DÉJÀ EN STOCK en mai : publiée (doit passer)', False, lambda: not shown_now('AOUT', may, 'in'))
+check('Modèle normal annoncé pour août mais DÉJÀ EN STOCK en mai : publié (doit passer)', False, lambda: not shown_now('AOUT', may, 'in'))
+LTD = 'Spinnaker Dumas GMT Automatic INK DIAL Limited Edition'
+check('Édition limitée annoncée pour novembre, EN STOCK en août : affichée avant sa sortie', True,
+      lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 8, 10), 'in', LTD) if R else False)
+check('Édition limitée en stock, à partir du 1er novembre : en vente (doit passer)', False,
+      lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 11, 1), 'in', LTD))
+check('Édition limitée annoncée SEULEMENT dans le commentaire (nom sans « Limited »), en stock avant son mois : affichée', True,
+      lambda: not shown_now('NOUVEAUTE JANVIER 2027 EDITION LIMITEE', _d(2026, 12, 12), 'in', 'Lee Cooper Jake') if R else False)
+check('Export de l\'Apps Script « JANVIER 2027 EDITION LIMITEE », en stock en décembre : affichée', True,
+      lambda: not shown_now('JANVIER 2027 EDITION LIMITEE', _d(2026, 12, 12), 'in', 'Lee Cooper Jake') if R else False)
+check('Lee Cooper normal « NOUVEAUTÉ JANVIER », pas en stock en décembre : caché par le stock (doit rester caché)', True,
+      lambda: not shown_now('NOUVEAUTE JANVIER', _d(2026, 12, 12), 'out', 'Lee Cooper Jake') if R else False)
+
+print('=== Sorties à l\'heure près (data/release_dates.json) ===')
+from datetime import datetime as _dt
+from zoneinfo import ZoneInfo as _Z
+_paris = _Z('Europe/Paris')
+def _held(when, now):
+    return bool(R and hasattr(R, 'held') and R.held({'ref': 'AV-4163-02'}, {'AV-4163': when}, now))
+check('Capcom « EN ATTENTE » (pas encore de date) : en vente quand même', True, lambda: _held('EN ATTENTE', _dt(2026, 12, 12, 17, tzinfo=_paris)))
+check('Sortie le 18/12 à 17h : en vente le 18/12 à 16h59', True, lambda: _held('2026-12-18 17:00', _dt(2026, 12, 18, 16, 59, tzinfo=_paris)))
+check('Sortie le 18/12 à 17h : en vente à 17h00 pile (doit passer)', False, lambda: _held('2026-12-18 17:00', _dt(2026, 12, 18, 17, 0, tzinfo=_paris)))
+check('Une autre référence n\'est pas bloquée par la liste (doit passer)', False,
+      lambda: bool(R and hasattr(R, 'held') and R.held({'ref': 'AV-4159-01'}, {'AV-4163': 'EN ATTENTE'})))
+
+print('=== Sorties à la minute : rien de visible avant (scripts/release_stage.py + worker/gate.js) ===')
+try:
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import release_stage as RS
+except Exception:
+    RS = None
+_utc = _Z('UTC')
+def _visible_before(when, now, stock='in'):
+    """True if a Capcom in stock can be seen at `now`: not hidden when the site is built, and not
+    hidden by the server either."""
+    p = {'ref': 'AV-4163-01', 'availability': stock, 'name': 'AVI-8 Capcom', 'release': '2026-12', 'release_limited': True}
+    holds = {'AV-4163': when}
+    R.apply_release_gate([p], _d(2026, 12, 12), holds)
+    if p['availability'] == 'out':
+        return False
+    if RS is None:
+        return True
+    return not any('AV-4163-01' in refs for refs in RS.pending([p], holds, now).values())
+_t = _dt(2026, 12, 18, 16, 59, tzinfo=_paris)
+check('Capcom « EN ATTENTE », en stock : visible', True, lambda: not _visible_before('EN ATTENTE', _t))
+check('Capcom sortie le 18/12 à 17h, en stock : visible à 16h59', True, lambda: not _visible_before('2026-12-18 17:00', _t))
+check('Capcom sortie le 18/12 à 17h : visible à 17h00 (doit passer)', False,
+      lambda: not _visible_before('2026-12-18 17:00', _dt(2026, 12, 18, 17, 0, tzinfo=_paris)))
+check('Date illisible « 2026-13-45 » : visible (doit rester cachée)', True, lambda: not _visible_before('2026-13-45 10:00', _t))
+
+print('=== Marques en pause : aucun lien publié vers leurs pages (scripts/paused_links.py) ===')
+try:
+    import paused_links as PLK
+except Exception:
+    PLK = None
+_html = ('<ul><li><a href="montres.html">Montres</a></li><li><a href="bagues.html">Bagues</a></li></ul>'
+         '<a class="feature reveal" href="colliers.html"><h4>Colliers</h4></a>'
+         '<p>Voir nos <a href="../bijoux-or.html">bijoux en or</a> et la <a href="bague-jackie-gold-impala-jkr26-682.html">bague Impala</a>.</p>')
+def _left(html, d=''):
+    if PLK is None:
+        return 3
+    out, _ = PLK.strip(html, d, {'bagues.html', 'colliers.html', 'bijoux-or.html', 'en/rings.html'}, ['jackie-gold'])
+    return sum(1 for m in PLK.HREF.finditer(out)
+               if PLK.paused_target(m.group(1), d, {'bagues.html', 'colliers.html', 'bijoux-or.html', 'en/rings.html'}, ['jackie-gold']))
+check('Pause : liens vers les bijoux en pause laissés dans le HTML (menu, tuile, phrase, fiche)', True, lambda: _left(_html, 'en') == 0 and _left(_html.replace('../', '')) == 0)
+check('Pause : le lien vers les montres est gardé (doit passer)', False,
+      lambda: not (PLK and 'href="montres.html"' in PLK.strip(_html, '', {'bagues.html'}, ['jackie-gold'])[0]))
+
+print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
+try:
+    spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')
+    SS = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(SS)
+except Exception:
+    SS = None
+check('Édition limitée annoncée seulement dans le commentaire, sans stock : cachée au lieu de pré-commande', True,
+      lambda: SS.is_limited({'name': 'Lee Cooper Jake', 'release_limited': True}) if SS else False)
+check('Modèle normal sans stock : pas en pré-commande (doit passer)', False,
+      lambda: SS.is_limited({'name': 'Lee Cooper Jake'}) if SS else False)
 
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')

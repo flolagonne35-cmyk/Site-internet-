@@ -5,6 +5,7 @@ Only what visitors need goes online: pages, styles, scripts, photos, feeds, the 
 (data/products.json). Never the robots' scripts, the Supabase functions, the docs, the stock
 files or the reports.
 """
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -36,7 +37,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
+    variant = os.environ.get('ROLF_STAGE') == 'variant'   # scripts/release_stage.py: the site before a minute
     for d in DIRS:
+        if variant and d in ('css', 'js', 'images', 'fonts'):
+            continue
         if (ROOT / d).is_dir():
             shutil.copytree(ROOT / d, OUT / d, copy_function=link)
     for f in FILES:
@@ -46,11 +50,75 @@ def main():
     for f in ROOT.iterdir():
         if f.is_file() and f.suffix in ROOT_EXT and f.name not in ('README.md',):
             link(f, OUT / f.name)
+    write_static_layout()
+    write_paused_links()
     write_redirects()
     n = sum(1 for p in OUT.rglob('*') if p.is_file())
     print(f'_site: {n} files (Cloudflare limit {LIMIT})')
     if n > LIMIT * 0.95:
         sys.exit(f'Too many files for Cloudflare: {n}')
+    if not variant:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import release_stage
+        w = release_stage.build(OUT)
+        print(f'_site: {w} product(s) waiting for their minute (published configuration: wrangler.gen.jsonc)')
+
+
+def write_static_layout():
+    """Header and footer written in every published page (scripts/static_layout.py), for Google.
+    The files of _site are hard links to the repository: a changed page is written as a new file."""
+    import re
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import static_layout
+    n = 0
+    for d in LANG_DIRS:
+        lang = d.rstrip('/') or 'fr'
+        for f in sorted((OUT / d).glob('*.html') if d else OUT.glob('*.html')):
+            s = f.read_text(encoding='utf-8')
+            new = static_layout.apply(s, lang, f.name)
+            if new != s:
+                f.unlink()
+                f.write_text(new, encoding='utf-8')
+                n += 1
+    # Rule: every published page that uses the shared layout has its header once, and no footer left to the script
+    bad = []
+    for d in LANG_DIRS:
+        for f in (OUT / d).glob('*.html') if d else OUT.glob('*.html'):
+            s = f.read_text(encoding='utf-8')
+            if re.search(r'<script src="(?:\.\./)?js/layout\.js[^"]*"></script>', s) and (s.count('id="header"') != 1 or '<script>rolfFooter' in s):
+                bad.append(f.relative_to(OUT).as_posix())
+    if bad:
+        raise SystemExit(f'build_site_dir: header/footer not written once in {len(bad)} page(s), e.g. {bad[:3]}')
+    print(f'_site: header and footer written in {n} pages')
+
+
+def write_paused_links():
+    """While a brand is on pause, no published page links to its pages (scripts/paused_links.py):
+    search engines do not run the script that hides those links for visitors."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import paused_links
+    pages, brands = paused_links.load(ROOT)
+    if not pages and not brands:
+        return
+    n = files = 0
+    for d in LANG_DIRS:
+        for f in sorted((OUT / d).glob('*.html') if d else OUT.glob('*.html')):
+            s = f.read_text(encoding='utf-8')
+            new, k = paused_links.strip(s, d.rstrip('/'), pages, brands)
+            if k:
+                f.unlink()
+                f.write_text(new, encoding='utf-8')
+                n, files = n + k, files + 1
+    # Rule: no published page still links to a paused page
+    left = []
+    for d in LANG_DIRS:
+        for f in (OUT / d).glob('*.html') if d else OUT.glob('*.html'):
+            for m in paused_links.HREF.finditer(f.read_text(encoding='utf-8')):
+                if paused_links.paused_target(m.group(1), d.rstrip('/'), pages, brands):
+                    left.append(f'{f.relative_to(OUT).as_posix()} → {m.group(1)}')
+    if left:
+        raise SystemExit(f'build_site_dir: {len(left)} link(s) to paused pages left, e.g. {left[:3]}')
+    print(f'_site: {n} link(s) to brands on pause removed from {files} pages')
 
 
 def write_redirects():

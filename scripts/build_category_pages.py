@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
 import warranty  # noqa: E402
+from seo_fit import fit_desc, fit_title  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -713,6 +714,19 @@ def related(cat, items, pages):
     return {g: out[g] for g in order_ if out[g]}
 
 
+BRAND_GUIDES = json.loads((ROOT / 'data' / 'brand_guides.json').read_text(encoding='utf-8'))
+
+
+def brand_guide(cat, lang):
+    """The ROLF text + FAQ of a brand page in this language, or None (other pages, missing text)."""
+    # Smarty has no « Montres Smarty » page: its page is « Montres connectées » (same products)
+    slug = 'smarty' if cat['key'] == 'montres-connectees' else cat['key'][len('brand-'):] if cat['key'].startswith('brand-') else None
+    if not slug:
+        return None
+    g = BRAND_GUIDES['brands'].get(slug, {}).get(lang)
+    return g if g and g.get('p') and g.get('faq') else None
+
+
 def build_page(cat, lang, items, pages):
     L = UI[lang]
     slug, h1, lead, body = cat[lang]
@@ -720,8 +734,8 @@ def build_page(cat, lang, items, pages):
     n = len(items)
     prices = [p['price'] for p in items]
     vals = dict(h1=h1, n=n, min=L['price'](min(prices)), max=L['price'](max(prices)), brands=brand_list(items, lang))
-    title = L['title'].format(**vals)
-    desc = L['desc'].format(**vals)
+    title = fit_title([L['title'].format(**vals), f'{h1} | ROLF', h1])     # ≤ 60 characters for Google
+    desc = fit_desc(L['desc'].format(**vals))                                 # ≤ 155, never cut mid-sentence
     facts = L['facts'].format(**vals, war=warranty.for_items(L['war'][kind(items)], items, lang))
     me = url(cat, lang)
     s = TEMPLATE[lang].read_text(encoding='utf-8')
@@ -769,6 +783,15 @@ def build_page(cat, lang, items, pages):
     # The brand story stays in its banner at the top of brand pages (renderBrandStory), not repeated here
     # the 2-3 sentences of the category are at the top (hero); here only the facts
     paras = f'<p>{esc(facts)}</p>' if facts else ''
+    # Brand pages: the ROLF text + frequently asked questions (data/brand_guides.json), also as FAQPage data
+    guide = brand_guide(cat, lang)
+    if guide:
+        head_t, head_q = BRAND_GUIDES['headings'][lang]
+        paras = (f'<h3>{esc(head_t)}</h3>' + ''.join(f'<p>{esc(t)}</p>' for t in guide['p']) + paras
+                 + f'<h3>{esc(head_q)}</h3>' + ''.join(f'<p class="cat-faq"><strong>{esc(q)}</strong><br>{esc(r)}</p>' for q, r in guide['faq']))
+        faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in guide['faq']]}
+        s = s.replace('</head>', f'  <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>\n</head>', 1)
     seo = (f'\n<section class="cat-seo container">\n  <h2>{esc(h1)}</h2>\n  {paras}\n'
            f'  <nav class="cat-links" aria-label="{esc(L["more"])}"><h3>{esc(L["more"])}</h3>{links}</nav>\n</section>\n')
     s = s.replace('\n<section class="newsletter-section"', seo + '\n<section class="newsletter-section"', 1)

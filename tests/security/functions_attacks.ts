@@ -528,6 +528,68 @@ if (!BEFORE) {
   globalThis.fetch = prevFetch;
 }
 
+// ======================= RÉCAP DU MOIS (fonction « recap », la secrétaire) =======================
+// Un seul e-mail, toujours à la boutique ; la réponse ne contient aucune donnée ; sans le mot de passe, rien.
+{
+  Deno.env.set("BREVO_API_KEY", "xkeysib-test-only");
+  Deno.env.set("BREVO_API_BASE", "http://brevo.test");
+  const inv = (rang: number, iso: string, total: number, pay: string, name: string, lines: unknown[]) =>
+    ({ numero: `F-2026-${String(rang).padStart(4, "0")}`, annee: 2026, rang, created_at: iso,
+       donnees: { number: `ROLF-${rang}`, payment: pay, total, shipping: 0, lines, bill: { name, lines: [] } } });
+  const rows = [
+    inv(1, "2026-11-30T22:30:00Z", 9800, "Carte bancaire", "Avant Mois", [{ ref: "LC08088.351", total: 9800 }]),     // 30/11 23h30 Paris
+    inv(2, "2026-11-30T23:30:00Z", 29500, "Klarna", "=HYPERLINK(\"http://x\")", [{ ref: "AV-4158-01", total: 29500 }]), // 1er/12 00h30 Paris
+    inv(4, "2026-12-15T10:00:00Z", 12000, "Carte bancaire", "Zoë; \"L'Été\"", [{ ref: "LC08088.351", total: 12000 }]),
+  ];
+  const mails: { to: unknown; subject: string; html: string; csv: string }[] = [];
+  let stripeAsked = 0;
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (url.startsWith("http://db.test/rest/v1/factures?")) {
+      const q = new URL(url).searchParams;
+      const gte = q.getAll("created_at").find((x) => x.startsWith("gte."))?.slice(4);
+      const lt = q.getAll("created_at").find((x) => x.startsWith("lt."))!.slice(3);
+      const list = rows.filter((r) => (!gte || r.created_at >= gte) && r.created_at < lt);
+      return new Response(JSON.stringify(list));
+    }
+    if (url.startsWith("http://stripe.test/v1/refunds")) { stripeAsked++; return new Response(JSON.stringify({ data: [{ id: "re_1", amount: 2000, status: "succeeded" }], has_more: false })); }
+    if (url === "http://site.test/data/products.json") return new Response(JSON.stringify([{ ref: "LC08088.351", brand: "Lee Cooper" }, { ref: "AV-4158-01", brand: "AVI-8" }]));
+    if (url === "http://brevo.test/v3/smtp/email") {
+      const b = JSON.parse(String(init?.body));
+      const csv = new TextDecoder().decode(Uint8Array.from(atob(b.attachment?.[0]?.content ?? ""), (c) => c.charCodeAt(0)));
+      mails.push({ to: b.to, subject: b.subject, html: b.htmlContent, csv });
+      return new Response("{}", { status: 201 });
+    }
+    return prevFetch(input as Request, init);
+  }) as typeof fetch;
+  const rec = BEFORE ? null : await load("recap", "r");
+  const call = (headers: Record<string, string>, body = "", method = "POST") =>
+    rec ? rec(new Request("http://fn.test/recap", { method, headers, body: method === "GET" ? undefined : body })) : Promise.resolve(new Response('{"ok":true,"envoye":true}'));
+  let rr = await call({}, '{"mois":"2026-12"}');
+  const r2 = await call({ "x-recap-key": "mauvais" }, '{"mois":"2026-12"}');
+  check("Récap : déclencher l'envoi sans le mot de passe (ou avec un faux)", BEFORE || rr.status !== 401 || r2.status !== 401 || mails.length > 0, `statuts ${rr.status} / ${r2.status}, ${mails.length} e-mail(s)`);
+  rr = await call({ "x-recap-key": TEST_PW }, '{"mois":"2026-12"}');
+  const txt = await rr.text();
+  const m = mails[0];
+  check("Récap : le bon mot de passe envoie le récap de décembre à la boutique (doit marcher)",
+    !(rr.status === 200 && mails.length === 1 && JSON.stringify(m.to) === JSON.stringify([{ email: "contact@maisonrolf.com" }])
+      && m.html.includes("415,00 €") && m.html.includes("− 20,00 €") && m.html.includes("395,00 €") && m.html.includes("AVI-8") && /décembre 2026/.test(m.subject)),
+    `statut ${rr.status}, ${mails.length} e-mail(s), sujet « ${m?.subject} »`);
+  check("Récap : une facture du 30/11 à 23h30 (heure de Paris) comptée en décembre", !!m && m.csv.includes("F-2026-0001"), m ? "présente" : "");
+  check("Récap : le numéro de facture manquant (F-2026-0003) n'est pas signalé", !!m && !(m.html.includes("F-2026-0003") && /ATTENTION/.test(m.subject)), m?.subject ?? "");
+  check("Récap : la réponse contient des données (chiffres, clients)", /\d{2,}|Zo|client|F-2026/i.test(txt), txt);
+  check("Récap : un nom de client piégé devient une formule dans le tableur", !!m && /;=HYPERLINK/.test(m.csv), m?.csv.split("\r\n")[1] ?? "");
+  mails.length = 0;
+  rr = await call({ "x-recap-key": TEST_PW, "content-type": "application/json" }, '{"mois":"2026-12","to":"pirate@example.test"}');
+  check("Récap : faire envoyer le récap à une autre adresse", mails.some((x) => JSON.stringify(x.to).includes("pirate")), `${mails.length} e-mail(s)`);
+  mails.length = 0;
+  rr = await call({ "x-recap-key": TEST_PW }, '{"mois":"2026-12\' OR 1=1"}');
+  const rg = await call({ "x-recap-key": TEST_PW }, "", "GET");
+  check("Récap : mois trafiqué ou lecture (GET) acceptés", rr.status === 200 || rg.status === 200 || mails.length > 0, `statuts ${rr.status} / ${rg.status}`);
+  globalThis.fetch = prevFetch;
+}
+
 // ======================= NOUVELLES CLÉS SUPABASE (sb_secret_…) =======================
 // Supabase ne fournit plus l'ancienne clé de service : les fonctions doivent lire SUPABASE_SECRET_KEYS
 // et l'envoyer dans « apikey » seulement (ce n'est pas un JWT : en « Authorization: Bearer » elle est refusée).

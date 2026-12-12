@@ -81,6 +81,8 @@ def read_csv(path):
 
 
 def is_limited(p):
+    if p.get('release_limited'):      # « ÉDITION LIMITÉE » in the Sheet's comment (scripts/release.py)
+        return True
     text = ' '.join([p.get('name', ''), p.get('name_en') or '', p.get('desc') or '', p.get('desc_en') or '',
                      json.dumps(p.get('specs') or {}, ensure_ascii=False)]).lower()
     return 'limit' in text
