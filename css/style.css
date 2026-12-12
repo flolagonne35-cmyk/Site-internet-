@@ -1124,6 +1124,7 @@ img.is-pack, .product-img-wrap img.is-pack, .product-gallery-main img.is-pack, .
 
 .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 18px; }
 .active-filters:empty { display: none; }
+.active-filters.has-preset:empty { display: flex; min-height: 29px; }   /* category pages: place kept for the chips (no jump) */
 .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 100px; background: var(--dark); color: var(--white); font-size: 0.8rem; font-weight: 500; line-height: 1; }
 .filter-chip span { font-size: 0.7rem; opacity: 0.8; }
 .filter-chip.clear { background: transparent; color: var(--text-dark); border: 1px solid var(--border); }

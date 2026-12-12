@@ -778,6 +778,11 @@ def build_page(cat, lang, items, pages):
     root = '' if lang == 'fr' else '../'
     s = re.sub(r'(\n<script src="' + re.escape(root) + r'js/main\.js)', lambda m: f'\n<script>window.ROLF_PRESET = {json.dumps(preset, ensure_ascii=False)};</script>' + m.group(1), s, count=1)
     assert 'ROLF_PRESET' in s and f'<h1>{esc(h1)}</h1>' in s and 'cat-seo' in s, (cat['key'], lang)
+    # The filter chips of the page (« Montres ✕ Femme ✕ ») are drawn by the script: their place is
+    # kept from the start so the products do not jump down when they appear (Google CLS)
+    if preset['filters']:
+        s = s.replace('<div class="active-filters" id="activeFilters"></div>',
+                      '<div class="active-filters has-preset" id="activeFilters"></div>', 1)
     return open_if_launched(s)
 
 
