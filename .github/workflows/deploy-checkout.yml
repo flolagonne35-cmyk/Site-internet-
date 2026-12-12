@@ -90,7 +90,8 @@ jobs:
           supabase secrets set --project-ref "$PROJECT_REF" REGISTRE_PASSWORD="$REGISTRE_PASSWORD"
           supabase functions deploy registre --project-ref "$PROJECT_REF" --no-verify-jwt
       - name: Deploy monthly recap (recap — chiffre d'affaires, livre des recettes)
-        if: steps.check.outputs.ready == 'true' && env.REGISTRE_PASSWORD != ''
+        # its key is the REGISTRE_PASSWORD secret already stored in Supabase (empty → every call refused)
+        if: steps.check.outputs.ready == 'true'
         run: supabase functions deploy recap --project-ref "$PROJECT_REF" --no-verify-jwt
       - name: Deploy contact form mail (contact-notify)
         if: steps.check.outputs.ready == 'true'
