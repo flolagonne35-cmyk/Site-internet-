@@ -55,7 +55,7 @@ function doGet() {
 }
 
 function releaseMonth_(s) {
-  const t = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   const M = '(JANVIER|FEVRIER|MARS|AVRIL|MAI|JUIN|JUILLET|AOUT|SEPTEMBRE|OCTOBRE|NOVEMBRE|DECEMBRE)';
   // seulement un mois de parution : « NOUVEAUTE … », « EDITION LIMITEE », « SORTIE … », « PARUTION … »,
   // ou un mois seul (« août ») — jamais une date de réassort (« réappro en mars »)
@@ -65,7 +65,7 @@ function releaseMonth_(s) {
 }
 
 function norm_(s) {
-  return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
 }
 
 function isRef_(s) {
