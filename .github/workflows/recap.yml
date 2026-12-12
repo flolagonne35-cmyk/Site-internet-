@@ -1,0 +1,38 @@
+# La « secrétaire » : le 1er de chaque mois, le récap du mois précédent arrive par e-mail à la boutique
+# (contact@maisonrolf.com) : chiffre d'affaires à déclarer, ventes par marque, livre des recettes (CSV),
+# contrôle de la numérotation des factures. Fonction supabase/functions/recap (déployée par
+# deploy-checkout.yml). Le mot de passe REGISTRE_PASSWORD sert de clé ; la réponse ne contient aucune donnée.
+# On peut aussi le lancer à la main (onglet Actions → Monthly recap → Run workflow), avec un mois au choix.
+name: Monthly recap
+
+on:
+  schedule:
+    - cron: '7 6 1 * *'   # le 1er du mois vers 7h-8h (heure de France)
+  workflow_dispatch:
+    inputs:
+      mois:
+        description: 'Mois à récapituler (AAAA-MM), vide = mois précédent'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  recap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Ask the recap function to send the e-mail
+        env:
+          KEY: ${{ secrets.REGISTRE_PASSWORD }}
+          MOIS: ${{ github.event.inputs.mois }}
+        run: |
+          if [ -z "$KEY" ]; then echo "REGISTRE_PASSWORD missing: nothing sent."; exit 1; fi
+          case "$MOIS" in ''|20[0-9][0-9]-[01][0-9]) ;; *) echo "Mois invalide"; exit 1;; esac
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST \
+            'https://yuyfurkzeomniwynfjyj.supabase.co/functions/v1/recap' \
+            -H "x-recap-key: $KEY" -H 'Content-Type: application/json' \
+            --data "{\"mois\":\"$MOIS\"}")
+          echo "HTTP $code"; cat out.json; echo
+          [ "$code" = "200" ]
