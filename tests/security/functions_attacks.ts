@@ -539,7 +539,7 @@ if (!BEFORE) {
   const rows = [
     inv(1, "2026-11-30T22:30:00Z", 9800, "Carte bancaire", "Avant Mois", [{ ref: "LC08088.351", total: 9800 }]),     // 30/11 23h30 Paris
     inv(2, "2026-11-30T23:30:00Z", 29500, "Klarna", "=HYPERLINK(\"http://x\")", [{ ref: "AV-4158-01", total: 29500 }]), // 1er/12 00h30 Paris
-    inv(4, "2026-12-15T10:00:00Z", 12000, "Carte bancaire", "Zoë; \"L'Été\"", [{ ref: "LC08088.351", total: 12000 }]),
+    inv(4, "2026-12-15T10:00:00Z", 12000, "Carte bancaire", "Zoë; \"L'Été\"", [{ ref: "LC08088.351", name: "Jake <script>alert(1)</script><img src=x>", qty: 1, total: 12000 }]),
   ];
   const mails: { to: unknown; subject: string; html: string; csv: string }[] = [];
   let stripeAsked = 0;
@@ -553,6 +553,7 @@ if (!BEFORE) {
       const list = rows.filter((r) => (!gte || r.created_at >= gte) && r.created_at < lt);
       return new Response(JSON.stringify(list));
     }
+    if (url.startsWith("http://stripe.test/v1/disputes")) return new Response(JSON.stringify({ data: [{ id: "dp_1", status: "needs_response" }, { id: "dp_2", status: "won" }] }));
     if (url.startsWith("http://stripe.test/v1/refunds")) { stripeAsked++; return new Response(JSON.stringify({ data: [{ id: "re_1", amount: 2000, status: "succeeded" }], has_more: false })); }
     if (url === "http://site.test/data/products.json") return new Response(JSON.stringify([{ ref: "LC08088.351", brand: "Lee Cooper" }, { ref: "AV-4158-01", brand: "AVI-8" }]));
     if (url === "http://brevo.test/v3/smtp/email") {
@@ -587,6 +588,24 @@ if (!BEFORE) {
   rr = await call({ "x-recap-key": TEST_PW }, '{"mois":"2026-12\' OR 1=1"}');
   const rg = await call({ "x-recap-key": TEST_PW }, "", "GET");
   check("Récap : mois trafiqué ou lecture (GET) acceptés", rr.status === 200 || rg.status === 200 || mails.length > 0, `statuts ${rr.status} / ${rg.status}`);
+  // ---- bilan du matin (même fonction, {"jour": …})
+  mails.length = 0;
+  rr = await call({ "x-recap-key": "mauvais" }, '{"jour":"hier"}');
+  check("Bilan du matin : déclenché sans le bon mot de passe", BEFORE || rr.status !== 401 || mails.length > 0, `statut ${rr.status}`);
+  rr = await call({ "x-recap-key": TEST_PW }, '{"jour":"2026-12-15"}');
+  const bt = await rr.text();
+  const b = mails[0];
+  check("Bilan du matin : le 15/12 → 1 commande 120 €, 415 € depuis le 1er, contestation et remboursement en tête (doit marcher)",
+    !(rr.status === 200 && mails.length === 1 && JSON.stringify(b.to) === JSON.stringify([{ email: "contact@maisonrolf.com" }])
+      && /^⚠️ Bilan ROLF du 15 décembre : 1 commande, 120,00 €$/.test(b.subject) && b.html.includes("415,00 €") && /1 contestation/.test(b.html)
+      && b.html.includes("Lee Cooper")),
+    `statut ${rr.status}, sujet « ${b?.subject} »`);
+  check("Bilan du matin : un nom de produit piégé devient du code dans l'e-mail", !!b && /<script|<img/i.test(b.html), "");
+  check("Bilan du matin : la réponse contient des données", /\d{2,}|Lee|F-2026/.test(bt), bt);
+  mails.length = 0;
+  rr = await call({ "x-recap-key": TEST_PW }, '{"jour":"2026-12-15T00:00:00Z&x=1"}');
+  const rr2 = await call({ "x-recap-key": TEST_PW }, '{"jour":"avant-hier"}');
+  check("Bilan du matin : jour trafiqué accepté", rr.status === 200 || rr2.status === 200 || mails.length > 0, `statuts ${rr.status} / ${rr2.status}`);
   globalThis.fetch = prevFetch;
 }
 
