@@ -97,8 +97,8 @@ try:
     R = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(R)
 except (FileNotFoundError, OSError):
     R = None
-def shown_now(comment, today):
-    p = {'ref': 'AV-X', 'availability': 'preorder'}
+def shown_now(comment, today, stock='preorder'):
+    p = {'ref': 'AV-X', 'availability': stock}
     if R:
         rel = R.parse_release(comment, today)
         if rel:
@@ -118,6 +118,7 @@ for comment, today, must_hide in [
         check(f'Édition limitée affichée avant sa sortie : {label}', True, lambda c=comment, d=today: not shown_now(c, d) if R else False)
     else:
         check(f'Montre sortie ou sans date, visible (doit passer) : {label}', False, lambda c=comment, d=today: not shown_now(c, d))
+check('Annoncée pour août mais DÉJÀ EN STOCK en mai : publiée (doit passer)', False, lambda: not shown_now('AOUT', may, 'in'))
 
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')

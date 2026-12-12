@@ -4,9 +4,10 @@ The Sheet's « Commentaires » column says e.g. « NOUVEAUTÉ DÉCEMBRE 2026 ÉD
 « août ». The Apps Script export (docs/apps-script-rolf.gs) sends only that month (column SORTIE,
 never the rest of the comment); scripts/sync_sheet.py stores it as product["release"] = "2026-12".
 
-apply_release_gate() is the last step of sync_sheet.py and sync_stock.py: a product whose release
-month has not come yet is "out" (hidden everywhere, payment refused); from the first day of that
-month the normal stock rules apply again.
+apply_release_gate() is the last step of sync_sheet.py and sync_stock.py. Stock comes first: a
+limited edition already IN STOCK is sold at once, whatever its announced month. One that is not in
+stock yet (it would be shown as a pre-order) stays hidden until its release month: "out" (hidden
+everywhere, payment refused); from the first day of that month the normal stock rules apply again.
 """
 import re
 import unicodedata
@@ -43,10 +44,10 @@ def is_unreleased(p, today=None):
 
 
 def apply_release_gate(products, today=None):
-    """Hides products announced for a later month. Returns how many are waiting."""
+    """Hides products announced for a later month that are not in stock yet. Returns how many wait."""
     n = 0
     for p in products:
-        if is_unreleased(p, today):
+        if is_unreleased(p, today) and (p.get('availability') or 'in') != 'in':
             p['availability'] = 'out'
             p['restock'] = None
             n += 1
