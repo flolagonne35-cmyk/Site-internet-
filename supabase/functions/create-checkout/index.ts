@@ -1,3 +1,4 @@
+// Mode réel activé le 12/12/2026 (clés live dans les secrets GitHub).
 // ROLF — creates a Stripe Checkout Session from the visitor's cart.
 //
 // The browser sends only references, sizes and quantities. Every price, name and
