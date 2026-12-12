@@ -133,6 +133,17 @@ check('Export de l\'Apps Script « JANVIER 2027 EDITION LIMITEE », en stock en 
 check('Lee Cooper normal « NOUVEAUTÉ JANVIER », pas en stock en décembre : caché par le stock (doit rester caché)', True,
       lambda: not shown_now('NOUVEAUTE JANVIER', _d(2026, 12, 12), 'out', 'Lee Cooper Jake') if R else False)
 
+print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
+try:
+    spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')
+    SS = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(SS)
+except Exception:
+    SS = None
+check('Édition limitée annoncée seulement dans le commentaire, sans stock : cachée au lieu de pré-commande', True,
+      lambda: SS.is_limited({'name': 'Lee Cooper Jake', 'release_limited': True}) if SS else False)
+check('Modèle normal sans stock : pas en pré-commande (doit passer)', False,
+      lambda: SS.is_limited({'name': 'Lee Cooper Jake'}) if SS else False)
+
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')
 sys.exit(1 if bad else 0)
