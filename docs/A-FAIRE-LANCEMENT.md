@@ -78,3 +78,9 @@ Légende : 👤 = à faire par Florian · 🤖 = Claude s'en occupe (dis-lui « 
       Claude met à jour la phrase « 11 marques ».
 - [ ] 1er janvier 2027 : le stock Orus repasse automatiquement sur le fichier du fournisseur.
 - [ ] Déclaration douane (Saumur) : signer et envoyer.
+
+
+## Médiateur de la consommation ✅ (12 déc. 2026)
+- CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice), adhésion 3 ans payée le 12/12/2026 (48 €). Échéance : décembre 2029.
+- Ajouté aux CGV art. 10 (6 langues) avec le lien www.cm2c.net.
+- À compléter : adresse postale de CM2C, dès réception de la convention.
