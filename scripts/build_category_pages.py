@@ -606,13 +606,15 @@ def stars(p, lang):
     return f'<div class="card-stars" title="{r[0]} / 5">★ {v} <span>({r[1]})</span></div>'
 
 
-def card(p, lang):
+def card(p, lang, first=False):
+    """first: one of the cards seen without scrolling, its photo loads at once (Google LCP)."""
     L = UI[lang]
+    load = 'eager' if first else 'lazy'
     root = '' if lang == 'fr' else '../'
     href = esc(phref(p, lang))
     name = esc(pname(p, lang))
     return (f'<div class="product-card"><div class="product-img-wrap"><a href="{href}" class="card-track">'
-            f'<img src="{root}images/thumbs/{esc(thumb(p["img"]))}" data-full="{root}images/products/{esc(p["img"])}" alt="{name}" loading="lazy" '
+            f'<img src="{root}images/thumbs/{esc(thumb(p["img"]))}" data-full="{root}images/products/{esc(p["img"])}" alt="{name}" loading="{load}" '
             f'onerror="if(this.dataset.full){{this.src=this.dataset.full;this.dataset.full=\'\'}}" /></a></div>'
             f'<div class="product-info"><div class="product-cat">{esc(p["brand"])}</div>'
             f'<a href="{href}" class="product-name">{name}</a>'
@@ -752,7 +754,7 @@ def build_page(cat, lang, items, pages):
                lambda m: m.group(1) + f'<div class="breadcrumb"><a href="index.html">{esc(L["home"])}</a> / <a href="collection.html">{esc(L["coll"])}</a> / {esc(h1)}</div>\n'
                                       f'    <h1>{esc(h1)}</h1>\n    <p>{esc(lead)}</p>' + (f'\n    <p class="cat-intro">{esc(body)}</p>' if body else ''), s, count=1, flags=re.S)
     # static products + count
-    grid = ''.join(card(p, lang) for p in items[:PAGE_SIZE])
+    grid = ''.join(card(p, lang, first=i < 4) for i, p in enumerate(items[:PAGE_SIZE]))
     s = s.replace('<div class="collection-grid" id="productsGrid"></div>', f'<div class="collection-grid" id="productsGrid">{grid}</div>', 1)
     s = s.replace('<span id="resultCount">…</span>', f'<span id="resultCount">{n}</span>', 1)
     # text + links to the other categories, after the products
