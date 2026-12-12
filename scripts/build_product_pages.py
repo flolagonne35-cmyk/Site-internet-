@@ -299,8 +299,24 @@ def related(p, products, n=6):
         return ((c['brand_slug'] == p['brand_slug']) * 3 + (c.get('public') == p.get('public')) * 2
                 + (c.get('material') == p.get('material')) - abs(c['price'] - p['price']) / max(p['price'], 1))
     pool = [c for c in products if c['ref'] != p['ref'] and c['type'] == p['type'] and listed(c)]
+    # Chain: the next 2 products of the same brand (by reference) always come first, so that every
+    # product page is linked from at least 2 others (no « orphan » page Google cannot reach)
+    # (all the brand's products, grouped by type: a lone product, e.g. earbuds, is chained to the brand's watches)
+    chain = sorted([c for c in products if c['brand_slug'] == p['brand_slug'] and listed(c)],
+                   key=lambda c: (c['type'], c['ref']))
+    refs = [c['ref'] for c in chain]
+    nxt = []
+    if p['ref'] in refs and len(chain) > 1:
+        i = refs.index(p['ref'])
+        nxt = [chain[(i + k) % len(chain)] for k in (1, 2) if chain[(i + k) % len(chain)]['ref'] != p['ref']]
     out, names = [], {p['name']}
+    for c in nxt:
+        if c not in out:
+            out.append(c)
+            names.add(c['name'])
     for c in sorted(pool, key=score, reverse=True):
+        if c in out:
+            continue
         if c['name'] not in names:
             names.add(c['name'])
             out.append(c)

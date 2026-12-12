@@ -121,6 +121,35 @@ def check_links(root):
     return [f'Règle 4 : lien cassé vers « {t} » (par exemple dans {src}).' for t, src in sorted(broken.items())]
 
 
+def check_orphans(root):
+    """Product pages that no other page links to (Google cannot reach them by following links)."""
+    try:
+        products = json.loads((root / 'data' / 'products.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    keys = {'fr': 'slug', 'en': 'slug_en', 'de': 'slug_de', 'es': 'slug_es', 'it': 'slug_it', 'nl': 'slug_nl'}
+    errors = []
+    for lang, key in keys.items():
+        pre = '' if lang == 'fr' else lang + '/'
+        if not (root / pre / 'index.html').exists():
+            continue
+        seen, todo = set(), [pre + 'index.html']
+        while todo:
+            rel = todo.pop()
+            if rel in seen or not (root / rel).exists():
+                continue
+            seen.add(rel)
+            s = re.sub(r'<script(?![^>]*ld\+json).*?</script>', '', (root / rel).read_text(encoding='utf-8'), flags=re.S)
+            for h in re.findall(r'href="([^"#?:]+\.html)', s):
+                if not h.startswith(('../', '/')) and pre + h not in seen:
+                    todo.append(pre + h)
+        pages = {pre + p[key] + '.html' for p in products if on_sale(p) and p.get(key) and (root / pre / (p[key] + '.html')).exists()}
+        orphans = sorted(pages - seen)
+        if orphans:
+            errors.append(f'Règle 4 : {len(orphans)} fiche(s) {lang} sans aucun lien vers elle (Google ne les trouve pas), par exemple {orphans[:3]}.')
+    return errors
+
+
 def check_robots(root):
     import re as _re
     idx = (root / 'index.html').read_text(encoding='utf-8')
@@ -160,8 +189,8 @@ def main(argv):
         ok = 'Règle 5 OK : Google peut lire les pages du site (ou le site n’est pas encore lancé).'
     else:
         root = Path(argv[argv.index('--root') + 1]) if '--root' in argv else ROOT
-        errors = check_links(root.resolve())
-        ok = 'Règle 4 OK : aucun lien cassé entre les pages.'
+        errors = check_links(root.resolve()) + check_orphans(root.resolve())
+        ok = 'Règle 4 OK : aucun lien cassé entre les pages, aucune fiche produit orpheline.'
     if errors:
         print('\n'.join(errors[:40]) + (f'\n… et {len(errors) - 40} autres.' if len(errors) > 40 else ''))
         print('\nRIEN N’EST MIS EN LIGNE tant que ce n’est pas corrigé.')
