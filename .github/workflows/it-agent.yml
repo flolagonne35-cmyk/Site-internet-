@@ -1,0 +1,139 @@
+# L'informaticien IA (Claude, payé avec la clé API de Florian). Il se réveille quand un robot du site échoue :
+#   1. il lit le journal de l'échec et cherche la cause ;
+#   2. panne passagère (réseau, service extérieur momentanément indisponible) : il relance le robot UNE fois ;
+#   3. bug dans un fichier qu'il a le droit de toucher (liste ALLOWED : scripts de pages, styles, scripts du site,
+#      textes) : il le répare, la batterie de règles tourne, et il publie seulement si tout passe ;
+#   4. sinon (paiement, commandes, Supabase, Stripe, sécurité, robots du Sheet et du stock, workflows, secrets) :
+#      il ne touche à RIEN et explique le problème et la solution en français simple ;
+#   5. dans tous les cas, un ticket « Informaticien » résume ce qu'il a vu et fait (GitHub l'envoie par e-mail).
+# Jamais de secret dans le ticket (le dépôt est public). En sommeil tant que ANTHROPIC_API_KEY n'existe pas.
+name: IT agent
+
+on:
+  workflow_run:
+    workflows: ['Deploy Cloudflare', 'Deploy checkout', 'Stock sync', 'Sheet sync', 'Photos (Dropbox)', 'Jackie stock (Dropbox)', 'Site check', 'SEO report', 'SEO agent', 'Monthly recap', 'Morning brief', 'Keep Supabase alive']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Numéro du travail GitHub en échec à examiner'
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: it-agent
+  cancel-in-progress: false
+
+env:
+  ALLOWED: '^(scripts/(build_[a-z_]+|static_layout|seo_fit|seo_report|paused_links|desc_clean|product_specs|bump_assets|translate_pages|phrases)\.(py|js)|css/[^/]+\.css|js/(layout|i18n)\.js|data/(brand_guides|product_texts)\.json|data/i18n/.+\.json)$'
+
+jobs:
+  agent:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check the API key
+        id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Pas encore de clé API : l'informaticien dort."; echo "ready=false" >> "$GITHUB_OUTPUT"; else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ready == 'true'
+        with:
+          ref: main
+
+      - name: Fetch the failure log
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.run_id || github.event.workflow_run.id }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID" --jq '{name, run_attempt, head_sha, html_url, event}' > it-run.json
+          : > it-log.txt
+          for j in $(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.conclusion=="failure") | .id'); do
+            gh api "repos/${{ github.repository }}/actions/jobs/$j/logs" | tail -n 400 >> it-log.txt || true
+          done
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          echo "ATTEMPT=$(python3 -c "import json;print(json.load(open('it-run.json'))['run_attempt'])")" >> "$GITHUB_ENV"
+
+      - name: Let Claude investigate
+        if: steps.key.outputs.ready == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Tu es l'informaticien de ROLF (maisonrolf.com), boutique en ligne de Florian (pas développeur). Un robot GitHub du site a échoué.
+            Lis it-run.json (quel robot, quelle tentative) et it-log.txt (fin du journal), puis le code concerné dans le dépôt.
+            1. Trouve la cause exacte (cite la ligne du journal). Ne devine pas : si le journal ne suffit pas, dis-le.
+            2. Décide UNE action, et écris-la dans it-decision.txt (un seul mot sur la 1re ligne) :
+               - RELANCER : panne passagère (réseau, service extérieur indisponible, délai dépassé) ET tentative = 1 ;
+               - REPARER : bug dans un fichier autorisé (scripts/build_*.py, scripts/static_layout.py, seo_fit.py, seo_report.py,
+                 paused_links.py, desc_clean.py, product_specs.js, bump_assets.py, translate_pages.py, phrases.py, css/*.css,
+                 js/layout.js, js/i18n.js, data/brand_guides.json, data/product_texts.json, data/i18n/**.json). Fais la plus petite
+                 correction possible, puis lance python3 tests/guards/test_guards.py, python3 scripts/guards.py catalog/links/robots
+                 et python3 scripts/build_site_dir.py : tout doit passer ;
+               - EXPLIQUER : tout le reste. INTERDIT de modifier : paiements, commandes, Stripe, Supabase (supabase/**), sécurité
+                 (tests/**, _headers, worker/**), robots du Sheet et du stock (sync_*.py, *_stock.py, release*.py, pause.py, guards.py),
+                 workflows (.github/**), prix, stocks, données produits (data/products.json, data/stock/**), secrets.
+               Ne désactive ni n'affaiblis jamais un test ou un contrôle pour le faire passer.
+            3. Écris it-resume.md en français simple pour Florian, 12 lignes maximum : quel robot, ce qui s'est passé, la cause,
+               ce que tu as fait, et si c'est EXPLIQUER, ce qu'il faut faire (et par qui : lui, ou Claude dans une session).
+               Le dépôt est public : n'y mets aucun secret, aucune donnée client, aucune clé (même partielle).
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 40
+            --allowedTools Read,Edit,Write,Glob,Grep,Bash(python3 tests/guards/test_guards.py),Bash(python3 scripts/guards.py:*),Bash(python3 scripts/build_site_dir.py),Bash(python3 scripts/build_product_pages.py),Bash(python3 scripts/build_category_pages.py),Bash(python3 scripts/build_feeds.py),Bash(git diff:*),Bash(git status:*),Bash(git log:*)
+
+      - name: Act on the decision
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          d=$(head -n1 it-decision.txt 2>/dev/null | tr -dc 'A-Z')
+          echo "Décision : ${d:-AUCUNE}"
+          rm -f it-run.json it-log.txt it-decision.txt
+          git add -A
+          changed=$(git diff --cached --name-only | grep -v '^it-resume\.md$' || true)
+          if [ "$d" = "RELANCER" ] && [ "$ATTEMPT" = "1" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/runs/$RUN_ID/rerun-failed-jobs" && echo "ACTION=relancé une fois" >> "$GITHUB_ENV"
+          elif [ "$d" = "REPARER" ] && [ -n "$changed" ]; then
+            bad=$(echo "$changed" | grep -vE "$ALLOWED" | grep -vE '^(data/category_pages\.json|data/product_pages\.json|sitemap\.xml|feeds/.+|[^/]+\.html|(en|de|es|it|nl)/[^/]+\.html)$' || true)
+            if [ -n "$bad" ]; then echo "Fichiers interdits touchés : rien n'est publié."; echo "$bad"; echo "ACTION=réparation refusée (fichier interdit)" >> "$GITHUB_ENV"; exit 1; fi
+            python3 tests/guards/test_guards.py && python3 scripts/guards.py catalog && python3 scripts/guards.py links && python3 scripts/guards.py robots && python3 scripts/build_site_dir.py
+            git reset -q it-resume.md
+            git config user.name 'ROLF informaticien'
+            git config user.email 'robot@users.noreply.github.com'
+            git commit -q -m "Informaticien : réparation après l'échec du travail $RUN_ID"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+            echo "ACTION=réparé et publié (tests passés)" >> "$GITHUB_ENV"
+          else
+            echo "ACTION=rien touché (explication ci-dessous)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Tell Florian
+        if: steps.key.outputs.ready == 'true' && always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          python3 - > issue.json <<'EOF'
+          import json, os, pathlib, re
+          f = pathlib.Path('it-resume.md')
+          body = f.read_text(encoding='utf-8')[:20000] if f.is_file() else "L'informaticien n'a pas laissé de résumé."
+          body = re.sub(r'(sk-ant-|sk_live_|sk_test_|rk_live_|whsec_|xkeysib-|eyJ)[A-Za-z0-9_\-\.]+', '[secret masqué]', body)
+          action = os.environ.get('ACTION', 'aucune action')
+          if os.environ.get('OUTCOME') != 'success':
+              action += ' — ⚠️ un contrôle a échoué, rien de plus n\'a été publié'
+          run = os.environ.get('RUN_ID', '')
+          print(json.dumps({'title': f'Informaticien : échec du travail {run}', 'body': f'**Action : {action}**\n\n{body}', 'labels': ['informaticien']}))
+          EOF
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/issues" --data @issue.json > /dev/null
