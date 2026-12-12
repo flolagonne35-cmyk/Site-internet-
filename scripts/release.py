@@ -9,8 +9,9 @@ apply_release_gate() is the last step of sync_sheet.py and sync_stock.py. Floria
     it is already in stock (the brand forbids it): "out" (hidden everywhere, payment refused);
   * a normal model with a later month: the date does not matter, stock decides as usual (not in stock
     → hidden by the stock rules anyway; in stock → sold).
-From the first day of the month the normal stock rules apply again. « Limited » = the product name
-says « Limited Edition » / « Édition limitée », or its specs say edition: limited.
+From the first day of the month the normal stock rules apply again. « Limited » = the Sheet's comment
+says « ÉDITION LIMITÉE » (release_limited), or the product name says « Limited Edition » / « Édition
+limitée », or its specs say edition: limited.
 """
 import re
 import unicodedata
@@ -46,9 +47,14 @@ def is_unreleased(p, today=None):
     return bool(rel) and rel > f'{today.year:04d}-{today.month:02d}'
 
 
+def limited_comment(text):
+    """True when the Sheet's comment (or the SORTIE column of the export) announces a limited edition."""
+    return 'LIMITE' in _norm(text)
+
+
 def is_limited(p):
     name = _norm(p.get('name')) + ' ' + _norm(p.get('name_en'))
-    return ('LIMITED EDITION' in name or 'EDITION LIMITEE' in name
+    return (bool(p.get('release_limited')) or 'LIMITED EDITION' in name or 'EDITION LIMITEE' in name
             or str((p.get('specs') or {}).get('edition', '')).lower() == 'limited')
 
 

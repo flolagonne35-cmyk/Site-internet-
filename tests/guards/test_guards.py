@@ -103,6 +103,8 @@ def shown_now(comment, today, stock='preorder', name='AVI-8 Hawker Hunter'):
         rel = R.parse_release(comment, today)
         if rel:
             p['release'] = rel
+        if hasattr(R, 'limited_comment') and R.limited_comment(comment):
+            p['release_limited'] = True
         R.apply_release_gate([p], today)
     return p['availability'] != 'out'
 may = _d(2026, 5, 10)
@@ -124,6 +126,10 @@ check('Édition limitée annoncée pour novembre, EN STOCK en août : affichée 
       lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 8, 10), 'in', LTD) if R else False)
 check('Édition limitée en stock, à partir du 1er novembre : en vente (doit passer)', False,
       lambda: not shown_now('NOUVEAUTE NOVEMBRE 2026 EDITION LIMITEE', _d(2026, 11, 1), 'in', LTD))
+check('Édition limitée annoncée SEULEMENT dans le commentaire (nom sans « Limited »), en stock avant son mois : affichée', True,
+      lambda: not shown_now('NOUVEAUTE JANVIER 2027 EDITION LIMITEE', _d(2026, 12, 12), 'in', 'Lee Cooper Jake') if R else False)
+check('Export de l\'Apps Script « JANVIER 2027 EDITION LIMITEE », en stock en décembre : affichée', True,
+      lambda: not shown_now('JANVIER 2027 EDITION LIMITEE', _d(2026, 12, 12), 'in', 'Lee Cooper Jake') if R else False)
 check('Lee Cooper normal « NOUVEAUTÉ JANVIER », pas en stock en décembre : caché par le stock (doit rester caché)', True,
       lambda: not shown_now('NOUVEAUTE JANVIER', _d(2026, 12, 12), 'out', 'Lee Cooper Jake') if R else False)
 

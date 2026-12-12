@@ -15,7 +15,8 @@
  * Renvoie, pour chaque onglet, les colonnes publiques (référence, EAN, prix public, collection,
  * description, dimensions, tailles…) pour que ROLF ajoute tout seul les nouvelles références.
  * JAMAIS le prix d'achat (PA), les commentaires, les quantités ni les photos. Seule exception : la colonne
- * SORTIE, qui ne contient que le mois de sortie lu dans les commentaires (ex. « DECEMBRE 2026 »).
+ * SORTIE, qui ne contient que le mois de sortie lu dans les commentaires (ex. « DECEMBRE 2026 »),
+ * suivi de « EDITION LIMITEE » quand le commentaire l'annonce.
  */
  // L'identifiant du Sheet ne doit JAMAIS être recopié dans le dépôt GitHub : seulement ici, dans Google.
 var SHEET_ID = '';
@@ -61,7 +62,8 @@ function releaseMonth_(s) {
   // ou un mois seul (« août ») — jamais une date de réassort (« réappro en mars »)
   const about = /NOUVEAUT|LIMITE|SORTIE|PARUTION/.test(t) || new RegExp('^\\W*' + M + '(\\s+20\\d\\d)?\\W*$').test(t);
   const m = about && t.match(new RegExp('\\b' + M + '\\b(\\s+20\\d\\d)?'));
-  return m ? (m[1] + (m[2] || '')).trim() : '';
+  // « ÉDITION LIMITÉE » dans le commentaire : jamais en ligne avant ce mois, même en stock (accords marques)
+  return m ? ((m[1] + (m[2] || '')).trim() + (/LIMITE/.test(t) ? ' EDITION LIMITEE' : '')) : '';
 }
 
 function norm_(s) {

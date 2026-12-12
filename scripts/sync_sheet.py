@@ -33,7 +33,7 @@ from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sheet_products import add_new  # noqa: E402
-from release import parse_release, apply_release_gate  # noqa: E402
+from release import parse_release, apply_release_gate, limited_comment  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ROOT / 'data' / 'products.json'
@@ -247,6 +247,10 @@ def main(source):
             p['release'] = rel
         else:
             p.pop('release', None)
+        if limited_comment(row.get('sortie')):
+            p['release_limited'] = True      # « ÉDITION LIMITÉE » in the Sheet's comment (scripts/release.py)
+        else:
+            p.pop('release_limited', None)
 
     # Safety net: never retire more than half of the active catalogue in one run (bad export,
     # renamed tabs…). A deliberate big change can be forced with ROLF_ALLOW_BIG_CHANGE=1.
