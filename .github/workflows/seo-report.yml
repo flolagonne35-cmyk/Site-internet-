@@ -1,0 +1,55 @@
+# Weekly SEO check of the live site (scripts/seo_report.py): reads robots.txt, the sitemap and every
+# page like a search engine robot, then
+#   * saves the report in reports/seo/<date>.md and the counts in reports/seo/history.json (history);
+#   * opens a GitHub issue « Rapport SEO » with the report (GitHub emails it to the owner);
+#   * fails (another email) if a critical problem (P0) is found: page down, noindex, broken canonical…
+# No AI and nothing changed on the site: it only reads public pages. Free.
+name: SEO report
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # Monday ~7h23-8h23 in France
+  workflow_dispatch: {}
+
+permissions:
+  contents: write     # commit the report into reports/seo/
+  issues: write       # open the weekly issue
+
+concurrency:
+  group: seo-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the live site
+        id: run
+        run: |
+          set +e
+          python3 scripts/seo_report.py > "$RUNNER_TEMP/report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md"
+      - name: Keep the report in the repository
+        run: |
+          git config user.name 'ROLF robot'
+          git config user.email 'robot@users.noreply.github.com'
+          git add reports/seo
+          git commit -q -m "Rapport SEO $(date +%F)" || echo 'Nothing new.'
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Open the weekly issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/issue.json" <<'EOF'
+          import json, sys, datetime
+          body = open(sys.argv[1], encoding='utf-8').read()[:60000]
+          print(json.dumps({'title': f'Rapport SEO du {datetime.date.today():%d/%m/%Y}', 'body': body, 'labels': ['rapport-seo']}))
+          EOF
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/issues" --data @"$RUNNER_TEMP/issue.json" > /dev/null
+      - name: Critical problem → this run fails (GitHub emails the owner)
+        if: steps.run.outputs.code != '0'
+        run: exit 1

@@ -170,6 +170,24 @@ check('Capcom sortie le 18/12 à 17h : visible à 17h00 (doit passer)', False,
       lambda: not _visible_before('2026-12-18 17:00', _dt(2026, 12, 18, 17, 0, tzinfo=_paris)))
 check('Date illisible « 2026-13-45 » : visible (doit rester cachée)', True, lambda: not _visible_before('2026-13-45 10:00', _t))
 
+print('=== Marques en pause : aucun lien publié vers leurs pages (scripts/paused_links.py) ===')
+try:
+    import paused_links as PLK
+except Exception:
+    PLK = None
+_html = ('<ul><li><a href="montres.html">Montres</a></li><li><a href="bagues.html">Bagues</a></li></ul>'
+         '<a class="feature reveal" href="colliers.html"><h4>Colliers</h4></a>'
+         '<p>Voir nos <a href="../bijoux-or.html">bijoux en or</a> et la <a href="bague-jackie-gold-impala-jkr26-682.html">bague Impala</a>.</p>')
+def _left(html, d=''):
+    if PLK is None:
+        return 3
+    out, _ = PLK.strip(html, d, {'bagues.html', 'colliers.html', 'bijoux-or.html', 'en/rings.html'}, ['jackie-gold'])
+    return sum(1 for m in PLK.HREF.finditer(out)
+               if PLK.paused_target(m.group(1), d, {'bagues.html', 'colliers.html', 'bijoux-or.html', 'en/rings.html'}, ['jackie-gold']))
+check('Pause : liens vers les bijoux en pause laissés dans le HTML (menu, tuile, phrase, fiche)', True, lambda: _left(_html, 'en') == 0 and _left(_html.replace('../', '')) == 0)
+check('Pause : le lien vers les montres est gardé (doit passer)', False,
+      lambda: not (PLK and 'href="montres.html"' in PLK.strip(_html, '', {'bagues.html'}, ['jackie-gold'])[0]))
+
 print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
 try:
     spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')
