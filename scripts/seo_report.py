@@ -159,7 +159,7 @@ def run(site, limit=None):
             issues[('P1', 'Canonical absent')].append(u)
         if not p['title']:
             issues[('P1', 'Titre absent')].append(u)
-        elif len(p['title']) > TITLE_MAX:
+        elif len(p['title']) > TITLE_MAX and (' — ' in p['title'] or ' | ' in p['title']):   # a long product name alone: nothing to cut
             issues[('P1', f'Titre trop long (> {TITLE_MAX} caractères)')].append(f"{u} ({len(p['title'])})")
         if not p['desc']:
             issues[('P1', 'Description absente')].append(u)

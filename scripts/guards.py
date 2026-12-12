@@ -163,9 +163,11 @@ def check_meta(root):
         head = f.read_text(encoding='utf-8', errors='ignore')[:8000]
         if re.search(r'<meta name="robots" content="noindex', head):
             continue
-        t = re.search(r'<title>(.*?)</title>', head, re.S)
+        t = re.search(r'<title[^>]*>(.*?)</title>', head, re.S)
         d = re.search(r'<meta name="description"[^>]*content="([^"]*)"', head)
-        if t and len(_html.unescape(t.group(1).strip())) > 60:
+        title = _html.unescape(t.group(1).strip()) if t else ''
+        # a product name alone (nothing left to remove, scripts/build_product_pages.py seo_title) may be longer
+        if len(title) > 60 and (' — ' in title or ' | ' in title):
             long_t.append(f.relative_to(root).as_posix())
         if d and len(_html.unescape(d.group(1))) > 155:
             long_d.append(f.relative_to(root).as_posix())

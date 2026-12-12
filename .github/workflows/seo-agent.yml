@@ -1,0 +1,127 @@
+# L'agent SEO (Claude, payé avec la clé API de Florian) : chaque lundi, juste après le rapport SEO
+# (seo-report.yml), il lit le rapport et l'historique, choisit au plus 5 améliorations utiles et les fait
+# lui-même, SEULEMENT dans une liste fermée de fichiers de textes (voir ALLOWED ci-dessous). Ensuite :
+#   1. GitHub vérifie qu'il n'a touché à rien d'autre (sinon : rien n'est publié) ;
+#   2. les pages sont reconstruites et les règles de sécurité/qualité tournent (sinon : rien n'est publié) ;
+#   3. publication sur main → Deploy Cloudflare relance toute la batterie de tests avant la mise en ligne ;
+#   4. un ticket « Agent SEO » résume ce qui a été changé et pourquoi (GitHub l'envoie par e-mail).
+# En sommeil tant que le secret ANTHROPIC_API_KEY n'existe pas. Coût plafonné : modèle Sonnet, 40 tours maximum.
+# Jamais : prix, stocks, références, paiements, commandes, Sheet, sécurité, workflows, sorties des éditions limitées.
+name: SEO agent
+
+on:
+  workflow_run:
+    workflows: ['SEO report']
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: seo-agent
+  cancel-in-progress: false
+
+env:
+  ALLOWED: '^(data/brand_guides\.json|data/product_texts\.json|data/i18n/categories/(es|it|nl)\.json)$'
+
+jobs:
+  agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check the API key
+        id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Pas encore de clé API : l'agent SEO dort."; echo "ready=false" >> "$GITHUB_OUTPUT"; else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ready == 'true'
+        with:
+          ref: main
+
+      - name: Let Claude improve the texts
+        if: steps.key.outputs.ready == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Tu es l'agent SEO de ROLF (maisonrolf.com), boutique en ligne officielle de montres et bijoux (AVI-8, Earnshaw,
+            Spinnaker, Jacques du Manoir, Lee Cooper, Trendy Kiss, Smarty, Nubeo, JDM Military, Jackie Gold, Orus Bijoux), en 6 langues
+            (fr, en, de, es, it, nl). Objectif : plus de visiteurs qualifiés depuis Google et les assistants IA, donc plus de ventes.
+
+            1. Lis le dernier rapport reports/seo/AAAA-MM-JJ.md (le plus récent) et reports/seo/history.json, puis reports/seo-agent/journal.md
+               s'il existe (tes changements précédents : ne refais pas la même chose, regarde si ça a aidé).
+            2. Choisis AU PLUS 5 améliorations, les plus utiles pour le trafic et les ventes. Tu ne peux modifier QUE ces fichiers :
+               - data/brand_guides.json (textes et FAQ des pages marques, 6 langues) ;
+               - data/product_texts.json (textes « L'avis ROLF » des fiches, 6 langues) ;
+               - data/i18n/categories/es.json, it.json, nl.json (titres, descriptions et textes des pages catégories en es/it/nl).
+               Garde exactement la structure JSON et le format d'indentation existants. Les pages sont générées par
+               scripts/build_category_pages.py et scripts/build_product_pages.py : lis-les pour comprendre comment chaque champ est utilisé
+               (titre ≤ 60 caractères, description ≤ 155).
+            3. Règles absolues : n'invente JAMAIS une caractéristique, matière, taille, mouvement, garantie, prix, stock ou disponibilité :
+               n'utilise que ce qui est dans data/products.json et les textes existants. Pas de bourrage de mots-clés, pas de texte artificiel,
+               pas de copier-coller entre langues (chaque langue écrite naturellement). Garantie : « 2 à 5 ans selon la marque ».
+               Ne touche à aucun autre fichier. En cas de doute, ne change rien et explique pourquoi.
+            4. Vérifie : python3 scripts/build_category_pages.py, python3 scripts/build_product_pages.py, python3 tests/guards/test_guards.py,
+               python3 scripts/guards.py catalog, python3 scripts/guards.py links, python3 scripts/guards.py robots. Corrige si un contrôle échoue.
+            5. Écris en français simple, pour Florian (pas développeur), le fichier reports/seo-agent/resume.md : ce que tu as changé, pourquoi,
+               ce que tu proposes sans pouvoir le faire toi-même (autres fichiers), en 15 lignes maximum. Ajoute les mêmes lignes, datées,
+               en haut de reports/seo-agent/journal.md.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 40
+            --allowedTools Read,Edit,Write,Glob,Grep,Bash(python3 scripts/build_category_pages.py),Bash(python3 scripts/build_product_pages.py),Bash(python3 tests/guards/test_guards.py),Bash(python3 scripts/guards.py:*),Bash(git diff:*),Bash(git status:*)
+
+      - name: Only the allowed files were changed
+        if: steps.key.outputs.ready == 'true'
+        run: |
+          git add -A
+          bad=$(git diff --cached --name-only | grep -vE "$ALLOWED" | grep -vE '^reports/seo-agent/' | grep -vE '^(data/category_pages\.json|data/product_pages\.json|sitemap\.xml|[^/]+\.html|(en|de|es|it|nl)/[^/]+\.html)$' || true)
+          if [ -n "$bad" ]; then echo "L'agent a touché des fichiers interdits : rien n'est publié."; echo "$bad"; exit 1; fi
+          if git diff --cached --quiet; then echo "Aucun changement."; echo "CHANGED=0" >> "$GITHUB_ENV"; else echo "CHANGED=1" >> "$GITHUB_ENV"; fi
+
+      - name: Rebuild from scratch and run the rules
+        if: steps.key.outputs.ready == 'true' && env.CHANGED == '1'
+        run: |
+          set -euo pipefail
+          python3 scripts/build_product_pages.py
+          python3 scripts/build_category_pages.py
+          python3 scripts/build_feeds.py
+          python3 tests/guards/test_guards.py
+          python3 scripts/guards.py catalog
+          python3 scripts/guards.py links
+          python3 scripts/guards.py robots
+          python3 scripts/build_site_dir.py
+
+      - name: Publish
+        if: steps.key.outputs.ready == 'true' && env.CHANGED == '1'
+        run: |
+          git config user.name 'ROLF agent SEO'
+          git config user.email 'robot@users.noreply.github.com'
+          git add -A -- data reports '*.html' sitemap.xml feeds
+          git commit -q -m "Agent SEO : améliorations de la semaine (voir reports/seo-agent/resume.md)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Tell Florian
+        if: steps.key.outputs.ready == 'true' && always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          python3 - > issue.json <<'EOF'
+          import json, os, datetime, pathlib
+          f = pathlib.Path('reports/seo-agent/resume.md')
+          body = f.read_text(encoding='utf-8')[:60000] if f.is_file() else "L'agent n'a pas laissé de résumé."
+          if os.environ.get('CHANGED') != '1':
+              body = "Rien de publié cette semaine.\n\n" + body
+          if os.environ.get('OUTCOME') != 'success':
+              body = "⚠️ Un contrôle a échoué : RIEN n'a été publié.\n\n" + body
+          print(json.dumps({'title': f'Agent SEO du {datetime.date.today():%d/%m/%Y}', 'body': body, 'labels': ['agent-seo']}))
+          EOF
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/issues" --data @issue.json > /dev/null
