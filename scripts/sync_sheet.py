@@ -268,6 +268,11 @@ def main(source):
         print(f'{waiting} limited editions wait for their release month.')
     from desc_clean import clean_products   # never a cut supplier text (« …inoxydable… ») on the site
     clean_products(products)
+    from sheet_products import fix_caps   # « Earnshaw CITY OF London » → « Earnshaw City of London » (address unchanged)
+    for p in products:
+        for k in [k for k in p if k == 'name' or k.startswith('name_')]:
+            if isinstance(p[k], str):
+                p[k] = fix_caps(p[k])
     PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     old = json.loads(REPORT.read_text(encoding='utf-8')) if REPORT.exists() else {}
     report = {

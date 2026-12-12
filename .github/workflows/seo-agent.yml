@@ -54,8 +54,10 @@ jobs:
             Spinnaker, Jacques du Manoir, Lee Cooper, Trendy Kiss, Smarty, Nubeo, JDM Military, Jackie Gold, Orus Bijoux), en 6 langues
             (fr, en, de, es, it, nl). Objectif : plus de visiteurs qualifiés depuis Google et les assistants IA, donc plus de ventes.
 
-            1. Lis le dernier rapport reports/seo/AAAA-MM-JJ.md (le plus récent) et reports/seo/history.json, puis reports/seo-agent/journal.md
-               s'il existe (tes changements précédents : ne refais pas la même chose, regarde si ça a aidé).
+            1. Lis d'abord ta feuille de route reports/seo-agent/strategie.md (faits à respecter, priorités) et docs/MOTS-CLES.md (les
+               recherches visées par page). Puis le dernier rapport reports/seo/AAAA-MM-JJ.md, reports/seo/history.json et
+               reports/seo-agent/journal.md s'il existe (tes changements précédents : ne refais pas la même chose, regarde si ça a aidé).
+               Quand une priorité de la feuille de route est faite, note-le dans sa section « Où on en est ».
             2. Choisis AU PLUS 5 améliorations, les plus utiles pour le trafic et les ventes. Tu ne peux modifier QUE ces fichiers :
                - data/brand_guides.json (textes et FAQ des pages marques, 6 langues) ;
                - data/product_texts.json (textes « L'avis ROLF » des fiches, 6 langues) ;

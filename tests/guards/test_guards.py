@@ -188,6 +188,17 @@ check('Pause : liens vers les bijoux en pause laissés dans le HTML (menu, tuile
 check('Pause : le lien vers les montres est gardé (doit passer)', False,
       lambda: not (PLK and 'href="montres.html"' in PLK.strip(_html, '', {'bagues.html'}, ['jackie-gold'])[0]))
 
+print('=== Noms de produits sans majuscules parasites (scripts/sheet_products.py fix_caps) ===')
+try:
+    from sheet_products import fix_caps as _fc
+except Exception:
+    _fc = None
+for raw, good in [('Earnshaw CITY OF London Moorgate', 'Earnshaw City of London Moorgate'), ('Lee Cooper JAKE', 'Lee Cooper Jake'),
+                  ("AVI-8 Spitfire St. Patrick's DAY Limited Edition", "AVI-8 Spitfire St. Patrick's Day Limited Edition")]:
+    check(f'Nom affiché « {raw} » tel quel', True, lambda r=raw, g=good: bool(_fc) and _fc(r) == g)
+for keep in ['JDM Emily II', 'Smarty GPS Pro', 'Spinnaker Dumas GMT Automatic', 'AVI-8 Hawker Hurricane 1924US']:
+    check(f'Sigle gardé : « {keep} » (doit passer)', False, lambda k=keep: not (_fc and _fc(k) == k))
+
 print('=== Éditions limitées sans stock : en pré-commande à partir de leur mois (scripts/sync_stock.py) ===')
 try:
     spec3 = importlib.util.spec_from_file_location('sync_stock', ROOT / 'scripts' / 'sync_stock.py')
