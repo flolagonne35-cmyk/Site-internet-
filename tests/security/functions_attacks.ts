@@ -359,6 +359,68 @@ if (!BEFORE) {
   globalThis.fetch = prevFetch;
 }
 
+// ======================= MAIL « NOUVELLE COMMANDE » (webhook Stripe) =======================
+// Un paiement = un mail complet vers contact@maisonrolf.com, une seule fois, jamais vers une adresse
+// venue du client, avec le contenu client affiché comme du texte.
+{
+  Deno.env.set("BREVO_API_KEY", "xkeysib-test-only");
+  Deno.env.set("BREVO_API_BASE", "http://brevo.test");
+  const sent: Record<string, any>[] = [];
+  const marks: Record<string, string> = {};
+  let brevoDown = false;
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (url.startsWith("http://brevo.test/v3/smtp/email")) {
+      if (brevoDown) return new Response("{}", { status: 500 });
+      sent.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify({ messageId: "m" }), { status: 201 });
+    }
+    const pm = /^http:\/\/stripe\.test\/v1\/payment_intents\/(pi_[A-Za-z0-9]+)$/.exec(url);
+    if (pm) {
+      if (init?.method === "POST") { marks[pm[1]] = "x"; return new Response("{}"); }
+      return new Response(JSON.stringify({ id: pm[1], metadata: marks[pm[1]] ? { rolf_mail: marks[pm[1]] } : {} }));
+    }
+    return prevFetch(input as Request, init);
+  }) as typeof fetch;
+  const wh2 = await import(`file://${ROOT}supabase/functions/stripe-webhook/index.ts?mail`);
+  const sess = (pi: string, name = "Marie Dupont") => ({
+    id: "cs_mail_" + pi, payment_intent: pi, livemode: true, created: 1797066000, amount_total: 5590,
+    total_details: { amount_shipping: 690, amount_discount: 0 }, metadata: { order: "ROLF-261212-ABC123", zone: "FR" },
+    customer_details: { email: "marie@example.test", phone: "+33 6 12 34 56 78", name },
+    shipping_details: { name, address: { line1: "3 rue des Lilas", postal_code: "35000", city: "Rennes", country: "FR" } },
+  });
+  const items = [{ description: "Lee Cooper Jake", quantity: 1, amount_total: 4900, price: { product: { metadata: { ref: "LC08088.351", size: "" } } } }];
+  const has = typeof wh2.sendOrderMail === "function";
+  let res = has ? await wh2.sendOrderMail(sess("pi_A1"), items) : "absent";
+  const m = sent[0];
+  check("Commande : un paiement envoie le mail complet à contact@maisonrolf.com (doit marcher)",
+    !(res === "sent" && sent.length === 1 && JSON.stringify(m?.to) === JSON.stringify([{ email: "contact@maisonrolf.com" }])
+      && /LC08088\.351/.test(m?.textContent) && /3 rue des Lilas/.test(m?.textContent) && /\+33 6 12 34 56 78/.test(m?.textContent)
+      && /55,90 €/.test(m?.textContent) && /ROLF-261212-ABC123/.test(m?.subject)), `${res}, ${sent.length} mail(s)`);
+  check("Commande : « Répondre » écrit au client (doit marcher)", m?.replyTo?.email !== "marie@example.test", JSON.stringify(m?.replyTo ?? null));
+  res = has ? await wh2.sendOrderMail(sess("pi_A1"), items) : "absent";
+  check("Commande : Stripe renvoie l'événement → le mail part deux fois", sent.length > 1, `${sent.length} mail(s), « ${res} »`);
+  sent.length = 0;
+  if (has) await wh2.sendOrderMail(sess("pi_B2", "Pirate <script>alert(1)</script>\r\nBcc: victime@example.test"), items);
+  const x = sent[0];
+  check("Commande : un nom client piégé ajoute un destinataire ou du code dans le mail",
+    !x || /[\r\n]/.test(String(x.subject)) || JSON.stringify(x.to) !== JSON.stringify([{ email: "contact@maisonrolf.com" }]) || "bcc" in x || /<script/i.test(String(x.htmlContent)),
+    x ? "nom affiché comme texte" : "pas de mail");
+  sent.length = 0; brevoDown = true;
+  let thrown = false;
+  try { res = has ? await wh2.sendOrderMail(sess("pi_C3"), items) : "absent"; } catch { thrown = true; }
+  brevoDown = false;
+  check("Commande : Brevo en panne fait planter le traitement de la commande", thrown, res);
+  if (has) await wh2.sendOrderMail(sess("pi_C3"), items);
+  check("Commande : après une panne Brevo, le mail est perdu pour de bon (doit repartir)", sent.length !== 1, `${sent.length} mail(s) au 2e essai`);
+  Deno.env.set("ORDER_MAIL_TO", "collegue@example.test, pas-un-mail, x@y.z\nBcc: a@b.c");
+  const to = has ? wh2.orderRecipients() : [];
+  check("Commande : une adresse mal formée dans ORDER_MAIL_TO devient un destinataire",
+    JSON.stringify(to) !== JSON.stringify(["contact@maisonrolf.com", "collegue@example.test"]), JSON.stringify(to));
+  Deno.env.delete("ORDER_MAIL_TO");
+  globalThis.fetch = prevFetch;
+}
+
 // ======================= NOUVELLES CLÉS SUPABASE (sb_secret_…) =======================
 // Supabase ne fournit plus l'ancienne clé de service : les fonctions doivent lire SUPABASE_SECRET_KEYS
 // et l'envoyer dans « apikey » seulement (ce n'est pas un JWT : en « Authorization: Bearer » elle est refusée).
