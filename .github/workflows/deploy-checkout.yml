@@ -81,6 +81,9 @@ jobs:
         run: |
           supabase secrets set --project-ref "$PROJECT_REF" STRIPE_WEBHOOK_SECRET="$STRIPE_WEBHOOK_SECRET"
           supabase functions deploy stripe-webhook --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy invoice download (facture PDF)
+        if: steps.check.outputs.ready == 'true'
+        run: supabase functions deploy facture --project-ref "$PROJECT_REF" --no-verify-jwt
       - name: Deploy private register API
         if: steps.check.outputs.ready == 'true' && env.REGISTRE_PASSWORD != ''
         run: |

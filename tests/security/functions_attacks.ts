@@ -367,6 +367,8 @@ if (!BEFORE) {
   Deno.env.set("BREVO_API_BASE", "http://brevo.test");
   const sent: Record<string, any>[] = [];
   const marks: Record<string, Record<string, string>> = {};
+  const invoices: Record<string, { numero: string; jeton: string }> = {};
+  const invCalls: Record<string, any>[] = [];
   let brevoDown = false;
   const prevFetch = globalThis.fetch;
   globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
@@ -374,6 +376,12 @@ if (!BEFORE) {
     if (url.startsWith("http://brevo.test/v3/smtp/email")) {
       if (brevoDown) return new Response("{}", { status: 500 });
       sent.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify({ messageId: "m" }), { status: 201 });
+    }
+    if (url === "http://db.test/rest/v1/rpc/attribuer_facture") {
+      const a = JSON.parse(String(init?.body));
+      invCalls.push(a);
+      if (!invoices[a.p_session]) invoices[a.p_session] = { numero: `F-2026-${String(Object.keys(invoices).length + 1).padStart(4, "0")}`, jeton: crypto.randomUUID() };
+      return new Response(JSON.stringify([invoices[a.p_session]]));
     }
     if (/^http:\/\/stripe\.test\/v1\/shipping_rates\/shr_T1$/.test(url)) {
       return new Response(JSON.stringify({ id: "shr_T1", display_name: "Livraison France", delivery_estimate: { minimum: { unit: "business_day", value: 2 }, maximum: { unit: "business_day", value: 4 } } }));
@@ -404,7 +412,7 @@ if (!BEFORE) {
   const m = sent.find((x) => JSON.stringify(x.to) === SHOP);
   const c = sent.find((x) => x.to?.[0]?.email === "marie@example.test");
   check("Commande : un paiement envoie le bon de commande à contact@maisonrolf.com (doit marcher)",
-    !(res === "shop:sent client:sent" && sent.length === 2 && m
+    !(/^shop:sent client:sent/.test(res) && sent.length === 2 && m
       && /LC08088\.351/.test(m?.textContent) && /3 rue des Lilas/.test(m?.textContent) && /\+33 6 12 34 56 78/.test(m?.textContent)
       && /55,90 €/.test(m?.textContent) && /ROLF-261212-ABC123/.test(m?.subject)), `${res}, ${sent.length} mail(s)`);
   check("Commande : bon de commande lisible pour l'expéditeur (À expédier, prix unitaire, paiement, 2 adresses, photo) (doit marcher)",
@@ -416,9 +424,16 @@ if (!BEFORE) {
     !(c && /est confirmée/.test(c.subject) && /Merci pour votre commande, Marie/.test(c.htmlContent) && /Lee Cooper Jake/.test(c.htmlContent)
       && /Livraison estimée/.test(c.htmlContent) && /Garantie 2 ans/.test(c.htmlContent) && !/dashboard\.stripe/.test(c.htmlContent)
       && c.replyTo?.email === "contact@maisonrolf.com"), c ? c.subject : "pas de mail client");
+  const inv1 = invoices["cs_mail_pi_A1"];
+  check("Commande : une facture numérotée est créée et son lien est dans l'e-mail du client (doit marcher)",
+    !(inv1 && /F-2026-0001/.test(res) && c?.htmlContent.includes(`/functions/v1/facture?n=F-2026-0001&amp;t=${inv1.jeton}`) && /Télécharger ma facture/.test(c?.htmlContent)
+      && /Facture F-2026-0001|Facture <strong[^>]*>F-2026-0001/.test(m?.htmlContent) && !/dashboard\.stripe/.test(JSON.stringify(invCalls[0]?.p_donnees))
+      && invCalls[0]?.p_user === null),
+    inv1 ? `${inv1.numero}, ${res}` : "pas de facture");
   sent.length = 0;
   res = has ? await wh2.sendOrderMail(sess("pi_A1"), items, catalog) : "absent";
   check("Commande : Stripe renvoie l'événement → les mails partent deux fois", sent.length > 0, `${sent.length} mail(s), « ${res} »`);
+  check("Commande : Stripe renvoie l'événement → un 2e numéro de facture", Object.keys(invoices).length !== 1 || !/F-2026-0001/.test(res), `${Object.keys(invoices).length} facture(s), « ${res} »`);
   sent.length = 0;
   if (has) await wh2.sendOrderMail(sess("pi_E5", "John Smith", "john@example.test", "en"), items, catalog);
   const en = sent.find((x) => x.to?.[0]?.email === "john@example.test");
@@ -443,6 +458,73 @@ if (!BEFORE) {
   check("Commande : une adresse mal formée dans ORDER_MAIL_TO devient un destinataire",
     JSON.stringify(to) !== JSON.stringify(["contact@maisonrolf.com", "collegue@example.test"]), JSON.stringify(to));
   Deno.env.delete("ORDER_MAIL_TO");
+  globalThis.fetch = prevFetch;
+}
+
+// ======================= FACTURE PDF (fonction « facture ») =======================
+// Le client télécharge sa facture par un lien secret ; sans le bon jeton, rien (même réponse
+// qu'une facture inexistante) ; un contenu piégé ne casse pas le PDF.
+{
+  const GOOD = { numero: "F-2026-0007", jeton: "8b7c1f0e-2d4a-4c55-9a77-3e1f2a3b4c5d" };
+  const rows: Record<string, { numero: string; jeton: string; donnees: unknown; created_at: string }> = {
+    [GOOD.numero]: { ...GOOD, created_at: "2026-12-12T10:30:00Z", donnees: {
+      number: "ROLF-261212-ABC123", date: "12 décembre 2026 à 11:30", payment: "Klarna",
+      lines: [{ name: "Lee Cooper Jake 🕐 Часы <script>", ref: "LC08088.351", qty: 2, unit: 4900, total: 9800, warranty: "2 ans" }],
+      products: 9800, discount: 0, shipping: 0, shippingLabel: "Livraison France", total: 9800,
+      ship: { name: "Zoë Ł'Été", lines: ["3 rue des Lilas", "35000 RENNES", "France"] }, email: "zoe@example.test" } },
+  };
+  const queried: string[] = [];
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (url.startsWith("http://db.test/rest/v1/factures?")) {
+      queried.push(url);
+      const q = new URL(url).searchParams;
+      const n = (q.get("numero") ?? "").replace(/^eq\./, ""), t = (q.get("jeton") ?? "").replace(/^eq\./, "");
+      const row = rows[n];
+      return new Response(JSON.stringify(row && row.jeton === t ? [row] : []));
+    }
+    if (url === "http://site.test/rolf-logo-192.png") return new Response("not here", { status: 404 });
+    return prevFetch(input as Request, init);
+  }) as typeof fetch;
+  const fac = BEFORE ? null : await load("facture", "f");
+  const get = (qs: string, method = "GET") => fac ? fac(new Request(`http://fn.test/facture?${qs}`, { method })) : Promise.resolve(new Response("absent", { status: 404 }));
+  let fr = await get(`n=${GOOD.numero}&t=${GOOD.jeton}`);
+  const bytes = new Uint8Array(await fr.arrayBuffer());
+  const head = new TextDecoder().decode(bytes.slice(0, 5));
+  const hex = (x: string) => [...new TextEncoder().encode(x)].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+  // Le texte du PDF est compressé : on décompresse chaque « stream » pour le relire
+  let raw = new TextDecoder("latin1").decode(bytes);
+  for (const mm of raw.matchAll(/stream\r?\n/g)) {
+    const start = mm.index! + mm[0].length;
+    let end = raw.indexOf("endstream", start);
+    if (end < 0) continue;
+    while (end > start && (bytes[end - 1] === 0x0a || bytes[end - 1] === 0x0d)) end--;   // fin de ligne avant « endstream »
+    try {
+      const inflated = await new Response(new Blob([bytes.slice(start, end)]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer().catch(() => null);
+      if (inflated) raw += new TextDecoder("latin1").decode(inflated).toUpperCase();
+    } catch { /* stream non compressé */ }
+  }
+  check("Facture : le bon lien donne le PDF (doit marcher)",
+    !(fr.status === 200 && fr.headers.get("content-type") === "application/pdf" && head === "%PDF-" && /attachment; filename="Facture-ROLF-F-2026-0007\.pdf"/.test(fr.headers.get("content-disposition") ?? "")
+      && raw.includes(hex("FACTURE")) && raw.includes(hex("TVA non applicable, art. 293 B du CGI")) && raw.includes(hex("SIRET 984 960 229 00016"))),
+    `statut ${fr.status}, ${head}, ${bytes.length} octets`);
+  check("Facture : le PDF peut être mis en cache ou indexé par Google",
+    !/no-store/.test(fr.headers.get("cache-control") ?? "") || !/noindex/.test(fr.headers.get("x-robots-tag") ?? ""), `${fr.headers.get("cache-control")} / ${fr.headers.get("x-robots-tag")}`);
+  const r404 = await get(`n=F-2026-0099&t=${GOOD.jeton}`);
+  const t404 = await r404.text();
+  fr = await get(`n=${GOOD.numero}&t=00000000-0000-4000-8000-000000000000`);
+  const tBad = await fr.text();
+  check("Facture : lire la facture de quelqu'un d'autre sans son jeton (ou deviner qu'elle existe)",
+    fr.status !== 404 || r404.status !== 404 || tBad !== t404, `${fr.status} / ${r404.status}`);
+  queried.length = 0;
+  fr = await get(`n=${encodeURIComponent("F-2026-0007&jeton=neq.x")}&t=${GOOD.jeton}`);
+  const fr2 = await get(`n=${GOOD.numero}&t=${encodeURIComponent("x,jeton.neq.y")}`);
+  const fr3 = await get(`n=${GOOD.numero}`);
+  check("Facture : un lien trafiqué (filtre ajouté, jeton absent) interroge la base ou ouvre une facture",
+    queried.length > 0 || fr.status === 200 || fr2.status === 200 || fr3.status === 200, `${queried.length} requête(s) à la base`);
+  fr = await get(`n=${GOOD.numero}&t=${GOOD.jeton}`, "POST");
+  check("Facture : autre chose que lire (POST)", fr.status !== 405, `statut ${fr.status}`);
   globalThis.fetch = prevFetch;
 }
 

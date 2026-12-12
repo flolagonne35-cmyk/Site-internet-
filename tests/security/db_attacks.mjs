@@ -19,7 +19,7 @@ for (const f of ['schema.sql', 'messages.sql', 'registre.sql']) await db.exec(re
 if (!before) {
   if (!existsSync(path.join(SUPA, 'securite.sql'))) { console.error('supabase/securite.sql missing'); process.exit(1); }
   await db.exec(readFileSync(path.join(SUPA, 'securite.sql'), 'utf8'));
-  for (const f of ['fidelite.sql', 'fidelite.sql']) await db.exec(readFileSync(path.join(SUPA, f), 'utf8'));   // twice: re-runnable
+  for (const f of ['fidelite.sql', 'fidelite.sql', 'factures.sql', 'factures.sql']) await db.exec(readFileSync(path.join(SUPA, f), 'utf8'));   // twice: re-runnable
 }
 
 // --- acting as somebody --------------------------------------------------------------
@@ -194,6 +194,51 @@ if (!before) {
   await db.query("insert into public.loyalty_transactions (user_id, points, reason, order_id) values ($1, 120, 'achat', 'cs_1') on conflict do nothing", [users[2]]);
   const bal = (await db.query('select balance::int as b from public.loyalty_balances where user_id = $1', [users[2]])).rows[0]?.b;
   check('Une même commande créditée deux fois (Stripe renvoie l\'événement)', bal !== 120, `solde ${bal} pts`);
+}
+
+
+// --- factures (supabase/factures.sql) ---------------------------------------------------
+// Avant : aucune table « factures » → pas de numéro de facture du tout (le test le montre).
+{
+  await as('admin');
+  const ok = await tryQ("select 1 from pg_tables where schemaname = 'public' and tablename = 'factures'");
+  const exists = ok.ok && ok.rows.length > 0;
+  check('Une commande payée reçoit un numéro de facture (doit marcher)', !exists, exists ? 'table présente' : 'pas de table factures');
+  if (exists) {
+    const give = (sess, user = null) => tryQ("select * from public.attribuer_facture($1, 'ROLF-261212-AAAAAA', $2, '{\"total\": 100}'::jsonb)", [sess, user]);
+    await as('service_role');
+    const a = await give('cs_fact_1', users[0]), b = await give('cs_fact_2'), a2 = await give('cs_fact_1', users[0]);
+    const y = new Date().getFullYear();
+    check('Factures numérotées à la suite F-AAAA-0001, 0002… (doit marcher)',
+      !(a.ok && b.ok && a.rows[0].numero === `F-${y}-0001` && b.rows[0].numero === `F-${y}-0002`), a.ok ? `${a.rows[0].numero}, ${b.rows[0]?.numero}` : a.error);
+    check('Stripe renvoie le paiement → un 2e numéro de facture (trou dans la suite)',
+      !(a2.ok && a2.rows[0].numero === a.rows[0].numero && a2.rows[0].jeton === a.rows[0].jeton), a2.ok ? a2.rows[0].numero : a2.error);
+    const bad = await give("cs_x'; drop table public.factures; --");
+    const c = await give('cs_fact_3');
+    check('Une session invalide consomme un numéro (trou dans la suite)', bad.ok || !(c.ok && c.rows[0].numero === `F-${y}-0003`), c.ok ? c.rows[0].numero : c.error);
+    const ghost = await give('cs_fact_4', '00000000-0000-4000-8000-000000000000');
+    check('Une facture pour un compte inconnu bloque la commande (doit marcher)', !ghost.ok, ghost.ok ? ghost.rows[0].numero : ghost.error);
+    await as('anon');
+    r = await tryQ('select numero, jeton from public.factures');
+    check('Lire les factures et leurs jetons (visiteur)', r.ok && r.rows.length > 0, r.ok ? `${r.rows.length} lues` : r.error);
+    r = await give('cs_fact_anon');
+    check('Se fabriquer un numéro de facture (visiteur)', r.ok, r.ok ? r.rows[0].numero : r.error);
+    await as('authenticated', { user: users[1] });
+    r = await tryQ('select numero from public.factures');
+    check('Lire les factures des autres (client connecté)', r.ok && r.rows.length > 0, r.ok ? `${r.rows.length} lues` : r.error);
+    r = await tryQ('select * from public.mes_factures()');
+    check('Voir la facture d\'un autre client dans « Mes commandes »', !r.ok || r.rows.length > 0, r.ok ? `${r.rows.length} ligne(s)` : r.error);
+    r = await tryQ("update public.factures set donnees = '{}'::jsonb");
+    const r2 = await tryQ("delete from public.factures");
+    check('Modifier ou effacer une facture (client connecté)', r.ok || r2.ok, `${r.ok ? 'update accepté' : 'update refusé'}, ${r2.ok ? 'delete accepté' : 'delete refusé'}`);
+    await as('admin');
+    const still = (await db.query("select count(*)::int c from public.factures where donnees <> '{}'::jsonb")).rows[0].c;
+    check('Une facture modifiée ou effacée depuis le site', still !== 4, `${still} facture(s) intacte(s) sur 4`);
+    await as('authenticated', { user: users[0] });
+    r = await tryQ('select * from public.mes_factures()');
+    check('Le client voit SA facture dans « Mes commandes » (doit marcher)', !(r.ok && r.rows.length === 1 && r.rows[0].numero === `F-${y}-0001`), r.ok ? JSON.stringify(r.rows.map((x) => x.numero)) : r.error);
+    await as('admin');
+  }
 }
 
 // --- report ---------------------------------------------------------------------------

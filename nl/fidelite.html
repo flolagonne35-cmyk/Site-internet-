@@ -27,6 +27,7 @@
     .status-pill.is-refunded { background: #f1f1f1; color: #555; }
     @media (max-width: 768px) { .how-it-works { grid-template-columns: 1fr; } .orders-table th, .orders-table td { padding: 10px 6px; font-size: 0.78rem; } .orders-table th { font-size: 0.62rem; letter-spacing: 0.04em; } }
     .orders-table td:nth-child(3), .orders-table td:nth-child(4) { white-space: nowrap; }
+    .invoice-link { color: var(--accent); font-weight: 600; text-decoration: underline; }
   </style>
   <link rel="alternate" hreflang="fr" href="https://maisonrolf.com/fidelite.html" />
   <link rel="alternate" hreflang="en" href="https://maisonrolf.com/en/fidelite.html" />
@@ -193,16 +194,17 @@
 
   async function rolfRenderOrders() {
     const box = document.getElementById('ordersList'), empty = document.getElementById('ordersEmpty');
-    const orders = await rolfGetMyOrders();
+    const [orders, invoices] = await Promise.all([rolfGetMyOrders(), rolfGetMyInvoices()]);
     if (!orders || !orders.length) { box.hidden = true; empty.hidden = false; return; }
     const lang = document.documentElement.lang || 'fr';
     const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const rows = orders.map(o => '<tr><td>' + esc(new Date(o.date).toLocaleDateString(lang)) + '</td><td><strong>' + (/^ROLF-\d{6}-[A-Z0-9]{6}$/.test(o.order) ? esc(o.order) : '—') + '</strong></td><td>'
       + (o.refunded ? '—' : '+' + esc(o.points) + ' pts') + '</td><td><span class="status-pill' + (o.refunded ? ' is-refunded' : '') + '">'
-      + esc(o.refunded ? tr('orderRefunded', 'Refunded', 'Remboursée') : tr('orderPaid', 'Paid', 'Payée')) + '</span></td></tr>').join('');
+      + esc(o.refunded ? tr('orderRefunded', 'Refunded', 'Remboursée') : tr('orderPaid', 'Paid', 'Payée')) + '</span></td><td>'
+      + (invoices.has(o.order) ? '<a class="invoice-link" href="' + esc(invoices.get(o.order)) + '" rel="nofollow" download>PDF</a>' : '—') + '</td></tr>').join('');
     box.innerHTML = '<div style="overflow-x:auto"><table class="orders-table"><thead><tr><th>' + esc(tr('orderDate', 'Date', 'Date')) + '</th><th>'
       + esc(tr('orderNo', 'Order number', 'N° de commande')) + '</th><th>' + esc(tr('orderPoints', 'Points earned', 'Points gagnés')) + '</th><th>'
-      + esc(tr('orderStatus', 'Status', 'Statut')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      + esc(tr('orderStatus', 'Status', 'Statut')) + '</th><th>' + esc(tr('orderInvoice', 'Invoice', 'Facture')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
     box.hidden = false; empty.hidden = true;
   }
 

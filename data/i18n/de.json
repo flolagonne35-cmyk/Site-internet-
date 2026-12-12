@@ -118,6 +118,7 @@
   "orderDate": "Datum",
   "orderNo": "Bestellnummer",
   "orderPoints": "Erhaltene Punkte",
+  "orderInvoice": "Rechnung",
   "orderStatus": "Status",
   "orderPaid": "Bezahlt",
   "orderRefunded": "Erstattet",

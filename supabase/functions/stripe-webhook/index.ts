@@ -9,6 +9,7 @@
 //   STRIPE_SECRET_KEY        déjà utilisé par create-checkout
 //   STRIPE_WEBHOOK_SECRET    whsec_… (Stripe → Développeurs → Webhooks → le point de terminaison)
 //   BREVO_API_KEY            déjà utilisé par contact-notify (mail « nouvelle commande »)
+//   (factures : supabase/factures.sql doit être lancé ; lien de téléchargement = fonction « facture »)
 //   ORDER_MAIL_TO            facultatif : autres destinataires du mail de commande, séparés par des virgules
 //   SUPABASE_URL / SUPABASE_SECRET_KEYS (ou l'ancienne SUPABASE_SERVICE_ROLE_KEY)   fournis automatiquement par Supabase
 
@@ -242,35 +243,64 @@ async function mark(pi: string, key: string) {
   }).catch((e) => console.error("order mail mark", e));
 }
 
-// Envoie le bon de commande (boutique) et la confirmation (client). Ne lève jamais d'erreur.
-// Résultat : « shop:<état> client:<état> », état = sent | already | error | none
+// Facture : numéro suivant F-AAAA-NNNN (le même si Stripe renvoie le paiement) et jeton secret du lien.
+// Le contenu (articles, prix, adresses) est figé dans la base au moment du paiement.
+// null si la base ne répond pas : la commande n'est jamais bloquée pour autant.
+// deno-lint-ignore no-explicit-any
+export async function allocateInvoice(s: any, o: Order): Promise<{ numero: string; jeton: string } | null> {
+  if (!DB_URL || !DB_KEY || !/^cs_[A-Za-z0-9_]{1,250}$/.test(String(s.id ?? ""))) return null;
+  try {
+    const buyer = String(s.client_reference_id ?? "");
+    const { lines, ...rest } = o;
+    const donnees = { ...rest, lines: lines.map(({ img: _i, url: _u, ...l }) => l), stripeUrl: undefined };
+    const r = await fetch(`${DB_URL}/rest/v1/rpc/attribuer_facture`, {
+      method: "POST",
+      headers: { ...DB_AUTH, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_session: s.id, p_commande: o.number, p_user: UUID.test(buyer) ? buyer : null, p_donnees: donnees }),
+    });
+    if (!r.ok) { console.error("facture", r.status, await r.text()); return null; }
+    const row = (await r.json())?.[0];
+    return /^F-\d{4}-\d{4,6}$/.test(row?.numero ?? "") && UUID.test(row?.jeton ?? "") ? { numero: row.numero, jeton: row.jeton } : null;
+  } catch (e) {
+    console.error("facture", e);
+    return null;
+  }
+}
+
+export const invoiceUrl = (inv: { numero: string; jeton: string }) =>
+  `${DB_URL}/functions/v1/facture?n=${encodeURIComponent(inv.numero)}&t=${encodeURIComponent(inv.jeton)}`;
+
+// Donne le numéro de facture, puis envoie le bon de commande (boutique) et la confirmation (client).
+// Ne lève jamais d'erreur. Résultat : « shop:<état> client:<état> [facture] », état = sent | already | error | none
 // deno-lint-ignore no-explicit-any
 export async function sendOrderMail(s: any, items: any[], catalog: Map<string, Product> = new Map()): Promise<string> {
-  if (!BREVO_KEY || !STRIPE_KEY) return "mail not configured";
+  if (!STRIPE_KEY) return "mail not configured";
   const pi = String(s.payment_intent ?? "");
   if (!/^pi_[A-Za-z0-9]+$/.test(pi)) return "no payment intent";
-  let shop = "error", client = "error";
+  let shop = "error", client = "error", inv: { numero: string; jeton: string } | null = null;
   try {
     const intent = await stripe(`payment_intents/${pi}?expand[]=latest_charge`);
     const payType = String(intent?.latest_charge?.payment_method_details?.type ?? intent?.payment_method_types?.[0] ?? "");
     const rateId = String(s.shipping_cost?.shipping_rate ?? "");
     const rate = /^shr_[A-Za-z0-9]+$/.test(rateId) ? await stripe(`shipping_rates/${rateId}`).catch(() => null) : null;
+    const fr = buildOrder(s, items, catalog, payType, "fr", rate);
+    inv = await allocateInvoice(s, fr);
+    if (!BREVO_KEY) return `mail not configured${inv ? " " + inv.numero : ""}`;
 
     if (intent?.metadata?.rolf_mail) shop = "already";
     else {
-      const o = buildOrder(s, items, catalog, payType, "fr", rate);
-      const sheet = orderSheet(o);
+      const sheet = orderSheet({ ...fr, invoice: inv?.numero ?? "" });
       const mail: Record<string, unknown> = {
         sender: { name: "Site ROLF", email: SHOP_INBOX },
         to: orderRecipients().map((e) => ({ email: e })),
         subject: line1(sheet.subject, 180), textContent: sheet.text, htmlContent: sheet.html,
       };
-      if (MAIL_RX.test(o.email)) mail.replyTo = { email: o.email, name: o.ship.name };
+      if (MAIL_RX.test(fr.email)) mail.replyTo = { email: fr.email, name: fr.ship.name };
       if (await brevo(mail)) { await mark(pi, "rolf_mail"); shop = "sent"; }
     }
 
     const lang: "fr" | "en" = String(s.locale ?? "fr").startsWith("fr") ? "fr" : "en";
-    const o = buildOrder(s, items, catalog, payType, lang, rate);
+    const o = { ...buildOrder(s, items, catalog, payType, lang, rate), invoice: inv?.numero ?? "", invoiceUrl: inv ? invoiceUrl(inv) : "" };
     if (intent?.metadata?.rolf_mail_client) client = "already";
     else if (!MAIL_RX.test(o.email)) client = "none";
     else {
@@ -286,7 +316,7 @@ export async function sendOrderMail(s: any, items: any[], catalog: Map<string, P
   } catch (e) {
     console.error("order mail", e);
   }
-  return `shop:${shop} client:${client}`;
+  return `shop:${shop} client:${client}${inv ? " " + inv.numero : ""}`;
 }
 
 export async function handler(req: Request): Promise<Response> {
