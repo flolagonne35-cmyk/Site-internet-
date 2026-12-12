@@ -104,7 +104,7 @@ def item(p, lang):
           f'      <g:google_product_category>{GCAT.get(p["type"], "188")}</g:google_product_category>',
           f'      <g:product_type>{esc(TYPE_PATH[lang].get(p["type"], p["type"]))} &gt; {esc(brand)}</g:product_type>']
     ean = str(p.get('ean') or '')
-    if re.fullmatch(r'\d{8}|\d{12,14}', ean):
+    if B.gtin_ok(ean):   # a wrong check digit gets the product refused: then sent with its reference only
         x.append(f'      <g:gtin>{ean}</g:gtin>')
     if p.get('public') in GENDER:
         x.append(f'      <g:gender>{GENDER[p["public"]]}</g:gender>')

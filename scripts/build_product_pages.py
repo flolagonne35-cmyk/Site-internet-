@@ -30,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched, is_private_url  # noqa: E402
+import sitemap_tools as ST  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -218,6 +219,14 @@ def offer_extras(price):
     }
 
 
+def gtin_ok(code):
+    """True for an EAN/GTIN of 8, 12, 13 or 14 digits whose last digit (check digit) is right."""
+    if not re.fullmatch(r'\d{8}|\d{12,14}', code or ''):
+        return False
+    d = [int(c) for c in code][::-1]
+    return (10 - sum(x * (3 if i % 2 == 0 else 1) for i, x in enumerate(d[1:])) % 10) % 10 == d[0]
+
+
 def product_ld(p, lang, url):
     name = pname(p, lang)
     desc = pdesc(p, lang) or ''
@@ -241,7 +250,9 @@ def product_ld(p, lang, url):
         ld['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': f"{rv['avg']:.1f}", 'reviewCount': rv['n'], 'bestRating': 5, 'worstRating': 1}
         ld['review'] = [{'@type': 'Review', 'reviewRating': {'@type': 'Rating', 'ratingValue': r['r'], 'bestRating': 5, 'worstRating': 1},
                          'author': {'@type': 'Person', 'name': r['a']}, 'datePublished': r['d'], 'reviewBody': r['b']} for r in rv['items']]
-    ean = str(p.get('ean') or '')
+    ean = str(p.get('ean') or '').strip()
+    if not gtin_ok(ean):
+        ean = ''   # a wrong code (bad check digit) gets the product refused by Google Shopping
     if re.fullmatch(r'\d{13}', ean):
         ld['gtin13'] = ean
     elif re.fullmatch(r'\d{8}|\d{12}|\d{14}', ean):
@@ -565,6 +576,23 @@ def page(template, p, lang, langs, products=()):
     main_src = root + 'images/products/' + urllib.parse.quote(p['img'], safe="-_.!~*'()")
     s = s.replace('<img id="productMainImg" src="" alt="" />',
                   f'<img id="productMainImg" src="{esc(main_src)}" alt="{esc(pname(p, lang))}" fetchpriority="high" />', 1)
+    # Name, price and description written in the HTML too (the page script then writes the same
+    # values): robots that do not run JavaScript (Bing, AI assistants) see a complete product page
+    def eur(v):
+        v = round(float(v), 2)
+        return (f'{int(v)} €' if v == int(v) else f'{v:.2f}'.replace('.', ',') + ' €')
+    s = s.replace('<h1 class="product-detail-name" id="productName"></h1>',
+                  f'<h1 class="product-detail-name" id="productName">{esc(pname(p, lang))}</h1>', 1)
+    price_html = f'<span>{eur(p["price"])}</span>'
+    if p.get('was'):
+        price_html += (f'<span class="price-was" style="font-size:1rem">{eur(p["was"])}</span>'
+                       f'<span class="product-badge badge-promo" style="position:static">-{round((1 - p["price"] / p["was"]) * 100)}%</span>')
+    s = s.replace('<div class="product-detail-price" id="productPrice"></div>',
+                  f'<div class="product-detail-price" id="productPrice">{price_html}</div>', 1)
+    d = (pdesc(p, lang) or '').strip()
+    if d:
+        s = s.replace('<p class="product-detail-desc" id="productDesc"></p>',
+                      f'<p class="product-detail-desc" id="productDesc">{esc(d)}</p>', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
     s = open_if_launched(s)   # product.html (the template) stays private; its generated pages do not
@@ -572,19 +600,20 @@ def page(template, p, lang, langs, products=()):
 
 
 def sitemap(entries):
-    today = date.today().isoformat()
     old = SITEMAP.read_text(encoding='utf-8') if SITEMAP.exists() else ''
-    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product -->' not in b and not is_private_url(b)]
+    olds = ST.old_dates(old)
+    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product' not in b and not is_private_url(b)]
     out = []
     for p, langs in entries:
         alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url_of(p, l)}" />\n' for l in langs)
         alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url_of(p, "en")}" />\n'
+        imgs = [p['img']] + [f for f in (p.get('images') or []) if f != p['img']]
+        pics = ST.image_tags(BASE + 'images/products/' + urllib.parse.quote(f, safe="-_.!~*'()") for f in imgs[:6])
         for l in langs:
-            out.append(f'  <url><!-- product -->\n    <loc>{url_of(p, l)}</loc>\n{alts}    <lastmod>{today}</lastmod>\n  </url>\n')
-    SITEMAP.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
-                       '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(keep) + ''.join(out) + '</urlset>\n',
-                       encoding='utf-8')
+            loc = url_of(p, l)
+            h = ST.fingerprint(pname(p, l), pdesc(p, l), p['price'], p.get('was'), p.get('availability'), imgs, langs)
+            out.append(f'  <url><!-- product h={h} -->\n    <loc>{loc}</loc>\n{alts}{pics}    <lastmod>{ST.lastmod(loc, h, olds)}</lastmod>\n  </url>\n')
+    SITEMAP.write_text(ST.HEAD + ''.join(keep) + ''.join(out) + '</urlset>\n', encoding='utf-8')
 
 
 def main():

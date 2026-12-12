@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched  # noqa: E402
+import sitemap_tools as ST  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -822,18 +823,46 @@ def guide_links(pages):
     return done
 
 
-def sitemap(pages):
-    today = date.today().isoformat()
-    old = SITEMAP.read_text(encoding='utf-8')
-    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- category -->' not in b]
+def static_page_blocks(olds):
+    """The hand-made pages of every language (home, collection, guides, contact…): each with the
+    language versions its own <link rel="alternate"> tags list. Generated, private and noindex pages
+    are left out."""
+    import build_product_pages as B
+    from pause import PRIVATE_PAGES
     out = []
-    for cat, _ in pages:
+    for lang in LANGS:
+        for path in sorted((ROOT / prefix(lang).rstrip('/') if prefix(lang) else ROOT).glob('*.html')):
+            if path.name in PRIVATE_PAGES:
+                continue
+            src = path.read_text(encoding='utf-8')
+            if MARK in src[:400] or B.MARK in src[:400] or re.search(r'<meta name="robots" content="noindex', src[:6000]):
+                continue
+            canon = re.search(r'<link rel="canonical" href="([^"]+)"', src)
+            if not canon:
+                continue
+            loc = canon.group(1)
+            alts = re.findall(r'<link rel="alternate" hreflang="([a-zA-Z-]+)" href="([^"]+)" />', src)
+            alt_xml = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}" />\n' for l, u in alts)
+            body = re.sub(r'\?v=\d+', '', src)   # asset versions change at every build: not a content change
+            h = ST.fingerprint(body)
+            out.append(f'  <url><!-- page h={h} -->\n    <loc>{loc}</loc>\n{alt_xml}    <lastmod>{ST.lastmod(loc, h, olds)}</lastmod>\n  </url>\n')
+    return out
+
+
+def sitemap(pages):
+    old = SITEMAP.read_text(encoding='utf-8')
+    olds = ST.old_dates(old)
+    # products (written just before by build_product_pages.py) are kept; pages and categories rewritten
+    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product' in b]
+    out = []
+    for cat, items in pages:
         alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url(cat, l)}" />\n' for l in LANGS)
         alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url(cat, "en")}" />\n'
+        h = ST.fingerprint([(p['ref'], p['price'], p.get('was'), p.get('availability')) for p in items])
         for l in LANGS:
-            out.append(f'  <url><!-- category -->\n    <loc>{url(cat, l)}</loc>\n{alts}    <lastmod>{today}</lastmod>\n  </url>\n')
-    head, _, _ = old.partition('  <url>')
-    SITEMAP.write_text(head + ''.join(keep) + ''.join(out) + '</urlset>\n', encoding='utf-8')
+            loc = url(cat, l)
+            out.append(f'  <url><!-- category h={h} -->\n    <loc>{loc}</loc>\n{alts}    <lastmod>{ST.lastmod(loc, h, olds)}</lastmod>\n  </url>\n')
+    SITEMAP.write_text(ST.HEAD + ''.join(static_page_blocks(olds)) + ''.join(out) + ''.join(keep) + '</urlset>\n', encoding='utf-8')
 
 
 def category_pages(ignore_pause=False):
@@ -876,8 +905,9 @@ def main():
     # pages that only exist when no brand is on pause: the site hides its links to them meanwhile
     full = {prefix(l) + c[l][0] + '.html' for c, _ in category_pages(ignore_pause=True) for l in LANGS}
     write_state(sorted(full - wanted))
+    linked = guide_links(pages)   # before the sitemap: its fingerprints must see the final guide pages
     sitemap(pages)
-    print(f'Guide pages linked to categories: {guide_links(pages)}')
+    print(f'Guide pages linked to categories: {linked}')
     print(f'Category pages: {len(pages)} categories → {len(wanted)} pages, {removed} removed.')
     for cat, items in pages:
         print(f'  {cat["fr"][0]:40} {len(items)}')

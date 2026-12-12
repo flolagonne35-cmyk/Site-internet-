@@ -54,7 +54,8 @@ def site_launched():
 def open_if_launched(html_):
     """Removes « noindex, nofollow » from a generated page once the site is launched."""
     import re
-    return re.sub(r'\n?\s*<meta name="robots" content="noindex, nofollow" />', '', html_, count=1) if site_launched() else html_
+    # Launched: the page opens to search engines, with large image previews allowed (Discover, Images)
+    return re.sub(r'<meta name="robots" content="noindex, nofollow" />', '<meta name="robots" content="max-image-preview:large" />', html_, count=1) if site_launched() else html_
 
 
 # Pages never listed in sitemap.xml (they stay out of search engines, see scripts/launch.py PRIVATE)
