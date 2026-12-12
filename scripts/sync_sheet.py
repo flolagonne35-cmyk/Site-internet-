@@ -83,6 +83,23 @@ def clean_ean(v):
     return s if re.fullmatch(r'\d{8,14}', s) else None
 
 
+def gtin_ok(code):
+    """EAN/GTIN whose last digit (check digit) is right."""
+    if not re.fullmatch(r'\d{8}|\d{12,14}', code or ''):
+        return False
+    d = [int(c) for c in code][::-1]
+    return (10 - sum(x * (3 if i % 2 == 0 else 1) for i, x in enumerate(d[1:])) % 10) % 10 == d[0]
+
+
+def take_ean(p, row):
+    """The Sheet is right about the EAN: a valid code that differs from the site's replaces it."""
+    new = (row or {}).get('ean')
+    if new and gtin_ok(new) and new != str(p.get('ean') or ''):
+        p['ean'] = new
+        return 1
+    return 0
+
+
 def clean_ref(v):
     if v is None:
         return None
@@ -190,7 +207,7 @@ def main(source):
 
     products = json.loads(PRODUCTS.read_text(encoding='utf-8'))
     on_site = set()
-    retired = revived = repriced = 0
+    retired = revived = repriced = new_ean = 0
     for p in products:
         ref = p['ref'].strip().upper()
         on_site.add(ref)
@@ -211,6 +228,8 @@ def main(source):
             if listed and row and row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
                 p['price'] = row['pp']
                 repriced += 1
+            if listed:
+                new_ean += take_ean(p, row)
             continue
         if row is None:
             if not p.get('retired'):
@@ -222,6 +241,7 @@ def main(source):
         if row['pp'] and abs(row['pp'] - float(p.get('price') or 0)) >= 0.01:
             p['price'] = row['pp']
             repriced += 1
+        new_ean += take_ean(p, row)
         rel = parse_release(row.get('sortie'))
         if rel:
             p['release'] = rel
@@ -255,7 +275,7 @@ def main(source):
                              key=lambda x: (x['onglet'], x['ref'])),
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f"Sheet: {len(sheet)} refs | retired now: {retired} | back: {revived} | price changes: {repriced} | "
+    print(f"Sheet: {len(sheet)} refs | retired now: {retired} | back: {revived} | price changes: {repriced} | EAN fixed: {new_ean} | "
           f"added: {len(added)} (to check: {len(to_check)}) | not added: {len(not_added)} | other new refs: {len(report['nouveautes'])}")
 
 
