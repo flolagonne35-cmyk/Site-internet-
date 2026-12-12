@@ -59,8 +59,8 @@ def open_if_launched(html_):
 
 
 # Pages never listed in sitemap.xml (they stay out of search engines, see scripts/launch.py PRIVATE)
-PRIVATE_PAGES = ('registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html',
-                 'mentions-legales.html', 'cgv.html')
+PRIVATE_PAGES = ('registre.html', 'commande-confirmee.html', 'product.html', '404.html')
+# CGV, mentions légales et Fidélité : ouvertes à Google le 12/12/2026 (demande de Florian)
 
 
 def is_private_url(block):

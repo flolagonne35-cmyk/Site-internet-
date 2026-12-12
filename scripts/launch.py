@@ -19,10 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD = 'https://flolagonne35-cmyk.github.io/Site-internet-/'
-# Pages kept out of search engines. Legal notice and terms: required and reachable from every page's
-# footer, but not shown in Google results (they carry the owner's name and address).
-PRIVATE = {'registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html',
-           'mentions-legales.html', 'cgv.html'}
+# Pages kept out of search engines. CGV, legal notice and loyalty page were opened to Google on
+# 12/12/2026 at Florian's request (trust pages for Google and customers).
+PRIVATE = {'registre.html', 'commande-confirmee.html', 'product.html', '404.html'}
 NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex, nofollow" />')
 
 
