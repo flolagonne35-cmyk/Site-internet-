@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched, is_private_url  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
+import warranty  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -595,6 +596,7 @@ def page(template, p, lang, langs, products=()):
                       f'<p class="product-detail-desc" id="productDesc">{esc(d)}</p>', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
+    s = warranty.product_page(s, p, lang)   # 5 years for some brands (scripts/warranty.py)
     s = open_if_launched(s)   # product.html (the template) stays private; its generated pages do not
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
 

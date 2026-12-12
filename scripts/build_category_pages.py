@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pause import is_paused, write_state, open_if_launched  # noqa: E402
 import sitemap_tools as ST  # noqa: E402
+import warranty  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -715,12 +716,13 @@ def related(cat, items, pages):
 def build_page(cat, lang, items, pages):
     L = UI[lang]
     slug, h1, lead, body = cat[lang]
+    lead, body = (warranty.for_items(t, items, lang) if isinstance(t, str) else t for t in (lead, body))
     n = len(items)
     prices = [p['price'] for p in items]
     vals = dict(h1=h1, n=n, min=L['price'](min(prices)), max=L['price'](max(prices)), brands=brand_list(items, lang))
     title = L['title'].format(**vals)
     desc = L['desc'].format(**vals)
-    facts = L['facts'].format(**vals, war=L['war'][kind(items)])
+    facts = L['facts'].format(**vals, war=warranty.for_items(L['war'][kind(items)], items, lang))
     me = url(cat, lang)
     s = TEMPLATE[lang].read_text(encoding='utf-8')
     s = s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
