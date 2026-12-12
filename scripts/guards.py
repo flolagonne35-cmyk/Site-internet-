@@ -3,6 +3,7 @@
 Usage:
   python3 scripts/guards.py catalog [--baseline FILE]   rules 1 and 2 (catalogue and prices)
   python3 scripts/guards.py links [--root DIR]          rule 4 (no broken link between pages)
+  python3 scripts/guards.py robots [--root DIR]         rule 5 (once launched, Google may read the pages)
 
 Rule 1 — catalogue: the number of products on sale must not fall by more than 30 % at once
          (a broken Sheet or stock file must not empty the shop). Brands put on pause on purpose
@@ -12,6 +13,9 @@ Rule 2 — prices: no product on sale at 0 € or less, and no price that change
          {"prices": ["REF", …]} for that update.
 Rule 4 — links: every link from one page of the site to another must lead to a page that exists.
          Links to pages hidden while a brand is on pause are allowed (the site hides them).
+
+Rule 5 — search engines: once the site is launched (index.html without « noindex »), every page of
+         sitemap.xml must be indexable and robots.txt must not block the site.
 
 The baseline is the catalogue currently online (--baseline), else the last committed one.
 """
@@ -117,8 +121,30 @@ def check_links(root):
     return [f'Règle 4 : lien cassé vers « {t} » (par exemple dans {src}).' for t, src in sorted(broken.items())]
 
 
+def check_robots(root):
+    import re as _re
+    idx = (root / 'index.html').read_text(encoding='utf-8')
+    if _re.search(r'<meta name="robots" content="noindex', idx):
+        return []          # not launched yet: everything is meant to stay hidden
+    errors = []
+    robots = (root / 'robots.txt').read_text(encoding='utf-8') if (root / 'robots.txt').exists() else ''
+    if _re.search(r'(?im)^disallow:\s*/\s*$', robots):
+        errors.append('Règle 5 : robots.txt interdit tout le site à Google (Disallow: /).')
+    base = 'https://maisonrolf.com/'
+    sm = (root / 'sitemap.xml').read_text(encoding='utf-8') if (root / 'sitemap.xml').exists() else ''
+    hidden = []
+    for url in sorted(set(_re.findall(r'<loc>([^<]+)</loc>', sm))):
+        rel = url[len(base):] if url.startswith(base) else None
+        f = root / (rel or 'index.html')
+        if rel is not None and f.exists() and _re.search(r'<meta name="robots" content="noindex', f.read_text(encoding='utf-8')[:6000]):
+            hidden.append(rel)
+    if hidden:
+        errors.append(f'Règle 5 : {len(hidden)} page(s) du sitemap cachées à Google (noindex), par exemple {hidden[:3]}.')
+    return errors
+
+
 def main(argv):
-    if not argv or argv[0] not in ('catalog', 'links'):
+    if not argv or argv[0] not in ('catalog', 'links', 'robots'):
         print(__doc__)
         return 2
     if argv[0] == 'catalog':
@@ -128,6 +154,10 @@ def main(argv):
         allowed = set(json.loads(allow.read_text(encoding='utf-8')).get('prices') or []) if allow.exists() else set()
         errors = check_catalog(new, load_baseline(base), allowed)
         ok = f'Règles 1-2 OK : {sum(1 for p in new if on_sale(p))} produits en vente, prix cohérents.'
+    elif argv[0] == 'robots':
+        root = Path(argv[argv.index('--root') + 1]) if '--root' in argv else ROOT
+        errors = check_robots(root.resolve())
+        ok = 'Règle 5 OK : Google peut lire les pages du site (ou le site n’est pas encore lancé).'
     else:
         root = Path(argv[argv.index('--root') + 1]) if '--root' in argv else ROOT
         errors = check_links(root.resolve())

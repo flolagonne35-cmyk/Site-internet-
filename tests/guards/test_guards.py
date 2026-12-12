@@ -73,6 +73,23 @@ with tempfile.TemporaryDirectory() as d:
     (root / 'data' / 'catalog_pause.json').write_text(json.dumps({'brands': ['jackie-gold'], 'pages': ['bagues.html']}))
     check('Liens vers des bijoux en pause, cachés par le site (doit passer)', False, lambda: G.check_links(root))
 
+print('=== Règle 5 : pages ouvertes à Google après le lancement ===')
+with tempfile.TemporaryDirectory() as d:
+    root = Path(d)
+    NOI = '<meta name="robots" content="noindex, nofollow" />'
+    sm = lambda *pages: '<urlset>' + ''.join(f'<url><loc>https://maisonrolf.com/{p}</loc></url>' for p in pages) + '</urlset>'
+    (root / 'index.html').write_text(f'<head>{NOI}</head>')
+    (root / 'montre-x.html').write_text(f'<head>{NOI}</head>')
+    (root / 'sitemap.xml').write_text(sm('index.html', 'montre-x.html'))
+    check('Avant le lancement : tout caché, c’est voulu (doit passer)', False, lambda: G.check_robots(root))
+    (root / 'index.html').write_text('<head></head>')
+    (root / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
+    check('Après le lancement, une fiche produit redevenue « noindex »', True, lambda: G.check_robots(root))
+    (root / 'montre-x.html').write_text('<head></head>')
+    check('Après le lancement, tout ouvert (doit passer)', False, lambda: G.check_robots(root))
+    (root / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+    check('Après le lancement, robots.txt bloque tout le site', True, lambda: G.check_robots(root))
+
 bad = results.count(False)
 print(f'\nRÈGLES : {bad} problème(s) sur {len(results)}')
 sys.exit(1 if bad else 0)

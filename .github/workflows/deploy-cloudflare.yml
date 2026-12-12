@@ -65,7 +65,7 @@ jobs:
         timeout-minutes: 25
         run: node tests/security/run_all.mjs
 
-      - name: Safety rules 1, 2 and 4 — catalogue, prices, links (blocking, see scripts/guards.py)
+      - name: Safety rules 1, 2, 4 and 5 — catalogue, prices, links, search engines (blocking, see scripts/guards.py)
         if: steps.check.outputs.ready == 'true'
         run: |
           set -euo pipefail
@@ -73,6 +73,7 @@ jobs:
           curl -sf "https://maisonrolf.com/data/products.json?ci=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/live.json" || rm -f "$RUNNER_TEMP/live.json"
           if [ -s "$RUNNER_TEMP/live.json" ]; then python3 scripts/guards.py catalog --baseline "$RUNNER_TEMP/live.json"; else python3 scripts/guards.py catalog; fi
           python3 scripts/guards.py links
+          python3 scripts/guards.py robots
 
       - name: Build the public folder
         if: steps.check.outputs.ready == 'true'

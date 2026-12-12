@@ -42,3 +42,28 @@ def write_state(pages=None):
     if not STATE.exists() or STATE.read_text(encoding='utf-8') != text:
         STATE.write_text(text, encoding='utf-8')
     return state
+
+
+def site_launched():
+    """True once scripts/launch.py has opened the site to search engines (index.html indexable).
+    Generated pages then drop the « noindex » of their template (product.html stays private)."""
+    import re
+    return not re.search(r'<meta name="robots" content="noindex', (ROOT / 'index.html').read_text(encoding='utf-8'))
+
+
+def open_if_launched(html_):
+    """Removes « noindex, nofollow » from a generated page once the site is launched."""
+    import re
+    return re.sub(r'\n?\s*<meta name="robots" content="noindex, nofollow" />', '', html_, count=1) if site_launched() else html_
+
+
+# Pages never listed in sitemap.xml (they stay out of search engines, see scripts/launch.py PRIVATE)
+PRIVATE_PAGES = ('registre.html', 'commande-confirmee.html', 'fidelite.html', 'product.html', '404.html',
+                 'mentions-legales.html', 'cgv.html')
+
+
+def is_private_url(block):
+    """True for a sitemap <url> block whose address is a private page (any language)."""
+    import re
+    m = re.search(r'<loc>[^<]*/([^/<]+)</loc>', block)
+    return bool(m) and m.group(1) in PRIVATE_PAGES

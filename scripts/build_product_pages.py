@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from pause import is_paused, write_state  # noqa: E402
+from pause import is_paused, write_state, open_if_launched, is_private_url  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'product_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -567,13 +567,14 @@ def page(template, p, lang, langs, products=()):
                   f'<img id="productMainImg" src="{esc(main_src)}" alt="{esc(pname(p, lang))}" fetchpriority="high" />', 1)
     s = static_parts(s, p, lang, langs, products)
     s = s.replace('<section class="cross-sell-section" id="crossSellSection">', faq_html(p, lang) + '<section class="cross-sell-section" id="crossSellSection">', 1)
+    s = open_if_launched(s)   # product.html (the template) stays private; its generated pages do not
     return s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK, 1)
 
 
 def sitemap(entries):
     today = date.today().isoformat()
     old = SITEMAP.read_text(encoding='utf-8') if SITEMAP.exists() else ''
-    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product -->' not in b]
+    keep = [b for b in re.findall(r'  <url>.*?</url>\n', old, flags=re.S) if '<!-- product -->' not in b and not is_private_url(b)]
     out = []
     for p, langs in entries:
         alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url_of(p, l)}" />\n' for l in langs)

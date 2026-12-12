@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from pause import is_paused, write_state  # noqa: E402
+from pause import is_paused, write_state, open_if_launched  # noqa: E402
 PRODUCTS = ROOT / 'data' / 'products.json'
 MANIFEST = ROOT / 'data' / 'category_pages.json'
 SITEMAP = ROOT / 'sitemap.xml'
@@ -778,7 +778,7 @@ def build_page(cat, lang, items, pages):
     root = '' if lang == 'fr' else '../'
     s = re.sub(r'(\n<script src="' + re.escape(root) + r'js/main\.js)', lambda m: f'\n<script>window.ROLF_PRESET = {json.dumps(preset, ensure_ascii=False)};</script>' + m.group(1), s, count=1)
     assert 'ROLF_PRESET' in s and f'<h1>{esc(h1)}</h1>' in s and 'cat-seo' in s, (cat['key'], lang)
-    return s
+    return open_if_launched(s)
 
 
 # Guides and gift pages → the category pages that match them (internal links in every language)
