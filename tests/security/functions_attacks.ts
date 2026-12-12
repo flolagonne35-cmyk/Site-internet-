@@ -375,10 +375,10 @@ if (!BEFORE) {
       if (brevoDown) return new Response("{}", { status: 500 });
       sent.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify({ messageId: "m" }), { status: 201 });
     }
-    const pm = /^http:\/\/stripe\.test\/v1\/payment_intents\/(pi_[A-Za-z0-9]+)$/.exec(url);
+    const pm = /^http:\/\/stripe\.test\/v1\/payment_intents\/(pi_[A-Za-z0-9]+)(\?.*)?$/.exec(url);
     if (pm) {
       if (init?.method === "POST") { marks[pm[1]] = "x"; return new Response("{}"); }
-      return new Response(JSON.stringify({ id: pm[1], metadata: marks[pm[1]] ? { rolf_mail: marks[pm[1]] } : {} }));
+      return new Response(JSON.stringify({ id: pm[1], metadata: marks[pm[1]] ? { rolf_mail: marks[pm[1]] } : {}, latest_charge: { payment_method_details: { type: "klarna" } } }));
     }
     return prevFetch(input as Request, init);
   }) as typeof fetch;
@@ -397,6 +397,9 @@ if (!BEFORE) {
     !(res === "sent" && sent.length === 1 && JSON.stringify(m?.to) === JSON.stringify([{ email: "contact@maisonrolf.com" }])
       && /LC08088\.351/.test(m?.textContent) && /3 rue des Lilas/.test(m?.textContent) && /\+33 6 12 34 56 78/.test(m?.textContent)
       && /55,90 €/.test(m?.textContent) && /ROLF-261212-ABC123/.test(m?.subject)), `${res}, ${sent.length} mail(s)`);
+  check("Commande : bon de commande lisible pour l'expéditeur (prix unitaire, paiement, 2 adresses) (doit marcher)",
+    !(/Prix unitaire/.test(m?.htmlContent) && /Paiement : Klarna/.test(m?.textContent) && /Adresse de livraison/.test(m?.htmlContent)
+      && /Adresse de facturation/.test(m?.htmlContent) && /RENNES/.test(m?.textContent)), "contenu du mail");
   check("Commande : « Répondre » écrit au client (doit marcher)", m?.replyTo?.email !== "marie@example.test", JSON.stringify(m?.replyTo ?? null));
   res = has ? await wh2.sendOrderMail(sess("pi_A1"), items) : "absent";
   check("Commande : Stripe renvoie l'événement → le mail part deux fois", sent.length > 1, `${sent.length} mail(s), « ${res} »`);

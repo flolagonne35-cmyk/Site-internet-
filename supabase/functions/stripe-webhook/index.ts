@@ -167,58 +167,85 @@ export function orderRecipients(): string[] {
   return [...new Set([SHOP_INBOX, ...extra])].slice(0, 5);
 }
 
+const PAY_LABEL: Record<string, string> = {
+  card: "Carte bancaire", klarna: "Klarna", link: "Link (Stripe)", amazon_pay: "Amazon Pay", paypal: "PayPal",
+  bancontact: "Bancontact", eps: "EPS", mb_way: "MB WAY", satispay: "Satispay", revolut_pay: "Revolut Pay",
+  sepa_debit: "Prélèvement SEPA", apple_pay: "Apple Pay", google_pay: "Google Pay",
+};
+
 // deno-lint-ignore no-explicit-any
-export function orderMail(s: any, items: any[]): Record<string, unknown> {
+export function orderMail(s: any, items: any[], payType = ""): Record<string, unknown> {
   const ship = s.shipping_details ?? s.collected_information?.shipping_details ?? null;
   const cust = s.customer_details ?? {};
   const order = orderKey(s);
   const name = line1(ship?.name ?? cust.name, 120) || "Client";
   const email = line1(cust.email, 200);
   const phone = line1(cust.phone, 40);
-  const addr = line1(address(ship?.address ?? cust.address), 400);
-  const billing = line1(address(cust.address), 400);
+  const shipAddr = ship?.address ?? cust.address ?? null;
+  // Facturation : l'adresse saisie au paiement si elle est complète, sinon celle de livraison
+  const billAddr = cust.address?.line1 ? cust.address : shipAddr;
+  const billName = line1(cust.name ?? ship?.name, 120) || name;
   const date = new Date((s.created ?? Date.now() / 1000) * 1000).toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
   const lines = (items ?? []).slice(0, 100).map((li) => {
     const meta = li.price?.product?.metadata ?? {};
+    const qty = Number(li.quantity) || 1, total = Number(li.amount_total) || 0;
     return {
       name: line1(li.description ?? li.price?.product?.name, 200),
       ref: line1(meta.ref, 40), size: line1(meta.size, 20),
-      qty: Number(li.quantity) || 1, total: Number(li.amount_total) || 0,
+      qty, total, unit: Math.round(total / qty),
     };
   });
+  const products = lines.reduce((t, l) => t + l.total, 0);
   const shipping = Number(s.total_details?.amount_shipping ?? s.shipping_cost?.amount_total ?? 0);
   const discount = Number(s.total_details?.amount_discount ?? 0);
   const total = Number(s.amount_total ?? 0);
   const zone = line1(s.metadata?.zone, 20);
+  const pay = PAY_LABEL[payType] ?? (payType ? line1(payType, 30) : "Carte bancaire / Stripe");
   const dash = `https://dashboard.stripe.com/${s.livemode ? "" : "test/"}payments/${encodeURIComponent(String(s.payment_intent ?? ""))}`;
+  const addrLines = (n: string, a: Record<string, string> | null) => [n, line1(a?.line1, 120), line1(a?.line2, 120),
+    [line1(a?.postal_code, 20), line1(a?.city, 80).toUpperCase()].filter(Boolean).join(" "), line1(a?.country, 10), phone].filter(Boolean);
 
-  const txtItems = lines.map((l) => `- ${l.qty} × ${l.name}${l.ref ? ` (réf. ${l.ref})` : ""}${l.size ? ` — taille ${l.size}` : ""} : ${eur(l.total)}`).join("\n");
-  const text = `Nouvelle commande ${order} — ${date}
+  // ---- texte brut (messageries sans HTML)
+  const txtItems = lines.map((l) => `${l.ref || "—"} | ${l.name}${l.size ? ` (taille ${l.size})` : ""} | ${eur(l.unit)} | ${l.qty} | ${eur(l.total)}`).join("\n");
+  const text = `ROLF — Nouvelle commande
 
-Client : ${name}
-E-mail : ${email || "—"}
-Téléphone : ${phone || "—"}
-Adresse de livraison : ${addr || "—"}${billing && billing !== addr ? `\nAdresse de facturation : ${billing}` : ""}
+Commande : ${order} passée le ${date}
+Paiement : ${pay}
 
-Articles :
+Référence | Produit | Prix unitaire | Quantité | Prix total
 ${txtItems || "—"}
 
-Livraison${zone ? ` (${zone})` : ""} : ${eur(shipping)}${discount ? `\nRéduction : -${eur(discount)}` : ""}
+Produits : ${eur(products)}
+Réductions : ${discount ? "-" + eur(discount) : eur(0)}
+Livraison${zone ? ` (${zone})` : ""} : ${eur(shipping)}
+TVA : non applicable, art. 293 B du CGI
 Total payé : ${eur(total)}
 
+Adresse de livraison :
+${addrLines(name, shipAddr).join("\n")}
+
+Adresse de facturation :
+${addrLines(billName, billAddr).join("\n")}
+
+E-mail du client : ${email || "—"}
 Paiement dans Stripe : ${dash}
 — Répondez à ce mail pour écrire au client.`;
 
-  const row = (k: string, v: string) => `<tr><td style="padding:3px 12px 3px 0;color:#777;vertical-align:top">${k}</td><td style="padding:3px 0">${v}</td></tr>`;
-  const htmlItems = lines.map((l) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #eee">${l.qty} ×</td><td style="padding:6px 8px;border-bottom:1px solid #eee">${escH(l.name)}${l.ref ? `<br><span style="color:#777;font-size:13px">Réf. ${escH(l.ref)}${l.size ? ` · taille ${escH(l.size)}` : ""}</span>` : ""}</td><td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap">${escH(eur(l.total))}</td></tr>`).join("");
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#1a1a1a;max-width:640px">
-<p style="color:#12352f;font-weight:bold;font-size:18px;margin:0 0 4px">Nouvelle commande ${escH(order)}</p>
-<p style="color:#777;margin:0 0 16px">${escH(date)}</p>
-<table style="border-collapse:collapse;margin-bottom:16px">${row("Client", escH(name))}${row("E-mail", escH(email || "—"))}${row("Téléphone", escH(phone || "—"))}${row("Livraison", escH(addr || "—"))}${billing && billing !== addr ? row("Facturation", escH(billing)) : ""}</table>
-<table style="border-collapse:collapse;width:100%;margin-bottom:12px">${htmlItems}</table>
-<table style="border-collapse:collapse;margin-left:auto">${row(`Livraison${zone ? ` (${escH(zone)})` : ""}`, escH(eur(shipping)))}${discount ? row("Réduction", "-" + escH(eur(discount))) : ""}${row("<strong>Total payé</strong>", `<strong>${escH(eur(total))}</strong>`)}</table>
-<p style="margin-top:20px"><a href="${escH(dash)}" style="color:#12352f">Voir le paiement dans Stripe</a></p>
-<p style="color:#777;font-size:13px">Répondez à ce mail pour écrire au client.</p></div>`;
+  // ---- HTML, mis en page comme un bon de commande (à transférer tel quel)
+  const td = "padding:8px;border:1px solid #ddd;font-size:13px;vertical-align:top";
+  const th = "padding:8px;border:1px solid #ddd;font-size:13px;background:#f5f3ef;text-align:left";
+  const tr = (k: string, v: string, bold = false) => `<tr><td style="${td};text-align:right;border-right:none">${bold ? `<strong>${k}</strong>` : k}</td><td style="${td};width:110px;white-space:nowrap">${bold ? `<strong>${v}</strong>` : v}</td></tr>`;
+  const addrBox = (title: string, ls: string[]) => `<td style="width:50%;vertical-align:top;padding:0 6px"><p style="font-weight:bold;margin:0 0 6px">${title}</p><div style="border:1px solid #ddd;padding:10px;font-size:13px;line-height:1.5">${ls.map((x, i) => i === 0 ? `<strong>${escH(x)}</strong>` : escH(x)).join("<br>")}</div></td>`;
+  const htmlItems = lines.map((l) => `<tr><td style="${td}">${escH(l.ref || "—")}</td><td style="${td}">${escH(l.name)}${l.size ? `<br><span style="color:#777">Taille ${escH(l.size)}</span>` : ""}</td><td style="${td};white-space:nowrap">${escH(eur(l.unit))}</td><td style="${td};text-align:center">${l.qty}</td><td style="${td};white-space:nowrap">${escH(eur(l.total))}</td></tr>`).join("");
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;max-width:640px;margin:0 auto">
+<div style="text-align:center;padding:16px 0"><img src="https://maisonrolf.com/rolf-logo-192.png" width="64" height="64" alt="ROLF" style="border:0"><div style="font-size:20px;font-weight:bold;color:#12352f;margin-top:6px">ROLF — Nouvelle commande</div></div>
+<p style="font-weight:bold;font-size:15px;margin:16px 0 8px">Détails de la commande</p>
+<div style="border:1px solid #ddd;padding:12px;font-size:14px;line-height:1.7"><strong>Commande :</strong> ${escH(order)} passée le ${escH(date)}<br><strong>Paiement :</strong> ${escH(pay)}</div>
+<table style="border-collapse:collapse;width:100%;margin:16px 0 0"><tr><th style="${th}">Référence</th><th style="${th}">Produit</th><th style="${th}">Prix unitaire</th><th style="${th}">Quantité</th><th style="${th}">Prix total</th></tr>${htmlItems}</table>
+<table style="border-collapse:collapse;width:100%">${tr("Produits", escH(eur(products)))}${tr("Réductions", escH(discount ? "-" + eur(discount) : eur(0)))}${tr(`Livraison${zone ? ` (${escH(zone)})` : ""}`, escH(eur(shipping)))}${tr("TVA", "non applicable, art. 293 B du CGI")}${tr("Total payé", escH(eur(total)), true)}</table>
+<table style="width:100%;border-collapse:collapse;margin-top:20px"><tr>${addrBox("Adresse de livraison", addrLines(name, shipAddr))}${addrBox("Adresse de facturation", addrLines(billName, billAddr))}</tr></table>
+<p style="font-size:13px;margin-top:16px">E-mail du client : ${escH(email || "—")}</p>
+<p style="font-size:13px"><a href="${escH(dash)}" style="color:#12352f">Voir le paiement dans Stripe</a> · Répondez à ce mail pour écrire au client.</p></div>`;
 
   const mail: Record<string, unknown> = {
     sender: { name: "Site ROLF", email: SHOP_INBOX },
@@ -237,12 +264,13 @@ export async function sendOrderMail(s: any, items: any[]): Promise<string> {
   const pi = String(s.payment_intent ?? "");
   if (!/^pi_[A-Za-z0-9]+$/.test(pi)) return "no payment intent";
   try {
-    const intent = await stripe(`payment_intents/${pi}`);
+    const intent = await stripe(`payment_intents/${pi}?expand[]=latest_charge`);
     if (intent?.metadata?.rolf_mail) return "already sent";
+    const payType = String(intent?.latest_charge?.payment_method_details?.type ?? intent?.payment_method_types?.[0] ?? "");
     const r = await fetch(BREVO_URL, {
       method: "POST",
       headers: { "api-key": BREVO_KEY, "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(orderMail(s, items)),
+      body: JSON.stringify(orderMail(s, items, payType)),
     });
     if (!r.ok) { console.error("order mail", r.status, await r.text()); return "mail error"; }
     await fetch(`${STRIPE_API}/v1/payment_intents/${pi}`, {
